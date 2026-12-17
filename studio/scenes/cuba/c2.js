@@ -24,7 +24,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
   if(t>3.0){const e=t-3.0;OV+=bigT(540,300,['1962'],e,[120],['#ffd60a'])+tagV(540,400,['MISILES NUCLEARES SOVIÉTICOS'],e-.3,44,'#fff');
    const a=S(SC),b=S(SG);OV+=pinV(a[0],a[1],'SAN CRISTÓBAL',e-.6,-120,90,28)+pinV(b[0],b[1],'SAGUA LA GRANDE',e-.9,-60,-12,28);
    OV+=flagCirc(Math.min(960,b[0]+120),b[1]-260,54,'su',e-.4);
-   if(e<4.0)OV+=`<g opacity="${1-clamp((e-3.7)/.3,0,1)}">`+photoCard(540,1350,620,527,'assets/photos/u2_sancristobal_1962.jpg',e-1.0,2,'FOTO ESPÍA DEL AVIÓN U-2','GOBIERNO DE EE. UU.')+`</g>`;
+   if(e<4.0)OV+=`<g opacity="${1-clamp((e-3.7)/.3,0,1)}">`+photoCard(540,1350,620,527,'assets/photos/u2_sancristobal_1962.jpg',e-1.0,0,'FOTO ESPÍA DEL AVIÓN U-2','GOBIERNO DE EE. UU.')+`</g>`;
    if(e>4.0){const w=S(WDC),s=S(SC);const pts=bez(s,[(s[0]+w[0])/2-40,(s[1]+w[1])/2-90],w,60);OV+=trailV(pts,ease(clamp((e-4.6)/.9,0,1)),'#ff5a5a',4,'12 9');OV+=pinV(w[0],w[1],'WASHINGTON',e-5.0,18,-12,30)+stickerV(540,1500,'ALCANCE: 2.000 KM',e-4.9,54,-4)+tagV(540,1640,['WASHINGTON AL ALCANCE'],e-5.4,46,'#fff');}}
   OV+=`</g>`;}
  // ===== 3. KENNEDY PROMETE NO INVADIR =====
@@ -40,8 +40,8 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
   const R=rng(9);const dst=[[-80.19,25.76],[-80.1,26.1],[-81.0,24.7],[-80.6,25.2],[-81.78,24.55]];
   for(let i=0;i<70;i++){const a=[lerp(-84.2,-77.5,R()),lerp(22.9,23.3,R())];const b=dst[Math.floor(R()*dst.length)];const st=1.2+R()*3.2;const u=clamp((e-st)/(2.6+R()),0,1);if(u<=0)continue;const A=S(a),B=S([b[0]+(R()-.5)*.3,b[1]+(R()-.5)*.2]);const x=lerp(A[0],B[0],u),y=lerp(A[1],B[1],u);
    OV+=`<line x1="${A[0]}" y1="${A[1]}" x2="${x}" y2="${y}" stroke="#ffffff" stroke-width="1.5" opacity=".18"/>`+(u<1?boatTop(x,y,14,Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI):'');}
-  const fl=S(MIA);OV+=pinV(fl[0],fl[1],'FLORIDA',e-1.0,18,-12,30);
-  OV+=photoCard(330,650,500,322,'assets/photos/mariel_1980.jpg',e-3.0,-3,'ÉXODO DEL MARIEL, 1980','FLORIDA KEYS PUBLIC LIBRARIES · CC BY 2.0');
+  const fl=S(MIA);OV+=pinV(fl[0],fl[1],'FLORIDA',e-1.0,24,34,30);
+  OV+=photoCard(540,555,380,244,'assets/photos/mariel_1980.jpg',e-3.0,0,'ÉXODO DEL MARIEL, 1980','FLORIDA KEYS PUBLIC LIBRARIES · CC BY 2.0');
   OV+=stickerV(540,1500,'OLA DE REFUGIADOS',e-2.4,58,-4)+tagV(540,1640,['1980: 125.000 CUBANOS','LLEGARON EN EL ÉXODO DEL MARIEL'],e-3.6,40,'#fff')+`</g>`;}
  return g+OV;});
 whenReady(['assets/carib_day.jpg','assets/photos/u2_sancristobal_1962.jpg','assets/photos/mariel_1980.jpg']);

@@ -37,7 +37,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
  // ===== 3. TRUMP AVISA =====
  if(t>9.4&&t<13.2){const e=t-9.4,o=winE(t,9.4,13.2,.3,.4);const u=S([-89,35]),cu=S([-79.5,21.8]);OV+=`<g opacity="${o}">`+flagCirc(u[0],u[1],70,'us',e-.6)+flagCirc(cu[0],cu[1],50,'cu',e-.9);
   OV+=`<line x1="${u[0]+40}" y1="${u[1]+60}" x2="${lerp(u[0]+40,cu[0]-20,ease(clamp((e-1.1)/.7,0,1)))}" y2="${lerp(u[1]+60,cu[1]-50,ease(clamp((e-1.1)/.7,0,1)))}" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>`;
-  OV+=photoCard(700,520,600,396,'assets/photos/trump_rubio_ene2026.jpg',e-1.2,3,'TRUMP Y RUBIO, 3 DE ENERO DE 2026','FOTO: CASA BLANCA');
+  OV+=photoCard(540,960,600,396,'assets/photos/trump_rubio_ene2026.jpg',e-1.2,0,'TRUMP Y RUBIO, 3 DE ENERO DE 2026','FOTO: CASA BLANCA');
   OV+=tagV(540,1440,['TRUMP:'],e-1.4,44,'#9fc4ff')+bigT(540,1540,['«ALGO PASARÁ','CON CUBA»'],e-1.6,[80,80],['#fff','#ffd60a'])+`</g>`;}
  // ===== 4. CARACAS, ENERO: Maduro cae en horas =====
  if(t>12.8&&t<19.0){const e=t-12.8,o=winE(t,12.8,19.0,.3,.4);const cc=S(CCS);OV+=`<g opacity="${o}">`;
@@ -48,7 +48,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
   if(e>3.6){const A=cc,Bk=S([-66.3,16.2]);const pts=bez(A,[(A[0]+Bk[0])/2+80,(A[1]+Bk[1])/2],Bk,60);const u=ease(clamp((e-3.6)/1.3,0,1));OV+=trailV(pts,u,'#ffd60a',5);if(u<1){const [h]=headOf(pts,u);OV+=`<circle cx="${h[0]}" cy="${h[1]}" r="11" fill="#ffd60a" stroke="#000" stroke-width="3"/>`;}}
   OV+=pinV(cc[0],cc[1],'CARACAS',e-.8,-120,90,34)+flagCirc(cc[0]+150,cc[1]+220,56,'ve',e-1.0);
   OV+=bigT(540,330,['ENERO DE 2026'],e-.2,[84],['#fff'])+tagV(540,430,['DE NOCHE'],e-.5,50,'#9fc4ff');
-  OV+=photoCard(560,1100,430,526,'assets/photos/maduro_iwojima.jpg',e-3.9,-3,'A BORDO DEL USS IWO JIMA','FOTO: GOBIERNO DE EE. UU.');
+  OV+=photoCard(540,1100,430,526,'assets/photos/maduro_iwojima.jpg',e-3.9,0,'A BORDO DEL USS IWO JIMA','FOTO: GOBIERNO DE EE. UU.');
   OV+=stampV(540,1520,'MADURO CAPTURADO',e-4.4,'#ff3b4a',-6,54)+stickerV(540,1700,'CAYÓ EN HORAS',e-4.9,56,-3)+`</g>`;}
  // ===== 5. 150 KM, 60 ANOS DE PIE =====
  if(t>18.8&&t<24.0){const e=t-18.8,o=winE(t,18.8,24.0,.3,.4);const a=S(KW),b=S(HAV);OV+=`<g opacity="${o}">`;const u=ease(clamp((e-1.0)/.8,0,1));
