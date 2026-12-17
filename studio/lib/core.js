@@ -14,7 +14,7 @@ const path=d3.geoPath(P);
 const FEAT=topojson.feature(WORLD,WORLD.objects.countries).features;const byName={};FEAT.forEach(f=>byName[f.properties.name]=f);
 const _cp={};const CP=n=>_cp[n]||(_cp[n]=path(byName[n]));
 // imagenes satelitales registradas: [lonW,latN] - [lonE,latS]
-const MAPS={};function regMap(k,img,ll0,ll1){const a=P(ll0),b=P(ll1);MAPS[k]={img,x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1]};}
+const MAPS={};function regMap(k,img,ll0,ll1){const a=P(ll0),b=P(ll1);MAPS[k]={img,x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1],ll:[ll0[0]-2,ll1[1]-2,ll1[0]+2,ll0[1]+2]};}
 // ---- camara: claves [t,lon,lat,z]
 function cam(K,t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=ease(clamp((t-a[0])/((b[0]-a[0])||1),0,1));
  const pa=P([a[1],a[2]]),pb=P([b[1],b[2]]);return {f:[lerp(pa[0],pb[0],u),lerp(pa[1],pb[1],u)],z:Math.exp(lerp(Math.log(a[3]),Math.log(b[3]),u))};}
@@ -29,6 +29,8 @@ function baseDefs(){return `<defs>
 <filter id="bl6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="bl14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
 <radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .55 .15 0 0 .3 .55 .15 0 0 .3 .55 .15 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.02 0.10 0.30 0.58"/><feFuncG type="table" tableValues="0.07 0.24 0.48 0.75"/><feFuncB type="table" tableValues="0.16 0.42 0.70 0.92"/></feComponentTransfer></filter>
+<filter id="duoL" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .55 .15 0 0 .3 .55 .15 0 0 .3 .55 .15 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="linear" slope="2.6" intercept="-.15"/><feFuncG type="linear" slope="2.6" intercept="-.15"/><feFuncB type="linear" slope="2.6" intercept="-.15"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.22 0.48 0.78 0.95"/><feFuncG type="table" tableValues="0.32 0.60 0.86 0.98"/><feFuncB type="table" tableValues="0.48 0.74 0.95 1"/></feComponentTransfer></filter>
 <filter id="shd" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="6" dy="9" stdDeviation="5" flood-opacity=".55"/></filter>
 </defs>`;}
 // ---- borde neon que se dibuja (u 0..1), dentro de camT
@@ -67,3 +69,11 @@ let _render=null;function setScene(fn){_render=fn;}
 function render(t){_uid=0;const body=_render(t);document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${baseDefs()}${body}</svg>`;}
 window.READY=false;
 function whenReady(imgs){Promise.all(imgs.map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;}))).then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});}
+
+// ---- estilo del canal: satelite azul (mar oscuro, tierra clara con relieve)
+let _land=null;function landPath(lon0=-180,lat0=-90,lon1=180,lat1=90){if(_land)return _land;const fs=FEAT.filter(f=>{const b=d3.geoBounds(f);return b[1][0]>=lon0&&b[0][0]<=lon1&&b[1][1]>=lat0&&b[0][1]<=lat1;});_land=fs.map(f=>path(f)).join(' ');return _land;}
+function styledMap(k,o=1){const m=MAPS[k];if(!m.land)m.land=landPath(...m.ll);return `<g opacity="${o}"><defs><clipPath id="land_${k}"><path d="${m.land}"/></clipPath></defs>${mapImg(k,1,'filter="url(#duo)"')}<g clip-path="url(#land_${k})">${mapImg(k,1,'filter="url(#duoL)"')}</g></g>`;}
+// ---- foto real en un cuadro (marco blanco, sombra, pie de foto y credito)
+function photoCard(x,y,w,h,href,e,rot=-3,caption='',credit=''){if(e<=0)return '';const k=back(clamp(e/.4,0,1));const id=uid('ph');const cap=caption?46:0;
+ return `<g transform="translate(${x},${y}) rotate(${rot*(2-k)}) scale(${k})" opacity="${clamp(e/.15,0,1)}"><rect x="${-w/2-14}" y="${-h/2-14}" width="${w+28}" height="${h+28+cap}" fill="#000" opacity=".55" filter="url(#bl14)" transform="translate(8,14)"/><rect x="${-w/2-14}" y="${-h/2-14}" width="${w+28}" height="${h+28+cap}" fill="#f4f4f0"/><clipPath id="${id}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></clipPath><image href="${href}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`+
+ (caption?`<text y="${h/2+38}" text-anchor="middle" ${FF} font-size="28" fill="#111">${caption}</text>`:'')+(credit?`<text x="${w/2-4}" y="${h/2-10}" text-anchor="end" font-family="Montserrat" font-weight="800" font-size="16" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" opacity=".85">${credit}</text>`:'')+`</g>`;}

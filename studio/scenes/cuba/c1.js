@@ -8,7 +8,7 @@ const cuBB=path.bounds(byName['Cuba']);
 setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
  // ---- fondo: noche (0-4.8 y 12.6-18.6), dia el resto
  const night=t<4.4?1:t<5.0?1-(t-4.4)/.6:t<12.6?0:t<13.2?(t-12.6)/.6:t<18.6?1:Math.max(0,1-(t-18.6)/.6);
- M+=mapImg('day',1)+(night>0?mapImg('night',night):'');
+ M+=(night<1?styledMap('day',1):'')+(night>0?mapImg('night',night):'');
  // Cuba se apaga (escena 1) y sigue apagada en noche
  {const u=lerp(-.15,1.15,clamp((t-1.0)/2.6,0,1));const fl=t>.5&&t<1.0?(Math.sin(t*90)>0?.75:0):0;const id='cud';
   const op=night*(t<1?fl:1);if(op>0)M+=`<defs><clipPath id="cuc"><path d="${CU}"/></clipPath><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${cuBB[0][0]}" y1="0" x2="${cuBB[1][0]}" y2="0"><stop offset="0" stop-color="#03050c" stop-opacity="1"/><stop offset="${clamp(t<1?1:u,0,1)}" stop-color="#03050c" stop-opacity="1"/><stop offset="${clamp((t<1?1:u)+.08,0,1)}" stop-color="#03050c" stop-opacity="0"/><stop offset="1" stop-color="#03050c" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#cuc)"><rect x="${cuBB[0][0]-5}" y="${cuBB[0][1]-5}" width="${cuBB[1][0]-cuBB[0][0]+10}" height="${cuBB[1][1]-cuBB[0][1]+10}" fill="url(#${id})" opacity="${op*.93}"/></g>`;}
@@ -18,7 +18,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
  if(t>12.8&&t<19.0)M+=traceV(VE,'#ffd60a',ease(clamp((t-13.4)/1.0,0,1)),winE(t,12.8,19.0,.01,.4),.12);
  if(t>18.8&&t<24.0)M+=traceV(CU,'#ff3b4a',ease(clamp((t-19.4)/1.0,0,1)),winE(t,18.8,24.0,.01,.4),.14);
  if(t>23.6){M+=traceV(CU,'#ff3b4a',ease(clamp((t-24.2)/.8,0,1)),1,.2)+traceV(VE,'#ffd60a',ease(clamp((t-24.4)/.8,0,1)),1,.2);}
- let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" opacity="${.18*(1-night)}"/>`+vignette();
+ let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity="${.3*(1-night)}"/>`+vignette();
  // ===== 1. A OSCURAS =====
  if(t<4.8){const o=1-clamp((t-4.5)/.3,0,1);const fp=S(MIA);OV+=`<g opacity="${o}">`+bigT(540,330,['CUBA','A OSCURAS'],t-.2,[110,96],['#fff','#ff5a5a'])+pinV(fp[0],fp[1],'FLORIDA',t-.9,18,-10,30)+pinV(S(HAV)[0],S(HAV)[1],'LA HABANA',t-3.0,-60,95,30);
   OV+=stickerV(540,1620,'APAGONES DE 20 HORAS',t-2.6,52,-4)+`</g>`;}
@@ -47,7 +47,8 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
   if(e>3.6){const A=cc,Bk=S([-66.3,16.2]);const pts=bez(A,[(A[0]+Bk[0])/2+80,(A[1]+Bk[1])/2],Bk,60);const u=ease(clamp((e-3.6)/1.3,0,1));OV+=trailV(pts,u,'#ffd60a',5);if(u<1){const [h]=headOf(pts,u);OV+=`<circle cx="${h[0]}" cy="${h[1]}" r="11" fill="#ffd60a" stroke="#000" stroke-width="3"/>`;}}
   OV+=pinV(cc[0],cc[1],'CARACAS',e-.8,-120,90,34)+flagCirc(cc[0]+150,cc[1]+220,56,'ve',e-1.0);
   OV+=bigT(540,330,['ENERO DE 2026'],e-.2,[84],['#fff'])+tagV(540,430,['DE NOCHE'],e-.5,50,'#9fc4ff');
-  OV+=stampV(540,1560,'MADURO CAPTURADO',e-4.0,'#ff3b4a',-6,54)+stickerV(540,1720,'CAYÓ EN HORAS',e-4.6,56,-3)+`</g>`;}
+  OV+=photoCard(560,1100,430,526,'assets/photos/maduro_iwojima.jpg',e-3.9,-3,'A BORDO DEL USS IWO JIMA','FOTO: GOBIERNO DE EE. UU.');
+  OV+=stampV(540,1520,'MADURO CAPTURADO',e-4.4,'#ff3b4a',-6,54)+stickerV(540,1700,'CAYÓ EN HORAS',e-4.9,56,-3)+`</g>`;}
  // ===== 5. 150 KM, 60 ANOS DE PIE =====
  if(t>18.8&&t<24.0){const e=t-18.8,o=winE(t,18.8,24.0,.3,.4);const a=S(KW),b=S(HAV);OV+=`<g opacity="${o}">`;const u=ease(clamp((e-1.0)/.8,0,1));
   OV+=pinV(a[0],a[1],'CAYO HUESO',e-.6,18,-12,30)+pinV(b[0],b[1],'LA HABANA',e-.8,-250,90,30);
@@ -58,4 +59,4 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
  if(t>23.6){const e=t-23.6,o=clamp(e/.3,0,1);const cu=S([-79.5,21.8]),ve=S([-66,7.5]);ve[0]=Math.min(ve[0],950);OV+=`<g opacity="${o}">`+flagCirc(cu[0],cu[1]-90,58,'cu',e-.8)+flagCirc(ve[0],ve[1],58,'ve',e-1.0);
   OV+=`<rect y="230" width="${Wd}" height="300" fill="#000" opacity="${.5*clamp((e-1.2)/.3,0,1)}"/>`+bigT(540,350,['¿QUÉ TIENE CUBA','QUE NO TENÍA VENEZUELA?'],e-1.3,[82,60],['#fff','#ffd60a'])+`</g>`;}
  return g+OV;});
-whenReady(['assets/carib_day.jpg','assets/carib_night.jpg']);
+whenReady(['assets/carib_day.jpg','assets/carib_night.jpg','assets/photos/maduro_iwojima.jpg']);
