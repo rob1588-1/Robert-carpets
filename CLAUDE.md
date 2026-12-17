@@ -1,0 +1,62 @@
+# Guía del canal MinutosCuriososRY
+
+Leer al empezar cada sesión. Contestar SIEMPRE en español.
+
+## Canal
+- Canal: MinutosCuriososRY. Hashtag: #MinutosCuriososRY.
+- Shorts verticales 1080x1920, normalmente 3 partes de ~25–30 s que luego se unen en un solo video.
+- Audiencia: adultos mayores. Nada infantil. Estilo cinematográfico, muchos cambios de escena, MAPAS como protagonistas.
+- Temas actuales y de presente/futuro (geopolítica, ejércitos, armas, países).
+
+## Flujo de trabajo (no saltarse pasos)
+1. Investigar con fuentes y datos verificados.
+2. Narración primero, para aprobación.
+3. Mostrar las imágenes parte por parte en video SIN audio.
+4. Voz SOLO cuando el usuario la apruebe (ElevenLabs gasta créditos: nunca generar sin permiso y decir cuántos caracteres leerá).
+5. El usuario prueba el video. Luego: portada, texto de Facebook, título y descripción de YouTube.
+6. Al terminar cada video: guardar los cambios de `studio/` en git y anotar lo aprendido abajo.
+
+## Narración
+- Gancho fuerte, emoción y el PORQUÉ. Frases cortas. Datos verificados.
+- Sin dudas en la voz; los matices van en la descripción.
+- No empezar con "¿Sabías…?". No formato POV. No cuentas regresivas ("Número cinco…"), no "Estas son las X más…", no aperturas hipotéticas ("Si mañana…", "Imagina…"), no fórmula "X contra Y". Variar los cierres (no "la pregunta ya no es…", no "la mejor defensa…").
+- Cada parte se entrega como un párrafo continuo, nunca como líneas numeradas.
+- Números y nombres escritos en palabras para la voz.
+
+## Voz
+- ElevenLabs, voz "Fernando Martínez – Rapid, Persuasive", voice_id `dlGxemPxFMTY7iXagmOj`, modelo `eleven_v4`, ajustes por defecto.
+- Endpoint con marcas de tiempo: `POST https://api.elevenlabs.io/v1/text-to-speech/dlGxemPxFMTY7iXagmOj/with-timestamps?output_format=mp3_44100_128` con cabecera `xi-api-key: proxy-injected` (el proxy pone la clave). Nunca escribir ni mostrar la clave.
+- Después: ffmpeg `atempo=1.1`. Tiempos de palabras = tiempo / 1.1.
+- Al unir partes, recortar las colas (~0.15 s tras la última palabra) para que NO queden pausas largas entre partes.
+
+## Estilo visual
+- Mapa satelital plano (Mercator), bordes neón que se dibujan, banderas en círculo, etiquetas y stickers amarillos. NO globo terráqueo, NO personajes ni retratos, NO subtítulos, NO cuadrícula.
+- Poco zoom: que se vea la geografía.
+- Misiles, barcos y aviones lo más REALES posible y bien animados. Nada de caricaturas (rechazados: barquitos de juguete, edificios de caricatura en vista lateral). Los barcos llevan la bandera del país del que se habla.
+- Preferir siempre escenas sobre el MAPA antes que diagramas de lado.
+- Portadas: el texto en la zona central segura (arriba y abajo se tapa).
+- Sin símbolos nazis. Sin imágenes con marca de agua o con derechos. Fotos reales solo de dominio público/libres. Nada de video de stock con IA. Nada de voz o animación con IA de personas reales.
+
+## Sonido
+- "Pasitos" suaves (tick) SOLO mientras se dibuja una línea, flecha o borde. Nunca al principio del video. Volumen 0.10 en la mezcla.
+
+## Textos
+- Facebook: un bloque = línea de título, descripción de 200–400 caracteres, hashtags. Sin etiquetas.
+- YouTube: títulos con términos que la gente busca; son Shorts.
+
+## Herramientas (carpeta `studio/`)
+- `npm install` en `studio/` (d3-geo, d3-array, topojson-client, world-atlas). Playwright y Chromium ya vienen en el entorno.
+- `lib/core.js`: proyección Mercator (mundo de 16000 px), cámara `cam(K,t)` con claves `[t,lon,lat,zoom]`, `scr(c,ll)`, `mapImg`, `traceV` (borde neón), `tagV`, `bigT`, `stickerV`, `stampV`, `pinV`, `flagCirc` y banderas `FL` (us, cu, ve, ru, su, mx), `burstV`, `trailV`, `bez`.
+- `lib/ships.js`: `tankerTop` (petrolero realista visto desde arriba, con bandera opcional).
+- `assets/`: imágenes satelitales NASA GIBS (dominio público) `carib_day.jpg` (BlueMarble) y `carib_night.jpg` (VIIRS Black Marble), región lon -100..-55, lat 0..45, Web Mercator. Para otra región: WMS `https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi` con CRS EPSG:3857.
+- Escenas en `scenes/<proyecto>/<parte>.js`. Construir: `bash mk.sh scenes/cuba/c1.js` → `c1.html`.
+- Revisar cuadros: `node chk.js c1.html 1.0 5.0 …` y `python3 sheet.py out/hoja.jpg 1.0 5.0 …`.
+- Renderizar sin audio: `bash job.sh c1.html 27 C1_silent` → `out/C1_silent.mp4`.
+- Pendiente de reconstruir (se perdieron el 17-dic-2026 con el cambio de máquina): portaaviones/destructores/submarinos, misiles verticales realistas, lanzadores, MiG-31K, radar Patriot, sonido de los pasitos, sincronización con la voz y montaje final.
+
+## Lo aprendido
+- Videos que funcionaron fuerte: misiles intercontinentales (viral), escudos antimisiles, marinas más fuertes, misiles hipersónicos.
+- Los ganchos con un número fuerte funcionan. Conectar con noticias recientes.
+- El usuario pidió priorizar los mapas en todas las escenas.
+- Edificios de caricatura en vista lateral: se ven mal; se reemplazaron por escena sobre el mapa con radar y círculos de alcance.
+- Subir con constancia (3–4 por semana) es mejor que un video diario apurado.

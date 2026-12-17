@@ -1,0 +1,69 @@
+// ===== MinutosCuriososRY studio: nucleo de mapas (vertical 1080x1920) =====
+const Wd=1080,Hd=1920;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x,0,1);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,u)=>a+(b-a)*u;
+const winE=(t,a,b,fi=.3,fo=.3)=>clamp((t-a)/fi,0,1)*(1-clamp((t-(b-fo))/fo,0,1));
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+let _uid=0;const uid=p=>p+(_uid++);
+// ---- proyeccion: mundo cuadrado de TWW px (Web Mercator, igual que las imagenes NASA GIBS)
+const TWW=16000;
+const P=d3.geoMercator().scale(TWW/(2*Math.PI)).translate([TWW/2,TWW/2]).precision(.2);
+const path=d3.geoPath(P);
+const FEAT=topojson.feature(WORLD,WORLD.objects.countries).features;const byName={};FEAT.forEach(f=>byName[f.properties.name]=f);
+const _cp={};const CP=n=>_cp[n]||(_cp[n]=path(byName[n]));
+// imagenes satelitales registradas: [lonW,latN] - [lonE,latS]
+const MAPS={};function regMap(k,img,ll0,ll1){const a=P(ll0),b=P(ll1);MAPS[k]={img,x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1]};}
+// ---- camara: claves [t,lon,lat,z]
+function cam(K,t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=ease(clamp((t-a[0])/((b[0]-a[0])||1),0,1));
+ const pa=P([a[1],a[2]]),pb=P([b[1],b[2]]);return {f:[lerp(pa[0],pb[0],u),lerp(pa[1],pb[1],u)],z:Math.exp(lerp(Math.log(a[3]),Math.log(b[3]),u))};}
+const scr=(c,ll)=>{const p=P(ll);return [Wd/2+(p[0]-c.f[0])*c.z,Hd/2+(p[1]-c.f[1])*c.z];};
+const camT=c=>`translate(${Wd/2},${Hd/2}) scale(${c.z}) translate(${-c.f[0]},${-c.f[1]})`;
+// capa de mapa (dentro de camT)
+const mapImg=(k,o=1,extra='')=>{const m=MAPS[k];return `<image href="${m.img}" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" preserveAspectRatio="none" opacity="${o}" ${extra}/>`;};
+// ---- defs comunes
+function baseDefs(){return `<defs>
+<filter id="neon" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="bl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="bl6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="bl14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+<filter id="shd" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="6" dy="9" stdDeviation="5" flood-opacity=".55"/></filter>
+</defs>`;}
+// ---- borde neon que se dibuja (u 0..1), dentro de camT
+function traceV(d,col,u,o=1,fo=.18){if(u<=0||o<=0)return '';return `<g opacity="${o}"><path d="${d}" fill="${col}" fill-opacity="${fo*u}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="13" opacity=".45" filter="url(#neon)" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="${u} 1"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3.5" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="${u} 1"/></g>`;}
+// ---- textos
+const FF=`font-family="Montserrat" font-weight="900"`;
+function tagV(x,y,lines,e,size=40,col='#fff',anchor='middle'){if(e<=0)return '';const k=clamp(e/.25,0,1);
+ return `<g opacity="${k}" transform="translate(${x},${y+(1-k)*12})">${lines.map((l,i)=>`<text y="${i*size*1.08}" text-anchor="${anchor}" ${FF} font-size="${size}" fill="${col}" stroke="#000" stroke-width="${size*.17}" paint-order="stroke" letter-spacing="-.5">${l}</text>`).join('')}</g>`;}
+function bigT(x,y,lines,e,sizes,cols){if(e<=0)return '';const k=back(clamp(e/.35,0,1));let yy=0,g='';lines.forEach((l,i)=>{const s=sizes[i]||sizes[0];yy+=i?s*1.08:0;g+=`<text y="${yy}" text-anchor="middle" ${FF} font-size="${s}" fill="${cols[i]||'#fff'}" stroke="#000" stroke-width="${s*.15}" paint-order="stroke">${l}</text>`;});return `<g transform="translate(${x},${y}) scale(${k})">${g}</g>`;}
+function stickerV(x,y,txt,e,size=64,rot=-5,bg='#ffd60a',fg='#000'){if(e<=0)return '';const k=back(clamp(e/.3,0,1));const w=txt.length*size*.7+50,h=size*1.3;
+ return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${k})"><rect x="${-w/2-8}" y="${-h/2-8}" width="${w+16}" height="${h+16}" fill="#000"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="${bg}"/><text y="${size*.36}" text-anchor="middle" ${FF} font-size="${size}" fill="${fg}">${txt}</text></g>`;}
+function stampV(x,y,txt,e,col='#ff3b4a',rot=-10,fs=70){if(e<=0)return '';const k=1+1.2*(1-ease(clamp(e/.25,0,1)));const w=txt.length*(fs*.8+3)+50;return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${k})" opacity="${clamp(e/.12,0,1)}"><rect x="${-w/2}" y="${-fs*.75}" width="${w}" height="${fs*1.4}" rx="8" fill="#000" fill-opacity=".4" stroke="${col}" stroke-width="8"/><text y="${fs*.36}" text-anchor="middle" ${FF} font-size="${fs}" fill="${col}" letter-spacing="3">${txt}</text></g>`;}
+function pinV(x,y,name,e,dx=18,dy=-18,fs=30){if(e<=0)return '';const k=back(clamp(e/.35,0,1));const w=name.length*fs*.66+28;
+ return `<g transform="translate(${x},${y})" opacity="${clamp(e/.15,0,1)}"><circle r="${10*k}" fill="#fff" stroke="#000" stroke-width="3"/><g transform="translate(${dx},${dy-fs-14}) scale(${k})"><rect width="${w}" height="${fs+14}" rx="4" fill="#fff" stroke="#000" stroke-width="3"/><text x="${w/2}" y="${fs+2}" text-anchor="middle" ${FF} font-size="${fs}" fill="#111">${name}</text></g></g>`;}
+// ---- banderas
+const FL={
+ us:(w,h)=>{let g=`<rect width="${w}" height="${h}" fill="#fff"/>`;for(let i=0;i<13;i+=2)g+=`<rect y="${h*i/13}" width="${w}" height="${h/13+.3}" fill="#b22234"/>`;const cw=w*.4,ch=h*7/13;g+=`<rect width="${cw}" height="${ch}" fill="#3c3b6e"/>`;for(let r=0;r<5;r++)for(let c=0;c<6;c++)g+=`<circle cx="${cw*(c+.5)/6}" cy="${ch*(r+.5)/5}" r="${Math.min(cw/14,ch/12)}" fill="#fff"/>`;return g;},
+ cu:(w,h)=>{let g='';for(let i=0;i<5;i++)g+=`<rect y="${h*i/5}" width="${w}" height="${h/5+.3}" fill="${i%2?'#fff':'#002a8f'}"/>`;g+=`<path d="M0 0 L${w*.43} ${h/2} L0 ${h}Z" fill="#cf142b"/>`+starP(w*.15,h/2,h*.17,'#fff');return g;},
+ ve:(w,h)=>{let g=`<rect width="${w}" height="${h/3+.3}" fill="#ffcc00"/><rect y="${h/3}" width="${w}" height="${h/3+.3}" fill="#00247d"/><rect y="${2*h/3}" width="${w}" height="${h/3}" fill="#cf142b"/>`;for(let i=0;i<8;i++){const a=Math.PI*(1.12-.24*i/7*3.1/1.0)/1;}
+  for(let i=0;i<8;i++){const a=(200+i*(140/7))*Math.PI/180;g+=starP(w/2+Math.cos(a)*h*.27,h*.66+Math.sin(a)*h*.27,h*.045,'#fff');}return g;},
+ ru:(w,h)=>`<rect width="${w}" height="${h/3+.3}" fill="#fff"/><rect y="${h/3}" width="${w}" height="${h/3+.3}" fill="#0039a6"/><rect y="${2*h/3}" width="${w}" height="${h/3}" fill="#d52b1e"/>`,
+ su:(w,h)=>`<rect width="${w}" height="${h}" fill="#cc0000"/>`+starP(w*.2,h*.14,h*.06,'none','#ffd700',h*.012)+`<g transform="translate(${w*.2},${h*.36}) scale(${h/100})" fill="#ffd700"><path d="M-9,-13 A14 14 0 1 0 12 6 L9 4 A11 11 0 1 1 -6 -11 Z"/><path d="M-12 10 L5 -7 L3 -9 L9 -13 L12 -10 L7 -5 L-10 12 Z"/></g>`,
+ mx:(w,h)=>`<rect width="${w/3+.3}" height="${h}" fill="#006847"/><rect x="${w/3}" width="${w/3+.3}" height="${h}" fill="#fff"/><rect x="${2*w/3}" width="${w/3}" height="${h}" fill="#ce1126"/><circle cx="${w/2}" cy="${h/2}" r="${h*.14}" fill="#8c5a2b" opacity=".85"/>`};
+function starP(cx,cy,r,fill,stroke='none',sw=0){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.4:r;d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(2)+' '+(cy+Math.sin(a)*rr).toFixed(2);}return `<path d="${d}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;}
+function flagCirc(x,y,r,code,e){if(e<=0)return '';const s=back(clamp(e/.35,0,1));const i=uid('fc');const w=r*3.1,h=r*2.1;
+ return `<g transform="translate(${x},${y}) scale(${s})"><circle r="${r+8}" fill="#000" opacity=".45" filter="url(#bl6)"/><clipPath id="${i}"><circle r="${r}"/></clipPath><g clip-path="url(#${i})"><g transform="translate(${-w/2},${-h/2})">${FL[code](w,h)}</g></g><circle r="${r}" fill="none" stroke="#fff" stroke-width="${Math.max(4,r*.1)}"/></g>`;}
+// ---- efectos
+function burstV(x,y,e,col='#ffd60a',R=90){if(e<=0||e>=1)return '';const r=R*(.3+.7*ease(e)),o=1-e;let g=`<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r*1.3}" fill="${col}" opacity=".25" filter="url(#bl14)"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#fff" opacity=".85"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="6"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6;g+=`<line x1="${x+Math.cos(a)*r*.6}" y1="${y+Math.sin(a)*r*.6}" x2="${x+Math.cos(a)*r*1.25}" y2="${y+Math.sin(a)*r*1.25}" stroke="#fff" stroke-width="3"/>`;}return g+`</g>`;}
+const bez=(A,M,B,N=80)=>{const r=[];for(let i=0;i<=N;i++){const q=i/N;r.push([(1-q)*(1-q)*A[0]+2*(1-q)*q*M[0]+q*q*B[0],(1-q)*(1-q)*A[1]+2*(1-q)*q*M[1]+q*q*B[1]]);}return r;};
+function trailV(pts,u,col,w=6,dash='',glow=1){if(u<=0)return '';const n=pts.length-1,m=Math.max(1,Math.round(u*n));const d='M'+pts.slice(0,m+1).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ return (glow?`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w*2.6}" opacity=".35" filter="url(#bl6)" stroke-linecap="round"/>`:'')+`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`;}
+const headOf=(pts,u)=>{const n=pts.length-1,i=clamp(Math.round(u*n),1,n);const a=pts[i-1],b=pts[i];return [b,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI];};
+const vignette=()=>`<rect width="${Wd}" height="${Hd}" fill="url(#vg)"/>`;
+// ---- marco de render
+let _render=null;function setScene(fn){_render=fn;}
+function render(t){_uid=0;const body=_render(t);document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${baseDefs()}${body}</svg>`;}
+window.READY=false;
+function whenReady(imgs){Promise.all(imgs.map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;}))).then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});}
