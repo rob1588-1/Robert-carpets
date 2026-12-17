@@ -66,7 +66,8 @@ const headOf=(pts,u)=>{const n=pts.length-1,i=clamp(Math.round(u*n),1,n);const a
 const vignette=()=>`<rect width="${Wd}" height="${Hd}" fill="url(#vg)"/>`;
 // ---- marco de render
 let _render=null;function setScene(fn){_render=fn;}
-function render(t){_uid=0;const body=_render(t);document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${baseDefs()}${body}</svg>`;}
+function tmap(t){const M=window.TMAP;if(!M)return t;if(t<=M[0][0])return M[0][1]+(t-M[0][0]);for(let i=1;i<M.length;i++)if(t<=M[i][0]){const a=M[i-1],b=M[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}const z=M[M.length-1];return z[1]+(t-z[0]);}
+function render(t){_uid=0;t=tmap(t);const body=_render(t);document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${baseDefs()}${body}</svg>`;}
 window.READY=false;
 function whenReady(imgs){Promise.all(imgs.map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;}))).then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});}
 

@@ -52,7 +52,11 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - Escenas en `scenes/<proyecto>/<parte>.js`. Construir: `bash mk.sh scenes/cuba/c1.js` → `c1.html`.
 - Revisar cuadros: `node chk.js c1.html 1.0 5.0 …` y `python3 sheet.py out/hoja.jpg 1.0 5.0 …`.
 - Renderizar sin audio: `bash job.sh c1.html 27 C1_silent` → `out/C1_silent.mp4`.
-- Pendiente de reconstruir (se perdieron el 17-dic-2026 con el cambio de máquina): portaaviones/destructores/submarinos, misiles verticales realistas, lanzadores, MiG-31K, radar Patriot, sonido de los pasitos, sincronización con la voz y montaje final.
+- `lib/ships.js` también tiene `destroyerTop` (destructor tipo Arleigh Burke desde arriba, con bandera) y `planeTop` (avión de pasajeros desde arriba).
+- Voz sincronizada: `sync/<proyecto>.json` guarda por parte `dur` (fin de la última palabra + 0.15 s), `map` = pares [tiempo_voz, tiempo_visual] anclados a palabras clave, y `trace` = ventanas visuales donde se dibujan líneas. `bash mkv.sh scenes/cuba/c1.js sync/cuba.json` → `c1v.html`; renderizar con `job.sh c1v.html <dur> C1_voz`.
+- Pasitos: `python3 sfx.py sync/cuba.json c1,c2,c3 out/sfx.wav` (genera el tick suave solo en las ventanas `trace`).
+- Montaje: unir voces con `apad,atrim=0:dur` por parte, concatenar los mp4 con `-f concat -c copy` y mezclar voz + sfx (volumen 0.10) con amix + alimiter.
+- Pendiente de reconstruir (se perdieron el 17-dic-2026): portaaviones/submarinos, misiles verticales realistas, lanzadores, MiG-31K, radar Patriot.
 
 ## Lo aprendido
 - Videos que funcionaron fuerte: misiles intercontinentales (viral), escudos antimisiles, marinas más fuertes, misiles hipersónicos.
