@@ -31,3 +31,31 @@ function tankerTop(x,y,len,ang=0,o={}){const L=250,B=44,s=len/L,id=uid('tk');con
  // bandera en cubierta (siempre derecha)
  if(o.flag){const fw=40,fh=27;g+=`<g transform="translate(90,0) rotate(${-ang})"><rect x="${-fw/2-3}" y="${-fh/2-3}" width="${fw+6}" height="${fh+6}" fill="#000" opacity=".6"/><g transform="translate(${-fw/2},${-fh/2})">${FL[o.flag](fw,fh)}</g></g>`;}
  return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s}) translate(${-L/2},0)">${g}</g>`;}
+// destructor tipo Arleigh Burke visto desde arriba (gris naval, radar SPY, VLS, cubierta de helicoptero)
+function destroyerTop(x,y,len,ang=0,o={}){const L=250,B=32,s=len/L,id=uid('dd');
+ const hull=`M0 ${-B/2+3} L4 ${-B/2} L150 ${-B/2} Q215 ${-B/2+2} 250 0 Q215 ${B/2-2} 150 ${B/2} L4 ${B/2} L0 ${B/2-3}Z`;
+ let g='';
+ if(o.wake!==0){const wl=(o.wake||1)*230;g+=`<path d="M2 ${-B/2+4} L${-wl} ${-B*1.7} L${-wl} ${B*1.7} L2 ${B/2-4}Z" fill="#fff" opacity=".10" filter="url(#bl6)"/><path d="M1 -5 L${-wl*.85} -12 L${-wl*.85} 12 L1 5Z" fill="#fff" opacity=".3" filter="url(#bl6)"/><path d="M244 -3 L150 ${-B*1.1} M244 3 L150 ${B*1.1}" stroke="#fff" stroke-width="3" opacity=".4" filter="url(#bl2)"/>`;}
+ g+=`<path d="${hull}" fill="#000" opacity=".45" transform="translate(5,7)" filter="url(#bl6)"/><path d="${hull}" fill="#5d646c" stroke="#2a2e33" stroke-width="1.2"/>`;
+ g+=`<defs><clipPath id="${id}c"><path d="${hull}"/></clipPath></defs><g clip-path="url(#${id}c)"><rect x="0" y="${-B/2+2.5}" width="250" height="${B-5}" fill="#7f868e"/>`;
+ // cubierta de helicoptero
+ g+=`<rect x="2" y="${-B/2+3}" width="38" height="${B-6}" fill="#4f555c"/><circle cx="20" cy="0" r="9" fill="none" stroke="#e8d44a" stroke-width="1.4"/><line x1="4" y1="0" x2="40" y2="0" stroke="#fff" stroke-width="1"/>`;
+ // VLS popa y proa
+ const vls=(x0,nx)=>{let r=`<rect x="${x0}" y="-8" width="${nx*3.2}" height="16" fill="#3d4349"/>`;for(let i=0;i<nx;i++)for(let j=0;j<5;j++)r+=`<rect x="${x0+.4+i*3.2}" y="${-7.6+j*3.2}" width="2.5" height="2.5" fill="#6a7178"/>`;return r;};
+ g+=vls(44,6)+vls(172,9);
+ // superestructura de popa, chimeneas, superestructura de proa con radar SPY
+ g+=`<g filter="url(#shd)"><rect x="66" y="-10" width="24" height="20" fill="#9aa1a8"/><rect x="74" y="-7" width="9" height="14" rx="2" fill="#2b2f33"/><rect x="100" y="-9" width="14" height="18" rx="3" fill="#8f969d"/><rect x="103" y="-6" width="8" height="12" rx="2" fill="#1e2124"/>
+ <path d="M122 -13 L160 -13 L166 -7 L166 7 L160 13 L122 13Z" fill="#a7aeb5"/><path d="M130 -9 L156 -9 L160 -4 L160 4 L156 9 L130 9Z" fill="#b6bcc2"/><rect x="138" y="-3" width="10" height="6" fill="#4a5056"/><line x1="143" y1="-14" x2="143" y2="14" stroke="#30353a" stroke-width="1.5"/>
+ <path d="M158 -12 L165 -7 L163 -5 L156 -10Z" fill="#2a3a4a"/><path d="M158 12 L165 7 L163 5 L156 10Z" fill="#2a3a4a"/></g>`;
+ // canon de proa
+ g+=`<circle cx="205" cy="0" r="5.5" fill="#a0a7ae" stroke="#3a3f44" stroke-width="1"/><line x1="209" y1="0" x2="226" y2="0" stroke="#3a3f44" stroke-width="1.8"/></g>`;
+ g+=`<text x="232" y="4" font-family="Montserrat" font-weight="900" font-size="7" fill="#e8ecef" opacity=".7">${o.num||''}</text>`;
+ if(o.flag){const fw=34,fh=22;g+=`<g transform="translate(55,0) rotate(${-ang})"><rect x="${-fw/2-3}" y="${-fh/2-3}" width="${fw+6}" height="${fh+6}" fill="#000" opacity=".6"/><g transform="translate(${-fw/2},${-fh/2})">${FL[o.flag](fw,fh)}</g></g>`;}
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s}) translate(${-L/2},0)">${g}</g>`;}
+// avion de pasajeros visto desde arriba (morro hacia +x)
+function planeTop(x,y,len,ang=0,sh=18){const s=len/100;
+ const body=`M50 0 Q48 -5 40 -5.2 L-38 -4.6 Q-48 -3 -50 0 Q-48 3 -38 4.6 L40 5.2 Q48 5 50 0Z`;
+ const wing=`M14 -4 L-12 -50 L-20 -50 L-6 -4Z M14 4 L-12 50 L-20 50 L-6 4Z`;const tail=`M-36 -3 L-48 -18 L-52 -18 L-46 -3Z M-36 3 L-48 18 L-52 18 L-46 3Z`;
+ const all=body+' '+wing+' '+tail;
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s})"><path d="${all}" fill="#000" opacity=".35" transform="translate(${sh},${sh})" filter="url(#bl6)"/><path d="${wing}" fill="#d9dee3" stroke="#6b737b" stroke-width=".8"/><path d="${tail}" fill="#d9dee3" stroke="#6b737b" stroke-width=".8"/>
+ <ellipse cx="2" cy="-22" rx="7" ry="2.6" fill="#7b838b"/><ellipse cx="2" cy="22" rx="7" ry="2.6" fill="#7b838b"/><path d="${body}" fill="#f4f6f8" stroke="#6b737b" stroke-width=".8"/><path d="M46 -2.4 Q49 0 46 2.4 L44 2 L44 -2Z" fill="#33414f"/><line x1="-40" y1="0" x2="40" y2="0" stroke="#c6ccd2" stroke-width="1.2"/></g>`;}
