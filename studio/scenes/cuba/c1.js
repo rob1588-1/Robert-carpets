@@ -37,6 +37,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
  // ===== 3. TRUMP AVISA =====
  if(t>9.4&&t<13.2){const e=t-9.4,o=winE(t,9.4,13.2,.3,.4);const u=S([-89,35]),cu=S([-79.5,21.8]);OV+=`<g opacity="${o}">`+flagCirc(u[0],u[1],70,'us',e-.6)+flagCirc(cu[0],cu[1],50,'cu',e-.9);
   OV+=`<line x1="${u[0]+40}" y1="${u[1]+60}" x2="${lerp(u[0]+40,cu[0]-20,ease(clamp((e-1.1)/.7,0,1)))}" y2="${lerp(u[1]+60,cu[1]-50,ease(clamp((e-1.1)/.7,0,1)))}" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>`;
+  OV+=photoCard(700,520,600,396,'assets/photos/trump_rubio_ene2026.jpg',e-1.2,3,'TRUMP Y RUBIO, 3 DE ENERO DE 2026','FOTO: CASA BLANCA');
   OV+=tagV(540,1440,['TRUMP:'],e-1.4,44,'#9fc4ff')+bigT(540,1540,['«ALGO PASARÁ','CON CUBA»'],e-1.6,[80,80],['#fff','#ffd60a'])+`</g>`;}
  // ===== 4. CARACAS, ENERO: Maduro cae en horas =====
  if(t>12.8&&t<19.0){const e=t-12.8,o=winE(t,12.8,19.0,.3,.4);const cc=S(CCS);OV+=`<g opacity="${o}">`;
@@ -59,4 +60,4 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',OV='';
  if(t>23.6){const e=t-23.6,o=clamp(e/.3,0,1);const cu=S([-79.5,21.8]),ve=S([-66,7.5]);ve[0]=Math.min(ve[0],950);OV+=`<g opacity="${o}">`+flagCirc(cu[0],cu[1]-90,58,'cu',e-.8)+flagCirc(ve[0],ve[1],58,'ve',e-1.0);
   OV+=`<rect y="230" width="${Wd}" height="300" fill="#000" opacity="${.5*clamp((e-1.2)/.3,0,1)}"/>`+bigT(540,350,['¿QUÉ TIENE CUBA','QUE NO TENÍA VENEZUELA?'],e-1.3,[82,60],['#fff','#ffd60a'])+`</g>`;}
  return g+OV;});
-whenReady(['assets/carib_day.jpg','assets/carib_night.jpg','assets/photos/maduro_iwojima.jpg']);
+whenReady(['assets/carib_day.jpg','assets/carib_night.jpg','assets/photos/maduro_iwojima.jpg','assets/photos/trump_rubio_ene2026.jpg']);
