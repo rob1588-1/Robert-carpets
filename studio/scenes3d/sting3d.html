@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(../assets/Montserrat-800.ttf)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(../assets/Montserrat-900.ttf)}
+body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0;background:url(../assets/fpv_bg.jpg);background-size:cover}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.75) 100%)}
+canvas{position:absolute;inset:0}#ov{position:absolute;inset:0}
+</style><script src="../node_modules/three/build/three.min.js"></script></head><body><div id="bg"></div><div id="vg"></div><svg id="ov" width="1080" height="1920"></svg>
+<script>
+// ===== Prueba 3D: Sting (Ucrania) que se desarma por piezas =====
+const W=1080,H=1920,D=10;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,u)=>a+(b-a)*u;
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.45;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.insertBefore(R.domElement,document.getElementById('ov'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(36,W/H,.1,500);
+S.add(new THREE.HemisphereLight(0xbfd4ff,0x0a1426,.9));
+const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(30,60,25);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-40,right:40,top:40,bottom:-40});S.add(key);
+const rim=new THREE.DirectionalLight(0x6fb3ff,1.6);rim.position.set(-40,20,-30);S.add(rim);
+// entorno para reflejos metalicos
+const pm=new THREE.PMREMGenerator(R);const envS=new THREE.Scene();envS.background=new THREE.Color(0x1a2840);
+const l1=new THREE.Mesh(new THREE.PlaneGeometry(40,10),new THREE.MeshBasicMaterial({color:0xffffff}));l1.position.set(0,30,0);l1.rotation.x=Math.PI/2;envS.add(l1);
+const l2=new THREE.Mesh(new THREE.PlaneGeometry(30,8),new THREE.MeshBasicMaterial({color:0x88aaff}));l2.position.set(-30,10,10);l2.lookAt(0,0,0);envS.add(l2);
+S.environment=pm.fromScene(envS,.04).texture;
+// texturas
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const carbon=tex(256,256,(g,w,h)=>{g.fillStyle='#141518';g.fillRect(0,0,w,h);for(let i=0;i<w;i+=8)for(let j=0;j<h;j+=8){g.fillStyle=((i+j)/8)%2?'#1d1f23':'#0f1012';g.fillRect(i,j,8,8);g.fillStyle='rgba(255,255,255,.04)';g.fillRect(i,j,8,2);}});carbon.wrapS=carbon.wrapT=THREE.RepeatWrapping;carbon.repeat.set(3,1);
+const batT=tex(512,256,(g,w,h)=>{g.fillStyle='#24272b';g.fillRect(0,0,w,h);g.fillStyle='#e8b400';g.fillRect(0,0,w,46);g.fillStyle='#111';g.font='bold 34px Arial';g.fillText('6S  LiPo  1300mAh',24,34);g.fillStyle='#3a3e44';g.fillRect(0,170,w,30);g.fillStyle='#888';g.font='bold 40px Arial';g.fillText('22.2V',30,140);});
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.2},o));
+const mCarbon=new THREE.MeshStandardMaterial({map:carbon,roughness:.35,metalness:.3});
+const mAl=M(0x8a929c,{metalness:.9,roughness:.3}),mDark=M(0x1b1d21,{roughness:.6}),mCopper=M(0xb87333,{metalness:.9,roughness:.35}),mOrange=M(0xe0701a,{roughness:.6});
+const mOlive=M(0x4b5a2a,{roughness:.55,metalness:.15}),mOlive2=M(0x5d6c35,{roughness:.5,metalness:.15});
+function mesh(g,m,p=[0,0,0],r=[0,0,0]){const o=new THREE.Mesh(g,m);o.position.set(...p);o.rotation.set(...r);o.castShadow=o.receiveShadow=true;return o;}
+
+// ---- Sting (Ucrania): x = eje del cuerpo (morro +x). Cuerpo bala; 4 motores en X atras, helices perpendiculares al eje.
+const mBody=M(0x2b2e33,{roughness:.7,metalness:.05}),mBody2=M(0x383c42,{roughness:.75,metalness:.05}),mSeam=M(0x111214,{roughness:.8});
+const mEng=M(0x2a2c30,{metalness:.7,roughness:.35}),mProp=M(0x15161a,{roughness:.45});
+const drone=new THREE.Group();S.add(drone);const parts=[];
+function part(build,off,label,anchor){const g=new THREE.Group();build(g);drone.add(g);const p={g,off:new THREE.Vector3(...off),label,anchor:new THREE.Vector3(...anchor)};parts.push(p);return p;}
+function lathe(prof,m){const g=new THREE.LatheGeometry(prof.map(([x,r])=>new THREE.Vector2(r,x)),48);const o=new THREE.Mesh(g,m);o.rotation.z=-Math.PI/2;o.castShadow=o.receiveShadow=true;return o;}
+const R0=3.2;
+const warM=M(0x4b5a2a,{roughness:.55,metalness:.15});
+const nose=part(g=>{g.add(lathe([[6,0],[6,R0],[9,R0*.95],[12,R0*.7],[14,R0*.35],[14.6,0]],warM));
+  for(let k=0;k<3;k++)g.add(mesh(new THREE.TorusGeometry(R0*(.93-k*.09),.08,6,40),M(0x2f3a1a),[7+k*1.6,0,0],[0,Math.PI/2,0]));},[10,0,0],'OJIVA',[11,R0*.8,0]);
+const cam=part(g=>{g.add(mesh(new THREE.BoxGeometry(1.6,1.6,1.6),mSeam,[5,R0+.2,0]));g.add(mesh(new THREE.CylinderGeometry(.55,.55,.6,20),M(0x0b0d12,{metalness:.6,roughness:.1}),[5.9,R0+.2,0],[0,0,Math.PI/2]));
+  g.add(mesh(new THREE.CircleGeometry(.4,20),M(0x3050a0,{metalness:.9,roughness:.05}),[6.21,R0+.2,0],[0,Math.PI/2,0]));},[2,6,0],'CÁMARA',[5.5,R0+1,0]);
+const body=part(g=>{g.add(lathe([[-9,0],[-9,R0*.85],[-6,R0],[6,R0],[6,0]],mBody));[-4,0,4].forEach(x=>g.add(mesh(new THREE.TorusGeometry(R0,.06,6,48),mSeam,[x,0,0],[0,Math.PI/2,0])));
+  for(let k=0;k<10;k++)g.add(mesh(new THREE.BoxGeometry(11.5,.03,.03),M(0x22252a),[0,Math.cos(k/10*6.283)*R0*1.001,Math.sin(k/10*6.283)*R0*1.001]));},[0,0,0],'CUERPO IMPRESO EN 3D',[0,R0,-1]);
+const bat=part(g=>{g.add(mesh(new THREE.BoxGeometry(9,2.6,2.6),new THREE.MeshStandardMaterial({map:batT,roughness:.6}),[0,0,0]));},[0,-9,0],'BATERÍA',[0,1.4,0]);
+// brazos en X y motores
+const motors=[],propsG=[];const ARM=9.5;
+const motM=M(0x3a3d42,{metalness:.85,roughness:.3});
+const arms=part(g=>{[45,135,225,315].forEach(d=>{const a=d*Math.PI/180,y=Math.sin(a)*ARM,z=Math.cos(a)*ARM;
+  const arm=mesh(new THREE.BoxGeometry(1.4,ARM,.8),mCarbon,[-7.5,y/2,z/2],[a- Math.PI/2,0,0]);arm.rotation.set(-(a-Math.PI/2),0,0);g.add(arm);
+  const mo=new THREE.Group();mo.position.set(-7.5,y,z);
+  mo.add(mesh(new THREE.CylinderGeometry(1.2,1.2,1.8,24),motM,[0,0,0],[0,0,Math.PI/2]));
+  for(let k=0;k<4;k++)mo.add(mesh(new THREE.TorusGeometry(1.22,.05,6,24),mCopper,[-.5+k*.35,0,0],[0,Math.PI/2,0]));
+  g.add(mo);motors.push(mo);});},[-3,0,0],'MOTORES',[-7.5,ARM*.7,ARM*.7]);
+const props=part(g=>{[45,135,225,315].forEach((d,i)=>{const a=d*Math.PI/180,y=Math.sin(a)*ARM,z=Math.cos(a)*ARM;const pg=new THREE.Group();pg.position.set(-5.9,y,z);
+  [0,Math.PI].forEach(r=>{const h=new THREE.Group();h.rotation.x=r;h.add(mesh(new THREE.BoxGeometry(.2,4.6,1.0),mProp,[0,2.3,0],[0,.3,0]));pg.add(h);});
+  pg.add(mesh(new THREE.ConeGeometry(.45,.8,16),mAl,[.4,0,0],[0,0,-Math.PI/2]));
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(4.7,40),new THREE.MeshBasicMaterial({color:0xdfe6ee,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));disc.rotation.y=Math.PI/2;pg.add(disc);pg.userData.disc=disc;pg.userData.dir=i%2?1:-1;
+  g.add(pg);propsG.push(pg);});},[5,0,0],'HÉLICES',[-5.9,-ARM*.7,ARM*.7]);
+const ant=part(g=>{g.add(mesh(new THREE.CylinderGeometry(.12,.12,4,8),mSeam,[-8,R0+1.6,0],[0,0,.5]));g.add(mesh(new THREE.SphereGeometry(.35,10,8),mOrange,[-9,R0+3.4,0]));},[-4,4,0],'ANTENA',[-9,R0+3.4,0]);
+const war=arms;const warMats=[motM];const warBase=motM.color.clone();
+const lab=[[nose,2.5,1,0],[cam,2.9,-1,0],[body,3.3,1,0],[bat,3.7,-1,0],[arms,4.1,-1,0],[props,4.5,1,0],[ant,4.9,-1,0]];
+function proj(v){const p=v.clone().applyMatrix4(drone.matrixWorld).project(C);return [(p.x+1)/2*W,(1-p.y)/2*H];}
+const flag=`<g><clipPath id="fc"><circle r="44"/></clipPath><g clip-path="url(#fc)"><rect x="-60" y="-46" width="120" height="46" fill="#0057b7"/><rect x="-60" y="0" width="120" height="46" fill="#ffd700"/></g><circle r="44" fill="none" stroke="#fff" stroke-width="5"/></g>`;
+function render(t){
+ const fl=ease((t-8.6)/1.4);
+ const ex=ease((t-2.0)/1.6)*(1-ease((t-7.6)/1.2));
+ parts.forEach(p=>p.g.position.copy(p.off).multiplyScalar(ex));
+ propsG.forEach(p=>{p.rotation.x=p.userData.dir*t*lerp(60,3,ex);p.userData.disc.material.opacity=.13*(1-ex);});
+ const hl=clamp((t-5.9)/.3,0,1)*(1-clamp((t-7.3)/.3,0,1));warMats.forEach(m=>{m.color.copy(warBase).lerp(new THREE.Color(0xff5a00),hl*.85);m.emissive=new THREE.Color(0xff3a00);m.emissiveIntensity=.25*hl*(.7+.3*Math.sin(t*14))*(.75+.25*Math.sin(t*14));});
+ drone.rotation.set(0,-Math.PI/2+.55*Math.sin(t*.45)-.35,0);drone.rotation.x=.12*Math.sin(t*.8)*(1-ex);
+ drone.position.set(lerp(0,3,fl),lerp(0,10,fl)+Math.sin(t*1.6)*.5*(1-ex),lerp(0,40,fl));
+ drone.updateMatrixWorld(true);const nw=new THREE.Vector3(-7.5,0,0).add(arms.off.clone().multiplyScalar(ex)).applyMatrix4(drone.matrixWorld);
+ C.position.set(0,lerp(52,44,ex)-fl*4,lerp(78,88,ex)-fl*6);C.lookAt(new THREE.Vector3(0,0,lerp(4,12,ex)).lerp(nw,hl*.6));C.fov=lerp(36,29,hl);C.updateProjectionMatrix();C.updateMatrixWorld();
+ R.render(S,C);
+ let o='';const tagAt=(x,y,txt,a,col='#fff',fs=34)=>`<g opacity="${a}"><text x="${x}" y="${y}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="${col}" text-anchor="middle" letter-spacing="3" stroke="#000" stroke-width="6" paint-order="stroke">${txt}</text></g>`;
+ const ta=clamp(t/.4,0,1)*(1-clamp((t-9.2)/.4,0,1));
+ o+=`<g opacity="${ta}" transform="translate(540,140)">${flag}</g>`+tagAt(540,250,'STING',ta,'#ffd60a',64)+tagAt(540,305,'EL CAZADOR DE DRONES DE UCRANIA',clamp((t-.6)/.4,0,1)*(1-clamp((t-9.2)/.4,0,1)),'#fff',32);
+ const L=lab.map(([p,t0])=>{const [x,y]=proj(p.anchor.clone().add(p.off.clone().multiplyScalar(ex)));return {p,t0,x,y,side:x<540?-1:1};});
+ [-1,1].forEach(sd=>{const g=L.filter(l=>l.side===sd).sort((a,b)=>a.y-b.y);let last=-1e9;g.forEach(l=>{l.ey=Math.max(l.y,last+86,420);last=l.ey;});const over=last-1560;if(over>0)g.forEach(l=>l.ey-=over);});
+ L.forEach(({p,t0,x,y,side,ey})=>{const a=clamp((t-t0)/.35,0,1)*(1-clamp((t-7.4)/.3,0,1));if(a<=0)return;const isW=p===war;const aa=a*(hl>0&&!isW?1-hl:1);
+  const tw=p.label.length*((isW&&hl>0?32:27)*.72+2);const cx=side>0?Math.min(Math.max(x+50,760),1040-32-tw):Math.max(52+tw,Math.min(x-50,320));const u=ease((t-t0)/.35);
+  const mx=lerp(x,cx,u),my=lerp(y,ey,u);const col=isW&&hl>0?'#ff7a1a':'#ff9a1f';const fs=isW&&hl>0?32:27;
+  o+=`<g opacity="${aa}"><circle cx="${x}" cy="${y}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/><polyline points="${x},${y} ${mx},${my} ${mx+side*24*u},${my}" fill="none" stroke="${col}" stroke-width="3"/>`;
+  if(u>.85)o+=`<text x="${cx+side*32}" y="${ey+10}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="#fff" text-anchor="${side>0?'start':'end'}" letter-spacing="2" stroke="#000" stroke-width="6" paint-order="stroke">${p.label}</text>`;
+  o+=`</g>`;});
+ if(hl>0)o+=tagAt(540,1640,'MÁS DE 300 KM/H',hl,'#ffd60a',44)+tagAt(540,1700,'CUESTA UNOS 2.500 DÓLARES',hl,'#fff',34);
+ document.getElementById('ov').innerHTML=o;}
+window.READY=false;Promise.all([document.fonts.load('800 30px Montserrat'),new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='../assets/fpv_bg.jpg';})]).then(()=>{render(0);window.READY=true;});
+</script></body></html>
