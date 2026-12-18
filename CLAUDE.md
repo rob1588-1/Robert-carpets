@@ -57,9 +57,17 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - Pasitos: `python3 sfx.py sync/cuba.json c1,c2,c3 out/sfx.wav` (genera el tick suave solo en las ventanas `trace`).
 - Montaje completo en un paso: `bash mix.sh sync/cuba.json c1,c2,c3 voces/cuba NOMBRE` (renderiza con voz, pasitos y mezcla). Las voces (`v1.mp3`…) y tiempos de palabras (`w1.json`…) se guardan en `voces/<proyecto>/` para no volver a gastar créditos.
 - Pendiente de reconstruir (se perdieron el 17-dic-2026): portaaviones/submarinos, misiles verticales realistas, lanzadores, MiG-31K, radar Patriot.
+- 3D (three.js): escenas en `scenes3d/*.html` (shahed3d, sting3d, hadid3d, fpv3d): dron que se desarma con etiquetas, resalta una pieza y sale volando. Construir con `sed 's#\.\./#./#g' scenes3d/X.html > X.html`. Vista de tres cuartos y mucho detalle (al usuario le gustaron más así).
+- `clip3d('shahed3d.html',t0,t1,e=>e*vel)` mete un clip 3D dentro de una escena 2D (se ve entre t0 y t1).
+- `gulfBorders(t,t0,o)` + `gulfLabels(S,t,t0,o)`: bordes neón y nombres de los países del Golfo. SIEMPRE marcar bordes y nombres de países en los mapas para que se sepa dónde está cada cosa.
+- `missileTop`, `hadidTop`, `stingTop` en `lib/drones.js`. Banderas nuevas en FL: ua, ir, sa, qa, ae, kw, jo.
+- Imagen satelital real de bases (30 m, libre): GIBS WMS EPSG:4326, capa `HLS_S30_Nadir_BRDF_Adjusted_Reflectance` con TIME de un día despejado (probar fechas de sep–oct). Crédito: NASA HLS / Copernicus Sentinel-2.
+- Cierre para YouTube (me gusta, suscríbete, campana, sin voz): `scenes/iran/fin.js`, se añade solo a la copia de YouTube.
 
 ## Lo aprendido
 - Videos que funcionaron fuerte: misiles intercontinentales (viral), escudos antimisiles, marinas más fuertes, misiles hipersónicos.
+- Los que MÁS seguidores trajeron (dic-2026): China y la rebelión de los Bóxers (8 países invadieron China y China se levantó) = 175 seguidores; los 5 misiles = 136. Funcionan: historia de humillación → potencia actual, y comparar armas/poder militar.
+- Canal con casi 800 suscriptores en YouTube (dic-2026).
 - Los ganchos con un número fuerte funcionan. Conectar con noticias recientes.
 - El usuario pidió priorizar los mapas en todas las escenas.
 - Edificios de caricatura en vista lateral: se ven mal; se reemplazaron por escena sobre el mapa con radar y círculos de alcance.
