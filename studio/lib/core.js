@@ -74,9 +74,13 @@ const vignette=()=>`<rect width="${Wd}" height="${Hd}" fill="url(#vg)"/>`;
 // ---- marco de render
 let _render=null;function setScene(fn){_render=fn;}
 function tmap(t){const M=window.TMAP;if(!M)return t;if(t<=M[0][0])return M[0][1]+(t-M[0][0]);for(let i=1;i<M.length;i++)if(t<=M[i][0]){const a=M[i-1],b=M[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}const z=M[M.length-1];return z[1]+(t-z[0]);}
-function render(t){_uid=0;t=tmap(t);const body=_render(t);document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${baseDefs()}${body}</svg>`;}
+// ---- clips 3D (iframe con escena three.js): visibles entre t0 y t1, tiempo propio f(t-t0)
+const CLIPS=[];function clip3d(src,t0,t1,f=x=>x){const fr=document.createElement('iframe');fr.src=src;fr.style.cssText='position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;visibility:hidden';document.body.insertBefore(fr,document.body.firstChild);CLIPS.push({fr,t0,t1,f});}
+function render(t){_uid=0;t=tmap(t);const cdiv=document.getElementById('c');cdiv.style.cssText='position:absolute;left:0;top:0;z-index:1';
+ CLIPS.forEach(k=>{const on=t>=k.t0&&t<k.t1;k.fr.style.visibility=on?'visible':'hidden';if(on&&k.fr.contentWindow.render)k.fr.contentWindow.render(k.f(t-k.t0));});
+ const body=_render(t);document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${baseDefs()}${body}</svg>`;}
 window.READY=false;
-function whenReady(imgs){Promise.all(imgs.map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;}))).then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});}
+function whenReady(imgs){Promise.all(imgs.map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;})).concat(CLIPS.map(k=>new Promise(r=>{const w=()=>{try{if(k.fr.contentWindow.READY)return r();}catch(e){}setTimeout(w,100);};w();})))).then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});}
 
 // ---- estilo del canal: satelite azul (mar oscuro, tierra clara con relieve)
 let _land=null;function landPath(lon0=-180,lat0=-90,lon1=180,lat1=90){if(_land)return _land;const fs=FEAT.filter(f=>{const b=d3.geoBounds(f);if(b[0][0]>b[1][0])return b[1][1]>=lat0&&b[0][1]<=lat1;return b[1][0]>=lon0&&b[0][0]<=lon1&&b[1][1]>=lat0&&b[0][1]<=lat1;});_land=fs.map(f=>path(f)).join(' ');return _land;}
