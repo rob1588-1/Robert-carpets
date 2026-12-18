@@ -33,33 +33,33 @@ const mOlive=M(0x4b5a2a,{roughness:.55,metalness:.15}),mOlive2=M(0x5d6c35,{rough
 function mesh(g,m,p=[0,0,0],r=[0,0,0]){const o=new THREE.Mesh(g,m);o.position.set(...p);o.rotation.set(...r);o.castShadow=o.receiveShadow=true;return o;}
 
 // ---- Sting (Ucrania): x = eje del cuerpo (morro +x). Cuerpo bala; 4 motores en X atras, helices perpendiculares al eje.
-const mBody=M(0x2b2e33,{roughness:.7,metalness:.05}),mBody2=M(0x383c42,{roughness:.75,metalness:.05}),mSeam=M(0x111214,{roughness:.8});
+const printT=tex(64,512,(g,w,h)=>{g.fillStyle='#34373c';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=3){g.fillStyle=y%6?'rgba(255,255,255,.05)':'rgba(0,0,0,.18)';g.fillRect(0,y,w,1);}for(let i=0;i<300;i++){g.fillStyle='rgba(0,0,0,.08)';g.fillRect(Math.random()*w,Math.random()*h,2,2);}});printT.wrapS=printT.wrapT=THREE.RepeatWrapping;printT.repeat.set(6,3);
+const mBody=new THREE.MeshStandardMaterial({map:printT,roughness:.8,metalness:.05}),mBody2=M(0x383c42,{roughness:.75,metalness:.05}),mSeam=M(0x111214,{roughness:.8});
 const mEng=M(0x2a2c30,{metalness:.7,roughness:.35}),mProp=M(0x15161a,{roughness:.45});
 const drone=new THREE.Group();S.add(drone);const parts=[];
 function part(build,off,label,anchor){const g=new THREE.Group();build(g);drone.add(g);const p={g,off:new THREE.Vector3(...off),label,anchor:new THREE.Vector3(...anchor)};parts.push(p);return p;}
 function lathe(prof,m){const g=new THREE.LatheGeometry(prof.map(([x,r])=>new THREE.Vector2(r,x)),48);const o=new THREE.Mesh(g,m);o.rotation.z=-Math.PI/2;o.castShadow=o.receiveShadow=true;return o;}
 const R0=3.2;
-const warM=M(0x4b5a2a,{roughness:.55,metalness:.15});
-const nose=part(g=>{g.add(lathe([[6,0],[6,R0],[9,R0*.95],[12,R0*.7],[14,R0*.35],[14.6,0]],warM));
-  for(let k=0;k<3;k++)g.add(mesh(new THREE.TorusGeometry(R0*(.93-k*.09),.08,6,40),M(0x2f3a1a),[7+k*1.6,0,0],[0,Math.PI/2,0]));},[10,0,0],'OJIVA',[11,R0*.8,0]);
+const warM=M(0x3f4a26,{roughness:.6,metalness:.2});
+const nose=part(g=>{g.add(lathe([[6,0],[6,R0],[8,R0*.94],[10.5,R0*.72],[13,R0*.4],[14.8,R0*.13],[15.3,0]],warM));g.add(mesh(new THREE.CylinderGeometry(.12,.12,1.2,8),mAl,[15.6,0,0],[0,0,Math.PI/2]));
+  for(let k=0;k<3;k++)g.add(mesh(new THREE.TorusGeometry(R0*(.93-k*.09),.08,6,40),M(0x2f3a1a),[7+k*1.6,0,0],[0,Math.PI/2,0]));},[6,0,0],'OJIVA',[11,R0*.8,0]);
 const cam=part(g=>{g.add(mesh(new THREE.BoxGeometry(1.6,1.6,1.6),mSeam,[5,R0+.2,0]));g.add(mesh(new THREE.CylinderGeometry(.55,.55,.6,20),M(0x0b0d12,{metalness:.6,roughness:.1}),[5.9,R0+.2,0],[0,0,Math.PI/2]));
   g.add(mesh(new THREE.CircleGeometry(.4,20),M(0x3050a0,{metalness:.9,roughness:.05}),[6.21,R0+.2,0],[0,Math.PI/2,0]));},[2,6,0],'CÁMARA',[5.5,R0+1,0]);
 const body=part(g=>{g.add(lathe([[-9,0],[-9,R0*.85],[-6,R0],[6,R0],[6,0]],mBody));[-4,0,4].forEach(x=>g.add(mesh(new THREE.TorusGeometry(R0,.06,6,48),mSeam,[x,0,0],[0,Math.PI/2,0])));
   for(let k=0;k<10;k++)g.add(mesh(new THREE.BoxGeometry(11.5,.03,.03),M(0x22252a),[0,Math.cos(k/10*6.283)*R0*1.001,Math.sin(k/10*6.283)*R0*1.001]));},[0,0,0],'CUERPO IMPRESO EN 3D',[0,R0,-1]);
-const bat=part(g=>{g.add(mesh(new THREE.BoxGeometry(9,2.6,2.6),new THREE.MeshStandardMaterial({map:batT,roughness:.6}),[0,0,0]));},[0,-9,0],'BATERÍA',[0,1.4,0]);
+const bat=part(g=>{const bm=[mDark,mDark,new THREE.MeshStandardMaterial({map:batT,roughness:.5}),mDark,mDark,mDark];const b=new THREE.Mesh(new THREE.BoxGeometry(8,2.4,2.4),bm);b.castShadow=true;g.add(b);[-2.2,2.2].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.5,2.6,2.6),M(0xc21d1d,{roughness:.6}),[x,0,0])));},[0,-9,0],'BATERÍA',[0,1.4,0]);
 // brazos en X y motores
 const motors=[],propsG=[];const ARM=9.5;
-const motM=M(0x3a3d42,{metalness:.85,roughness:.3});
+const motM=M(0x8a929c,{metalness:.9,roughness:.3});
 const arms=part(g=>{[45,135,225,315].forEach(d=>{const a=d*Math.PI/180,y=Math.sin(a)*ARM,z=Math.cos(a)*ARM;
   const arm=mesh(new THREE.BoxGeometry(1.4,ARM,.8),mCarbon,[-7.5,y/2,z/2],[a- Math.PI/2,0,0]);arm.rotation.set(-(a-Math.PI/2),0,0);g.add(arm);
   const mo=new THREE.Group();mo.position.set(-7.5,y,z);
-  mo.add(mesh(new THREE.CylinderGeometry(1.2,1.2,1.8,24),motM,[0,0,0],[0,0,Math.PI/2]));
-  for(let k=0;k<4;k++)mo.add(mesh(new THREE.TorusGeometry(1.22,.05,6,24),mCopper,[-.5+k*.35,0,0],[0,Math.PI/2,0]));
+  mo.add(mesh(new THREE.CylinderGeometry(1.35,1.35,1.0,28),motM,[.45,0,0],[0,0,Math.PI/2]));mo.add(mesh(new THREE.CylinderGeometry(1.15,1.15,.7,28),mCopper,[-.4,0,0],[0,0,Math.PI/2]));mo.add(mesh(new THREE.CylinderGeometry(.2,.2,1.0,10),mAl,[1.2,0,0],[0,0,Math.PI/2]));
   g.add(mo);motors.push(mo);});},[-3,0,0],'MOTORES',[-7.5,ARM*.7,ARM*.7]);
-const props=part(g=>{[45,135,225,315].forEach((d,i)=>{const a=d*Math.PI/180,y=Math.sin(a)*ARM,z=Math.cos(a)*ARM;const pg=new THREE.Group();pg.position.set(-5.9,y,z);
-  [0,Math.PI].forEach(r=>{const h=new THREE.Group();h.rotation.x=r;h.add(mesh(new THREE.BoxGeometry(.2,4.6,1.0),mProp,[0,2.3,0],[0,.3,0]));pg.add(h);});
+const props=part(g=>{[45,135,225,315].forEach((d,i)=>{const a=d*Math.PI/180,y=Math.sin(a)*ARM,z=Math.cos(a)*ARM;const pg=new THREE.Group();pg.position.set(-5.7,y,z);
+  for(let k=0;k<3;k++){const h=new THREE.Group();h.rotation.x=k*2.094;h.add(mesh(new THREE.BoxGeometry(.1,4.6,.9),M(0x2b2e33,{roughness:.4,transparent:true,opacity:.92}),[0,2.3,0],[0,.2,0]));pg.add(h);}
   pg.add(mesh(new THREE.ConeGeometry(.45,.8,16),mAl,[.4,0,0],[0,0,-Math.PI/2]));
-  const disc=new THREE.Mesh(new THREE.CircleGeometry(4.7,40),new THREE.MeshBasicMaterial({color:0xdfe6ee,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));disc.rotation.y=Math.PI/2;pg.add(disc);pg.userData.disc=disc;pg.userData.dir=i%2?1:-1;
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(4.8,40),new THREE.MeshBasicMaterial({color:0xdfe6ee,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));disc.rotation.y=Math.PI/2;pg.add(disc);pg.userData.disc=disc;pg.userData.dir=i%2?1:-1;
   g.add(pg);propsG.push(pg);});},[5,0,0],'HÉLICES',[-5.9,-ARM*.7,ARM*.7]);
 const ant=part(g=>{g.add(mesh(new THREE.CylinderGeometry(.12,.12,4,8),mSeam,[-8,R0+1.6,0],[0,0,.5]));g.add(mesh(new THREE.SphereGeometry(.35,10,8),mOrange,[-9,R0+3.4,0]));},[-4,4,0],'ANTENA',[-9,R0+3.4,0]);
 const war=arms;const warMats=[motM];const warBase=motM.color.clone();
@@ -72,10 +72,10 @@ function render(t){
  parts.forEach(p=>p.g.position.copy(p.off).multiplyScalar(ex));
  propsG.forEach(p=>{p.rotation.x=p.userData.dir*t*lerp(60,3,ex);p.userData.disc.material.opacity=.13*(1-ex);});
  const hl=clamp((t-5.9)/.3,0,1)*(1-clamp((t-7.3)/.3,0,1));warMats.forEach(m=>{m.color.copy(warBase).lerp(new THREE.Color(0xff5a00),hl*.85);m.emissive=new THREE.Color(0xff3a00);m.emissiveIntensity=.25*hl*(.7+.3*Math.sin(t*14))*(.75+.25*Math.sin(t*14));});
- drone.rotation.set(0,-Math.PI/2+.55*Math.sin(t*.45)-.35,0);drone.rotation.x=.12*Math.sin(t*.8)*(1-ex);
+ drone.rotation.set(0,-Math.PI/2+.8+.35*Math.sin(t*.4),0);drone.rotation.x=.12*Math.sin(t*.8)*(1-ex);
  drone.position.set(lerp(0,3,fl),lerp(0,10,fl)+Math.sin(t*1.6)*.5*(1-ex),lerp(0,40,fl));
  drone.updateMatrixWorld(true);const nw=new THREE.Vector3(-7.5,0,0).add(arms.off.clone().multiplyScalar(ex)).applyMatrix4(drone.matrixWorld);
- C.position.set(0,lerp(52,44,ex)-fl*4,lerp(78,88,ex)-fl*6);C.lookAt(new THREE.Vector3(0,0,lerp(4,12,ex)).lerp(nw,hl*.6));C.fov=lerp(36,29,hl);C.updateProjectionMatrix();C.updateMatrixWorld();
+ C.position.set(0,lerp(44,40,ex)-fl*4,lerp(108,118,ex)-fl*6);C.lookAt(new THREE.Vector3(0,lerp(-1,0,ex),0).lerp(nw,hl*.6));C.fov=lerp(36,29,hl);C.updateProjectionMatrix();C.updateMatrixWorld();
  R.render(S,C);
  let o='';const tagAt=(x,y,txt,a,col='#fff',fs=34)=>`<g opacity="${a}"><text x="${x}" y="${y}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="${col}" text-anchor="middle" letter-spacing="3" stroke="#000" stroke-width="6" paint-order="stroke">${txt}</text></g>`;
  const ta=clamp(t/.4,0,1)*(1-clamp((t-9.2)/.4,0,1));

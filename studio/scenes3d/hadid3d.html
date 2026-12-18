@@ -45,12 +45,16 @@ function loft(S2,m,cap0=true,cap1=true){const P=[];const tri=(a,b,c)=>P.push(...
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();
   const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;const o2=new THREE.Mesh(g,m.clone());o2.material.side=THREE.BackSide;return [o,o2];}
 const nose=part(g=>{const mN=mBody.clone();g.add(...loft([[15.5,.02,-.2,-.15,.01,-.25,.01],[11,1.15,-.2,.75,.45,-.75,.45],[4,2.2,-.2,1.5,1.0,-1.3,1.0]],mN));
-  g.add(...loft([[4.12,2.24,-.2,1.54,1.02,-1.34,1.02],[3.98,2.24,-.2,1.54,1.02,-1.34,1.02]],mSeam));},[9,0,0],'OJIVA 30 KG',[10,.6,0]);
+  g.add(mesh(new THREE.CylinderGeometry(.06,.06,1.6,8),mAl,[16.2,-.2,0],[0,0,Math.PI/2]));g.add(...loft([[4.12,2.24,-.2,1.54,1.02,-1.34,1.02],[3.98,2.24,-.2,1.54,1.02,-1.34,1.02]],mSeam));},[6,0,0],'OJIVA 30 KG',[10,.6,0]);
 const nav=part(g=>{g.add(mesh(new THREE.BoxGeometry(2.6,.12,1.7),mPanel,[2.2,1.56,0]));g.add(mesh(new THREE.BoxGeometry(.5,.25,.35),mSeam,[1.1,1.6,.4]));
   g.add(mesh(new THREE.BoxGeometry(1.6,.6,1.1),M(0x2d5a3a,{roughness:.5}),[2.2,1.1,0]));
   g.add(mesh(new THREE.CylinderGeometry(.05,.05,1.2,6),mSeam,[3.4,-1.9,.8]));},[0,7,0],'NAVEGACIÓN GPS',[2.2,1.6,0]);
 const body=part(g=>{g.add(...loft([[4,2.2,-.2,1.5,1.0,-1.3,1.0],[-1,2.2,-.2,1.5,1.0,-1.3,1.0],[-3.5,2.15,-.2,2.3,.8,-1.3,1.0],[-12.5,2.0,-.2,2.3,.8,-1.2,.95],[-14,1.6,-.2,1.6,.75,-1.1,.85]],mBody2,true,false));
-  g.add(mesh(new THREE.BoxGeometry(.06,.06,1.6),mSeam,[-3.5,2.32,0]));g.add(mesh(new THREE.BoxGeometry(.06,.06,1.6),mSeam,[-8,2.32,0]));},[0,0,0],'CUERPO FACETADO',[-6,2.3,1.2]);
+  [-5.5,-8,-10.5].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.05,.05,1.62),mSeam,[x,2.32,0])));
+  [1,-1].forEach(sg=>{for(let x=3.5;x>-13;x-=.9)g.add(mesh(new THREE.SphereGeometry(.07,6,4),mSeam,[x,-.2,sg*(x>-12.5?2.2:1.8)]));g.add(mesh(new THREE.BoxGeometry(17,.04,.04),mSeam,[-4.5,.9,sg*1.55]));});
+  g.add(...loft([[-1,.9,-1.6,-1.25,.8,-2.4,.6],[-6,.9,-1.6,-1.25,.8,-2.4,.6]],M(0x5e6874,{roughness:.6,flatShading:true})));
+  g.add(mesh(new THREE.CircleGeometry(.7,6),M(0x050505),[-.98,-1.8,0],[0,Math.PI/2,0]));
+  g.add(mesh(new THREE.BoxGeometry(.6,.9,.08),mSeam,[-9,-1.65,0]));g.add(mesh(new THREE.BoxGeometry(.06,.06,1.6),mSeam,[-8,2.32,0]));},[0,0,0],'CUERPO FACETADO',[-6,2.3,1.2]);
 function wingG(sign){const s=new THREE.Shape();s.moveTo(3,sign*1.9);s.lineTo(-11.2,sign*13);s.lineTo(-12.6,sign*13);s.lineTo(-12.6,sign*1.9);s.closePath();
   const g=new THREE.ExtrudeGeometry(s,{depth:.26,bevelEnabled:true,bevelThickness:.08,bevelSize:.1,bevelSegments:1});g.translate(0,0,-.13);const o=new THREE.Mesh(g,mBody);o.rotation.x=Math.PI/2;o.position.y=-.25;o.castShadow=o.receiveShadow=true;return o;}
 const wings=part(g=>{g.add(wingG(1),wingG(-1));[1,-1].forEach(sg=>{g.add(mesh(new THREE.BoxGeometry(.9,.08,4.6),mBody2,[-12.15,-.2,sg*7.5]));g.add(mesh(new THREE.BoxGeometry(.04,.05,4.6),mSeam,[-11.7,-.1,sg*7.5]));});},
@@ -66,7 +70,7 @@ const eng=part(g=>{g.add(mesh(new THREE.CylinderGeometry(.95,.95,5.2,32),engMat,
   g.add(mesh(new THREE.CylinderGeometry(.62,.9,1.6,32,1,true),mHot,[-14.6,0,0],[0,0,Math.PI/2]));
   g.add(mesh(new THREE.CircleGeometry(.6,32),M(0x0a0a0a),[-15.35,0,0],[0,-Math.PI/2,0]));
   flame=new THREE.Mesh(new THREE.ConeGeometry(.55,4.5,24,1,true),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));flame.rotation.z=Math.PI/2;flame.position.x=-17.6;g.add(flame);},
-  [-9,0,0],'MOTOR A REACCIÓN',[-11.5,1,0]);
+  [-7,0,0],'MOTOR A REACCIÓN',[-11.5,1,0]);
 const war=eng;const warMats=[engMat];const warBase=engMat.color.clone();
 const lab=[[nose,2.5,1,0],[nav,2.9,-1,0],[body,3.3,1,0],[wings,3.7,-1,0],[fins,4.1,-1,0],[eng,4.5,1,0]];
 function proj(v){const p=v.clone().applyMatrix4(drone.matrixWorld).project(C);return [(p.x+1)/2*W,(1-p.y)/2*H];}
@@ -77,10 +81,10 @@ function render(t){
  parts.forEach(p=>p.g.position.copy(p.off).multiplyScalar(ex));
  flame.material.opacity=(.55+.2*Math.sin(t*40)+.15*Math.sin(t*23))*(1-ex)*(.6+.4*fl);flame.scale.set(1,1+.15*Math.sin(t*31)+fl*.6,1);
  const hl=clamp((t-5.9)/.3,0,1)*(1-clamp((t-7.3)/.3,0,1));warMats.forEach(m=>{m.color.copy(warBase).lerp(new THREE.Color(0xff5a00),hl*.85);m.emissive=new THREE.Color(0xff3a00);m.emissiveIntensity=.25*hl*(.7+.3*Math.sin(t*14))*(.75+.25*Math.sin(t*14));});
- drone.rotation.set(0,-Math.PI/2+.55*Math.sin(t*.45)-.35,0);drone.rotation.x=.12*Math.sin(t*.8)*(1-ex);
+ drone.rotation.set(0,-Math.PI/2+.8+.35*Math.sin(t*.4),0);drone.rotation.x=.12*Math.sin(t*.8)*(1-ex);
  drone.position.set(lerp(0,3,fl),lerp(0,10,fl)+Math.sin(t*1.6)*.5*(1-ex),lerp(0,40,fl));
  drone.updateMatrixWorld(true);const nw=new THREE.Vector3(-11.5,0,0).add(eng.off.clone().multiplyScalar(ex)).applyMatrix4(drone.matrixWorld);
- C.position.set(0,lerp(52,44,ex)-fl*4,lerp(78,88,ex)-fl*6);C.lookAt(new THREE.Vector3(0,0,lerp(4,12,ex)).lerp(nw,hl*.6));C.fov=lerp(36,29,hl);C.updateProjectionMatrix();C.updateMatrixWorld();
+ C.position.set(0,lerp(44,40,ex)-fl*4,lerp(108,118,ex)-fl*6);C.lookAt(new THREE.Vector3(0,lerp(-1,0,ex),0).lerp(nw,hl*.6));C.fov=lerp(36,29,hl);C.updateProjectionMatrix();C.updateMatrixWorld();
  R.render(S,C);
  let o='';const tagAt=(x,y,txt,a,col='#fff',fs=34)=>`<g opacity="${a}"><text x="${x}" y="${y}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="${col}" text-anchor="middle" letter-spacing="3" stroke="#000" stroke-width="6" paint-order="stroke">${txt}</text></g>`;
  const ta=clamp(t/.4,0,1)*(1-clamp((t-9.2)/.4,0,1));
