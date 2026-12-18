@@ -11,8 +11,7 @@ const R1=rng(3);const SENS=[];for(let i=0;i<46;i++)SENS.push([44+R1()*9,22+R1()*
 const RAD=[[46.2,26.0],[49.8,26.9],[45.4,23.2],[50.6,24.1]];
 setScene(t=>{if(t<5.0||(t>=9.0&&t<13.6)){const fl=winE(t,4.75,5.25,.25,.25)+winE(t,8.8,9.2,.2,.2)+winE(t,13.35,13.85,.25,.25);return fl>0?`<rect width="${Wd}" height="${Hd}" fill="#fff" opacity="${clamp(fl,0,1)*.9}"/>`:'';}
  const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('me',1),OV='';
- if(t<9.2)M+=traceV(SA,'#3de0ff',ease(clamp((t-5.3)/1,0,1)),winE(t,5.0,9.2,.01,.3),.08);
- if(t>17.2)M+=traceV(SA,'#3de0ff',ease(clamp((t-17.6)/1.2,0,1)),1,.06);
+ const sg=t<9.2?5.0:t<17.2?13.6:17.2;const bo=1-clamp((t-24.3)/.4,0,1);M+=gulfBorders(t,sg+.2,bo);OV+=gulfLabels(S,t,sg+.2,bo);
  let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity=".65"/>`+vignette();
  // ===== 1. PATRIOT: 3 MILLONES contra un dron =====
  if(t>=5.0&&t<9.2){const e=t-5.0,o=winE(t,5.0,9.2,.01,.3);const L=S(RIY),A=S([51.2,28.2]),B=S([47.6,25.4]);OV+=`<g opacity="${o}">`;

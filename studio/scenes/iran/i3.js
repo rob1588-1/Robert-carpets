@@ -10,6 +10,7 @@ const R3=rng(9);const LAB=[];for(let i=0;i<14;i++){const fromIran=i%2==0;LAB.pus
 setScene(t=>{const fl=winE(t,4.15,4.65,.25,.25)+winE(t,10.75,11.25,.25,.25);
  if(t>=4.4&&t<11.0)return fl>0?`<rect width="${Wd}" height="${Hd}" fill="#fff" opacity="${clamp(fl,0,1)*.9}"/>`:'';
  const c=cam(K,t);const S=ll=>scr(c,ll);const night=clamp((t-26.0)/.6,0,1);let M=(night<1?styledMap('me',1):'')+(night>0?mapImg('men',night):''),OV='';
+ const sg=[0,11.0,14.4,19.4,23.2,26.2].filter(x=>x<=t).pop();M+=gulfBorders(t,sg+.2,1);OV+=gulfLabels(S,t,sg+.2,1,sg===14.4?['Iran']:[]);
  if(t<4.6||(t>14.4&&t<19.2))M+=traceV(IR,'#ff3b4a',ease(clamp((t-(t<5?.4:14.8))/1.0,0,1)),1,.1);
  if(t>19.4&&t<23.2)M+=traceV(QA,'#3de0ff',ease(clamp((t-19.7)/.7,0,1)),winE(t,19.4,23.2,.01,.3),.15);
  let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity="${.65*(1-night)+.2*night}"/>`+vignette();

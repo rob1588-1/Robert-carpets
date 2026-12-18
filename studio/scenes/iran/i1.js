@@ -26,11 +26,12 @@ setScene(t=>{const A=t<TX;const c=cam(A?KA:KB,t);const S=ll=>scr(c,ll);let M='',
  M+=styledMap(A?'eeu':'me',1);
  if(A){M+=traceV(RU,'#ff3b4a',1,.55,.05)+traceV(UA,'#ffd60a',ease(clamp((t-.5)/1.2,0,1)),1,.1);}
  else{
+  const sg=[TX,10.8,13.2,18.8,23.6].filter(x=>x<=t).pop();if(sg!==18.8){M+=gulfBorders(t,sg+.2,1);OV+=gulfLabels(S,t,sg+.2,1);}
   if(t>13.0&&t<18.8)M+=traceV(IR,'#ff3b4a',ease(clamp((t-13.3)/1.0,0,1)),winE(t,13.0,18.8,.01,.4),.1);
   GC.forEach((g,i)=>{const t0=19.0+i*.75;if(t>t0&&t<23.6)M+=traceV(g.d,'#3de0ff',ease(clamp((t-t0)/.8,0,1)),winE(t,t0,23.6,.01,.4),.14);});}
  let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity="${A?.3:.5}"/>`;
  // ===== 1. CUATRO ANOS CAZANDO SHAHEDS (Ucrania) =====
- if(A){OV+=swarm(S,DR,t,'#ff5a5a');
+ if(A){[[[31.2,48.6],'UCRANIA','#ffd60a'],[[38.6,52.9],'RUSIA','#ff5a5a']].forEach(([p,l,cl],i)=>{const q=S(p);OV+=`<text x="${q[0]}" y="${q[1]}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" letter-spacing="4" fill="${cl}" stroke="#000" stroke-width="8" paint-order="stroke" opacity="${clamp((t-.8-i*.2)/.3,0,1)*(1-clamp((t-TX+.35)/.35,0,1))}">${l}</text>`;});OV+=swarm(S,DR,t,'#ff5a5a');
   const o=1-clamp((t-TX+.35)/.35,0,1);OV+=`<g opacity="${o}">`;
   OV+=flagCirc(170,560,62,'ua',t-.6)+bigT(540,300,['4 AÑOS','CAZANDO SHAHEDS'],t-.2,[100,70],['#fff','#ffd60a']);
   // dron de diseno irani destacado
