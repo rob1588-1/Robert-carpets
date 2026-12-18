@@ -46,10 +46,19 @@ setScene(t=>{if(t<5.0||(t>=9.0&&t<13.6)){const fl=winE(t,4.75,5.25,.25,.25)+winE
    OV+=shahedTop(x,y,80,an,t,{color:'#e8e8e8'})+(e>4.4?tagV(x+120,y-60,['DETECTADO'],e-4.4,32,'#ffd60a','start'):'');}
   OV+=`<rect y="230" width="${Wd}" height="270" fill="#000" opacity="${.45*clamp(e/.3,0,1)}"/>`+bigT(540,360,['SKY MAP'],e-.2,[110],['#3de0ff'])+tagV(540,450,['EL ARMA SECRETA DE UCRANIA'],e-.6,40,'#fff');
   OV+=stickerV(300,1560,'RADARES',e-1.5,48,-4)+stickerV(760,1650,'MICRÓFONOS',e-2.7,48,3)+`</g>`;}
- // ===== 4. BASE PRINCIPE SULTAN: soldados de EE.UU., entrenados por Ucrania =====
- if(t>=24.2){const e=t-24.2,o=clamp(e/.3,0,1);const H=S(PSAB);OV+=`<g opacity="${o}">`;
-  for(let k=0;k<3;k++){const ph=((e*.8+k/3)%1);OV+=`<circle cx="${H[0]}" cy="${H[1]}" r="${40+ph*260}" fill="none" stroke="#3de0ff" stroke-width="4" opacity="${(1-ph)*.7}"/>`;}
-  OV+=pinV(H[0],H[1],'BASE PRÍNCIPE SULTÁN',e-.3,-230,-140,36)+flagCirc(H[0]-180,H[1]+200,62,'us',e-.8)+flagCirc(H[0]+180,H[1]+200,62,'ua',e-2.8);
-  OV+=tagV(540,330,['ARABIA SAUDITA'],e-.2,52,'#fff')+stickerV(540,1480,'SOLDADOS DE EE. UU.',e-1.2,52,-3)+stampV(540,1640,'ENTRENADOS POR UCRANIA',e-3.0,'#ffd60a',-5,52)+`</g>`;}
+ // ===== 4. BASE PRINCIPE SULTAN (imagen satelital real NASA HLS / Sentinel-2): soldados de EE.UU., entrenados por Ucrania =====
+ if(t>=24.2){const e=t-24.2,o=clamp(e/.3,0,1);const im=ease(clamp((e-.2)/.6,0,1));const z=1+.22*ease(clamp(e/4.8,0,1));
+  const tf=(x,y)=>[540+(x-540)*z,1000+(y-1000)*z-80*ease(clamp(e/4.8,0,1))];
+  OV+=`<g opacity="${im}"><g transform="translate(${tf(0,0)[0]},${tf(0,0)[1]}) scale(${z})"><image href="assets/psab_hls.jpg" width="1080" height="1920"/></g><rect width="${Wd}" height="${Hd}" fill="#081a3a" opacity=".22"/>`+vignette();
+  // pistas reales que se dibujan en neon
+  [[[300,625],[330,1150]],[[732,805],[770,1335]]].forEach(([A,B],i)=>{const u=ease(clamp((e-.8-i*.3)/.8,0,1));if(u<=0)return;const a=tf(...A),b=tf(...B);const x=lerp(a[0],b[0],u),y=lerp(a[1],b[1],u);
+   OV+=`<line x1="${a[0]}" y1="${a[1]}" x2="${x}" y2="${y}" stroke="#3de0ff" stroke-width="16" opacity=".35" filter="url(#bl6)"/><line x1="${a[0]}" y1="${a[1]}" x2="${x}" y2="${y}" stroke="#3de0ff" stroke-width="5"/>`;});
+  const P1=tf(330,640),P2=tf(770,1345);OV+=tagV(P1[0]-20,P1[1]-24,['PISTA'],e-1.5,30,'#3de0ff','end')+tagV(P2[0]+20,P2[1]+44,['PISTA'],e-1.8,30,'#3de0ff','start');
+  // radar Sky Map girando sobre la base
+  const H=tf(560,1020),R=330*z,an=(t*2.0)%(Math.PI*2),ra=clamp((e-1.2)/.4,0,1);
+  OV+=`<g opacity="${ra}"><circle cx="${H[0]}" cy="${H[1]}" r="${R}" fill="none" stroke="#3de0ff" stroke-width="3" opacity=".6"/><circle cx="${H[0]}" cy="${H[1]}" r="${R*.6}" fill="none" stroke="#3de0ff" stroke-width="2" stroke-dasharray="10 8" opacity=".5"/><path d="M${H[0]} ${H[1]} L${H[0]+Math.cos(an)*R} ${H[1]+Math.sin(an)*R} A${R} ${R} 0 0 0 ${H[0]+Math.cos(an-.6)*R} ${H[1]+Math.sin(an-.6)*R}Z" fill="#3de0ff" opacity=".22"/><circle cx="${H[0]}" cy="${H[1]}" r="10" fill="#fff"/></g>`;
+  OV+=`<text x="1050" y="1880" text-anchor="end" font-family="Montserrat" font-weight="800" font-size="20" fill="#fff" opacity=".75" stroke="#000" stroke-width="3" paint-order="stroke">IMAGEN: NASA HLS / COPERNICUS SENTINEL-2</text></g>`;
+  OV+=`<g opacity="${o}"><rect y="220" width="${Wd}" height="270" fill="#000" opacity=".45"/>`+bigT(540,340,['BASE PRÍNCIPE SULTÁN'],e-.4,[68],['#fff'])+tagV(540,430,['ARABIA SAUDITA'],e-.7,44,'#ffd60a');
+  OV+=flagCirc(170,1470,60,'us',e-1.0)+stickerV(600,1480,'SOLDADOS DE EE. UU.',e-1.2,50,-3)+flagCirc(170,1650,60,'ua',e-2.8)+stampV(630,1650,'ENTRENADOS POR UCRANIA',e-3.0,'#ffd60a',-4,38)+`</g>`;}
  return g+OV;});
-whenReady(['assets/mideast_day.jpg']);
+whenReady(['assets/mideast_day.jpg','assets/psab_hls.jpg']);
