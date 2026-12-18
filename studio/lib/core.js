@@ -72,7 +72,7 @@ window.READY=false;
 function whenReady(imgs){Promise.all(imgs.map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;}))).then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});}
 
 // ---- estilo del canal: satelite azul (mar oscuro, tierra clara con relieve)
-let _land=null;function landPath(lon0=-180,lat0=-90,lon1=180,lat1=90){if(_land)return _land;const fs=FEAT.filter(f=>{const b=d3.geoBounds(f);return b[1][0]>=lon0&&b[0][0]<=lon1&&b[1][1]>=lat0&&b[0][1]<=lat1;});_land=fs.map(f=>path(f)).join(' ');return _land;}
+let _land=null;function landPath(lon0=-180,lat0=-90,lon1=180,lat1=90){if(_land)return _land;const fs=FEAT.filter(f=>{const b=d3.geoBounds(f);if(b[0][0]>b[1][0])return b[1][1]>=lat0&&b[0][1]<=lat1;return b[1][0]>=lon0&&b[0][0]<=lon1&&b[1][1]>=lat0&&b[0][1]<=lat1;});_land=fs.map(f=>path(f)).join(' ');return _land;}
 function styledMap(k,o=1){const m=MAPS[k];if(!m.land)m.land=landPath(...m.ll);return `<g opacity="${o}"><defs><clipPath id="land_${k}"><path d="${m.land}"/></clipPath></defs>${mapImg(k,1,'filter="url(#duo)"')}<g clip-path="url(#land_${k})">${mapImg(k,1,'filter="url(#duoL)"')}</g></g>`;}
 // ---- foto real en un cuadro (marco blanco, sombra, pie de foto y credito)
 function photoCard(x,y,w,h,href,e,rot=-3,caption='',credit=''){if(e<=0)return '';const k=back(clamp(e/.4,0,1));const id=uid('ph');const cap=caption?46:0;
