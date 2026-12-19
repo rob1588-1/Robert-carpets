@@ -59,3 +59,13 @@ function planeTop(x,y,len,ang=0,sh=18){const s=len/100;
  const all=body+' '+wing+' '+tail;
  return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s})"><path d="${all}" fill="#000" opacity=".35" transform="translate(${sh},${sh})" filter="url(#bl6)"/><path d="${wing}" fill="#d9dee3" stroke="#6b737b" stroke-width=".8"/><path d="${tail}" fill="#d9dee3" stroke="#6b737b" stroke-width=".8"/>
  <ellipse cx="2" cy="-22" rx="7" ry="2.6" fill="#7b838b"/><ellipse cx="2" cy="22" rx="7" ry="2.6" fill="#7b838b"/><path d="${body}" fill="#f4f6f8" stroke="#6b737b" stroke-width=".8"/><path d="M46 -2.4 Q49 0 46 2.4 L44 2 L44 -2Z" fill="#33414f"/><line x1="-40" y1="0" x2="40" y2="0" stroke="#c6ccd2" stroke-width="1.2"/></g>`;}
+// bote de madera pequeno visto desde arriba (pescadores / refugiados), ang en grados, x,y = centro
+function boatTop(x,y,len,ang=0,t=0,o={}){const s=len/60;const hull='M-30 -7 Q-31 0 -30 7 L14 8 Q26 6 31 0 Q26 -6 14 -8Z';
+ let g=`<path d="M-28 -6 L-95 -22 L-95 22 L-28 6Z" fill="#fff" opacity=".13" filter="url(#bl6)"/><path d="M-29 -3 L-70 -8 L-70 8 L-29 3Z" fill="#fff" opacity=".25" filter="url(#bl2)"/>`;
+ g+=`<path d="${hull}" fill="#000" opacity=".45" transform="translate(3,4)" filter="url(#bl2)"/><path d="${hull}" fill="#6b4a2e" stroke="#2b1a0e" stroke-width="1.4"/>`;
+ g+=`<path d="M-27 -5 Q-28 0 -27 5 L13 6 Q23 4 27 0 Q23 -4 13 -6Z" fill="#9a7148"/>`;
+ for(let i=-1;i<=1;i++)g+=`<line x1="-26" y1="${i*2.6}" x2="22" y2="${i*2.2}" stroke="#7a5534" stroke-width=".8"/>`;
+ g+=`<rect x="-10" y="-6" width="3" height="12" fill="#4a321d"/><rect x="6" y="-6" width="3" height="12" fill="#4a321d"/>`;
+ (o.people||[[-18,-2],[-16,2.5],[-1,-2.5],[0,2],[15,0]]).forEach(([px,py],i)=>g+=`<circle cx="${px}" cy="${py}" r="2.6" fill="${['#2d2a26','#3b3530','#24221f'][i%3]}"/>`);
+ const r=Math.sin(t*2.2+x*.01)*2;
+ return `<g transform="translate(${x},${y}) rotate(${-ang+r}) scale(${s})">${g}</g>`;}
