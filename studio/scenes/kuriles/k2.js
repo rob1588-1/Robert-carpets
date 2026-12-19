@@ -20,11 +20,13 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
  ISL.forEach(o=>{const u=clamp((t-tIsl(o.lon))/.4,0,1);M+=fill(o.d,JPC,1-u)+fill(o.d,RUC,u);});
  // promesa de Yalta: las islas laten
  if(t>1.6&&t<5.6){const a=winE(t,1.6,5.6,.3,.4)*(.5+.5*Math.sin(t*7));M+=`<g opacity="${a}">`+ISL.map(o=>`<path d="${o.d}" fill="none" stroke="#ffd60a" stroke-width="6" vector-effect="non-scaling-stroke"/>`).join('')+`</g>`;}
+ // 1945: Manchuria (Manchukuo) y Corea ocupadas por Japon
+ if(t>5.4&&t<10.4){const a=winE(t,5.4,10.4,.4,.4),p0=P([118,53.6]),p1=P([135.5,40.3]);M+=`<defs><clipPath id="mk"><rect x="${p0[0]}" y="${p0[1]}" width="${p1[0]-p0[0]}" height="${p1[1]-p0[1]}"/></clipPath></defs><g opacity="${a}"><g clip-path="url(#mk)">${fill(CNP,JPC,.9)}</g>${fill(CP('North Korea'),JPC,.9)}${fill(CP('South Korea'),JPC,.9)}</g>`;}
  let ZP='';{const z=clamp((t-1.6)/.6,0,1)*(t>27.6?1-clamp((t-27.6)/.8,0,1):1);if(z>0)ZP=zapV(RUM,'#ff3b4a',t,z,26,.006,.012,1,c.z)+zapV(JP,'#5aa0ff',t,z,8,.02,.04,2,c.z)+(t>5.8&&t<10?zapV(CNP,'#ffd60a',t,z,10,.015,.03,3,c.z):'');}
  let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity=".55"/><g transform="${camT(c)}">${ZP}</g>`+vignette();
  const lab=(ll,n,col,fs=44)=>{const q=S(ll);return `<text x="${clamp(q[0],140,940)}" y="${clamp(q[1],560,1760)}" ${FF} font-size="${fs}" fill="${col}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="5">${n}</text>`;};
  // nombres de paises (siempre)
- {const a=clamp((t-.5)/.5,0,1)*(t<14.4||t>19.6?1:0);if(a>0)OV+=`<g opacity="${a}">`+lab([134,57.5],'URSS',RUC)+(t<23.8?lab([142.9,43.2],'JAPÓN',JPC):'')+(t>5.8&&t<10?lab([125.5,45.0],'CHINA','#ffd60a',40):'')+`</g>`;}
+ {const a=clamp((t-.5)/.5,0,1)*(t<14.4||t>19.6?1:0);if(a>0)OV+=`<g opacity="${a}">`+lab([134,57.5],'URSS',RUC)+(t<23.8?lab([142.9,43.2],'JAPÓN',JPC):'')+(t>5.8&&t<10?lab([112.5,37.5],'CHINA','#ffd60a',40):'')+`</g>`;}
  // ===== 1. YALTA =====
  if(t<5.6){const e=t,o=1-clamp((t-5.2)/.4,0,1);OV+=`<g opacity="${o}"><rect y="210" width="${Wd}" height="300" fill="#000" opacity="${.5*clamp(e/.3,0,1)}"/>`+tagV(540,290,['FEBRERO DE 1945'],e-.1,40,'#ffd60a')+bigT(540,400,['YALTA'],e-.2,[110],['#fff']);
   OV+=flagCirc(330,660,60,'us',e-.6)+flagCirc(540,640,60,'gb',e-.75)+flagCirc(750,660,60,'su',e-.9)+tagV(540,760,['LOS ALIADOS'],e-1.1,34,'#fff');
@@ -34,9 +36,10 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
  if(t>5.6&&t<10.2){const e=t-5.6,o=winE(t,5.6,10.2,.3,.35);OV+=`<g opacity="${o}">`;
   const AR=[[[117.0,49.5],[124.5,45.8]],[[127.5,50.5],[126.5,46.2]],[[133.0,46.5],[129.2,44.8]],[[131.5,43.8],[129.5,43.0]],[[142.6,51.0],[142.7,47.4]]];
   AR.forEach(([A,B],i)=>{const a=S(A),b=S(B);const u=ease(clamp((e-.5-i*.18)/1.1,0,1));if(u<=0)return;const pts=bez(a,[(a[0]+b[0])/2+20,(a[1]+b[1])/2-20],b,30);OV+=trailV(pts,u,'#ff3b4a',9,'',1);const [hp,ha]=headOf(pts,u);OV+=`<g transform="translate(${hp[0]},${hp[1]}) rotate(${ha})"><path d="M14 0 L-12 -13 L-6 0 L-12 13Z" fill="#ff3b4a" stroke="#000" stroke-width="2"/></g>`;});
-  OV+=lab([126.5,47.6],'MANCHURIA','#fff',30);
+  OV+=lab([124.5,48.6],'MANCHURIA','#fff',32)+`<g opacity="${clamp((e-.3)/.3,0,1)}">`+lab([124.5,47.4],'OCUPADA POR JAPÓN','#9ec8ff',24)+`</g>`+lab([127.6,39.6],'COREA','#fff',26);
+  AR.forEach(([A,B],i)=>{const q=S(B);const hit=e-.5-i*.18-1.1;OV+=`<g opacity="${1-clamp(hit/.4,0,1)}">`+flagCirc(q[0],q[1],24,'jp',e-.2)+`</g>`+(hit>0&&hit<1?burstV(q[0],q[1],hit,'#ffb347',55):'');});
   OV+=`<rect y="210" width="${Wd}" height="300" fill="#000" opacity="${.5*clamp(e/.3,0,1)}"/>`+tagV(540,290,['8 DE AGOSTO DE 1945'],e-.1,40,'#ffd60a')+bigT(540,400,['LA URSS ATACA'],e-.2,[84],['#ff3b4a']);
-  OV+=flagCirc(540,1450,60,'su',e-.4)+stickerV(540,1620,'ENTRÓ TARDE, PERO ENTRÓ',e-2.2,50,0)+`</g>`;}
+  OV+=flagCirc(230,640,56,'su',e-.4)+stickerV(540,1620,'ENTRÓ TARDE, PERO ENTRÓ',e-2.2,50,0)+`</g>`;}
  // ===== 3. 15 DE AGOSTO: RENDICION =====
  if(t>10.0&&t<14.6){const e=t-10.0,o=winE(t,10.0,14.6,.3,.4);OV+=`<g opacity="${o}">`;
   const q=S([138.5,36.5]);OV+=flagCirc(q[0],q[1],80,'jp',e-.3);
