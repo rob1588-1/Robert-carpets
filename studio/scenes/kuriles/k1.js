@@ -8,7 +8,7 @@ const KN=subPath('Russia',b=>inB(b,149.3,45.7,157.2,51.0)); // resto de la caden
 const SAK=subPath('Russia',b=>inB(b,141.3,45.7,145.0,54.6)); // Sajalin
 const Y50=P([143,50])[1];
 const ISL=[['ITURUP',[147.9,45.1]],['KUNASHIR',[145.9,44.1]],['SHIKOTAN',[146.75,43.8]],['HABOMAI',[146.0,43.45]]];
-const K=[[0,148.5,48.9,1.02],[4.6,148.5,48.9,1.06],[5.6,151.0,47.6,1.3],[9.6,151.0,47.6,1.36],[10.4,148.5,48.9,1.04],[13.0,148.5,48.9,1.06],[13.6,147.8,45.4,1.75],[16.2,147.8,45.4,1.8],[16.9,149.0,48.9,1.04],[20.0,149.0,48.9,1.06],[20.7,144.6,48.4,1.3],[23.8,144.6,48.4,1.34],[24.5,148.5,48.9,1.03],[27,148.5,48.9,1.07]];
+const K=[[0,148.0,47.6,1.35],[4.6,148.0,47.6,1.4],[5.6,151.0,47.4,1.75],[9.6,151.0,47.4,1.82],[10.4,148.0,47.6,1.36],[13.0,148.0,47.6,1.4],[13.6,147.6,45.2,2.3],[16.2,147.6,45.2,2.38],[16.9,147.8,48.0,1.36],[20.0,147.8,48.0,1.4],[20.7,143.8,48.2,1.7],[23.8,143.8,48.2,1.76],[24.5,148.0,47.6,1.34],[27,148.0,47.6,1.4]];
 const RS=rng(4);const SNOW=[];for(let i=0;i<70;i++)SNOW.push([RS()*1080,RS()*1920,1.5+RS()*3.5,20+RS()*40,RS()*6]);
 setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('day',1),OV='';
  // colores de soberania por epoca
@@ -63,7 +63,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('day',1),OV=
  // ===== 7. DUENO DEL NORTE... HASTA 1945 =====
  if(t>24.4){const e=t-24.4,o=clamp(e/.3,0,1);OV+=`<g opacity="${o}">`+flagCirc(540,640,80,'jp',e-.2)+bigT(540,350,['EL DUEÑO DEL NORTE'],e-.1,[76],['#fff']);
   const dk=clamp((e-1.4)/.8,0,1);OV+=`<rect width="${Wd}" height="${Hd}" fill="#000" opacity="${.55*dk}"/>`+bigT(540,1500,['HASTA 1945'],e-1.6,[120],['#ff3b4a'])+`</g>`;}
- {const r=S([134,58.5]),j=S([142.9,43.2]);const a=clamp((t-1.0)/.6,0,1)*(t>24.4?1-clamp((t-25.8)/.6,0,1):1);
-  OV=`<g opacity="${a}">`+`<text x="${clamp(r[0],150,930)}" y="${clamp(r[1],560,1700)}" ${FF} font-size="46" fill="${RUC}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="6">RUSIA</text>`+`<text x="${clamp(j[0],150,930)}" y="${clamp(j[1],560,1700)}" ${FF} font-size="46" fill="${JPC}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="6">JAPÓN</text></g>`+OV;}
+ {const r=S([134,58.5]),j=S([142.9,43.2]);const a=clamp((t-1.0)/.6,0,1)*(t>24.4?1-clamp((t-25.8)/.6,0,1):1);const aj=a*(1-winE(t,5.2,10.6,.3,.3))*(1-winE(t,13.6,16.9,.3,.3));
+  OV=`<g opacity="${a}">`+`<text x="${clamp(r[0],150,930)}" y="${clamp(r[1],560,1700)}" ${FF} font-size="46" fill="${RUC}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="6">RUSIA</text>`+`<text opacity="${aj/Math.max(a,.001)}" x="${clamp(j[0],150,930)}" y="${clamp(j[1],560,1700)}" ${FF} font-size="46" fill="${JPC}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="6">JAPÓN</text></g>`+OV;}
  return g+OV;});
 whenReady(['assets/kuril_day.jpg']);
