@@ -1,5 +1,5 @@
 // KURILES PARTE 1 - nunca firmaron la paz; islas heladas; dos siglos; 1855 reparto; 1875 Sajalin por las Kuriles; 1905 medio Sajalin; hasta 1945
-regMap('day','assets/kuril_day.jpg',[128,62],[168,36]);regMap('night','assets/kuril_night.jpg',[128,62],[168,36]);
+regMap('asia','assets/asia_day.jpg',[95,68],[180,8]);regMap('day','assets/kuril_day.jpg',[128,62],[168,36]);regMap('night','assets/kuril_night.jpg',[128,62],[168,36]);
 const D=27;const JPC='#ff3b4a',RUC='#4d8dff';
 const JP=CP('Japan'),RU=CP('Russia');
 const inB=(b,w,s,e,n)=>b[0][0]>=w&&b[1][0]<=e&&b[0][1]>=s&&b[1][1]<=n;
@@ -8,12 +8,13 @@ const KN=subPath('Russia',b=>inB(b,149.3,45.7,157.2,51.0)); // resto de la caden
 const SAK=subPath('Russia',b=>inB(b,141.3,45.7,145.0,54.6)); // Sajalin
 const Y50=P([143,50])[1];
 const ISL=[['ITURUP',[147.9,45.1]],['KUNASHIR',[145.9,44.1]],['SHIKOTAN',[146.75,43.8]],['HABOMAI',[146.0,43.45]]];
-const K=[[0,148.0,47.6,1.35],[4.6,148.0,47.6,1.4],[5.6,151.0,47.4,1.75],[9.6,151.0,47.4,1.82],[10.4,148.0,47.6,1.36],[13.0,148.0,47.6,1.4],[13.6,147.6,45.2,2.3],[16.2,147.6,45.2,2.38],[16.9,147.8,48.0,1.36],[20.0,147.8,48.0,1.4],[20.7,143.8,48.2,1.7],[23.8,143.8,48.2,1.76],[24.5,148.0,47.6,1.34],[27,148.0,47.6,1.4]];
+const K=[[0,134.0,44.0,0.47],[3.2,140.0,45.5,0.55],[4.6,145.0,47.0,0.7],[5.6,149.5,47.2,0.95],[9.6,149.5,47.2,1.0],[10.4,146.0,47.0,0.66],[13.0,146.0,47.0,0.7],[13.6,147.4,45.0,1.3],[16.2,147.4,45.0,1.36],[16.9,147.0,48.0,0.75],[20.0,147.0,48.0,0.78],[20.7,144.5,48.0,0.95],[23.8,144.5,48.0,1.0],[24.5,143.0,46.0,0.6],[27,143.0,46.0,0.62]];
 const RS=rng(4);const SNOW=[];for(let i=0;i<70;i++)SNOW.push([RS()*1080,RS()*1920,1.5+RS()*3.5,20+RS()*40,RS()*6]);
-setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('day',1),OV='';
+setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+styledMap('day',1),OV='';
  // colores de soberania por epoca
  const e55=t>=13.6,e75=t>=16.9,e05=t>=20.7;
  const fill=(d,col,a)=>a>0?`<path d="${d}" fill="${col}" fill-opacity="${.55*a}" stroke="${col}" stroke-width="3" stroke-opacity="${a}" vector-effect="non-scaling-stroke"/>`:'';
+ {const nb=1-clamp((t-4.4)/.6,0,1)+clamp((t-24.5)/.6,0,1);if(nb>0)M+=`<g opacity="${clamp(nb,0,1)}">`+traceV(CP('China'),'#ffd60a',ease(clamp((t-.4)/1.4,0,1)),.8,.04)+traceV(CP('North Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+traceV(CP('South Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+`</g>`;}
  // fase 1-3: bordes de Japon y Rusia
  {const o=t<13.3?1:.55;M+=traceV(JP,JPC,ease(clamp((t-.6)/1.2,0,1)),o,.14)+traceV(RU,RUC,ease(clamp((t-1.2)/1.6,0,1)),o,.06);}
  // islas brillando (fase 2)
@@ -29,10 +30,11 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('day',1),OV=
  // nieve suave (islas heladas)
  if(t>5.0&&t<10.8){const a=winE(t,5.0,10.8,.5,.5);SNOW.forEach(([x,y,r,v,ph])=>{const yy=(y+t*v*3)%1920,xx=x+Math.sin(t*.8+ph)*20;g+=`<circle cx="${xx}" cy="${yy}" r="${r}" fill="#fff" opacity="${.55*a}"/>`;});}
  // ===== 1. NUNCA FIRMARON LA PAZ =====
- if(t<5.4){const e=t,o=1-clamp((t-5.0)/.4,0,1);const j=[150,1180],r=[820,640];OV+=`<g opacity="${o}">`+flagCirc(j[0],j[1],66,'jp',e-.8)+flagCirc(r[0],r[1],66,'ru',e-1.3);
+ if(t<5.4){const e=t,o=1-clamp((t-5.0)/.4,0,1);const j=S([136.8,33.4]),r=[820,640];OV+=`<g opacity="${o}">`+flagCirc(j[0],j[1],66,'jp',e-.8)+flagCirc(r[0],r[1],66,'ru',e-1.3);
   OV+=`<line x1="${j[0]}" y1="${j[1]-80}" x2="${lerp(j[0],r[0]+40,ease(clamp((e-1.8)/.6,0,1)))}" y2="${lerp(j[1]-80,r[1]+80,ease(clamp((e-1.8)/.6,0,1)))}" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" opacity=".8"/>`;
   OV+=`<rect y="230" width="${Wd}" height="270" fill="#000" opacity="${.45*clamp(e/.3,0,1)}"/>`+bigT(540,350,['JAPÓN Y RUSIA'],e-.1,[88],['#fff'])+tagV(540,440,['NUNCA FIRMARON LA PAZ'],e-.5,48,'#ffd60a');
   OV+=stampV(540,1720,'SIN PAZ DESDE 1945',e-2.4,'#ff3b4a',-6,48)+`</g>`;}
+ if(t<5.0){const q=S([150.5,46.8]);const e=t-1.6,o=1-clamp((t-4.6)/.4,0,1);if(e>0){const r=lerp(260,120,ease(clamp(e/.8,0,1)));OV+=`<g opacity="${o*clamp(e/.3,0,1)}"><ellipse cx="${q[0]}" cy="${q[1]}" rx="${r}" ry="${r*.55}" transform="rotate(-38 ${q[0]} ${q[1]})" fill="none" stroke="#ffd60a" stroke-width="6"/></g>`+tagV(q[0]+110,q[1]+175,['ISLAS KURILES'],e-.5,40,'#ffd60a');}}
  // ===== 2. ISLAS HELADAS =====
  if(t>5.2&&t<10.6){const e=t-5.2,o=winE(t,5.2,10.6,.3,.4);OV+=`<g opacity="${o}">`;
   const a=S([151.2,47.0]);OV+=tagV(a[0]+40,a[1]+150,['ISLAS KURILES'],e-.6,52,'#e8f4ff');
@@ -65,5 +67,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('day',1),OV=
   const dk=clamp((e-1.4)/.8,0,1);OV+=`<rect width="${Wd}" height="${Hd}" fill="#000" opacity="${.55*dk}"/>`+bigT(540,1500,['HASTA 1945'],e-1.6,[120],['#ff3b4a'])+`</g>`;}
  {const r=S([134,58.5]),j=S([142.9,43.2]);const a=clamp((t-1.0)/.6,0,1)*(t>24.4?1-clamp((t-25.8)/.6,0,1):1);const aj=a*(1-winE(t,5.2,10.6,.3,.3))*(1-winE(t,13.6,16.9,.3,.3));
   OV=`<g opacity="${a}">`+`<text x="${clamp(r[0],150,930)}" y="${clamp(r[1],560,1700)}" ${FF} font-size="46" fill="${RUC}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="6">RUSIA</text>`+`<text opacity="${aj/Math.max(a,.001)}" x="${clamp(j[0],150,930)}" y="${clamp(j[1],560,1700)}" ${FF} font-size="46" fill="${JPC}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="6">JAPÓN</text></g>`+OV;}
+ {const nb=clamp(1-clamp((t-4.2)/.5,0,1)+clamp((t-24.6)/.6,0,1),0,1);if(nb>0){const L=(ll,n,col,fs)=>{const q=S(ll);return q[0]>60&&q[0]<1020&&q[1]>520&&q[1]<1800?`<text x="${q[0]}" y="${q[1]}" ${FF} font-size="${fs}" fill="${col}" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="4">${n}</text>`:'';};
+  OV+=`<g opacity="${nb*clamp((t-1)/.6,0,1)}">`+L([125.5,45.5],'CHINA','#ffd60a',40)+L([127.2,39.6],'COREA','#e8eef8',26)+L([149,35],'OCÉANO PACÍFICO','#9ec8ff',30)+`</g>`;}}
  return g+OV;});
 whenReady(['assets/kuril_day.jpg']);
