@@ -1,6 +1,8 @@
 // KURILES PARTE 1 - nunca firmaron la paz; islas heladas; dos siglos; 1855 reparto; 1875 Sajalin por las Kuriles; 1905 medio Sajalin; hasta 1945
 regMap('asia','assets/asia_day.jpg',[95,68],[180,8]);regMap('day','assets/kuril_day.jpg',[128,62],[168,36]);regMap('night','assets/kuril_night.jpg',[128,62],[168,36]);
-const D=27;const JPC='#ff3b4a',RUC='#4d8dff';
+const D=27;const JPC='#3d8bff',RUC='#ff3b4a';
+const RUM=subPath('Russia',b=>!(b[0][0]>=141.3&&b[1][0]<=157.2&&b[0][1]>=43.2&&b[1][1]<=54.6));const CNP=CP('China');
+const tint=(d,col,a)=>`<path d="${d}" fill="${col}" fill-opacity="${a}" stroke="none"/>`;
 const JP=CP('Japan'),RU=CP('Russia');
 const inB=(b,w,s,e,n)=>b[0][0]>=w&&b[1][0]<=e&&b[0][1]>=s&&b[1][1]<=n;
 const KS=subPath('Russia',b=>inB(b,145.0,43.2,149.3,45.7)); // 4 islas del sur
@@ -11,10 +13,11 @@ const ISL=[['ITURUP',[147.9,45.1]],['KUNASHIR',[145.9,44.1]],['SHIKOTAN',[146.75
 const K=[[0,134.0,44.0,0.47],[3.2,140.0,45.5,0.55],[4.6,145.0,47.0,0.7],[5.6,149.5,47.2,0.95],[9.6,149.5,47.2,1.0],[10.4,146.0,47.0,0.66],[13.0,146.0,47.0,0.7],[13.6,147.4,45.0,1.3],[16.2,147.4,45.0,1.36],[16.9,147.0,48.0,0.75],[20.0,147.0,48.0,0.78],[20.7,144.5,48.0,0.95],[23.8,144.5,48.0,1.0],[24.5,143.0,46.0,0.6],[27,143.0,46.0,0.62]];
 const RS=rng(4);const SNOW=[];for(let i=0;i<70;i++)SNOW.push([RS()*1080,RS()*1920,1.5+RS()*3.5,20+RS()*40,RS()*6]);
 setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+styledMap('day',1),OV='';
+ M+=tint(RUM,'#c8102e',.55)+tint(JP,'#1e5bff',.55)+tint(CNP,'#d9a400',.5);
  // colores de soberania por epoca
  const e55=t>=13.6,e75=t>=16.9,e05=t>=20.7;
  const fill=(d,col,a)=>a>0?`<path d="${d}" fill="${col}" fill-opacity="${.55*a}" stroke="${col}" stroke-width="3" stroke-opacity="${a}" vector-effect="non-scaling-stroke"/>`:'';
- {const nb=1-clamp((t-4.4)/.6,0,1)+clamp((t-24.5)/.6,0,1);if(nb>0)M+=`<g opacity="${clamp(nb,0,1)}">`+traceV(CP('China'),'#ffd60a',ease(clamp((t-.4)/1.4,0,1)),.8,.04)+traceV(CP('North Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+traceV(CP('South Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+`</g>`;}
+ {const nb=1-clamp((t-4.4)/.6,0,1)+clamp((t-24.5)/.6,0,1);if(nb>0)M+=`<g opacity="${clamp(nb,0,1)}">`+traceV(CNP,'#ffd60a',ease(clamp((t-.4)/1.4,0,1)),.8,.04)+traceV(CP('North Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+traceV(CP('South Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+`</g>`;}
  // fase 1-3: bordes de Japon y Rusia
  {const o=t<13.3?1:.55;M+=traceV(JP,JPC,ease(clamp((t-.6)/1.2,0,1)),o,.14)+traceV(RU,RUC,ease(clamp((t-1.2)/1.6,0,1)),o,.06);}
  // islas brillando (fase 2)
