@@ -10,7 +10,7 @@ const SAK=subPath('Russia',b=>inB(b,141.3,45.7,145.0,54.6));const Y50=P([143,50]
 const ISL=(()=>{const g=byName['Russia'].geometry;return g.coordinates.map(p=>({p,b:d3.geoBounds({type:'Polygon',coordinates:p})})).filter(o=>inB(o.b,145.0,43.2,157.2,51.0)).map(o=>({d:path({type:'Polygon',coordinates:o.p}),lon:(o.b[0][0]+o.b[1][0])/2}));})();
 const T0=19.6,T1=23.2;const tIsl=lon=>T0+(157-lon)/12*(T1-T0);
 const SUF=[[156.35,50.75],[155.6,50.3],[154.8,49.45],[152.0,46.97],[150.0,45.85],[147.9,45.0],[145.9,44.1],[146.75,43.8]];
-const K=[[0,146.0,47.4,0.6],[5.2,146.0,47.4,0.66],[6.0,136.0,46.0,0.52],[9.6,136.0,46.0,0.55],[10.3,139.5,40.5,0.6],[13.8,139.5,40.5,0.63],[14.6,157.6,51.3,1.9],[19.0,157.0,50.95,2.2],[19.8,151.0,47.6,0.9],[23.2,149.0,46.4,1.0],[24.0,146.1,43.7,3.6],[29,146.0,43.65,3.9]];
+const K=[[0,146.0,47.4,0.6],[5.2,146.0,47.4,0.66],[6.0,136.0,46.0,0.52],[9.6,136.0,46.0,0.55],[10.3,139.5,40.5,0.6],[13.8,139.5,40.5,0.63],[14.6,157.6,51.3,1.9],[19.0,157.0,50.95,2.2],[19.8,151.0,47.6,0.9],[23.2,149.0,46.4,1.0],[24.0,145.75,43.66,5.0],[29,145.65,43.62,5.4]];
 setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+styledMap('day',1),OV='';
  M+=tint(RUM,'#c8102e',.55)+tint(JP,'#1e5bff',.55)+tint(CNP,'#d9a400',.5);
  M+=traceV(JP,JPC,ease(clamp((t-.3)/1,0,1)),.8,.1)+traceV(RU,RUC,ease(clamp((t-.5)/1.4,0,1)),.8,.04);
@@ -48,7 +48,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
   const R0=[159.6,51.9],RM=[158.0,50.55],RB=[156.55,50.78];
   for(let i=0;i<5;i++){const off=[[0,0],[.45,-.25],[-.4,.25],[.85,-.45],[-.8,.5]][i];const u=ease(clamp((e-.2-i*.12)/2.8,0,1));
    const pts=bez(S([R0[0]+off[0],R0[1]+off[1]]),S([RM[0]+off[0],RM[1]+off[1]]),S([RB[0]+off[0]*.35,RB[1]+off[1]*.35]),40);const k=Math.min(pts.length-1,Math.round(u*(pts.length-1)));const a=pts[Math.max(0,k-1)],b=pts[Math.max(1,k)];const ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0])*180/Math.PI;
-   OV+=destroyerTop(pts[k][0],pts[k][1],i==0?170:120,ang,{flag:i==0?'su':null,wake:u<1?1:0});}
+   OV+=i<2?warship45Top(pts[k][0],pts[k][1],i==0?240:200,ang,t,{flag:'su',moving:u<1?1:0,seed:i+3}):landingTop(pts[k][0],pts[k][1],95,ang,t,{flag:'su',seed:i+7});}
   const sh=S([156.35,50.72]);for(let i=0;i<6;i++){const k=(e-2.6-i*.3);if(k>0&&k<1)OV+=burstV(sh[0]+[-40,30,-10,50,-60,10][i],sh[1]+[-20,10,30,-30,20,-5][i],k,'#ffb347',70);}
   OV+=tagV(sh[0]-30,sh[1]+150,['SHUMSHU'],e-2.4,36,'#fff');
   OV+=`<rect y="210" width="${Wd}" height="300" fill="#000" opacity="${.5*clamp(e/.3,0,1)}"/>`+tagV(540,290,['18 DE AGOSTO DE 1945'],e-.1,40,'#ffd60a')+bigT(540,400,['3 DÍAS DESPUÉS'],e-.2,[84],['#fff']);
@@ -60,9 +60,9 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
   const h=S([142.9,43.4]);OV+=lab([142.9,43.4],'JAPÓN',JPC)+stickerV(540,1640,'A UN PASO DE JAPÓN',e-2.8,54,-3)+`</g>`;}
  // ===== 6. 17.000 JAPONESES Y LOS BOTES =====
  if(t>23.8){const e=t-23.8,o=clamp(e/.3,0,1);OV+=`<g opacity="${o}">`;
-  const BT=[[[146.75,43.78],[145.85,43.42]],[[146.05,43.52],[145.62,43.37]],[[146.2,43.92],[145.55,43.62]],[[146.45,43.62],[145.75,43.36]]];
-  BT.forEach(([A,B],i)=>{const u=clamp((e-.6-i*.35)/4.2,0,1);if(u<=0)return;const a=S(A),b=S(B);const p=[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];const ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0])*180/Math.PI;OV+=boatTop(p[0],p[1],110,ang,t);});
-  OV+=lab([144.95,43.55],'HOKKAIDO',JPC,40);
+  const BT=[[[146.15,43.88],[145.3,43.58]],[[146.7,43.72],[145.65,43.33]],[[145.95,44.2],[145.2,43.85]],[[146.35,43.5],[145.8,43.26]]];
+  BT.forEach(([A,B],i)=>{const u=clamp((e-.4-i*.5)/4.6,0,1);if(u<=0)return;const a=S(A),b=S(B);const p=[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];const ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0])*180/Math.PI;OV+=boatTop(p[0],p[1],105,ang,t,{seed:i+1});});
+  OV+=lab([145.0,43.45],'HOKKAIDO',JPC,40);
   OV+=`<rect y="210" width="${Wd}" height="300" fill="#000" opacity="${.5*clamp(e/.3,0,1)}"/>`+bigT(540,370,['17.000 JAPONESES'],e-.1,[80],['#fff'])+tagV(540,460,['LO PERDIERON TODO'],e-.6,46,'#ffd60a');
   OV+=stickerV(540,1640,'HUYERON EN BOTES',e-1.8,54,-3);
   const dk=clamp((e-3.6)/1.0,0,1);OV+=`<rect width="${Wd}" height="${Hd}" fill="#000" opacity="${.6*dk}"/>`+bigT(540,1000,['PARA SIEMPRE'],e-3.9,[100],['#fff'])+`</g>`;}
