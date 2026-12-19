@@ -60,6 +60,7 @@ const FL={
  ae:(w,h)=>`<rect width="${w}" height="${h/3+.3}" fill="#00732f"/><rect y="${h/3}" width="${w}" height="${h/3+.3}" fill="#fff"/><rect y="${2*h/3}" width="${w}" height="${h/3}" fill="#000"/><rect width="${w*.25}" height="${h}" fill="#ff0000"/>`,
  kw:(w,h)=>`<rect width="${w}" height="${h/3+.3}" fill="#007a3d"/><rect y="${h/3}" width="${w}" height="${h/3+.3}" fill="#fff"/><rect y="${2*h/3}" width="${w}" height="${h/3}" fill="#ce1126"/><path d="M0 0 L${w*.25} ${h/3} L${w*.25} ${2*h/3} L0 ${h}Z" fill="#000"/>`,
  jo:(w,h)=>`<rect width="${w}" height="${h/3+.3}" fill="#000"/><rect y="${h/3}" width="${w}" height="${h/3+.3}" fill="#fff"/><rect y="${2*h/3}" width="${w}" height="${h/3}" fill="#007a3d"/><path d="M0 0 L${w*.5} ${h/2} L0 ${h}Z" fill="#ce1126"/>`+starP(w*.33,h/2,h*.13,'#fff'),
+ jp:(w,h)=>`<rect width="${w}" height="${h}" fill="#fff"/><circle cx="${w/2}" cy="${h/2}" r="${h*.3}" fill="#bc002d"/>`,
  mx:(w,h)=>`<rect width="${w/3+.3}" height="${h}" fill="#006847"/><rect x="${w/3}" width="${w/3+.3}" height="${h}" fill="#fff"/><rect x="${2*w/3}" width="${w/3}" height="${h}" fill="#ce1126"/><circle cx="${w/2}" cy="${h/2}" r="${h*.14}" fill="#8c5a2b" opacity=".85"/>`};
 function starP(cx,cy,r,fill,stroke='none',sw=0){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.4:r;d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(2)+' '+(cy+Math.sin(a)*rr).toFixed(2);}return `<path d="${d}Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;}
 function flagCirc(x,y,r,code,e){if(e<=0)return '';const s=back(clamp(e/.35,0,1));const i=uid('fc');const w=r*3.1,h=r*2.1;
@@ -94,3 +95,6 @@ const GULFC=[['Iran','IRÁN','#ff3b4a',[54.5,32.6]],['Saudi Arabia','ARABIA SAUD
 function gulfBorders(t,t0,o=1){if(o<=0)return '';const u=ease(clamp((t-t0)/1.0,0,1));return GULFC.map(([n,,c])=>traceV(CP(n),c,u,o*.85,.05)).join('');}
 function gulfLabels(S,t,t0,o=1,skip=[]){if(o<=0)return '';let g='';GULFC.forEach(([n,lab,c,p],i)=>{if(skip.includes(n))return;const q=S(p);if(q[0]<-150||q[0]>1230||q[1]<520||q[1]>1380)return;const e=t-t0-.5-i*.06;if(e<=0)return;const fs=lab.length>9?30:34;const tw=lab.length*(fs*.72+3);q[0]=clamp(q[0],tw/2+24,1080-tw/2-24);
  g+=`<text x="${q[0]}" y="${q[1]}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="${fs}" letter-spacing="3" fill="${c}" stroke="#000" stroke-width="7" paint-order="stroke" opacity="${o*clamp(e/.3,0,1)}">${lab}</text>`;});return g;}
+
+// sub-poligonos de un pais (islas) filtrados por sus limites [[w,s],[e,n]]
+function subPath(name,test){const g=byName[name].geometry;const polys=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];return polys.filter(p=>test(d3.geoBounds({type:'Polygon',coordinates:p}))).map(p=>path({type:'Polygon',coordinates:p})).join(' ');}
