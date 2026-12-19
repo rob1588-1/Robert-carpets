@@ -27,7 +27,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
   M+=fill(KS,JPC,a)+fill(KN,RUC,a*(1-s75))+fill(KN,JPC,s75);
   const sk=clamp((t-17.4)/.8,0,1);// Sajalin: compartida -> rusa en 1875
   if(t>=16.9)M+=fill(SAK,RUC,sk);
-  if(e05){const h=clamp((t-21.6)/.8,0,1);M+=`<defs><clipPath id="s50"><rect x="0" y="${Y50}" width="20000" height="20000"/></clipPath></defs><g clip-path="url(#s50)">${fill(SAK,JPC,h)}</g>`;}
+  if(e05){const h=clamp((t-22.3)/.6,0,1);M+=`<defs><clipPath id="s50"><rect x="0" y="${Y50}" width="20000" height="20000"/></clipPath></defs><g clip-path="url(#s50)">${fill(SAK,JPC,h)}</g>`;}
   if(t>=24.5){const g=clamp((t-24.5)/.6,0,1);M+=`<g opacity="${g}">`+traceV(JP,JPC,1,1,.22)+`</g>`;}}
  let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity=".55"/>`+vignette();
  // nieve suave (islas heladas)
@@ -61,10 +61,12 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
   OV+=bigT(540,350,['1875'],e-.1,[110],['#ffd60a'])+tagV(540,440,['UN CAMBIO INSÓLITO'],e-.4,46,'#fff')+`</g>`;}
  // ===== 6. 1905: MEDIO SAJALIN =====
  if(t>20.5&&t<24.6){const e=t-20.5,o=winE(t,20.5,24.6,.3,.35);OV+=`<g opacity="${o}">`;
-  const a=S([141.0,50]),b=S([145.6,50]);const u=ease(clamp((e-.5)/.8,0,1));
-  OV+=`<line x1="${a[0]}" y1="${a[1]}" x2="${lerp(a[0],b[0],u)}" y2="${b[1]}" stroke="#ffd60a" stroke-width="7" stroke-dasharray="18 12"/>`+tagV(b[0]+20,b[1]+12,['PARALELO 50'],e-1.0,30,'#ffd60a','start');
-  for(let i=0;i<3;i++){const q=S([142.6+i*.9,47.6-i*.6]);OV+=burstV(q[0],q[1],clamp((e-.3-i*.25)/.7,0,1),'#ffb347',70);}
-  OV+=bigT(540,350,['1905'],e-.1,[110],['#ffd60a'])+tagV(540,440,['JAPÓN VENCE A RUSIA'],e-.4,46,'#fff')+stickerV(540,1620,'MEDIO SAJALÍN PARA JAPÓN',e-1.6,48,-3)+`</g>`;}
+  const a=S([141.0,50]),b=S([145.6,50]);const u=ease(clamp((e-1.9)/.6,0,1));
+  OV+=`<line x1="${a[0]}" y1="${a[1]}" x2="${lerp(a[0],b[0],u)}" y2="${b[1]}" stroke="#ffd60a" stroke-width="7" stroke-dasharray="18 12"/>`+tagV(b[0]+20,b[1]+12,['PARALELO 50'],e-2.2,30,'#ffd60a','start');
+  {const u=ease(clamp((e-.4)/1.6,0,1)),jf=lerp(45.0,49.5,u),sx=la=>142.05+.28*(la-46);const sh=Math.sin(t*40)*3*(u>0&&u<1?1:0);
+   for(let k=2;k>=0;k--){const la=Math.max(47.6+.95*k,jf+1.2+.95*k);const q=S([sx(la),la]);OV+=`<g opacity="${clamp(1-(la-50.7-.95*k)/1,0.75,1)}">`+flagCirc(q[0]+sh,q[1],25,'ru',e-.1-k*.1)+`</g>`;}
+   for(let k=0;k<3;k++){const la=jf-.95*k;const q=S([sx(la),la]);OV+=flagCirc(q[0]-sh,q[1],25,'jp',e-.2-k*.12);}}
+  OV+=bigT(540,350,['1905'],e-.1,[110],['#ffd60a'])+tagV(540,440,['JAPÓN VENCE A RUSIA'],e-.4,46,'#fff')+stickerV(540,1620,'MEDIO SAJALÍN PARA JAPÓN',e-2.4,48,-3)+`</g>`;}
  // ===== 7. DUENO DEL NORTE... HASTA 1945 =====
  if(t>24.4){const e=t-24.4,o=clamp(e/.3,0,1);OV+=`<g opacity="${o}">`+flagCirc(540,640,80,'jp',e-.2)+bigT(540,350,['EL DUEÑO DEL NORTE'],e-.1,[76],['#fff']);
   const dk=clamp((e-1.4)/.8,0,1);OV+=`<rect width="${Wd}" height="${Hd}" fill="#000" opacity="${.55*dk}"/>`+bigT(540,1500,['HASTA 1945'],e-1.6,[120],['#ff3b4a'])+`</g>`;}
