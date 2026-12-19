@@ -26,7 +26,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);const nt=winE(t,16.6,22.4,.8
  // ===== 1. 1951: LA PAZ CON CASI TODO EL MUNDO =====
  if(t<7.8){const e=t,o=1-clamp((t-7.4)/.4,0,1);OV+=`<g opacity="${o}"><rect y="210" width="${Wd}" height="300" fill="#000" opacity="${.5*clamp(e/.3,0,1)}"/>`+tagV(540,290,['SAN FRANCISCO · 1951'],e-.1,40,'#ffd60a')+bigT(540,400,['JAPÓN FIRMA LA PAZ'],e-.2,[76],['#fff']);
   const jq=S([138.5,36.5]);OV+=flagCirc(540,1290,74,'jp',e-.5);
-  const FS=['us','gb','mx','cu','ve','sa'];FS.forEach((f,i)=>{const a=(-90+i*60)*Math.PI/180;OV+=flagCirc(540+Math.cos(a)*190,1290+Math.sin(a)*190,44,f,e-.9-i*.12);});
+  const FS=['us','gb','fr','au','nl','ph'];FS.forEach((f,i)=>{const a=(-90+i*60)*Math.PI/180;OV+=flagCirc(540+Math.cos(a)*190,1290+Math.sin(a)*190,44,f,e-.9-i*.12);});
   OV+=tagV(540,1560,['48 PAÍSES FIRMAN'],e-1.8,44,'#3dff8b');
   OV+=flagCirc(860,760,60,'su',e-3.0);if(e>3.4)OV+=`<g opacity="${clamp((e-3.4)/.2,0,1)}"><line x1="815" y1="715" x2="905" y2="805" stroke="#ff3b4a" stroke-width="12"/><line x1="905" y1="715" x2="815" y2="805" stroke="#ff3b4a" stroke-width="12"/></g>`;
   OV+=stampV(540,1720,'MOSCÚ SE NEGÓ',e-3.6,'#ff3b4a',-6,60)+`</g>`;}
