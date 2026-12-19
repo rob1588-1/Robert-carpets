@@ -18,6 +18,8 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
  const e55=t>=13.6,e75=t>=16.9,e05=t>=20.7;
  const fill=(d,col,a)=>a>0?`<path d="${d}" fill="${col}" fill-opacity="${.55*a}" stroke="${col}" stroke-width="3" stroke-opacity="${a}" vector-effect="non-scaling-stroke"/>`:'';
  {const nb=1-clamp((t-4.4)/.6,0,1)+clamp((t-24.5)/.6,0,1);if(nb>0)M+=`<g opacity="${clamp(nb,0,1)}">`+traceV(CNP,'#ffd60a',ease(clamp((t-.4)/1.4,0,1)),.8,.04)+traceV(CP('North Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+traceV(CP('South Korea'),'#c8d6ea',ease(clamp((t-.6)/1,0,1)),.8,.04)+`</g>`;}
+ // relampagos recorriendo los bordes (se dibujan encima de la capa oscura)
+ let ZP='';{const z=clamp((t-2.2)/.6,0,1)*(t>25.6?1-clamp((t-25.6)/.6,0,1):1);if(z>0)ZP=zapV(RUM,'#ff3b4a',t,z,26,.006,.012,1,c.z)+zapV(JP,'#5aa0ff',t,z,8,.02,.04,2,c.z)+(t<5||t>24.4?zapV(CNP,'#ffd60a',t,z,10,.015,.03,3,c.z):'');}
  // fase 1-3: bordes de Japon y Rusia
  {const o=t<13.3?1:.55;M+=traceV(JP,JPC,ease(clamp((t-.6)/1.2,0,1)),o,.14)+traceV(RU,RUC,ease(clamp((t-1.2)/1.6,0,1)),o,.06);}
  // islas brillando (fase 2)
@@ -29,7 +31,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M=styledMap('asia',1)+st
   if(t>=16.9)M+=fill(SAK,RUC,sk);
   if(e05){const h=clamp((t-22.3)/.6,0,1);M+=`<defs><clipPath id="s50"><rect x="0" y="${Y50}" width="20000" height="20000"/></clipPath></defs><g clip-path="url(#s50)">${fill(SAK,JPC,h)}</g>`;}
   if(t>=24.5){const g=clamp((t-24.5)/.6,0,1);M+=`<g opacity="${g}">`+traceV(JP,JPC,1,1,.22)+`</g>`;}}
- let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity=".55"/>`+vignette();
+ let g=`<g transform="${camT(c)}">${M}</g><rect width="${Wd}" height="${Hd}" fill="#0b2550" style="mix-blend-mode:multiply" opacity=".55"/><g transform="${camT(c)}">${ZP}</g>`+vignette();
  // nieve suave (islas heladas)
  if(t>5.0&&t<10.8){const a=winE(t,5.0,10.8,.5,.5);SNOW.forEach(([x,y,r,v,ph])=>{const yy=(y+t*v*3)%1920,xx=x+Math.sin(t*.8+ph)*20;g+=`<circle cx="${xx}" cy="${yy}" r="${r}" fill="#fff" opacity="${.55*a}"/>`;});}
  // ===== 1. NUNCA FIRMARON LA PAZ =====

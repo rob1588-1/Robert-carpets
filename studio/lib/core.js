@@ -98,3 +98,10 @@ function gulfLabels(S,t,t0,o=1,skip=[]){if(o<=0)return '';let g='';GULFC.forEach
 
 // sub-poligonos de un pais (islas) filtrados por sus limites [[w,s],[e,n]]
 function subPath(name,test){const g=byName[name].geometry;const polys=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];return polys.filter(p=>test(d3.geoBounds({type:'Polygon',coordinates:p}))).map(p=>path({type:'Polygon',coordinates:p})).join(' ');}
+// ---- relampago: chispas electricas que recorren un borde (pathLength normalizado)
+function zapV(d,col,t,o=1,n=6,len=.035,speed=.05,seed=0,z=1){if(o<=0)return '';const f=Math.floor(t*24)+seed;const id='zp'+f+'_'+seed;
+ const fl=.7+.3*Math.abs(Math.sin(f*12.9898+seed*7.1)*43758.5453%1);const off=-(t*speed+seed*.13)%1;
+ const dash=`${len} ${1/n-len}`;
+ return `<defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="${f%97}"/><feDisplacementMap in="SourceGraphic" scale="${9/z}" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`+
+ `<g opacity="${o*fl}" filter="url(#${id})"><path d="${d}" fill="none" stroke="${col}" stroke-width="${16/z}" opacity=".6" filter="url(#neon)" pathLength="1" stroke-dasharray="${dash}" stroke-dashoffset="${off}" stroke-linecap="round"/>`+
+ `<path d="${d}" fill="none" stroke="#fff" stroke-width="${3.5/z}" pathLength="1" stroke-dasharray="${dash}" stroke-dashoffset="${off}" stroke-linecap="round"/></g>`;}
