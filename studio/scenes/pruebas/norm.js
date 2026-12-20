@@ -1,6 +1,6 @@
 // PRUEBA mapa de frente: Normandia, 6-30 junio 1944. Lineas aproximadas (demostracion de estilo).
 regMap('norm','assets/norm_day.jpg',[-2.2,50.2],[0.8,48.5]);
-const D=14;const FR=byName['France'];const FRP=CP('France');
+const D=17,TA=3.0;/* TA: ataque aereo */const FR=byName['France'];const FRP=CP('France');
 const BEACH=[['UTAH','us',[-1.17,49.415]],['OMAHA','us',[-0.86,49.372]],['GOLD','gb',[-0.56,49.345]],['JUNO','ca',[-0.41,49.338]],['SWORD','gb',[-0.29,49.30]]];
 const ST1=[[[-1.30,49.50],[-1.12,49.45],[-1.12,49.37],[-1.22,49.33],[-1.36,49.38],[-1.36,49.46]],[[-0.97,49.42],[-0.75,49.40],[-0.76,49.345],[-0.86,49.34],[-0.97,49.37]],[[-0.66,49.40],[-0.33,49.38],[-0.36,49.28],[-0.48,49.25],[-0.62,49.29],[-0.68,49.33]],[[-0.33,49.36],[-0.18,49.34],[-0.16,49.22],[-0.25,49.20],[-0.33,49.26]]];
 const ST2=[[[-1.36,49.52],[-1.10,49.48],[-0.15,49.36],[-0.13,49.22],[-0.33,49.20],[-0.55,49.20],[-0.75,49.17],[-0.93,49.21],[-1.12,49.25],[-1.27,49.28],[-1.40,49.38],[-1.45,49.48]]];
@@ -23,7 +23,7 @@ const HIT=[];for(let i=0;i<14;i++){const b=BEACH[i%5][2];HIT.push({ll:[b[0]+(R0(
 const K=[[0,-0.72,49.31,21],[3.6,-0.78,49.27,15.5],[9.4,-1.0,49.30,11.2],[14,-1.02,49.30,10.9]];
 const lf=`<filter id="lite" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .55 .15 0 0 .3 .55 .15 0 0 .3 .55 .15 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="linear" slope="2.2" intercept="-.02"/><feFuncG type="linear" slope="2.2" intercept="-.02"/><feFuncB type="linear" slope="2.2" intercept="-.02"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.60 0.86 0.97 1"/><feFuncG type="table" tableValues="0.68 0.85 0.95 .99"/><feFuncB type="table" tableValues="0.80 0.80 0.90 .96"/></feComponentTransfer></filter>`;
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);
+setScene(t0=>{const t=Math.max(0,t0-TA);const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);
  const pl=pts=>'M'+pts.map(p=>P(p).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
  const w1=winE(t,3.6,7.0,.6,.5),w2=winE(t,6.6,10.2,.5,.5),w3=clamp((t-9.8)/.6,0,1);
  let M=`<rect x="-99999" y="-99999" width="199999" height="199999" fill="#94b3d4"/><defs>${lf}<clipPath id="frc"><path d="${FRP}"/></clipPath></defs>`+mapImg('norm',1,'filter="url(#lite)"');
@@ -49,6 +49,19 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);
  g+=ev([-0.70,49.277],'LIBERADA · 7 JUN',6.8,9.6,'#1b5e20')+ev([-1.245,49.304],'TOMADA · 12 JUN',7.4,9.8,'#1b5e20')+ev([-1.62,49.64],'TOMADA · 29 JUN',11.0,14,'#1b5e20')+ev([-0.37,49.18],'AÚN ALEMANA',10.2,14,'#b71c1c');
  // contraataque aleman (Villers-Bocage, 13 jun): flecha gris hacia el norte
  if(t>9.8&&t<12.4){const u=ease(clamp((t-10.0)/1.0,0,1)),o=winE(t,9.8,12.4,.2,.4);const A=S([-0.64,48.98]),B=S([-0.68,49.13]);g+=`<g opacity="${o}">`+trailV(bez(A,[(A[0]+B[0])/2+40,(A[1]+B[1])/2],B,20),u,'#4a4d52',12,'',0)+(u>.95?burstV(B[0],B[1],clamp((t-11.0)/.6,0,1),'#ff5a3a',70):'')+`</g>`+ev([-0.64,48.98],'CONTRAATAQUE · 13 JUN',10.0,12.4,'#fff','#4a4d52');}
+
+ // ===== ATAQUE AEREO (antes del desembarco): bombarderos con alfombra de bombas + cazas con cohetes
+ if(t0<TA+1.2){const oA=1-clamp((t0-TA-.6)/.6,0,1);let A='';const coast=BEACH.map(b=>S(b[2]));
+  [[0,230],[.35,560],[.7,880]].forEach(([d0,bx],fi)=>{[[0,0],[-70,-120],[70,-120]].forEach(([ox,oy],k)=>{const u=(t0-d0)/2.6;if(u<0||u>1.2)return;const x=bx+ox,y=lerp(-250,2150,u)+oy;
+    // bombas: explosiones en linea detras del avion despues de cruzar la costa
+    const cy=coast[Math.min(4,Math.round(fi*2))][1];for(let j=0;j<6;j++){const by=cy-40+j*55,tb=d0+((by-oy+250)/2400)*2.6+.15;const kb=(t0-tb)/1.1;if(kb>0&&kb<1)A+=fireballV(x+(j%2?14:-14),by,kb,46,fi*20+k*7+j);}
+    if(u<=1)A+=propPlaneTop(x,y,190,90,t0,{type:'bomber',mark:'us',shx:26,shy:40});});});
+  [[.9,-0.95,49.37],[1.2,-0.58,49.33],[1.5,-0.30,49.29],[1.8,-1.15,49.40]].forEach(([d0,lo,la],i)=>{const T=S([lo,la]);const u=(t0-d0)/1.4;if(u<0||u>1.3)return;const sx=T[0]-520,sy=T[1]-760;const x=lerp(sx,T[0]+260,u),y=lerp(sy,T[1]+380,u);const ang=Math.atan2(T[1]-sy,T[0]-sx)*180/Math.PI;
+    [0,1].forEach(r=>{const ur=(u-.32-r*.06)/.3;A+=rocketV([lerp(sx,T[0]+260,.32+r*.06)+(r?18:-18),lerp(sy,T[1]+380,.32+r*.06)],T,ur);});
+    const kh=(u-.62)/.6;if(kh>0&&kh<1)A+=fireballV(T[0],T[1],kh,75,90+i);
+    if(u<1)A+=propPlaneTop(x,y,150,ang,t0,{type:'fighter',mark:i%2?'us':'gb',stripes:1});});
+  g+=`<g opacity="${oA}">${A}</g>`;
+  if(t0<TA+.8){const o=winE(t0,0,TA+.8,.2,.4);g+=`<g opacity="${o}"><rect y="300" width="${Wd}" height="200" fill="#000" opacity=".55"/><text x="540" y="390" text-anchor="middle" ${FF} font-size="64" fill="#fff">PRIMERO, EL CIELO</text><text x="540" y="455" text-anchor="middle" ${FF} font-size="38" fill="#ffd60a">BOMBARDEROS Y CAZAS ABREN FUEGO</text></g>`;}}
  // fecha
  const DATES=[[0,'6 JUN 1944 · 05:30'],[3.6,'6 JUN 1944 · NOCHE'],[6.6,'12 JUN 1944'],[9.8,'30 JUN 1944']];const dt=DATES.filter(d=>t>=d[0]).pop()[1];
  g+=`<rect x="40" y="200" width="${dt.length*22+40}" height="70" rx="6" fill="#222" opacity=".88"/><text x="60" y="248" ${FF} font-size="36" fill="#fff">${dt}</text>`;

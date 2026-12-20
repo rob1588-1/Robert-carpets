@@ -111,3 +111,29 @@ function b2Top(x,y,len,ang=0,o={}){const s=len/180,id=uid('b2');
  g+=`<path d="M4 -22 L-6 -28 L-10 -20Z M4 22 L-6 28 L-10 20Z" fill="#33393f"/><path d="M-12 -18 L-20 -22 M-12 18 L-20 22" stroke="#22262b" stroke-width="2"/>`;
  g+=`<path d="M34 0 L-14 -90" stroke="#6e757d" stroke-width="1" opacity=".7"/><path d="M34 0 L-14 90" stroke="#6e757d" stroke-width="1" opacity=".7"/>`;
  return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s})">${g}</g>`;}
+// aviones de helice 2a GM vistos desde arriba: o.type 'bomber' (cuatrimotor tipo B-17) | 'fighter' (tipo P-47/Typhoon)
+// o.mark 'us' (estrella) | 'gb' (escarapela RAF); o.stripes franjas de invasion (Dia D); hélices giratorias
+function propPlaneTop(x,y,len,ang=0,t=0,o={}){const s=len/100,id=uid('pp');const bom=o.type==='bomber';const col=o.col||(o.mark==='gb'?'#5b6248':'#6b6a45');const dk='#2d2f22';
+ let g=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset=".5" stop-color="#8f8e66"/><stop offset="1" stop-color="${col}"/></linearGradient></defs>`;
+ const fus=bom?'M50 0 Q48 -5 40 -6 L-40 -4 L-50 -1.5 L-50 1.5 L-40 4 L40 6 Q48 5 50 0Z':'M54 0 Q53 -7 44 -7.5 L10 -6.5 L-38 -3 L-46 -1 L-46 1 L-38 3 L10 6.5 L44 7.5 Q53 7 54 0Z';
+ const wing=bom?'M14 -6 L6 -70 L-2 -70 L-6 -6Z M14 6 L6 70 L-2 70 L-6 6Z':'M20 -6 Q16 -40 8 -56 L2 -56 Q-4 -40 -8 -6Z M20 6 Q16 40 8 56 L2 56 Q-4 40 -8 6Z';
+ const tail=bom?'M-36 -3 L-42 -24 L-50 -24 L-48 -3Z M-36 3 L-42 24 L-50 24 L-48 3Z':'M-32 -2 L-36 -18 L-44 -18 L-44 -2Z M-32 2 L-36 18 L-44 18 L-44 2Z';
+ const all=fus+' '+wing+' '+tail;
+ if(o.shadow!==0)g+=`<path d="${all}" fill="#000" opacity=".3" transform="translate(${o.shx??16},${o.shy??22})" filter="url(#bl6)"/>`;
+ g+=`<path d="${wing}" fill="url(#${id})" stroke="${dk}" stroke-width=".8"/><path d="${tail}" fill="url(#${id})" stroke="${dk}" stroke-width=".7"/>`;
+ if(o.stripes){const ys=bom?[10,30]:[12,34];[-1,1].forEach(sg=>{for(let k=0;k<5;k++){const y0=ys[0]+(ys[1]-ys[0])*k/5;g+=`<rect x="-8" y="${sg>0?y0:-y0-(ys[1]-ys[0])/5}" width="${bom?20:26}" height="${(ys[1]-ys[0])/5+.2}" fill="${k%2?'#111':'#f2f2f2'}" opacity=".95"/>`;}});}
+ g+=`<path d="${fus}" fill="url(#${id})" stroke="${dk}" stroke-width=".8"/>`;
+ if(o.stripes){for(let k=0;k<5;k++)g+=`<rect x="${-30+k*2.4}" y="-4.2" width="2.4" height="8.4" fill="${k%2?'#111':'#f2f2f2'}"/>`;}
+ // cabina
+ g+=bom?`<ellipse cx="38" cy="0" rx="5" ry="3" fill="#9fc3d8" stroke="#333" stroke-width=".6"/><circle cx="47" cy="0" r="2.6" fill="#bcd6e6"/>`:`<ellipse cx="18" cy="0" rx="7" ry="3.4" fill="#9fc3d8" stroke="#333" stroke-width=".6"/>`;
+ // insignias en las alas
+ const ins=(cx,cy,r)=>o.mark==='gb'?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1f3a8a"/><circle cx="${cx}" cy="${cy}" r="${r*.45}" fill="#b3122e"/>`:`<g transform="translate(${cx},${cy})"><rect x="${-r*1.7}" y="${-r*.35}" width="${r*3.4}" height="${r*.7}" fill="#fff" stroke="#1a2f6b" stroke-width=".6"/><circle r="${r}" fill="#1a2f6b"/>${starP(0,0,r*.9,'#fff')}</g>`;
+ g+=ins(4,bom?-52:-44,bom?6:5.5)+ins(4,bom?52:44,bom?6:5.5);
+ // motores y helices (disco borroso girando)
+ const eng=bom?[[-18],[18],[-38],[38]]:[[0]];const ph=t*90;
+ eng.forEach(([ey])=>{const ex=bom?20:54;if(bom)g+=`<rect x="6" y="${ey-3.2}" width="16" height="6.4" rx="3" fill="${dk}"/>`;const r=bom?8:13;
+  g+=`<ellipse cx="${ex+1}" cy="${ey}" rx="1.4" ry="${r}" fill="#ccc" opacity=".35"/><line x1="${ex+1}" y1="${ey-r*Math.cos(ph)}" x2="${ex+1}" y2="${ey+r*Math.cos(ph)}" stroke="#222" stroke-width="1.4" opacity=".7"/>`;});
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s})">${g}</g>`;}
+// cohete pequeno con estela de humo (de un caza a su blanco), u 0..1
+function rocketV(A,B,u){if(u<=0||u>=1)return '';const x=lerp(A[0],B[0],u),y=lerp(A[1],B[1],u),x0=lerp(A[0],B[0],Math.max(0,u-.35)),y0=lerp(A[1],B[1],Math.max(0,u-.35));
+ return `<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" stroke="#ddd" stroke-width="5" opacity=".55" filter="url(#bl2)" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="#ffd27a"/><circle cx="${x}" cy="${y}" r="10" fill="#ff8a00" opacity=".5" filter="url(#bl6)"/>`;}
