@@ -11,7 +11,9 @@ const ALLY=`M${wA[0]} ${wA[1]} Q${wM[0]} ${wM[1]} ${wB[0]} ${wB[1]}`;
 const scrW=(c,w)=>[Wd/2+(w[0]-c.f[0])*c.z,Hd/2+(w[1]-c.f[1])*c.z];
 const allyPts=c=>bez(scr(c,pIL),scrW(c,wM),scr(c,pIR),60);
 const JER=[35.22,31.78],MEC=[39.83,21.42],MED=[39.61,24.47],THR=[51.39,35.69],NAT=[51.73,33.72];
-const PROX=[['HEZBOLÁ','LÍBANO · 1982',[35.6,33.6],[29.6,35.6]],['HAMÁS','GAZA',[34.4,31.45],[29.0,29.9]],['MILICIAS','SIRIA',[38.4,34.9],[38.6,38.7]],['MILICIAS','IRAK',[43.5,33.2],[43.2,36.9]],['HUTÍES','YEMEN',[44.2,15.4],[44.2,13.2]]];
+const GAZA=subPath('Palestine',b=>b[0][0]<34.65);
+const PTER=[CP('Lebanon'),GAZA,CP('Syria'),CP('Iraq'),CP('Yemen')];
+const PROX=[['HEZBOLÁ','LÍBANO · 1982',[35.8,33.9],[31.2,34.9]],['HAMÁS','GAZA',[34.4,31.45],[30.6,31.3]],['MILICIAS','SIRIA',[38.4,34.9],[38.6,35.6]],['MILICIAS','IRAK',[43.5,33.2],[43.6,33.6]],['HUTÍES','YEMEN',[44.2,15.4],[47.6,16.0]]];
 // cientificos asesinados (aprox.): lugar, ano
 const SCI=[[[51.40,35.80],'2010'],[[51.33,35.76],'2010'],[[51.45,35.70],'2011'],[[51.47,35.73],'2012'],[[52.15,35.62],'2020']];
 function arrowV(pts,u,col,w=8){if(u<=0)return '';let o=trailV(pts,u,col,w,'',1);const [h,a]=headOf(pts,Math.max(u,.03));const r=a*Math.PI/180,L=w*3.4;
@@ -31,6 +33,10 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',ZP='',OV='';const N
  // banderas: Israel siempre; Iran: Sha -> republica islamica (1979)
  const sw=clamp((t-1.6)/.5,0,1);M+=flagFill('Israel','il',.82)+traceV(IL,JC,1,1,0);
  const fz=lerp(1,.35,clamp((c.z-1.3)/.8,0,1))*(1-.45*N);M+=flagFill('Iran','irs',.7*(1-sw)*fz)+flagFill('Iran','ir',.7*sw*fz)+traceV(IR,PC,1,1,0);
+ // aliados de Iran: textura rayada + borde + relampago corto
+ if(t>17.9&&t<21.8){const o=winE(t,17.9,21.8,.2,.4),z=c.z;M+=`<defs><pattern id="htch" patternUnits="userSpaceOnUse" width="${14/z}" height="${14/z}" patternTransform="rotate(45)"><rect width="${14/z}" height="${14/z}" fill="#ffd60a" fill-opacity=".18"/><rect width="${5/z}" height="${14/z}" fill="#ffd60a" fill-opacity=".75"/></pattern></defs>`;
+  PTER.forEach((d,i)=>{const ei=t-17.9-.5-i*.38-.6;if(ei<=0)return;const u=ease(clamp(ei/.6,0,1));M+=`<path d="${d}" fill="url(#htch)" opacity="${o*u}"/>`+traceV(d,'#ffd60a',u,o,0);
+   if(ei<1.3)ZP+=zapV(d,'#fff3a0',t,o*winE(ei,0,1.3,.1,.4),4,.06,.12,10+i,z);});}
  // Jerusalen (zona sagrada)
  if(t>6.3&&t<10.6)M+=traceV(CP('Palestine'),'#ffd60a',ease(clamp((t-6.5)/.8,0,1)),winE(t,6.3,10.6,.2,.4),.25);
  // relampagos (solo un momento)
@@ -70,7 +76,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let M='',ZP='',OV='';const N
  const o6=winE(t,17.9,21.7,.25,.4);
  if(o6>0){const e=t-17.9;const ir=S([51.0,32.5]);OV+=`<g opacity="${o6}">`;
   PROX.forEach(([n,sub,ll,lp],i)=>{const ei=e-.5-i*.38;if(ei<=0)return;const B=S(ll),Lp=S(lp);const pts=bez(ir,[(ir[0]+B[0])/2,(ir[1]+B[1])/2-(i==4?-120:140)],B,40);
-   OV+=arrowV(pts,ease(clamp(ei/.7,0,1)),'#ffd60a',7)+(ei>.6?`<circle cx="${B[0]}" cy="${B[1]}" r="12" fill="${RED}" stroke="#fff" stroke-width="3"/>`:'');
+   OV+=arrowV(pts,ease(clamp(ei/.7,0,1)),'#ffd60a',7);
    const x=clamp(Lp[0],130,950);OV+=tagV(x,Lp[1],[n],ei-.6,40,'#ffd60a')+tagV(x,Lp[1]+38,[sub],ei-.7,28,'#fff');});
   OV+=flagCirc(ir[0],ir[1],60,'ir',e-.1)+band(230,240,clamp(e/.3,0,1))+bigT(540,390,['ARMA A SUS ALIADOS'],e-.1,[80],['#fff'])+`</g>`;}
  // ===== 7. SOMBRAS: VIRUS + CIENTIFICOS (21.6-28.2)
