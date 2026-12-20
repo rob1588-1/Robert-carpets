@@ -63,3 +63,39 @@ function stingTop(x,y,len,ang=0,t=0){const s=len/100,id=uid('st');let g='';
  [[-30,-26],[-30,26],[-14,-26],[-14,26]].forEach(([a,b])=>{g+=`<line x1="-20" y1="0" x2="${a}" y2="${b}" stroke="#15161a" stroke-width="4"/>`;g+=propV(a,b,13,t,70,id+a+b);});
  g+=`<path d="M48 0 Q42 -8 26 -9 L-30 -9 L-34 -6 L-34 6 L-30 9 L26 9 Q42 8 48 0Z" fill="#33363b" stroke="#0e0f11" stroke-width=".8"/><path d="M48 0 Q42 -8 26 -9 L20 -9 L20 9 L26 9 Q42 8 48 0Z" fill="#4b5a2a"/><rect x="6" y="-4" width="8" height="8" fill="#0e0f11"/><line x1="-34" y1="0" x2="-44" y2="-6" stroke="#0e0f11" stroke-width="1.5"/><circle cx="-44" cy="-6" r="2" fill="#e0701a"/>`;
  return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s})" filter="url(#shd)">${g}</g>`;}
+// ---- caza (tipo Su-34/Su-35) visto desde arriba; ang en grados (0 = derecha), blur = desenfoque de velocidad
+function jetTop(x,y,len,ang=0,t=0,o={}){const s=len/100,id=uid('jt');const c1=o.c1||'#6f7f8e',c2=o.c2||'#9aa8b5';const bl=o.blur||0;const fl=.8+.2*Math.sin(t*60);
+ const fus='M50 0 Q44 -2.2 34 -3.4 L14 -4.6 L-22 -5.6 L-40 -5.2 L-46 -4.2 L-46 4.2 L-40 5.2 L-22 5.6 L14 4.6 L34 3.4 Q44 2.2 50 0Z';
+ const wing='M12 -4.6 L-14 -34 L-22 -34 L-20 -5.6Z M12 4.6 L-14 34 L-22 34 L-20 5.6Z';
+ const tail='M-30 -5.4 L-44 -17 L-48 -17 L-46 -5Z M-30 5.4 L-44 17 L-48 17 L-46 5Z';
+ const can='M24 -3.8 L20 -11 L14 -11 L16 -4.2Z M24 3.8 L20 11 L14 11 L16 4.2Z';
+ let g=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient>
+  <radialGradient id="${id}n"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd27a"/><stop offset=".7" stop-color="#ff7a2a" stop-opacity=".7"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient>
+  ${bl?`<filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${bl} ${bl*.12}"/></filter>`:''}</defs>`;
+ let body=`<path d="${wing}" fill="url(#${id}g)" stroke="#3b4550" stroke-width=".6"/><path d="${tail}" fill="url(#${id}g)" stroke="#3b4550" stroke-width=".5"/><path d="${can}" fill="url(#${id}g)" stroke="#3b4550" stroke-width=".4"/>`;
+ body+=`<path d="${fus}" fill="url(#${id}g)" stroke="#36404a" stroke-width=".7"/>`;
+ // tomas de aire, motores y toberas
+ body+=`<rect x="-46" y="-4.4" width="22" height="3.6" rx="1" fill="#59656f"/><rect x="-46" y=".8" width="22" height="3.6" rx="1" fill="#59656f"/><circle cx="-47" cy="-2.6" r="2.2" fill="#2a2a2a"/><circle cx="-47" cy="2.6" r="2.2" fill="#2a2a2a"/>`;
+ body+=`<ellipse cx="${-52-6*fl}" cy="-2.6" rx="${7*fl}" ry="2.6" fill="url(#${id}n)"/><ellipse cx="${-52-6*fl}" cy="2.6" rx="${7*fl}" ry="2.6" fill="url(#${id}n)"/>`;
+ // cabina
+ body+=`<path d="M40 0 Q36 -2.3 27 -2.6 L22 -2.2 L22 2.2 L27 2.6 Q36 2.3 40 0Z" fill="#1d2b36"/><path d="M37 -1 Q33 -2 28 -2" stroke="#9fd0ff" stroke-width=".8" fill="none" opacity=".8"/>`;
+ // lineas de paneles y armas bajo las alas (bombas planeadoras)
+ body+=`<line x1="-20" y1="0" x2="30" y2="0" stroke="#4b5560" stroke-width=".4" opacity=".6"/><path d="M-4 -14 L-16 -26 M-4 14 L-16 26" stroke="#4b5560" stroke-width=".4"/>`;
+ if(o.bombs!==0)[-17,17].forEach(yy=>body+=`<rect x="-14" y="${yy-1.6}" width="16" height="3.2" rx="1.6" fill="#4a4f45" stroke="#222" stroke-width=".4"/>`);
+ body+=`<path d="M-14 -34 L-22 -34 L-21 -31 L-15 -31Z M-14 34 L-22 34 L-21 31 L-15 31Z" fill="#c33"/>`;
+ // estrella roja de Rusia en las alas
+ [[-16,-22],[-16,22]].forEach(([sx,sy])=>body+=starP(sx,sy,3.2,'#c8102e','#fff',.6));
+ let sh=`<g transform="translate(${o.shx??26},${o.shy??38})" opacity=".35"><path d="${wing}" fill="#000"/><path d="${fus}" fill="#000"/><path d="${tail}" fill="#000"/></g>`;
+ if(bl)body=`<g filter="url(#${id}b)">${body}</g>`,sh=`<g filter="url(#${id}b)">${sh}</g>`;
+ return `<g transform="translate(${x},${y}) rotate(${-ang}) scale(${s})">${g}${sh}${body}</g>`;}
+// ---- bola de fuego realista que se convierte en columna de humo; k = 0..1 (progreso), R = tamano
+function fireballV(x,y,k,R=120,seed=1){if(k<=0||k>=1)return '';const id=uid('fb');const r=rng(seed);let g=`<defs><radialGradient id="${id}f"><stop offset="0" stop-color="#fff6d0"/><stop offset=".25" stop-color="#ffd35a"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset=".8" stop-color="#c2310f"/><stop offset="1" stop-color="#5a1a0a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="${id}s"><stop offset="0" stop-color="#4a4440"/><stop offset=".6" stop-color="#2f2b28"/><stop offset="1" stop-color="#2a2624" stop-opacity="0"/></radialGradient>
+ <filter id="${id}t" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="${R*.35}" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+ const fireA=k<.55?1:1-(k-.55)/.45,fk=ease(clamp(k/.35,0,1));
+ // humo que sube y crece
+ let sm='';for(let i=0;i<9;i++){const a=r()*6.28,d=r()*R*.5,rise=k*R*(.6+r()*.9),rr=R*(.35+r()*.35)*(.4+k*1.1);sm+=`<circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d*.6-rise}" r="${rr}" fill="url(#${id}s)" opacity="${clamp(k*2.2,0,1)*(1-clamp((k-.6)/.4,0,1))*.95}"/>`;}
+ let fi='';for(let i=0;i<8;i++){const a=r()*6.28,d=r()*R*.45*fk,rr=R*(.3+r()*.4)*fk;fi+=`<circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d-k*R*.35}" r="${rr}" fill="url(#${id}f)"/>`;}
+ const flash=k<.12?`<circle r="${R*1.6*(k/.12)}" fill="#fff8d8" opacity="${.85*(1-k/.12)}"/>`:'';
+ const ring=k<.4?`<circle r="${R*(.4+2.2*k)}" fill="none" stroke="#fff" stroke-width="${6*(1-k/.4)}" opacity="${.6*(1-k/.4)}"/>`:'';
+ return `<g transform="translate(${x},${y})">${g}<ellipse cx="0" cy="${R*.15}" rx="${R*1.1*fk}" ry="${R*.45*fk}" fill="#000" opacity="${.25*fireA}"/><g filter="url(#${id}t)">${sm}<g opacity="${fireA}">${fi}</g></g>${flash}${ring}</g>`;}
