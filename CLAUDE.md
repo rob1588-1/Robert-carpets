@@ -63,6 +63,10 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - `missileTop`, `hadidTop`, `stingTop` en `lib/drones.js`. Banderas nuevas en FL: ua, ir, sa, qa, ae, kw, jo.
 - Imagen satelital real de bases (30 m, libre): GIBS WMS EPSG:4326, capa `HLS_S30_Nadir_BRDF_Adjusted_Reflectance` con TIME de un día despejado (probar fechas de sep–oct). Crédito: NASA HLS / Copernicus Sentinel-2.
 - Cierre para YouTube (me gusta, suscríbete, campana, sin voz): `scenes/iran/fin.js`, se añade solo a la copia de YouTube.
+- Mapa Medio Oriente grande: `assets/me2_day.jpg` / `me2_night.jpg` (lon 15..75, lat 0..50). Fordo real: `assets/fordo_hls.jpg` (HLS 2025-09-20).
+- `flagFill(pais,codigo,opacidad)`: pinta la bandera sobre el país (al usuario le gustó). Banderas nuevas: il, irs (Irán del Sha, león y sol), eg, sy, iq, lb, ps. `routeS(S,[lonlat…])` ruta suave.
+- `zapV` = borde relámpago: usarlo SOLO un momento (~1 s) cuando se nombra el país, no todo el video. Aliados/territorios: textura rayada (pattern) + borde + relámpago corto, sin puntos.
+- `carrierTop` (portaaviones), `b2Top` (B-2), `jetTop(...,{mark:'il'|'none'})`, `fireballV`, `subPath`. Escenas de la serie Israel–Irán en `scenes/isir/a1..a5.js`, sync `sync/isir.json`, voces `voces/isir/`.
 
 ## Lo aprendido
 - Videos que funcionaron fuerte: misiles intercontinentales (viral), escudos antimisiles, marinas más fuertes, misiles hipersónicos.
@@ -72,3 +76,5 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - El usuario pidió priorizar los mapas en todas las escenas.
 - Edificios de caricatura en vista lateral: se ven mal; se reemplazaron por escena sobre el mapa con radar y círculos de alcance.
 - Subir con constancia (3–4 por semana) es mejor que un video diario apurado.
+- Dic-2026: al usuario le gustan videos largos tipo historia (2–3 min, 5 partes): amistad → ruptura → bandos → guerras → hoy. Meter el porqué religioso/histórico. Gancho con algo que la gente NO sabe (ej. Irán e Israel eran aliados), no la noticia conocida.
+- Fotos reales de personajes: solo libres (Commons PD / CC BY); Commons suele dar 429, pedir al usuario que las busque y mande el enlace.
