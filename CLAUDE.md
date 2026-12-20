@@ -71,7 +71,8 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 ## Lo aprendido
 - Videos que funcionaron fuerte: misiles intercontinentales (viral), escudos antimisiles, marinas más fuertes, misiles hipersónicos.
 - Los que MÁS seguidores trajeron (dic-2026): China y la rebelión de los Bóxers (8 países invadieron China y China se levantó) = 175 seguidores; los 5 misiles = 136. Funcionan: historia de humillación → potencia actual, y comparar armas/poder militar.
-- Canal con casi 800 suscriptores en YouTube (dic-2026).
+- Canal: 732 suscriptores (19-dic-2026). Últimos 28 días: 493 mil vistas, +735 suscriptores, 73,6 % se quedan viendo, 96,8 % de las vistas vienen del feed de Shorts (búsqueda 1,9 %), 98 % de los espectadores son nuevos (casi nadie vuelve).
+- Éxitos: los 5 misiles (127 mil), los Bóxers (117 mil), China–Pakistán (50 mil), los 5 escudos (40 mil), Alaska (29 mil), la URSS (25 mil). Ganan los temas China/Rusia/EE. UU. + armas + "¿Por qué…?". Bajos: historia local o de nicho (Paraguay, Palomares, África, México: 1–3 mil). Los títulos "¿Sabías que…?" casi siempre se quedan en 1–3 mil.
 - Los ganchos con un número fuerte funcionan. Conectar con noticias recientes.
 - El usuario pidió priorizar los mapas en todas las escenas.
 - Edificios de caricatura en vista lateral: se ven mal; se reemplazaron por escena sobre el mapa con radar y círculos de alcance.
