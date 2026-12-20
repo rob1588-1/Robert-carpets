@@ -120,3 +120,24 @@ function landingTop(x,y,len,ang=0,t=0,o={}){const L=100,B=26,s=len/L,id=uid('lc'
  g+=`<rect x="6" y="-8" width="16" height="16" rx="1.5" fill="#757c74" stroke="#2a2e2a" stroke-width=".8"/><rect x="16" y="-6" width="4" height="12" fill="#2b3a44"/><line x1="10" y1="-9" x2="10" y2="9" stroke="#222" stroke-width=".9"/>`;
  if(o.flag){const fw=11,fh=7;g+=`<g transform="translate(4,0) rotate(${-ang})"><rect x="${-fw/2-1.5}" y="${-fh/2-1.5}" width="${fw+3}" height="${fh+3}" fill="#000" opacity=".6"/><g transform="translate(${-fw/2},${-fh/2})">${FL[o.flag](fw,fh)}</g></g>`;}
  return `<g transform="translate(${x},${y}) rotate(${-ang}) scale(${s}) translate(${-L/2},0)">${g}</g>`;}
+// portaaviones tipo Nimitz visto desde arriba (cubierta en angulo, isla a estribor, aviones aparcados, estela) - bandera opcional
+function carrierTop(x,y,len,ang=0,o={}){const L=330,s=len/L,id=uid('cv');
+ const hull=`M0 -26 L20 -34 L250 -34 Q300 -30 330 -6 L330 6 Q300 30 250 36 L40 36 L0 30Z`;
+ const deck=`M6 -24 L40 -30 L150 -30 L250 -58 L262 -48 L250 -34 Q296 -30 324 -6 L324 6 Q296 28 250 34 L42 34 L6 28Z`;
+ let g='';
+ if(o.wake!==0){g+=`<path d="M4 -24 L-260 -70 L-260 70 L4 26Z" fill="#fff" opacity=".10" filter="url(#bl6)"/><path d="M2 -8 L-220 -16 L-220 16 L2 8Z" fill="#fff" opacity=".32" filter="url(#bl6)"/><path d="M326 -4 L220 -52 M326 4 L220 52" stroke="#fff" stroke-width="3" opacity=".35" filter="url(#bl2)"/>`;}
+ g+=`<path d="${deck}" fill="#000" opacity=".45" transform="translate(7,10)" filter="url(#bl6)"/><path d="${hull}" fill="#59606a"/><path d="${deck}" fill="#3b4047" stroke="#22262b" stroke-width="1.4"/>`;
+ g+=`<defs><clipPath id="${id}c"><path d="${deck}"/></clipPath></defs><g clip-path="url(#${id}c)">`;
+ // pista en angulo (aterrizaje) y lineas
+ g+=`<path d="M8 6 L256 -54" stroke="#e9e9e2" stroke-width="2.2" stroke-dasharray="10 7"/><path d="M8 20 L262 -40" stroke="#e9e9e2" stroke-width="1.4"/><path d="M14 13 L258 -47" stroke="#ffd60a" stroke-width="1.2" stroke-dasharray="4 6"/>`;
+ // catapultas de proa
+ [[-10],[8]].forEach(([yy])=>g+=`<line x1="210" y1="${yy}" x2="318" y2="${yy*.4}" stroke="#9aa0a7" stroke-width="1.6"/>`);
+ g+=`<path d="M150 -30 L248 -48" stroke="#9aa0a7" stroke-width="1.4"/><text x="70" y="26" font-family="Montserrat" font-weight="900" font-size="20" fill="#e9e9e2" transform="rotate(0)">72</text>`;
+ // aviones aparcados (cazas pequenos)
+ const jet=(jx,jy,a)=>`<g transform="translate(${jx},${jy}) rotate(${a}) scale(.5)"><path d="M18 0 L4 -3 L-4 -16 L-9 -16 L-6 -3 L-14 -2 L-18 -8 L-21 -8 L-20 0 L-21 8 L-18 8 L-14 2 L-6 3 L-9 16 L-4 16 L4 3Z" fill="#b9c0c8" stroke="#555" stroke-width="1"/></g>`;
+ [[60,-20,90],[78,-20,90],[96,-20,90],[114,-22,90],[230,24,200],[250,22,200],[270,20,200],[290,16,200],[30,22,-60],[46,24,-60]].forEach(([a,b,r])=>g+=jet(a,b,r));
+ g+=`</g>`;
+ // isla (superestructura) a estribor
+ g+=`<g filter="url(#shd)"><rect x="168" y="20" width="40" height="14" rx="2" fill="#7e858e"/><rect x="176" y="22" width="22" height="10" fill="#9aa1a9"/><circle cx="188" cy="27" r="3.4" fill="#2a2e33"/><line x1="188" y1="27" x2="188" y2="18" stroke="#d7dbe0" stroke-width="1.4"/></g>`;
+ if(o.flag){const fw=40,fh=27;g+=`<g transform="translate(120,0) rotate(${-ang})"><rect x="${-fw/2-3}" y="${-fh/2-3}" width="${fw+6}" height="${fh+6}" fill="#000" opacity=".6"/><g transform="translate(${-fw/2},${-fh/2})">${FL[o.flag](fw,fh)}</g></g>`;}
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s}) translate(${-L/2},0)">${g}</g>`;}
