@@ -69,11 +69,17 @@ setScene(t0=>{const t=Math.max(0,t0-TA);const c=cam(K,t),z=c.z;const S=ll=>scr(c
  g+=`<rect x="40" y="200" width="${dt.length*22+40}" height="70" rx="6" fill="#222" opacity=".88"/><text x="60" y="248" ${FF} font-size="36" fill="#fff">${dt}</text>`;
  // contador de tropas desembarcadas (6 jun)
  const u=ease(clamp((t-1.0)/5.0,0,1));
- g+=`<g transform="translate(40,1500)"><rect width="470" height="330" rx="8" fill="#1d1d1d" opacity=".9"/><text x="24" y="52" ${FF} font-size="30" fill="#ffd60a">DESEMBARCADOS · 6 JUN</text>
-  <g transform="translate(24,80)">${FL.us(66,44)}</g><text x="110" y="118" ${FF} font-size="52" fill="#fff">${fmt(73000*u)}</text>
-  <g transform="translate(24,160)">${FL.gb(66,44)}</g><text x="110" y="198" ${FF} font-size="52" fill="#fff">${fmt(61715*u)}</text>
-  <g transform="translate(24,240)">${FL.ca(66,44)}</g><text x="110" y="278" ${FF} font-size="52" fill="#fff">${fmt(21400*u)}</text></g>`;
- g+=`<g transform="translate(560,1700)"><rect width="480" height="130" rx="8" fill="#1d1d1d" opacity=".9"/>${fl(40,46,'de')}<text x="64" y="54" ${FF} font-size="26" fill="#fff">ALEMANES</text><rect x="22" y="80" width="26" height="20" fill="#2f6fd6" opacity=".7" stroke="#d91e2b" stroke-width="3"/><text x="64" y="100" ${FF} font-size="26" fill="#fff">ZONA ALIADA</text></g>`;
- g+=`<text x="1040" y="1880" font-family="Montserrat" font-weight="800" font-size="20" text-anchor="end" fill="#555">PRUEBA · LÍNEAS APROXIMADAS</text>`;
+
+ {const BD=[['UTAH','us',23250,197],['OMAHA','us',34250,2400],['GOLD','gb',24970,1000],['JUNO','ca',21400,961],['SWORD','gb',28845,683]];
+  const oP=clamp((t-.6)/.5,0,1);if(oP>0){let B=`<defs><linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".35" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></linearGradient></defs><rect y="1380" width="1080" height="540" fill="url(#fadeB)"/>`;
+   const base=1790,bw=128,gap=60,x0=(1080-(5*bw+4*gap))/2;
+   BD.forEach(([n,f,v,ks],i)=>{const ui=ease(clamp((t-1.0-i*.25)/3.2,0,1)),h=230*v/34250*ui,x=x0+i*(bw+gap);
+    B+=`<rect x="${x+6}" y="${base-h+6}" width="${bw}" height="${h}" fill="#000" opacity=".35"/><svg x="${x}" y="${base-h}" width="${bw}" height="${Math.max(h,0.1)}" viewBox="0 0 66 44" preserveAspectRatio="xMidYMid slice" opacity=".9">${FL[f](66,44)}</svg><rect x="${x}" y="${base-h}" width="${bw}" height="${h}" fill="none" stroke="#fff" stroke-width="3"/>`;
+    B+=`<text x="${x+bw/2}" y="${base-h-14}" text-anchor="middle" ${FF} font-size="34" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke">${fmt(v*ui)}</text>`;
+    const ok=clamp((t-4.6-i*.15)/.4,0,1);if(ok>0)B+=`<text x="${x+bw/2}" y="${base-h-56}" text-anchor="middle" ${FF} font-size="26" fill="#ff4d4d" stroke="#000" stroke-width="5" paint-order="stroke" opacity="${ok}">−${fmt(ks)}</text>`;
+    B+=`<text x="${x+bw/2}" y="${base+38}" text-anchor="middle" ${FF} font-size="30" fill="#ffd60a">${n}</text>`;});
+   const oT=clamp((t-4.6)/.4,0,1);B+=`<text x="540" y="1878" text-anchor="middle" ${FF} font-size="24" fill="#fff" opacity=".85">SOLDADOS DESEMBARCADOS · <tspan fill="#ff4d4d" opacity="${oT}">BAJAS APROX.</tspan></text>`;
+   g+=`<g opacity="${oP}">${B}</g>`;}}
+ g+=`<g transform="translate(700,52) scale(.75)"><rect width="480" height="130" rx="8" fill="#1d1d1d" opacity=".9"/>${fl(40,46,'de')}<text x="64" y="54" ${FF} font-size="26" fill="#fff">ALEMANES</text><rect x="22" y="80" width="26" height="20" fill="#2f6fd6" opacity=".7" stroke="#d91e2b" stroke-width="3"/><text x="64" y="100" ${FF} font-size="26" fill="#fff">ZONA ALIADA</text></g>`;
  return g;});
 whenReady(['assets/normw_day.jpg']);
