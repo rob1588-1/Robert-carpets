@@ -38,7 +38,7 @@ setScene(t0=>{const t=Math.max(0,t0-TA);const c=cam(K,t),z=c.z;const S=ll=>scr(c
  {const q=S([-0.85,49.62]);g+=sh(q[0],q[1],'Canal de la Mancha',30,1,'middle',600);const f=S([-0.55,49.0]);g+=sh(f[0],f[1],'Francia',46,1);}
  // unidades (banderitas)
  const fl=(x,y,code)=>`<g transform="translate(${x-9},${y-6})"><rect x="-1.5" y="-1.5" width="21" height="15" fill="#222"/>${FL[code](18,12)}</g>`;
- [[U1,w1],[U2,w2],[U3,w3]].forEach(([U,o])=>{if(o<=0)return;g+=`<g opacity="${o}">`;U.A.forEach(([x,y,ph,f])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,f);});U.G.forEach(([x,y,ph])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,'de');});g+=`</g>`;});
+ [[U1,w1],[U2,w2],[U3,w3]].forEach(([U,o])=>{if(o<=0)return;g+=`<g opacity="${o}">`;U.A.forEach(([x,y,ph,f])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,f);});U.G.forEach(([x,y,ph])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,'dn');});g+=`</g>`;});
  // flota y lanchas (amanecer del 6 de junio)
  const fO=1-clamp((t-6.0)/.6,0,1);
  if(fO>0){g+=`<g opacity="${fO}">`;SHIPS.forEach((s,i)=>{const us=ease(clamp((t0-.1-(i%4)*.18)/(TA+.4),0,1));const ll=[s.ll[0],s.ll[1]+(1-us)*0.75];const q=S(ll);g+=warship45Top(q[0],q[1],105,s.a,t0,{flag:s.f,moving:us<1?1:0,seed:i});if(us>=1&&t>.4&&t<4.4&&Math.floor(t*6+i)%5==0)g+=`<circle cx="${q[0]}" cy="${q[1]-20}" r="22" fill="#ffd27a" opacity=".85" filter="url(#bl6)"/>`;});
@@ -80,6 +80,6 @@ setScene(t0=>{const t=Math.max(0,t0-TA);const c=cam(K,t),z=c.z;const S=ll=>scr(c
     B+=`<text x="${x+bw/2}" y="${base+38}" text-anchor="middle" ${FF} font-size="30" fill="#ffd60a">${n}</text>`;});
    const oT=clamp((t-4.6)/.4,0,1);B+=`<text x="540" y="1878" text-anchor="middle" ${FF} font-size="24" fill="#fff" opacity=".85">SOLDADOS DESEMBARCADOS · <tspan fill="#ff4d4d" opacity="${oT}">BAJAS APROX.</tspan></text>`;
    g+=`<g opacity="${oP}">${B}</g>`;}}
- g+=`<g transform="translate(700,52) scale(.75)"><rect width="480" height="130" rx="8" fill="#1d1d1d" opacity=".9"/>${fl(40,46,'de')}<text x="64" y="54" ${FF} font-size="26" fill="#fff">ALEMANES</text><rect x="22" y="80" width="26" height="20" fill="#2f6fd6" opacity=".7" stroke="#d91e2b" stroke-width="3"/><text x="64" y="100" ${FF} font-size="26" fill="#fff">ZONA ALIADA</text></g>`;
+ g+=`<g transform="translate(700,52) scale(.75)"><rect width="480" height="130" rx="8" fill="#1d1d1d" opacity=".9"/>${fl(40,46,'dn')}<text x="64" y="54" ${FF} font-size="26" fill="#fff">ALEMANES</text><rect x="22" y="80" width="26" height="20" fill="#2f6fd6" opacity=".7" stroke="#d91e2b" stroke-width="3"/><text x="64" y="100" ${FF} font-size="26" fill="#fff">ZONA ALIADA</text></g>`;
  return g;});
 whenReady(['assets/normw_day.jpg']);

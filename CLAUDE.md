@@ -35,7 +35,7 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - Misiles, barcos y aviones lo más REALES posible y bien animados. Nada de caricaturas (rechazados: barquitos de juguete, edificios de caricatura en vista lateral). Los barcos llevan la bandera del país del que se habla.
 - Preferir siempre escenas sobre el MAPA antes que diagramas de lado.
 - Portadas: el texto en la zona central segura (arriba y abajo se tapa).
-- Sin símbolos nazis. Sin imágenes con marca de agua o con derechos. Fotos reales solo de dominio público/libres. Nada de video de stock con IA. Nada de voz o animación con IA de personas reales.
+- Símbolos nazis: el usuario decidió (dic-2026) usar la bandera alemana histórica `FL.dn` SOLO para marcar las tropas alemanas en mapas de la 2.ª GM (riesgo de alcance avisado). Nada más fuera de ese contexto. Sin imágenes con marca de agua o con derechos. Fotos reales solo de dominio público/libres. Nada de video de stock con IA. Nada de voz o animación con IA de personas reales.
 
 ## Sonido
 - "Pasitos" suaves (tick) SOLO mientras se dibuja una línea, flecha o borde. Nunca al principio del video. Volumen 0.10 en la mezcla.
