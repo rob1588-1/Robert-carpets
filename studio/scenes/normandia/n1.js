@@ -3,7 +3,7 @@ regMap('chan','assets/chan_day.jpg',[-6,53.6],[4.5,47.3]);
 regMap('norm','assets/normw_day.jpg',[-3.6,51.0],[1.6,47.5]);
 const D=31;const FRP=CP('France'),UKP=CP('United Kingdom');const BEP=byName['Belgium']?CP('Belgium'):'',NLP=byName['Netherlands']?CP('Netherlands'):'';
 const FR=byName['France'];
-const K=[[0,-1.0,50.5,4.7],[4.8,-0.9,50.45,4.8],[6.8,1.35,50.95,7.2],[14.6,1.7,50.85,6.4],[18.6,1.6,50.7,6.0],[20.4,-0.85,49.45,8.0],[23.6,-0.74,49.36,12.5],[25,-0.72,49.32,16],[31,-0.74,49.31,15]];
+const K=[[0,-1.0,50.5,4.7],[5.4,-0.9,50.45,4.8],[7.2,0.85,51.05,6.6],[14.6,1.45,50.85,6.0],[18.6,1.6,50.7,6.0],[20.4,-0.85,49.45,8.0],[23.6,-0.74,49.36,12.5],[25,-0.72,49.32,16],[31,-0.74,49.31,15]];
 const sh=(x,y,txt,fs,o,an='middle',w=800)=>o<=0?'':`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" fill="#000" opacity="${.6*o}" filter="url(#bl2)" transform="translate(2,3)">${txt}</text><text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" fill="#fff" opacity="${o}">${txt}</text>`;
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fl=(x,y,code,s=1)=>`<g transform="translate(${x},${y}) scale(${s}) translate(-9,-6)"><rect x="-1.5" y="-1.5" width="21" height="15" fill="#222"/>${FL[code](18,12)}</g>`;
@@ -15,7 +15,7 @@ const BEA=[[-1.17,49.42],[-0.86,49.38],[-0.56,49.35],[-0.41,49.34],[-0.29,49.31]
 const RG=rng(21),GER=[];let kk=0;while(GER.length<70&&kk<20000){kk++;const p=[1.55+RG()*1.5,50.25+RG()*0.8];if(FR&&d3.geoContains(FR,p))GER.push([...p,RG()*6,RG()]);}
 const RN=rng(33),GN=[];kk=0;while(GN.length<26&&kk<20000){kk++;const p=[-1.7+RG()*1.6,49.0+RG()*0.5];if(FR&&d3.geoContains(FR,p))GN.push([...p,RN()*6]);}
 // tanques inflables en Kent
-const TK=[];const RT=rng(5);for(let i=0;i<14;i++)TK.push([0.72+(i%5)*.11+RT()*.03,51.16+Math.floor(i/5)*.07+RT()*.02,RT()*30-15,.4*i/14]);
+const TK=[];const RT=rng(5);for(let i=0;i<8;i++)TK.push([0.30+(i%4)*.27+RT()*.02,51.16+Math.floor(i/4)*.15+RT()*.01,RT()*30-15,.4*i/14]);
 function tankT(x,y,s,ang,k){if(k<=0)return '';const sy=.25+.75*back(k),wob=1+Math.sin(k*18)*.06*(1-k);return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s*wob},${s*sy})"><ellipse cx="3" cy="5" rx="34" ry="22" fill="#000" opacity=".35" filter="url(#bl6)"/><rect x="-32" y="-20" width="64" height="40" rx="6" fill="#3a3f2a"/><rect x="-30" y="-20" width="60" height="9" rx="3" fill="#24271b"/><rect x="-30" y="11" width="60" height="9" rx="3" fill="#24271b"/><rect x="-26" y="-11" width="52" height="22" rx="5" fill="#69704a"/><rect x="0" y="-3" width="44" height="6" rx="3" fill="#5a6040"/><circle cx="-2" cy="0" r="13" fill="#7b8355" stroke="#3a3f2a" stroke-width="2"/><ellipse cx="-6" cy="-5" rx="6" ry="3" fill="#fff" opacity=".35"/><circle cx="-2" cy="0" r="4" fill="#3a3f2a"/></g>`;}
 // paracaidistas: dos corrientes (EE.UU. sobre el Cotentin, britanicos al este del Orne)
 const DZ=[[[-1.33,49.40],'us'],[[-1.22,49.36],'us'],[[-0.22,49.24],'gb']];
@@ -23,19 +23,18 @@ const R0=rng(9);const SHIPS=[];for(let i=0;i<14;i++)SHIPS.push({ll:[-1.25+i*.08+
 setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='',OV='';
  // ===== mapa estilo Google Earth
  M+=`<rect x="-99999" y="-99999" width="199999" height="199999" fill="#2a55a8"/>`;
- const sty='style="filter:saturate(1.15) contrast(1.12) brightness(1.08)"';M+=mapImg('chan',1,sty)+mapImg('norm',1,sty);
+ const sty='style="filter:saturate(1.15) contrast(1.12) brightness(1.08)"';M+=(t<21?mapImg('chan',1,sty):'')+(t>19.5?mapImg('norm',1,sty):'');
  const m=MAPS.chan;if(!m.land)m.land=landPath(...m.ll);
  M+=`<defs><clipPath id="seaC"><path clip-rule="evenodd" d="M${m.x} ${m.y} h${m.w} v${m.h} h${-m.w}Z ${m.land}"/></clipPath></defs><rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" fill="#2f5fb8" opacity=".7" style="mix-blend-mode:screen" clip-path="url(#seaC)"/>`;
  const BD=`${FRP} ${UKP} ${BEP} ${NLP}`;M+=`<path d="${BD}" fill="none" stroke="#000" stroke-width="${3.2/z}" opacity=".35"/><path d="${BD}" fill="none" stroke="#f4f4f4" stroke-width="${1.6/z}" opacity=".85"/>`;
  // banderas sobre los paises en el gancho
- const oF=winE(t,.6,6.4,.6,.6)*.32;if(oF>0)
  g+=`<g transform="${camT(c)}">${M}</g>`;
  // nombres de paises / mar
  const oW=1-clamp((t-6.0)/.5,0,1);
  [['Inglaterra',[-1.6,51.55],44],['Francia',[0.9,49.15],44],['Bélgica',[3.6,50.75],34],['Canal de la Mancha',[-1.9,50.15],30]].forEach(([n,ll,fs])=>{const q=S(ll);g+=sh(q[0],q[1],n,fs,oW*clamp((t-.2)/.4,0,1),'middle',fs<32?600:800);});
  const city=(n,ll,o,big=1)=>{if(o<=0)return '';const q=S(ll);return `<circle cx="${q[0]}" cy="${q[1]}" r="${big?8:6}" fill="none" stroke="#fff" stroke-width="3" opacity="${o}"/><circle cx="${q[0]}" cy="${q[1]}" r="${big?10:8}" fill="none" stroke="#000" stroke-width="1.5" opacity="${.5*o}"/>`+sh(q[0]+16,q[1]+10,n,big?32:26,o,'start',big?800:600);};
  // ===== 1) GANCHO: 156.000 en un dia, flechas desde los puertos
- if(t<6.6){const oP=winE(t,.4,6.6,.3,.5);PORTS.forEach(([n,ll],i)=>{g+=city(n,ll,oP*clamp((t-.5-i*.1)/.3,0,1),0);});
+ if(t<6.0){const oP=winE(t,.4,6.0,.3,.5);PORTS.forEach(([n,ll],i)=>{g+=city(n,ll,oP*clamp((t-.5-i*.1)/.3,0,1),0);});
   PORTS.forEach(([n,ll],i)=>{const u=ease(clamp((t-1.0-i*.18)/2.4,0,1));const A=S(ll),B=S(BEA[i]);const pts=bez(A,[(A[0]+B[0])/2+(i-2)*18,(A[1]+B[1])/2],B,30);g+=`<g opacity="${oP}">`+trailV(pts,u,'#ffd60a',7,'',1)+head(pts,u,'#ffd60a',.9)+`</g>`;});
   const q=S([-0.75,49.25]);g+=`<g opacity="${oP}">`+city('Normandía',[-0.6,49.18],clamp((t-2.6)/.4,0,1))+`</g>`;
   g+=`<g opacity="${winE(t,.2,5.6,.3,.5)}">`+bigT(540,360,['6 DE JUNIO DE 1944'],t-.2,[64],['#fff'])+`</g>`;
@@ -43,14 +42,14 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='',OV='';
   [['us',[-2.6,51.15]],['gb',[-1.2,51.25]],['ca',[0.2,51.2]]].forEach(([f,ll],i)=>{const q=S(ll);g+=`<g opacity="${oP}">`+flagCirc(q[0],q[1],42,f,t-2.2-i*.15)+`</g>`;});}
  // ===== 2) LA MENTIRA: ejercito falso en Dover
  if(t>5.6&&t<19.4){const o=winE(t,5.6,19.4,.4,.6);let A='';
-  A+=city('Dover',[1.31,51.13],clamp((t-6.6)/.4,0,1))+city('Calais',[1.86,50.95],clamp((t-6.8)/.4,0,1))+city('Londres',[-0.12,51.5],clamp((t-6.9)/.4,0,1));
-  [['Inglaterra',[0.0,51.05]],['Francia',[2.3,50.15]]].forEach(([n,ll])=>{const q=S(ll);A+=sh(q[0],q[1],n,44,clamp((t-6.8)/.4,0,1));});
+  A+=city('Dover',[1.31,51.13],clamp((t-6.6)/.4,0,1))+city('Calais',[1.86,50.95],clamp((t-6.8)/.4,0,1));
+  [['Inglaterra',[-0.05,51.0]],['Francia',[2.3,50.15]]].forEach(([n,ll])=>{const q=S(ll);A+=sh(q[0],q[1],n,44,clamp((t-6.8)/.4,0,1));});
   A+=stampV(540,330,'LA MENTIRA',t-6.4,'#ff3b4a',0,64);
-  TK.forEach(([lo,la,an,d],i)=>{const q=S([lo,la]);A+=tankT(q[0],q[1],.9,an,clamp((t-8.2-d*3)/.9,0,1));});
-  if(t>9.6){const q=S([0.95,51.36]);A+=stickerV(q[0],q[1]-70,'TANQUES INFLABLES',t-9.6,40,0);}
+  TK.forEach(([lo,la,an,d],i)=>{const q=S([lo,la]);A+=tankT(q[0],q[1],1.05,an,clamp((t-8.2-d*3)/.9,0,1));});
+  if(t>9.6){const q=S([0.75,51.03]);A+=stickerV(q[0],q[1]+20,'TANQUES INFLABLES',t-9.6,40,0);}
   // radio falsa
-  const R=S([0.42,51.25]);if(t>10.4){for(let k=0;k<4;k++){const ph=((t-10.4)*.8+k/4)%1;A+=`<circle cx="${R[0]}" cy="${R[1]}" r="${20+ph*190}" fill="none" stroke="#7fdcff" stroke-width="${5*(1-ph)}" opacity="${(1-ph)*clamp((t-10.4)/.4,0,1)}"/>`;}
-   A+=`<path d="M${R[0]} ${R[1]} l-12 30 h24z M${R[0]} ${R[1]-34} v34" stroke="#fff" stroke-width="4" fill="#fff"/>`+stickerV(R[0]-30,R[1]+90,'RADIO FALSA',t-10.6,36,0,'#fff','#111');}
+  const R=S([0.55,51.62]);if(t>10.4){for(let k=0;k<4;k++){const ph=((t-10.4)*.8+k/4)%1;A+=`<circle cx="${R[0]}" cy="${R[1]}" r="${20+ph*190}" fill="none" stroke="#7fdcff" stroke-width="${5*(1-ph)}" opacity="${(1-ph)*clamp((t-10.4)/.4,0,1)}"/>`;}
+   A+=`<path d="M${R[0]} ${R[1]} l-12 30 h24z M${R[0]} ${R[1]-34} v34" stroke="#fff" stroke-width="4" fill="#fff"/>`+stickerV(R[0]+150,R[1]-75,'RADIO FALSA',t-10.6,36,0,'#fff','#111');}
   // flecha falsa Dover -> Calais
   if(t>12.0){const u=ease(clamp((t-12.0)/1.4,0,1));const A1=S([1.25,51.06]),B1=S([1.80,50.99]);const pts=bez(A1,[(A1[0]+B1[0])/2,(A1[1]+B1[1])/2-60],B1,30);A+=trailV(pts,u,'#ffd60a',9,'20 14',1)+head(pts,u,'#ffd60a',1.1);
    if(t>13.2){const q=S([1.5,50.82]);A+=`<g opacity="${1-clamp((t-14.6)/.4,0,1)}">`+stickerV(q[0]+60,q[1]+40,'¿INVADEN POR AQUÍ?',t-13.2,36,0)+`</g>`;}}
@@ -62,7 +61,7 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='',OV='';
  // ===== 4) NOCHE: paracaidistas detras de la costa
  const oN=winE(t,19.2,25.0,.8,1.4);
  if(oN>0){g+=`<rect width="1080" height="1920" fill="#06142e" opacity="${.58*oN}"/>`;}
- if(t>19.6&&t<24.6){const o=winE(t,19.6,24.6,.4,.6);let A='';
+ if(t>19.6&&t<24.4){const o=winE(t,19.6,24.4,.4,.5);let A='';
   A+=city('Cherbourg',[-1.62,49.64],1)+city('Caen',[-0.37,49.18],1)+city('Sainte-Mère-Église',[-1.316,49.408],1,0)+city('Bayeux',[-0.70,49.277],1,0);
   GN.forEach(([lo,la,ph])=>{const q=S([lo,la]);A+=fl(q[0],q[1],'dn',1.3);});
   DZ.forEach(([ll,f],si)=>{const T=S(ll);for(let p=0;p<5;p++){const d0=20.2+si*.35+p*.32;const u=(t-d0)/2.0;if(u<0)continue;const x=T[0]+(p-2)*34,y=lerp(-200,2100,u);
@@ -89,7 +88,7 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='',OV='';
   const n1=ease(clamp((ta-.4)/3.0,0,1)),n2=ease(clamp((ta-1.6)/3.0,0,1));
   A+=`<g opacity="${clamp((ta-.2)/.4,0,1)}"><rect x="60" y="1560" width="450" height="190" rx="10" fill="#111" opacity=".85"/><text x="285" y="1660" text-anchor="middle" ${FF} font-size="80" fill="#ffd60a">+${fmt(11000*n1)}</text><text x="285" y="1715" text-anchor="middle" ${FF} font-size="38" fill="#fff">AVIONES</text></g>`;
   A+=`<g opacity="${clamp((ta-1.4)/.4,0,1)}"><rect x="570" y="1560" width="450" height="190" rx="10" fill="#111" opacity=".85"/><text x="795" y="1660" text-anchor="middle" ${FF} font-size="80" fill="#ffd60a">${fmt(6939*n2)}</text><text x="795" y="1715" text-anchor="middle" ${FF} font-size="38" fill="#fff">BARCOS</text></g>`;
-  A+=stickerV(540,330,'ABREN FUEGO',ta-.2,58,0);
+  A+=stickerV(540,330,'ABREN FUEGO',ta-.4,58,0);
   g+=`<g opacity="${o}">${A}</g>`;}
  // fecha
  const DT=[[0,'6 JUN 1944'],[5.8,'MESES ANTES'],[19.6,'5 JUN 1944 · NOCHE'],[24.0,'6 JUN 1944 · AMANECER']];const dt=DT.filter(d=>t>=d[0]).pop()[1];
