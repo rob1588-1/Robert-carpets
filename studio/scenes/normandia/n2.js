@@ -54,7 +54,9 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
   const oc=winE(t,11.4,15.4,.6,.8);for(let k=0;k<7;k++){const q=S([-0.98+k*.035,49.335-(k%2)*.012]);const x=q[0]+(t-11.4)*14;A+=`<ellipse cx="${x}" cy="${q[1]}" rx="${110+k%3*30}" ry="${50+k%2*16}" fill="#fff" opacity="${.62*oc}" filter="url(#bl14)"/>`;}
   if(t>12.0){const q=S([-0.88,49.335]);A+=sh(q[0],q[1]+12,'NUBES',38,oc);}
   // bombas cayendo tierra adentro (lejos de la playa)
-  for(let j=0;j<12;j++){const tb=12.4+j*.14;const k=(t-tb)/1.1;if(k>0&&k<1){const q=S([-0.94+j*.012,49.30-(j%3)*.012]);A+=fireballV(q[0],q[1],k,46,j+3);}}
+  {const coastY=S([-0.86,49.36])[1];[[90,11.4],[270,11.9],[450,11.5],[630,12.1],[810,11.7],[990,12.3]].forEach(([bx,d0],k)=>{const T=3.4,u=(t-d0)/T;const y=lerp(-220,2200,u);
+    for(let j=0;j<5;j++){const by=coastY+120+j*70,tb=d0+((by+220)/2420)*T;const e=t-tb;if(e>0&&e<.35){const yy=by-(1-e/.35)*60;A+=`<ellipse cx="${bx}" cy="${yy}" rx="3.5" ry="7" fill="#222"/>`;}const kb=(e-.35)/1.1;if(kb>0&&kb<1)A+=fireballV(bx+(j%2?10:-10),by,kb,40,k*9+j);}
+    if(u>0&&u<1)A+=propPlaneTop(bx,y,96,90,t,{type:'bomber',mark:'us',shx:70,shy:110});});}
   if(t>13.0){const q=S([-0.86,49.29]);A+=`<g opacity="${winE(t,13.0,14.4,.3,.3)}">`+stickerV(q[0],q[1]+80,'LAS BOMBAS CAYERON TIERRA ADENTRO',t-13.0,30,0)+`</g>`;}
   // bunkers intactos disparando a la playa
   const ob=clamp((t-14.2)/.4,0,1);if(ob>0){BUNK.forEach((ll,i)=>{const q=S(ll);A+=`<g opacity="${ob}">`+bunker(q[0],q[1]+16,1.25,t>14.8,t,i)+`</g>`;if(t>14.8){for(let r=0;r<2;r++){const ph=((t*2.2+i*.3+r*.5)%1);const B=S([ll[0]+(r?.008:-.006),49.378]);const x1=lerp(q[0],B[0],ph),y1=lerp(q[1]+28,B[1],ph),x2=lerp(q[0],B[0],Math.min(1,ph+.12)),y2=lerp(q[1]+28,B[1],Math.min(1,ph+.12));A+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffb347" stroke-width="5" stroke-linecap="round"/>`;}}});
