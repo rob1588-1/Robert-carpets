@@ -15,6 +15,7 @@ function units(S0,seed,nA,nD,bb){const R=rng(seed),A=[],G=[];let k=0;const vs=S0
   else if(!inside&&G.length<nD){let dm=9;vs.forEach(v=>{dm=Math.min(dm,Math.hypot(v[0]-p[0],(v[1]-p[1])*1.5));});if(R()<Math.exp(-dm/bb[4]))G.push([...p,R()*6]);}}
  return {A,G};}
 const U4=units(ST4,3,60,60,[-2,48.8,0.2,49.8,.06]),U5=units(ST5,5,90,50,[-2.6,47.3,1.2,49.8,.12]),U6=units(ST6,9,110,50,[-2.6,47.0,3.4,49.8,.18]);
+const FRM=subPath('France',b=>b[0][0]>-6&&b[0][1]>40);const FA=P([-5.2,51.2]),FB=P([9.7,41.3]);
 const RP=rng(13),PK=[];let kk=0;while(PK.length<34&&kk<20000){kk++;const p=[-0.95+RP()*1.05,48.70+RP()*.23];if(inP(p,POCKET))PK.push([...p,RP()*6]);}
 const K=[[0,-1.1,49.12,11],[5.0,-1.05,49.05,9.5],[6.8,-0.6,48.45,3.4],[10.2,-0.5,48.5,3.4],[11.4,-0.45,48.82,7.8],[16.0,-0.42,48.82,7.4],[17.4,0.7,48.6,3.6],[21.2,0.8,48.6,3.5],[24.6,0.8,48.7,3.4],[27.4,6.6,50.4,1.45],[30,6.8,50.4,1.4]];
 const sh=(x,y,txt,fs,o,an='middle',w=800)=>o<=0?'':`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" fill="#000" opacity="${.6*o}" filter="url(#bl2)" transform="translate(2,3)">${txt}</text><text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" fill="#fff" opacity="${o}">${txt}</text>`;
@@ -34,7 +35,10 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
  const w4=1-clamp((t-7.4)/1.0,0,1),w5=winE(t,7.0,17.6,1.0,1.0),w6=winE(t,16.8,26.4,1.0,1.0);
  M+=zone(ST4,w4)+zone(ST5,w5)+zone(ST6,w6);
  const wp=winE(t,7.6,16.6,.8,.8);if(wp>0)M+=`<g opacity="${wp}"><path d="${pl(POCKET)}" fill="url(#hatR)"/></g>`;
+ // bandera de Francia sobre el pais liberado (semitransparente, se ve la textura del mapa)
+ const oF=clamp((t-18.8)/1.0,0,1)*.42;if(oF>0){const w=(FB[0]-FA[0])/3;M+=`<defs><clipPath id="frm"><path d="${FRM}"/></clipPath></defs><g clip-path="url(#frm)" opacity="${oF}"><rect x="${FA[0]}" y="${FA[1]}" width="${w}" height="${FB[1]-FA[1]}" fill="#0055A4"/><rect x="${FA[0]+w}" y="${FA[1]}" width="${w}" height="${FB[1]-FA[1]}" fill="#ffffff"/><rect x="${FA[0]+2*w}" y="${FA[1]}" width="${w}" height="${FB[1]-FA[1]}" fill="#EF4135"/></g>`;}
  g+=`<g transform="${camT(c)}">${M}</g>`;
+ if(t>18.8&&t<20.4)g+=`<g transform="${camT(c)}">${zapV(FRM,'#cfe6ff',t,winE(t,18.8,20.4,.15,.4),8,.035,.05,3,z)}</g>`;
  const city=(n,ll,o,big=1,fs)=>{if(o<=0)return '';const q=S(ll);return `<circle cx="${q[0]}" cy="${q[1]}" r="${big?8:6}" fill="none" stroke="#fff" stroke-width="3" opacity="${o}"/>`+sh(q[0]+14,q[1]+10,n,fs||(big?30:24),o,'start',big?800:600);};
  // unidades
  const fu=(U,o,s)=>{if(o<=0)return;g+=`<g opacity="${o}">`;U.A.forEach(([x,y,ph,f])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,f,s);});U.G.forEach(([x,y,ph])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,'dn',s);});g+=`</g>`;};
