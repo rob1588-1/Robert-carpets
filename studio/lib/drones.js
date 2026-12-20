@@ -84,7 +84,8 @@ function jetTop(x,y,len,ang=0,t=0,o={}){const s=len/100,id=uid('jt');const c1=o.
  if(o.bombs!==0)[-17,17].forEach(yy=>body+=`<rect x="-14" y="${yy-1.6}" width="16" height="3.2" rx="1.6" fill="#4a4f45" stroke="#222" stroke-width=".4"/>`);
  body+=`<path d="M-14 -34 L-22 -34 L-21 -31 L-15 -31Z M-14 34 L-22 34 L-21 31 L-15 31Z" fill="#c33"/>`;
  // estrella roja de Rusia en las alas
- [[-16,-22],[-16,22]].forEach(([sx,sy])=>body+=starP(sx,sy,3.2,'#c8102e','#fff',.6));
+ if(o.mark==='il')[[-16,-22],[-16,22]].forEach(([sx,sy])=>{body+=`<circle cx="${sx}" cy="${sy}" r="3.6" fill="#fff"/>`;const r=2.4;[-Math.PI/2,Math.PI/2].forEach(a0=>{let d='';for(let i=0;i<3;i++){const q=a0+i*2*Math.PI/3;d+=(i?'L':'M')+(sx+Math.cos(q)*r).toFixed(2)+' '+(sy+Math.sin(q)*r).toFixed(2);}body+=`<path d="${d}Z" fill="none" stroke="#0038b8" stroke-width=".6"/>`;});});
+ else if(o.mark!=='none')[[-16,-22],[-16,22]].forEach(([sx,sy])=>body+=starP(sx,sy,3.2,'#c8102e','#fff',.6));
  let sh=`<g transform="translate(${o.shx??26},${o.shy??38})" opacity=".35"><path d="${wing}" fill="#000"/><path d="${fus}" fill="#000"/><path d="${tail}" fill="#000"/></g>`;
  if(bl)body=`<g filter="url(#${id}b)">${body}</g>`,sh=`<g filter="url(#${id}b)">${sh}</g>`;
  return `<g transform="translate(${x},${y}) rotate(${-ang}) scale(${s})">${g}${sh}${body}</g>`;}
@@ -99,3 +100,14 @@ function fireballV(x,y,k,R=120,seed=1){if(k<=0||k>=1)return '';const id=uid('fb'
  const flash=k<.12?`<circle r="${R*1.6*(k/.12)}" fill="#fff8d8" opacity="${.85*(1-k/.12)}"/>`:'';
  const ring=k<.4?`<circle r="${R*(.4+2.2*k)}" fill="none" stroke="#fff" stroke-width="${6*(1-k/.4)}" opacity="${.6*(1-k/.4)}"/>`:'';
  return `<g transform="translate(${x},${y})">${g}<ellipse cx="0" cy="${R*.15}" rx="${R*1.1*fk}" ry="${R*.45*fk}" fill="#000" opacity="${.25*fireA}"/><g filter="url(#${id}t)">${sm}<g opacity="${fireA}">${fi}</g></g>${flash}${ring}</g>`;}
+
+// bombardero furtivo B-2 visto desde arriba (ala volante, borde de salida en sierra). len = envergadura
+function b2Top(x,y,len,ang=0,o={}){const s=len/180,id=uid('b2');
+ const wing='M34 0 L-14 -90 L-24 -78 L-8 -52 L-24 -26 L-10 0 L-24 26 L-8 52 L-24 78 L-14 90Z';
+ let g=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3036"/><stop offset=".6" stop-color="#4a5058"/><stop offset="1" stop-color="#5d646c"/></linearGradient></defs>`;
+ if(o.shadow!==0)g+=`<path d="${wing}" fill="#000" opacity=".35" transform="translate(${o.shx??30},${o.shy??40})" filter="url(#bl6)"/>`;
+ g+=`<path d="${wing}" fill="url(#${id}g)" stroke="#1d2126" stroke-width="1"/>`;
+ g+=`<path d="M30 0 L-2 -16 L-12 -10 L-12 10 L-2 16Z" fill="#525960" opacity=".9"/><path d="M24 -3.5 L18 -6 L16 0 L18 6 L24 3.5Z" fill="#1a2430"/>`;
+ g+=`<path d="M4 -22 L-6 -28 L-10 -20Z M4 22 L-6 28 L-10 20Z" fill="#33393f"/><path d="M-12 -18 L-20 -22 M-12 18 L-20 22" stroke="#22262b" stroke-width="2"/>`;
+ g+=`<path d="M34 0 L-14 -90" stroke="#6e757d" stroke-width="1" opacity=".7"/><path d="M34 0 L-14 90" stroke="#6e757d" stroke-width="1" opacity=".7"/>`;
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s})">${g}</g>`;}
