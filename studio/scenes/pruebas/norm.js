@@ -52,14 +52,14 @@ setScene(t0=>{const t=Math.max(0,t0-TA);const c=cam(K,t),z=c.z;const S=ll=>scr(c
 
  // ===== ATAQUE AEREO (antes del desembarco): bombarderos con alfombra de bombas + cazas con cohetes
  if(t0<TA+1.2){const oA=1-clamp((t0-TA-.6)/.6,0,1);let A='';const coast=BEACH.map(b=>S(b[2]));
-  [[0,230],[.35,560],[.7,880]].forEach(([d0,bx],fi)=>{[[0,0],[-70,-120],[70,-120]].forEach(([ox,oy],k)=>{const u=(t0-d0)/2.6;if(u<0||u>1.2)return;const x=bx+ox,y=lerp(-250,2150,u)+oy;
+  [[0,230],[.35,560],[.7,880]].forEach(([d0,bx],fi)=>{[[0,0],[-55,-70],[55,-70],[-110,-140],[110,-140]].forEach(([ox,oy],k)=>{const u=(t0-d0)/2.6;if(u<0||u>1.2)return;const x=bx+ox,y=lerp(-250,2150,u)+oy;
     // bombas: explosiones en linea detras del avion despues de cruzar la costa
-    const cy=coast[Math.min(4,Math.round(fi*2))][1];for(let j=0;j<6;j++){const by=cy-40+j*55,tb=d0+((by-oy+250)/2400)*2.6+.15;const kb=(t0-tb)/1.1;if(kb>0&&kb<1)A+=fireballV(x+(j%2?14:-14),by,kb,46,fi*20+k*7+j);}
-    if(u<=1)A+=propPlaneTop(x,y,190,90,t0,{type:'bomber',mark:'us',shx:26,shy:40});});});
+    const cy=coast[Math.min(4,Math.round(fi*2))][1];for(let j=0;j<6;j++){const by=cy-40+j*55,tb=d0+((by-oy+250)/2400)*2.6+.15;const kb=(t0-tb)/1.1;if(kb>0&&kb<1)A+=fireballV(x+(j%2?14:-14),by,kb,34,fi*20+k*7+j);}
+    if(u<=1)A+=propPlaneTop(x,y,92,90,t0,{type:'bomber',mark:fi==1?'gb':'us',shx:70,shy:110});});});
   [[.9,-0.95,49.37],[1.2,-0.58,49.33],[1.5,-0.30,49.29],[1.8,-1.15,49.40]].forEach(([d0,lo,la],i)=>{const T=S([lo,la]);const u=(t0-d0)/1.4;if(u<0||u>1.3)return;const sx=T[0]-520,sy=T[1]-760;const x=lerp(sx,T[0]+260,u),y=lerp(sy,T[1]+380,u);const ang=Math.atan2(T[1]-sy,T[0]-sx)*180/Math.PI;
     [0,1].forEach(r=>{const ur=(u-.32-r*.06)/.3;A+=rocketV([lerp(sx,T[0]+260,.32+r*.06)+(r?18:-18),lerp(sy,T[1]+380,.32+r*.06)],T,ur);});
     const kh=(u-.62)/.6;if(kh>0&&kh<1)A+=fireballV(T[0],T[1],kh,75,90+i);
-    if(u<1)A+=propPlaneTop(x,y,150,ang,t0,{type:'fighter',mark:i%2?'us':'gb',stripes:1});});
+    if(u<1)A+=propPlaneTop(x,y,70,ang,t0,{type:'fighter',mark:i%2?'us':'gb',stripes:1,shx:45,shy:70});});
   g+=`<g opacity="${oA}">${A}</g>`;
   if(t0<TA+.8){const o=winE(t0,0,TA+.8,.2,.4);g+=`<g opacity="${o}"><rect y="300" width="${Wd}" height="200" fill="#000" opacity=".55"/><text x="540" y="390" text-anchor="middle" ${FF} font-size="64" fill="#fff">PRIMERO, EL CIELO</text><text x="540" y="455" text-anchor="middle" ${FF} font-size="38" fill="#ffd60a">BOMBARDEROS Y CAZAS ABREN FUEGO</text></g>`;}}
  // fecha
