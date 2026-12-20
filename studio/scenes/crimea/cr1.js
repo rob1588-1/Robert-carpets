@@ -6,6 +6,10 @@ const CRP=subPath('Russia',b=>b[0][0]>32&&b[1][0]<37&&b[0][1]>44&&b[1][1]<46.6);
 const CA=P([32.4,46.3]),CB=P([36.7,44.3]);
 const BDN=['Russia','Ukraine','Belarus','Moldova','Romania','Bulgaria','Turkey','Greece','Georgia','Poland','Lithuania','Latvia','Estonia','Finland','Serbia','Macedonia','North Macedonia','Albania','Armenia','Azerbaijan','Kazakhstan','Hungary','Slovakia','Cyprus','Syria','Iraq','Iran','Bosnia and Herz.','Montenegro','Kosovo','Croatia','Austria','Czechia','Slovenia','Italy'].filter(n=>byName[n]);
 const BD=BDN.map(n=>CP(n)).join(' ');
+// colores claros por pais (dejan ver el relieve); Crimea va aparte, sin color
+const CCOL={Russia:'#ff8a80',Ukraine:'#fff176',Belarus:'#a5d6a7',Moldova:'#f48fb1',Romania:'#ce93d8',Bulgaria:'#80cbc4',Turkey:'#ffb74d',Greece:'#81d4fa',Georgia:'#bcaaa4',Poland:'#b39ddb',Lithuania:'#c5e1a5',Latvia:'#ffcc80',Estonia:'#90caf9',Finland:'#b2dfdb',Kazakhstan:'#e6ee9c',Armenia:'#ffab91',Azerbaijan:'#9fa8da',Hungary:'#dce775',Slovakia:'#80deea',Serbia:'#ef9a9a',Syria:'#d7ccc8',Iraq:'#ffe0b2',Iran:'#c8e6c9',Cyprus:'#ffe082'};
+const RUnoCR=subPath('Russia',b=>!(b[0][0]>32&&b[1][0]<37&&b[0][1]>44&&b[1][1]<46.6));
+const CFILL=Object.keys(CCOL).filter(n=>byName[n]).map(n=>`<path d="${n==='Russia'?RUnoCR:CP(n)}" fill="${CCOL[n]}"/>`).join('')+`<path d="${CRP}" fill="#fff3cf"/>`;
 const K=[[0,37.0,49.6,1.05],[5.6,37.0,49.6,1.12],[7.0,34.3,45.25,4.2],[8.6,34.3,45.25,4.3],[10.0,30.6,44.3,1.7],[12.0,31.2,44.4,1.85],[12.8,33.2,45.0,2.3],[15.6,33.2,45.0,2.3],[16.8,32.6,47.6,1.9],[21.4,32.8,47.6,1.95],[22.6,39.2,48.6,1.2],[25.4,39.0,48.4,1.22],[26.8,34.3,45.3,3.6],[30,34.3,45.3,3.8]];
 const sh=(x,y,txt,fs,o,an='middle',w=800)=>o<=0?'':`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" fill="#000" opacity="${.6*o}" filter="url(#bl2)" transform="translate(2,3)">${txt}</text><text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" fill="#fff" opacity="${o}">${txt}</text>`;
 const head=(pts,u,col,s=1)=>{if(u<=0)return '';const [p,a]=headOf(pts,u);return `<path transform="translate(${p[0]},${p[1]}) rotate(${a}) scale(${s})" d="M16 0 L-13 -15 L-6 0 L-13 15Z" fill="${col}" stroke="#111" stroke-width="2"/>`;};
@@ -28,6 +32,7 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
  const sty='style="filter:saturate(1.15) contrast(1.12) brightness(1.08)"';M+=mapImg('bsea',1,sty);
  const m=MAPS.bsea;if(!m.land)m.land=landPath(...m.ll);
  M+=`<defs><clipPath id="seaC"><path clip-rule="evenodd" d="M${m.x} ${m.y} h${m.w} v${m.h} h${-m.w}Z ${m.land}"/></clipPath></defs><rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" fill="#2f5fb8" opacity=".7" style="mix-blend-mode:screen" clip-path="url(#seaC)"/>`;
+ M+=`<g opacity=".38">${CFILL}</g>`;
  M+=`<path d="${BD}" fill="none" stroke="#000" stroke-width="${3.2/z}" opacity=".35"/><path d="${BD}" fill="none" stroke="#f4f4f4" stroke-width="${1.6/z}" opacity=".85"/>`;
  // bandera rusa dentro de Crimea (hoy) y tartara (siglo XIII)
  M+=crFill(['#fff','#0039a6','#d52b1e'],winE(t,3.2,6.8,.6,.6)*.5,'crR');
