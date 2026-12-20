@@ -1,0 +1,64 @@
+// PRUEBA mapa de frente: Normandia, 6-30 junio 1944. Lineas aproximadas (demostracion de estilo).
+regMap('norm','assets/norm_day.jpg',[-2.2,50.2],[0.8,48.5]);
+const D=14;const FR=byName['France'];const FRP=CP('France');
+const BEACH=[['UTAH','us',[-1.17,49.415]],['OMAHA','us',[-0.86,49.372]],['GOLD','gb',[-0.56,49.345]],['JUNO','ca',[-0.41,49.338]],['SWORD','gb',[-0.29,49.30]]];
+const ST1=[[[-1.30,49.50],[-1.12,49.45],[-1.12,49.37],[-1.22,49.33],[-1.36,49.38],[-1.36,49.46]],[[-0.97,49.42],[-0.75,49.40],[-0.76,49.345],[-0.86,49.34],[-0.97,49.37]],[[-0.66,49.40],[-0.33,49.38],[-0.36,49.28],[-0.48,49.25],[-0.62,49.29],[-0.68,49.33]],[[-0.33,49.36],[-0.18,49.34],[-0.16,49.22],[-0.25,49.20],[-0.33,49.26]]];
+const ST2=[[[-1.36,49.52],[-1.10,49.48],[-0.15,49.36],[-0.13,49.22],[-0.33,49.20],[-0.55,49.20],[-0.75,49.17],[-0.93,49.21],[-1.12,49.25],[-1.27,49.28],[-1.40,49.38],[-1.45,49.48]]];
+const ST3=[[[-1.98,49.78],[-1.10,49.78],[-1.10,49.48],[-0.15,49.36],[-0.13,49.22],[-0.36,49.23],[-0.55,49.15],[-0.80,49.10],[-1.00,49.17],[-1.20,49.22],[-1.45,49.26],[-1.62,49.28],[-1.98,49.30]]];
+const CITY=[['Cherbourg',[-1.62,49.64],1],['Caen',[-0.37,49.18],1],['Bayeux',[-0.70,49.277],1],['Carentan',[-1.245,49.304],0],['Sainte-Mère-Église',[-1.316,49.408],0],['Saint-Lô',[-1.09,49.116],1],['Villers-Bocage',[-0.66,49.08],0],['Valognes',[-1.47,49.51],0],['Isigny',[-1.10,49.32],0]];
+// unidades: puntos dentro/fuera de cada etapa
+const inP=(p,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>p[1])!=(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+const inS=(p,S)=>S.some(q=>inP(p,q));
+const nat=p=>(p[0]>-0.46&&p[0]<-0.33&&p[1]>49.2)?'ca':(p[0]<-0.75?'us':'gb');
+function units(S,seed,nA,nD){const R=rng(seed),A=[],G=[];let k=0;const vs=S.flat();
+ while((A.length<nA||G.length<nD)&&k<40000){k++;const p=[-2.0+R()*2.0,48.95+R()*0.85];if(!d3.geoContains(FR,p))continue;const inside=inS(p,S);
+  if(inside&&A.length<nA)A.push([...p,R()*6,nat(p)]);
+  else if(!inside&&G.length<nD){let dm=9;vs.forEach(v=>{dm=Math.min(dm,Math.hypot(v[0]-p[0],(v[1]-p[1])*1.5));});if(R()<Math.exp(-dm/.06))G.push([...p,R()*6]);}}
+ return {A,G};}
+const U1=units(ST1,3,70,60),U2=units(ST2,5,100,80),U3=units(ST3,7,120,100);
+// buques y lanchas
+const R0=rng(9);const SHIPS=[];for(let i=0;i<12;i++)SHIPS.push({ll:[-1.25+i*.09+R0()*.03,49.47+(i%3)*.035+R0()*.02],f:i<6?'us':'gb',a:80+R0()*20});
+const CRAFT=[];BEACH.forEach(([n,f,ll],b)=>{for(let i=0;i<4;i++)CRAFT.push({f,s:[ll[0]+(i-1.5)*.025,49.50+R0()*.03],g:[ll[0]+(i-1.5)*.02,ll[1]+.006],t0:.6+R0()*.8+b*.1});});
+const HIT=[];for(let i=0;i<14;i++){const b=BEACH[i%5][2];HIT.push({ll:[b[0]+(R0()-.5)*.08,b[1]-.01-R0()*.04],t0:.8+R0()*3.4,R:38+R0()*30});}
+const K=[[0,-0.72,49.31,21],[3.6,-0.78,49.27,15.5],[9.4,-1.0,49.30,11.2],[14,-1.02,49.30,10.9]];
+const lf=`<filter id="lite" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .55 .15 0 0 .3 .55 .15 0 0 .3 .55 .15 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="linear" slope="2.2" intercept="-.02"/><feFuncG type="linear" slope="2.2" intercept="-.02"/><feFuncB type="linear" slope="2.2" intercept="-.02"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.60 0.86 0.97 1"/><feFuncG type="table" tableValues="0.68 0.85 0.95 .99"/><feFuncB type="table" tableValues="0.80 0.80 0.90 .96"/></feComponentTransfer></filter>`;
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);
+ const pl=pts=>'M'+pts.map(p=>P(p).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+ const w1=winE(t,3.6,7.0,.6,.5),w2=winE(t,6.6,10.2,.5,.5),w3=clamp((t-9.8)/.6,0,1);
+ let M=`<rect x="-99999" y="-99999" width="199999" height="199999" fill="#94b3d4"/><defs>${lf}<clipPath id="frc"><path d="${FRP}"/></clipPath></defs>`+mapImg('norm',1,'filter="url(#lite)"');
+ // mar ligeramente azul
+ const m=MAPS.norm;M+=`<defs><clipPath id="seaN"><path clip-rule="evenodd" d="M${m.x} ${m.y} h${m.w} v${m.h} h${-m.w}Z ${FRP} ${CP('United Kingdom')}"/></clipPath></defs><rect x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" fill="#8fb6dc" opacity=".55" clip-path="url(#seaN)"/>`;
+ const zone=(S0,o)=>o<=0?'':`<g clip-path="url(#frc)" opacity="${o}">${S0.map(p=>`<path d="${pl(p)}" fill="#2f6fd6" fill-opacity=".38"/>`).join('')}${S0.map(p=>`<path d="${pl(p)}" fill="none" stroke="#fff" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="${pl(p)}" fill="none" stroke="#d91e2b" stroke-width="5" vector-effect="non-scaling-stroke"/>`).join('')}</g>`;
+ M+=zone(ST1,w1)+zone(ST2,w2)+zone(ST3,w3);
+ let g=`<g transform="${camT(c)}">${M}</g>`;
+ // ciudades
+ CITY.forEach(([n,ll,big])=>{const q=S(ll);if(q[1]<150||q[1]>1800)return;g+=`<circle cx="${q[0]}" cy="${q[1]}" r="${big?9:6}" fill="#fff" stroke="#333" stroke-width="3"/><text x="${q[0]+14}" y="${q[1]-10}" font-family="Montserrat" font-weight="800" font-size="${big?34:24}" fill="#2a2a2a" stroke="#fff" stroke-width="6" paint-order="stroke">${n}</text>`;});
+ // unidades (banderitas)
+ const fl=(x,y,code)=>`<g transform="translate(${x-9},${y-6})"><rect x="-1.5" y="-1.5" width="21" height="15" fill="#222"/>${FL[code](18,12)}</g>`;
+ [[U1,w1],[U2,w2],[U3,w3]].forEach(([U,o])=>{if(o<=0)return;g+=`<g opacity="${o}">`;U.A.forEach(([x,y,ph,f])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,f);});U.G.forEach(([x,y,ph])=>{const q=S([x,y]);g+=fl(q[0]+Math.sin(t*.7+ph)*2,q[1]+Math.cos(t*.6+ph)*2,'de');});g+=`</g>`;});
+ // flota y lanchas (amanecer del 6 de junio)
+ const fO=1-clamp((t-6.0)/.6,0,1);
+ if(fO>0){g+=`<g opacity="${fO}">`;SHIPS.forEach((s,i)=>{const q=S(s.ll);g+=warship45Top(q[0],q[1],105,s.a,t,{flag:s.f,moving:0,seed:i});if(t>.4&&t<4.4&&Math.floor(t*6+i)%5==0)g+=`<circle cx="${q[0]}" cy="${q[1]-20}" r="22" fill="#ffd27a" opacity=".85" filter="url(#bl6)"/>`;});
+  CRAFT.forEach((k,i)=>{const u=clamp((t-k.t0)/2.6,0,1);if(u>=1)return;const A=S(k.s),B=S(k.g);const x=lerp(A[0],B[0],ease(u)),y=lerp(A[1],B[1],ease(u));const ang=Math.atan2(-(B[1]-A[1]),B[0]-A[0])*180/Math.PI;g+=landingTop(x,y,70,ang,t,{flag:k.f,seed:i});});g+=`</g>`;}
+ HIT.forEach((h,i)=>{const k=(t-h.t0)/1.5;if(k>0&&k<1){const q=S(h.ll);g+=fireballV(q[0],q[1],k,h.R,i+5);}});
+ // playas
+ BEACH.forEach(([n,f,ll],i)=>{const q=S(ll),o=clamp((t-.3-i*.1)/.3,0,1);if(o<=0)return;const yy=q[1]-70-(i%2)*46;g+=`<g opacity="${o}"><line x1="${q[0]}" y1="${q[1]}" x2="${q[0]}" y2="${yy}" stroke="#111" stroke-width="3"/>${fl(q[0]-26,yy-2,f)}<rect x="${q[0]-14}" y="${yy-22}" width="${n.length*21+20}" height="40" rx="5" fill="#ffd60a" stroke="#111" stroke-width="3"/><text x="${q[0]-4}" y="${yy+8}" ${FF} font-size="28" fill="#111">${n}</text></g>`;});
+ // etiquetas de eventos
+ const ev=(ll,txt,t0,t1,col='#111',bg='#fff')=>{const o=winE(t,t0,t1,.3,.3);if(o<=0)return '';const q=S(ll);const w=txt.length*17+24;return `<g opacity="${o}"><rect x="${q[0]-w/2}" y="${q[1]+18}" width="${w}" height="38" rx="5" fill="${bg}" stroke="#111" stroke-width="2.5"/><text x="${q[0]}" y="${q[1]+45}" text-anchor="middle" ${FF} font-size="24" fill="${col}">${txt}</text></g>`;};
+ g+=ev([-0.70,49.277],'LIBERADA · 7 JUN',6.8,9.6,'#1b5e20')+ev([-1.245,49.304],'TOMADA · 12 JUN',7.4,9.8,'#1b5e20')+ev([-1.62,49.64],'TOMADA · 29 JUN',11.0,14,'#1b5e20')+ev([-0.37,49.18],'AÚN ALEMANA',10.2,14,'#b71c1c');
+ // contraataque aleman (Villers-Bocage, 13 jun): flecha gris hacia el norte
+ if(t>9.8&&t<12.4){const u=ease(clamp((t-10.0)/1.0,0,1)),o=winE(t,9.8,12.4,.2,.4);const A=S([-0.64,48.98]),B=S([-0.68,49.13]);g+=`<g opacity="${o}">`+trailV(bez(A,[(A[0]+B[0])/2+40,(A[1]+B[1])/2],B,20),u,'#4a4d52',12,'',0)+(u>.95?burstV(B[0],B[1],clamp((t-11.0)/.6,0,1),'#ff5a3a',70):'')+`</g>`+ev([-0.64,48.98],'CONTRAATAQUE · 13 JUN',10.0,12.4,'#fff','#4a4d52');}
+ // fecha
+ const DATES=[[0,'6 JUN 1944 · 05:30'],[3.6,'6 JUN 1944 · NOCHE'],[6.6,'12 JUN 1944'],[9.8,'30 JUN 1944']];const dt=DATES.filter(d=>t>=d[0]).pop()[1];
+ g+=`<rect x="40" y="200" width="${dt.length*22+40}" height="70" rx="6" fill="#222" opacity=".88"/><text x="60" y="248" ${FF} font-size="36" fill="#fff">${dt}</text>`;
+ // contador de tropas desembarcadas (6 jun)
+ const u=ease(clamp((t-1.0)/5.0,0,1));
+ g+=`<g transform="translate(40,1500)"><rect width="470" height="330" rx="8" fill="#1d1d1d" opacity=".9"/><text x="24" y="52" ${FF} font-size="30" fill="#ffd60a">DESEMBARCADOS · 6 JUN</text>
+  <g transform="translate(24,80)">${FL.us(66,44)}</g><text x="110" y="118" ${FF} font-size="52" fill="#fff">${fmt(73000*u)}</text>
+  <g transform="translate(24,160)">${FL.gb(66,44)}</g><text x="110" y="198" ${FF} font-size="52" fill="#fff">${fmt(61715*u)}</text>
+  <g transform="translate(24,240)">${FL.ca(66,44)}</g><text x="110" y="278" ${FF} font-size="52" fill="#fff">${fmt(21400*u)}</text></g>`;
+ g+=`<g transform="translate(560,1700)"><rect width="480" height="130" rx="8" fill="#1d1d1d" opacity=".9"/>${fl(40,46,'de')}<text x="64" y="54" ${FF} font-size="26" fill="#fff">ALEMANES</text><rect x="22" y="80" width="26" height="20" fill="#2f6fd6" opacity=".7" stroke="#d91e2b" stroke-width="3"/><text x="64" y="100" ${FF} font-size="26" fill="#fff">ZONA ALIADA</text></g>`;
+ g+=`<text x="1040" y="1880" font-family="Montserrat" font-weight="800" font-size="20" text-anchor="end" fill="#555">PRUEBA · LÍNEAS APROXIMADAS</text>`;
+ return g;});
+whenReady(['assets/norm_day.jpg']);
