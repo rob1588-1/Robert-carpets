@@ -41,3 +41,22 @@ Todos están a 1920x1080, 25 fps, h264, con su sonido original. NO usar planos d
 - sub_barco.mp4 (7 s): cañón del buque y luz en el horizonte.
 - sub_lanza.mp4 (9 s): el misil sube entre la niebla (llama).
 - sub_estela.mp4 (5 s): estela en espiral sobre el mar.
+
+# ESTADOS UNIDOS (Wikimedia Commons, videos del gobierno de EE. UU. = dominio público; crédito en la descripción: "U.S. Air Force / U.S. Navy / DVIDS")
+Sin logos ni marcas de agua. Se dejaron fuera: la cartela de créditos del Minuteman (con nombre y correo), su parte en pantalla partida y una franja negra del B-2.
+## Minuteman III, prueba GT 245, Vandenberg, 9-feb-2023 (original 1024x576)
+- mm_silo.mp4 (10 s): tapa del silo de noche, destello del encendido.
+- mm_salida.mp4 (6.7 s): sale del silo con bola de fuego.
+- mm_vuelo.mp4 (19.5 s): el misil subiendo en el cielo nocturno.
+- mm_espacio.mp4 (15 s): vista en el espacio, estelas y estrellas.
+## Trident II D5LE desde el USS Wyoming, 2021 (1080p)
+- tri_sub.mp4 (9.5 s): submarino clase Ohio en superficie con buque escolta.
+- tri_lanza.mp4 (14.5 s): el misil rompe el agua y sube.
+- tri_cerca.mp4 (14 s): primer plano del Trident subiendo con su llama.
+## B-2 Spirit, operación Midnight Hammer, jun-2025 (720p)
+- b2_vision.mp4 (27 s): visión nocturna verde, B-2 saliendo del hangar y rodando.
+- b2_vuelo.mp4 (11 s): B-2 pasando por encima con el tren abajo.
+- b2_aterriza.mp4 (25 s): B-2 aproximándose a la pista.
+- b2_rampa.mp4 (16 s): B-2 en la plataforma de la base Whiteman (Missouri).
+## B-2 despegue nocturno, Operation Epic Fury (1080p)
+- b2_despegue.mp4 (12.5 s): despegue de noche con luces.
