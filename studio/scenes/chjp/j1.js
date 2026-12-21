@@ -29,7 +29,7 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
   if(t>7.8)g+=`<g opacity="${winE(t,7.8,10.4,.2,.3)}">${stickerV(540,330,'CHINA: EL MAESTRO',t-7.9,58,0,'#de2910','#fff')}</g>`;}
  // ===== 2) siglo XIX: todo se da vuelta (flechas rojas Japon -> China)
  if(t>9.4&&t<12.6){const o=winE(t,9.4,12.6,.2,.4);let A='';REV.forEach((r,i)=>{const pts=routeS(S,r,14);const u=ease(clamp((t-9.8-i*.3)/1.6,0,1));A+=trailV(pts,u,'#ff3b4a',10,'',1)+head(pts,u,'#ff3b4a',1.2);});
-  g+=`<g opacity="${o}">${A}</g>`+stampV(540,1400,'SIGLO XIX',t-9.7,'#ff3b4a',-6,74);}
+  g+=`<g opacity="${o}">${A}</g>`+stampV(540,1400,'SIGLO XIX',t-9.7,'#ff3b4a',0,74);}
  // ===== 3) Japon se moderniza: barcos de acero + ejercito europeo
  if(t>12.0&&t<17.4){const o=winE(t,12.0,17.2,.3,.3);
   g+=`<g opacity="${o}">${stickerV(540,330,'JAPÓN SE MODERNIZA',t-12.2,58,0,'#bc002d','#fff')}${stickerV(540,1340,'BARCOS DE ACERO',t-13.4,46,0)}${stickerV(540,1430,'EJÉRCITO AL ESTILO EUROPEO',t-14.6,40,0)}</g>`;}
@@ -43,7 +43,7 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
   if(sk>0)for(let b=0;b<5;b++){const e=((t*.9+rnd(b+i*7))%1);g+=`<circle cx="${q[0]+(rnd(b+2*i)-.5)*70}" cy="${q[1]+(rnd(b+11)-.5)*30}" r="${4+e*14}" fill="none" stroke="#fff" stroke-width="2.5" opacity="${o*sk*(1-e)}"/>`;}
   g+=`<g opacity="${o*(1-.85*sk)}" transform="translate(${q[0]},${q[1]}) rotate(${sk*18*(i%2?1:-1)}) scale(${1-.35*sk}) translate(${-q[0]},${-q[1]})">${ironTop(q[0],q[1],105*Math.pow(z/.74,.05),an,{flag:'qing',t:t+i,hull:'#5c5f62',smoke:1})}</g>`;
   if(hit)g+=burstV(q[0],q[1],clamp((t-th)/.9,0,1),'#ffb020',130)+fireV(q[0],q[1],t,(1-sk)*clamp((t-th)/.3,0,1)*o*.8,.35);});
-  g+=stampV(540,1400,'1895',t-17.4,'#ffd60a',-5,96);
+  g+=stampV(540,1400,'1895',t-17.4,'#ffd60a',0,96);
   g+=printV('assets/wb_ogata1895.jpg',1280,629,t,19.15,22.55,900,1000,660,'GRABADO JAPONÉS DE LA ÉPOCA',[1,0]);
   if(t>19.0)g+=`<g opacity="${winE(t,19.0,22.5,.2,.3)}">${stickerV(540,330,'CHINA APLASTADA EN MENOS DE UN AÑO',t-19.1,38,0,'#bc002d','#fff')}</g>`;}
  // ===== 4) Taiwan para Japon + la fortuna

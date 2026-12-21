@@ -38,9 +38,9 @@ function glyph(x,y,ch,lab,e,s=1){if(e<=0)return '';const k=back(clamp(e/.4,0,1))
 function cgTop(x,y,len,ang=0,o={}){const L=180,B=26,s=len/L;const hull=`M0 ${-B/2+3} L6 ${-B/2} L120 ${-B/2} Q165 ${-B/2+2} 180 0 Q165 ${B/2-2} 120 ${B/2} L6 ${B/2} L0 ${B/2-3}Z`;
  let g=`<path d="M6 ${-B/2+4} L-170 ${-B*1.7} L-170 ${B*1.7} L6 ${B/2-4}Z" fill="#fff" opacity=".14" filter="url(#bl6)"/><path d="M176 -3 L110 ${-B} M176 3 L110 ${B}" stroke="#fff" stroke-width="3" opacity=".5"/>`;
  g+=`<path d="${hull}" fill="#000" opacity=".35" transform="translate(4,6)" filter="url(#bl6)"/><path d="${hull}" fill="#f4f5f6" stroke="#9aa0a6" stroke-width="1.5"/>`;
- const st=o.cn?[['#d52b1e',0],['#1d4fa3',7]]:[['#1d4fa3',0]];st.forEach(([c,dx])=>{g+=`<path d="M${128+dx} ${-B/2+1} L${136+dx} ${-B/2+1} L${120+dx} ${B/2-1} L${112+dx} ${B/2-1}Z" fill="${c}"/>`;});
+ const st=o.cn?[['#d52b1e',0],['#d52b1e',6]]:[['#1d4fa3',0]];st.forEach(([c,dx])=>{g+=`<path d="M${128+dx} ${-B/2+1} L${136+dx} ${-B/2+1} L${120+dx} ${B/2-1} L${112+dx} ${B/2-1}Z" fill="${c}"/>`;});
  g+=`<rect x="40" y="-9" width="62" height="18" rx="3" fill="#e3e6e8" stroke="#8a9096" stroke-width="1.2"/><rect x="86" y="-7" width="14" height="14" fill="#2c3e50" opacity=".75"/><circle cx="60" cy="0" r="4" fill="#c9ced2" stroke="#777"/><rect x="18" y="-8" width="16" height="16" fill="#d7dbde" stroke="#8a9096"/><circle cx="150" cy="0" r="4.5" fill="#6b7075"/>`;
- if(o.flag&&FL[o.flag]){const wv=Math.sin((o.t||0)*9)*2;g+=`<g transform="translate(-26,${-8+wv*.3}) scale(1.2)"><svg width="20" height="13" viewBox="0 0 20 13" overflow="visible">${FL[o.flag](20,13)}</svg></g>`;}
+ if(o.flag&&FL[o.flag])g+=flagBadge(70,0,o.flag,ang,40,27);
  return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s}) translate(-90,0)" opacity="${o.op==null?1:o.op}">${g}</g>`;}
 // zona recortada dentro de un pais (relleno con color, recortado por un poligono lon/lat)
 function zoneFill(country,poly,col,o,id){if(o<=0)return '';const d='M'+poly.map(p=>P(p).join(' ')).join('L')+'Z';
@@ -94,3 +94,46 @@ function fireV(x,y,t,o,sc=1){if(o<=0)return '';const fl=.8+.2*Math.sin(t*13)+.1*
 // salpicaduras de cañonazos alrededor de un punto
 function splashV(x,y,t,t0,n=6,R=90){let g='';for(let i=0;i<n;i++){const e=t-t0-i*.22;if(e<0||e>.8)continue;const k=e/.8;const px=x+(rnd(i+3)-.5)*R*2,py=y+(rnd(i+8)-.5)*R*1.4;
  g+=`<circle cx="${px}" cy="${py}" r="${6+k*26}" fill="#fff" opacity="${.85*(1-k)}"/><circle cx="${px}" cy="${py}" r="${10+k*44}" fill="none" stroke="#fff" stroke-width="3" opacity="${.6*(1-k)}"/>`;}return g;}
+// ===== barcos actuales =====
+// insignia de bandera derecha (no gira con el barco)
+const flagBadge=(cx,cy,code,ang,fw=40,fh=27)=>`<g transform="translate(${cx},${cy}) rotate(${-ang})"><rect x="${-fw/2-3}" y="${-fh/2-3}" width="${fw+6}" height="${fh+6}" fill="#000" opacity=".6"/><g transform="translate(${-fw/2},${-fh/2})">${FL[code](fw,fh)}</g></g>`;
+const wakeV=(L,B)=>`<path d="M4 ${-B*.4} L${-L*.8} ${-B*2.2} L${-L*.8} ${B*2.2} L4 ${B*.4}Z" fill="#fff" opacity=".10" filter="url(#bl6)"/><path d="M2 -8 L${-L*.7} -16 L${-L*.7} 16 L2 8Z" fill="#fff" opacity=".3" filter="url(#bl6)"/><path d="M${L-4} -4 L${L*.66} ${-B*1.5} M${L-4} 4 L${L*.66} ${B*1.5}" stroke="#fff" stroke-width="3" opacity=".35" filter="url(#bl2)"/>`;
+// caza pequeno visto desde arriba: 'f35' (alas trapecio) o 'j35' (doble cola, alas en flecha)
+const miniJet=(x,y,a,k='f35',s=.55)=>`<g transform="translate(${x},${y}) rotate(${a}) scale(${s})"><path d="${k=='f35'?'M20 0 L8 -3 L-2 -15 L-8 -15 L-6 -4 L-14 -3 L-19 -10 L-22 -10 L-20 0 L-22 10 L-19 10 L-14 3 L-6 4 L-8 15 L-2 15 L8 3Z':'M21 0 L10 -2.5 L-4 -16 L-9 -16 L-6 -3.5 L-15 -3 L-21 -9 L-23 -8 L-20 0 L-23 8 L-21 9 L-15 3 L-6 3.5 L-9 16 L-4 16 L10 2.5Z'}" fill="#aab2ba" stroke="#4a5058" stroke-width="1"/><path d="M14 0 L7 -1.6 L7 1.6Z" fill="#c9a227"/></g>`;
+// portaaviones chino Fujian (CV-18): cubierta en angulo, 3 catapultas, isla a estribor
+function fujianTop(x,y,len,ang=0,o={}){const L=316,s=len/L,id=uid('fj');
+ const hull=`M0 -28 L18 -36 L236 -36 Q290 -32 316 -6 L316 6 Q290 30 236 38 L36 38 L0 30Z`;const deck=`M5 -26 L36 -32 L140 -32 L236 -62 L250 -50 L236 -36 Q284 -32 310 -6 L310 6 Q284 28 236 36 L38 36 L5 28Z`;
+ let g=o.wake===0?'':wakeV(L,36);
+ g+=`<path d="${deck}" fill="#000" opacity=".45" transform="translate(7,10)" filter="url(#bl6)"/><path d="${hull}" fill="#646b73"/><path d="${deck}" fill="#4a5058" stroke="#22262b" stroke-width="1.4"/><defs><clipPath id="${id}"><path d="${deck}"/></clipPath></defs><g clip-path="url(#${id})">`;
+ g+=`<path d="M8 8 L246 -56" stroke="#f0f0ea" stroke-width="2.2" stroke-dasharray="10 7"/><path d="M8 22 L250 -42" stroke="#f0f0ea" stroke-width="1.4"/><path d="M8 -4 L240 -66" stroke="#f0f0ea" stroke-width="1.4"/>`;
+ [[-12,.5],[4,.2],[-30,.9]].forEach(([yy,k])=>g+=`<line x1="${yy<-20?150:200}" y1="${yy}" x2="306" y2="${yy*k}" stroke="#c7ccd2" stroke-width="1.8"/>`);
+ g+=`<text x="285" y="7" font-family="Montserrat" font-weight="900" font-size="20" fill="#f0f0ea" transform="rotate(90 285 0)" text-anchor="middle">18</text>`;
+ [[60,-22,90],[80,-22,90],[100,-22,90],[120,-24,90],[220,26,200],[240,24,200],[260,20,200],[30,20,-60],[48,24,-60]].forEach(([a,b,r])=>g+=miniJet(a,b,r,'j35'));
+ g+=`</g><g filter="url(#shd)"><rect x="158" y="22" width="52" height="14" rx="2" fill="#868d95"/><rect x="164" y="24" width="20" height="10" fill="#a1a8af"/><rect x="190" y="24" width="14" height="10" fill="#a1a8af"/><circle cx="198" cy="29" r="3" fill="#2a2e33"/></g>`;
+ if(o.flag)g+=flagBadge(110,0,o.flag,ang,46,31);
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s}) translate(${-L/2},0)">${g}</g>`;}
+// portaaviones japones clase Izumo (Kaga, DDH-184): cubierta recta, sin catapultas, isla larga, F-35B
+function izumoTop(x,y,len,ang=0,o={}){const L=248,s=len/L,id=uid('iz');
+ const deck=`M0 -22 L230 -22 Q246 -16 248 0 Q246 16 230 22 L0 22 Z`;
+ let g=o.wake===0?'':wakeV(L,26);
+ g+=`<path d="${deck}" fill="#000" opacity=".45" transform="translate(7,10)" filter="url(#bl6)"/><path d="${deck}" fill="#575e66" stroke="#22262b" stroke-width="1.4"/><defs><clipPath id="${id}"><path d="${deck}"/></clipPath></defs><g clip-path="url(#${id})">`;
+ g+=`<line x1="4" y1="-2" x2="244" y2="-2" stroke="#f0f0ea" stroke-width="1.8" stroke-dasharray="9 7"/><line x1="4" y1="-18" x2="236" y2="-18" stroke="#f0f0ea" stroke-width="1"/><line x1="4" y1="10" x2="200" y2="10" stroke="#f0f0ea" stroke-width="1"/>`;
+ for(let i=0;i<5;i++)g+=`<circle cx="${40+i*36}" cy="-10" r="6" fill="none" stroke="#f0f0ea" stroke-width="1"/>`;
+ g+=`<text x="224" y="6" font-family="Montserrat" font-weight="900" font-size="15" fill="#f0f0ea" transform="rotate(${Math.cos(ang*Math.PI/180)<0?-90:90} 224 0)" text-anchor="middle">184</text>`;
+ [[40,-10,0],[76,-10,0],[112,-10,0],[148,-10,0],[30,8,0]].forEach(([a,b,r])=>g+=miniJet(a,b,r,'f35',.5));
+ g+=`</g><g filter="url(#shd)"><rect x="96" y="13" width="72" height="11" rx="2" fill="#868d95"/><rect x="104" y="14.5" width="18" height="8" fill="#a1a8af"/><rect x="140" y="14.5" width="18" height="8" fill="#a1a8af"/><rect x="126" y="15" width="10" height="7" fill="#2f3439"/></g>`;
+ if(o.flag)g+=flagBadge(200,-2,o.flag,ang,40,27);
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s}) translate(${-L/2},0)">${g}</g>`;}
+// destructor chino Tipo 055: largo y liso, mastil integrado, 112 celdas VLS
+function t055Top(x,y,len,ang=0,o={}){const L=250,B=30,s=len/L,id=uid('t5');
+ const hull=`M0 ${-B/2+3} L4 ${-B/2} L160 ${-B/2} Q222 ${-B/2+2} 250 0 Q222 ${B/2-2} 160 ${B/2} L4 ${B/2} L0 ${B/2-3}Z`;
+ let g=o.wake===0?'':wakeV(L,B);
+ g+=`<path d="${hull}" fill="#000" opacity=".45" transform="translate(5,7)" filter="url(#bl6)"/><path d="${hull}" fill="#6b737b" stroke="#2a2e33" stroke-width="1.2"/><defs><clipPath id="${id}"><path d="${hull}"/></clipPath></defs><g clip-path="url(#${id})"><rect x="0" y="${-B/2+2.5}" width="250" height="${B-5}" fill="#8a929a"/>`;
+ g+=`<rect x="2" y="${-B/2+3}" width="40" height="${B-6}" fill="#59606a"/><circle cx="21" cy="0" r="8" fill="none" stroke="#e8d44a" stroke-width="1.4"/>`;
+ const vls=(x0,nx)=>{let r=`<rect x="${x0}" y="-9" width="${nx*3.2}" height="18" fill="#454b52"/>`;for(let i=0;i<nx;i++)for(let j=0;j<5;j++)r+=`<rect x="${x0+.4+i*3.2}" y="${-8.4+j*3.4}" width="2.5" height="2.5" fill="#6f777f"/>`;return r;};
+ g+=vls(46,8)+vls(178,10);
+ g+=`<g filter="url(#shd)"><path d="M74 -12 L104 -12 L108 -8 L108 8 L104 12 L74 12Z" fill="#a3aab1"/><rect x="88" y="-7" width="12" height="14" rx="3" fill="#30353a"/><path d="M118 -14 L164 -14 L172 -6 L172 6 L164 14 L118 14Z" fill="#b2b8be"/><path d="M128 -9 L160 -9 L166 -3 L166 3 L160 9 L128 9Z" fill="#c4c9ce"/><rect x="140" y="-4" width="14" height="8" fill="#4a5056"/></g>`;
+ g+=`<circle cx="212" cy="0" r="5.5" fill="#a0a7ae" stroke="#3a3f44"/><line x1="216" y1="0" x2="234" y2="0" stroke="#3a3f44" stroke-width="1.8"/></g>`;
+ g+=`<text x="240" y="0" font-family="Montserrat" font-weight="900" font-size="9" fill="#f0f0ea" transform="rotate(90 240 0)" text-anchor="middle">${o.num||'101'}</text>`;
+ if(o.flag)g+=flagBadge(60,0,o.flag,ang,36,24);
+ return `<g transform="translate(${x},${y}) rotate(${ang}) scale(${s}) translate(${-L/2},0)">${g}</g>`;}
