@@ -10,6 +10,6 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);const z=c.z;
   if(u>0){g+=trailV(pts,u,'#3de0ff',5,'12 10',1);const [p]=headOf(pts,u);g+=icon('sub',p[0],p[1],1,.75);}
   const q=S(B);g+=`<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="#fff" stroke="#000" stroke-width="3"/>`+card(q[0],q[1],a,b,t-.6-i*.35,dx,dy);});
  g+=secTitle(['14 SUBMARINOS CLASE OHIO','HASTA 20 MISILES TRIDENT CADA UNO'],t-1.0);
- g+=stickerV(1420,960,'NADIE SABE DÓNDE ESTÁN',t-4.4,48,-3);
+ g+=stickerV(960,960,'NADIE SABE DÓNDE ESTÁN',t-4.4,48,0);
  g+=vignette();return g;});
 whenReady(['assets/world_day.jpg','assets/na_day.jpg']);

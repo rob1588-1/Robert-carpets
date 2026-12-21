@@ -5,7 +5,7 @@ const K=[[0,76,46,.21],[2.6,92,60.5,.25],[10,92,60.5,.255]];
 setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let g=`<g transform="${camT(c)}">${baseMap(c.z)}${bordersW(c.z)}${russiaHL(ease(clamp((t-.6)/1.8,0,1)),1,.13)}</g>`;
  g+=countryNames(S,[['CHINA',[104,41],28],['MONGOLIA',[103,46.6],24],['KAZAJISTÁN',[67,48.2],26],['FINLANDIA',[26,63.5],20],['UCRANIA',[31.5,49],20]],clamp((t-1.6)/.6,0,1));
  {const q=S([96,64.5]);g+=sh(q[0],q[1],'RUSIA',96,clamp((t-1.9)/.5,0,1),'middle',900,'#fff',14)+flagCirc(q[0],q[1]-130,44,'ru',t-2.1);}
- g+=stickerV(1480,170,'≈ 5.500 OJIVAS NUCLEARES',t-3.2,46,-3)+`<g opacity="${1-clamp((t-4.6)/.3,0,1)}"></g>`;
+ g+=stickerV(960,170,'≈ 5.500 OJIVAS NUCLEARES',t-3.2,46,0)+`<g opacity="${1-clamp((t-4.6)/.3,0,1)}"></g>`;
  g+=secTitle(['LA TRÍADA NUCLEAR','TIERRA · MOVIMIENTO · MAR'],t-4.8);
  TRI.forEach(([k,lab,L],j)=>{const t0=5.3+j*1.15;L.forEach((ll,i)=>{const q=S(ll);g+=icon(k,q[0],q[1],t-t0-i*.12,.9);}); });
  g+=legend([['silo','SILOS',5.3],['truck','CAMIONES',6.45],['sub','SUBMARINOS',7.6]],t);g+=vignette();g+=`<rect width="1920" height="1080" fill="#000" opacity="${1-clamp(t/.4,0,1)}"/>`;return g;});

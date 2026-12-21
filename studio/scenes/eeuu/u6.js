@@ -7,6 +7,6 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);const z=c.z;
  g+=countryNames(S,[['ESTADOS UNIDOS',[-98,37.5],46],['CANADÁ',[-100,53],30],['MÉXICO',[-103,25],28]],1);
  NEW.forEach(([a,b,ll,k,dx,dy],i)=>{const t0=.6+i*1.2;const q=S(ll);g+=icon(k,q[0],q[1],t-t0,.85)+card(q[0],q[1],a,b,t-t0-.2,dx,dy);});
  g+=secTitle(['TODO SE RENUEVA','LA NUEVA GENERACIÓN'],t-.3);
- g+=stickerV(960,960,'CIENTOS DE MILES DE MILLONES DE DÓLARES',t-6.2,44,-2);
+ g+=stickerV(960,960,'CIENTOS DE MILES DE MILLONES DE DÓLARES',t-6.2,44,0);
  g+=vignette();return g;});
 whenReady(['assets/world_day.jpg','assets/na_day.jpg']);

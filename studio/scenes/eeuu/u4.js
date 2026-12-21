@@ -11,7 +11,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);const z=c.z;
  {const q=S(WH);g+=card(q[0],q[1],'WHITEMAN','BASE DE LOS B-2 · MISSOURI',t-.5,40,-70);}
  {const q=S(FO);g+=burstV(q[0],q[1],clamp((t-6.0)/.9,0,1),'#ff4d4d',90)+pinV(q[0],q[1],'FORDO',t-6.1,18,-18,26);}
  g+=secTitle(['B-2 SPIRIT','SOLO EXISTEN 19'],t-2.6);
- g+=stickerV(980,960,'MÁS DE 30 HORAS DE VUELO',t-6.4,48,-3);
- g+=stampV(1560,170,'JUNIO 2025',t-7.0,'#ff3b4a',-8,56);
+ g+=stickerV(960,960,'MÁS DE 30 HORAS DE VUELO',t-6.4,48,0);
+ g+=stampV(960,170,'JUNIO 2025',t-7.0,'#ff3b4a',0,56);
  g+=vignette();return g;});
 whenReady(['assets/world_day.jpg','assets/na_day.jpg']);

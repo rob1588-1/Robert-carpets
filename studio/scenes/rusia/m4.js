@@ -11,6 +11,6 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let g=`<g transform="${camT(
   if(u>0){g+=trailV(pts,u,'#ffd60a',4,'10 8',0);const [p]=headOf(pts,u);g+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#ffd60a" stroke="#000" stroke-width="2"/>`;}
   const q=S(b);g+=icon('truck',q[0],q[1],t-t0,.8);if(SHOW.includes(n))g+=sh(q[0],q[1]+58,n,26,clamp((t-t0-.3)/.3,0,1),'middle',900,'#fff',2);});
  g+=secTitle(['RS-24 YARS','LANZADORES MÓVILES · MÁS DE 10.000 KM'],t-.8);
- g+=stickerV(1400,940,'SIEMPRE EN MOVIMIENTO',t-3.6,50,-3);
+ g+=stickerV(960,940,'SIEMPRE EN MOVIMIENTO',t-3.6,50,0);
  g+=vignette();return g;});
 whenReady(['assets/world_day.jpg','assets/rw_day.jpg']);

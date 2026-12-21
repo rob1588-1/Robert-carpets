@@ -14,6 +14,6 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);const z=c.z;const ur=ease(cl
  {const q=S([20.5,54.65]);g+=icon('truck',q[0],q[1]+30,t-3.0,.75);}
  CAPS.forEach(([n,ll],i)=>{const q=S(ll);g+=pinV(q[0],q[1],n,t-5.0-i*.25,18,-18,24);});
  g+=secTitle(['ISKANDER-M','ALCANCE: UNOS 500 KM'],t-3.2);
- g+=stickerV(1500,960,'EN POCOS MINUTOS',t-6.6,46,-3);
+ g+=stickerV(960,960,'EN POCOS MINUTOS',t-6.6,46,0);
  g+=vignette();return g;});
 whenReady(['assets/world_day.jpg','assets/rw_day.jpg']);

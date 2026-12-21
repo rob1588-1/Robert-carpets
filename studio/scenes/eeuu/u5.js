@@ -15,10 +15,10 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);const z=c.z;
   const P0=S(i?VB:FG);const [hp]=headOf(pts,.62);const ip=bez(P0,[(P0[0]+hp[0])/2,Math.min(P0[1],hp[1])-200],hp,50);const u2=clamp((t-t0-.9)/1.08,0,1);
   if(u2>0)g+=`<g opacity="${oA}">${trailV(ip,u2,'#3de0ff',5)}</g>`;
   g+=burstV(hp[0],hp[1],clamp((t-t0-2.0)/.8,0,1),'#fff',80);});
- g+=stickerV(1460,170,'44 INTERCEPTORES',t-2.0,50,-3);
+ g+=`<g opacity="${1-clamp((t-7.0)/.4,0,1)}">${stickerV(960,560,'44 INTERCEPTORES',t-2.0,50,0)}</g>`;
  // 2) ataque masivo: decenas de ojivas
  if(t>7.2){const r=rng(5);for(let i=0;i<34;i++){const A=[-60,120+r()*800],B=S([-125+r()*45,33+r()*15]);const pts=bez(A,[(A[0]+B[0])/2,Math.min(A[1],B[1])-150-r()*200],B,60);const u=clamp((t-7.3-r()*1.4)/2.4,0,1);g+=trailV(pts,u,'#ff4d4d',3,'',0);}}
  g+=secTitle(['ESCUDO ANTIMISILES','CHOCAR CONTRA UNA OJIVA EN EL ESPACIO'],t-.4);
- g+=stickerV(640,960,'NO ALCANZA CONTRA UN ATAQUE MASIVO',t-8.8,42,-3,'#ff4d4d','#fff');
+ g+=stickerV(960,1020,'NO ALCANZA CONTRA UN ATAQUE MASIVO',t-8.8,42,0,'#ff4d4d','#fff');
  g+=vignette();return g;});
 whenReady(['assets/world_day.jpg','assets/na_day.jpg']);

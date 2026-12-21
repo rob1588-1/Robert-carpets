@@ -13,7 +13,7 @@ setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);const z=c.z;
  [[A,u]].forEach(([pts,uu])=>{if(uu>0&&uu<1){const [p]=headOf(pts,uu);g+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff"/><circle cx="${p[0]}" cy="${p[1]}" r="22" fill="#ff4d4d" opacity=".5" filter="url(#bl6)"/>`;}});
  {const q=S(WA);g+=burstV(q[0],q[1],clamp((t-4.6)/.8,0,1),'#ff4d4d',90)+pinV(q[0],q[1],'WASHINGTON',t-4.7,18,-18,26);}
  {const q=S(PL);g+=icon('silo',q[0],q[1],t-1.8,.8);}
- g+=stickerV(960,930,'HASTA 18.000 KM',t-5.4,56,-3);
- g+=stampV(1250,470,'SATÁN II',t-6.4,'#ff3b4a',-8,70);
+ g+=stickerV(960,930,'HASTA 18.000 KM',t-5.4,56,0);
+ g+=stampV(960,470,'SATÁN II',t-6.4,'#ff3b4a',0,70);
  g+=vignette();return g;});
 whenReady(['assets/world_day.jpg','assets/rw_day.jpg']);
