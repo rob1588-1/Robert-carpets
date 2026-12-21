@@ -14,6 +14,7 @@ SH=[
  ('clip','real/sar_cam2.mp4',1.0,6,['lt_sarmat'],{'flash':1}),
  ('clip','real/sar_cam1.mp4',1.5,4.5,['st_200'],{}),
  ('clip','out/SARMAT3D_v3.mp4',12.0,6,[],{'nodrift':1}),
+ ('map','out/RU_f1.mp4',0,9,[],{'flash':1}),
  ('map','out/RU_m3.mp4',0,8,[],{}),
  ('clip','real/marcha_hangar.mp4',.5,4.5,['lt_yars'],{}),
  ('clip','real/marcha_convoy.mp4',14,4,[],{}),

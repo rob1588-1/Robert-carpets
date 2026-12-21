@@ -15,6 +15,7 @@ SH=[
  ('photo',F+'df41_fila_desfile2019.jpg',0,4,['lt_df41'],{}),
  ('photo',F+'df41_zl703_desfile2019.jpg',0,3.5,[],{}),
  ('photo',F+'df31ag_desfile2019.jpg',0,4,['lt_df31'],{}),
+ ('map','out/CN_f1.mp4',0,9,[],{'flash':1}),
  ('map','out/CN_c3.mp4',0,10,[],{'flash':1}),
  ('photo',KR+'p101.jpg',0,4,['lt_pekin'],{'flash':1}),
  ('photo',KR+'p104.jpg',0,3,['st_triada'],{}),

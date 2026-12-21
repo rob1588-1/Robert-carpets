@@ -7,6 +7,7 @@ O='scenes/eeuu/ovl/';TMP='out/seg_eeuu';os.makedirs(TMP,exist_ok=True)
 SH=[
  ('clip','real/mm_salida.mp4',.2,5.5,['title'],{}),
  ('map','out/US_u1.mp4',0,10,[],{}),
+ ('map','out/US_f1.mp4',0,9,[],{'flash':1}),
  ('clip','real/mm_silo.mp4',5.5,4,['lt_mm'],{}),
  ('map','out/US_u2.mp4',0,6,[],{}),
  ('clip','real/mm_vuelo.mp4',0,4.5,['lt_mmv'],{}),

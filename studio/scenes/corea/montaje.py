@@ -14,6 +14,7 @@ SH=[
  ('map','out/KP_k3.mp4',0,12,[],{'flash':1}),
  ('map','out/KP_k4.mp4',0,11,[],{}),
  ('clip','real/kn_icbm_anim.mp4',108.3,3.7,['st_ojiva'],{'crop':'1671:940:124:0','flash':1}),
+ ('map','out/KP_f1.mp4',0,9,[],{'flash':1}),
  ('map','out/KP_k5.mp4',0,10,[],{'flash':1}),
  ('clip','real/b1_corea.mp4',38,5,['lt_b1'],{'crop':'654:368:33:56'}),
  ('map','out/KP_k6.mp4',0,13,[],{'flash':1}),
