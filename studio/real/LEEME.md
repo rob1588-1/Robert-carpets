@@ -74,3 +74,14 @@ Sin logos ni marcas de agua. Se dejaron fuera: la cartela de créditos del Minut
 - fotos_china/df31ag_desfile2019.jpg: DF-31AG en camiones, soldados y público delante.
 - fotos_china/df41_zl703_desfile2019.jpg: DF-41 (ZL703) de cerca, fotógrafos delante.
 - fotos_china/df41_fila_desfile2019.jpg: cuatro DF-41 en fila frente a la tribuna.
+
+## Desfile de Pekín, 3-sep-2025 — kremlin.ru (CC BY 4.0, citar "kremlin.ru"), noticia 77908. Solo fotos (no hay video de ese acto).
+- fotos_china/kremlin/p20.jpg: plaza de Tiananmén vista general (fondo del título del capítulo 3).
+- p101.jpg: columna de vehículos · p104.jpg: cazas con humo de colores · p21.jpg: soldados desfilando.
+- p93.jpg, p78.jpg: Xi Jinping, Vladímir Putin y Kim Jong Un caminando juntos.
+- p88.jpg (guardia con banderas), p40.jpg (helicópteros), p77.jpg (tanques), p10.jpg (soldados con bandera): de reserva.
+- Tamaño 940x580 (la versión "big" del Kremlin); se usan en marco sobre fondo difuminado.
+
+## Satélite: campo de silos de Yumen (Gansu)
+- assets/yumen_hls.jpg: NASA HLS (Sentinel-2) 15-sep-2023, lon 96.26–96.74, lat 40.44–40.15. Crédito: NASA HLS / Copernicus Sentinel-2.
+- assets/cn_day.jpg: NASA Blue Marble (GIBS), lon 70–140, lat 55–15.
