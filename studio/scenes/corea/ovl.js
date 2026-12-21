@@ -15,6 +15,7 @@ const L={
  st_ojiva:st('LA OJIVA REGRESA DEL ESPACIO'),
  st_esp:st('SUBIÓ 7.687 KM HACIA EL ESPACIO'),
  st_sep:st('LAS ETAPAS SE SEPARAN EN EL ESPACIO'),
+ st_vel:st('A MÁS DE 20.000 KM/H'),
  lt_b1:lt('BOMBARDEROS B-1B DE EE. UU.','CON CAZAS DE COREA DEL SUR'),
  lt_lideres:lt('KIM JONG UN · XI JINPING · PUTIN','PEKÍN, 3 DE SEPTIEMBRE DE 2025'),
 };

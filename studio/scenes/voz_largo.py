@@ -5,34 +5,52 @@
 # Mapas: se aceleran/frenan (0.75x..1.6x); si no cabe, la voz espera (pausa). Clips/fotos: se recortan.
 import subprocess,sys,os,json,re
 from concurrent.futures import ThreadPoolExecutor
-CAP=sys.argv[1];N={'rusia':1,'eeuu':2,'china':3,'corea':4}[CAP]
+CAP=sys.argv[1];N={'rusia':'1','eeuu':'2','china':'3','corea':'4','intro':'_gancho','cierre':'_cierre'}[CAP]
 src=open(f'scenes/{CAP}/montaje.py').read().split('\nENC=')[0]
 g={'__name__':'x'};sys.argv=[sys.argv[0],'x'];exec(src,g);SH=g['SH'];O=g['O']
-W=json.load(open(f'voces/misiles/w{N}.json'))
-VOZ=f'voces/misiles/v{N}.mp3'
+if N[0]=='_':W=json.load(open(f'voces/misiles/x{N}.json'));VOZ=f'voces/misiles/x{N}.mp3'
+else:W=json.load(open(f'voces/misiles/w{N}.json'));VOZ=f'voces/misiles/v{N}.mp3'
+# frases nuevas metidas dentro de la voz de un capitulo: (despues de la palabra k, archivo)
+INS={'eeuu':(148,'x_b2'),'corea':(112,'x_corea')}
+KX=None
+if CAP in INS:
+  KX,xn=INS[CAP];XW=json.load(open(f'voces/misiles/{xn}.json'));tc=W[KX+1][1]-0.06;xl=XW[-1][2]+0.35
+  VC=f'voces/misiles/c{N}.wav'
+  subprocess.run(['ffmpeg','-v','error','-y','-i',VOZ,'-i',f'voces/misiles/{xn}.mp3','-filter_complex',
+   f'[0:a]aresample=48000,asplit[m1][m2];[m1]atrim=0:{tc:.3f}[p1];[1:a]aresample=48000,atrim=0:{xl:.3f},apad=whole_dur={xl:.3f}[p2];[m2]atrim={tc:.3f},asetpts=PTS-STARTPTS[p3];[p1][p2][p3]concat=n=3:v=0:a=1[o]','-map','[o]',VC],check=True)
+  W=W[:KX+1]+[[w,a+tc,b+tc] for w,a,b in XW]+[[w,a+xl,b+xl] for w,a,b in W[KX+1:]];VOZ=VC;NX=len(XW)
+def mw(w):
+  if isinstance(w,tuple) and w[0]=='x':return KX+1+w[1]
+  return w if KX is None or w<=KX else w+NX
+AN=('clip','real/kn_icbm_anim.mp4')
 PLAN={
+'intro':[(('map','out/IN_i1.mp4',0,8,[],{}),('lead',0.4,0)),(AN+(47.6,3.6,['st_vel'],{'crop':'1120:630:800:140','nodrift':1,'flash':1}),11),
+ (('clip','out/SARMAT3D_v3.mp4',12.0,6,[],{'nodrift':1}),23),(('map','out/IN_i2.mp4',0,10,[],{'flash':1}),35)],
 'rusia':[(0,('lead',1.2,0)),(1,8),(2,25),(3,29),(4,37),(5,50),(6,66),(7,73),(8,90),(9,101),(10,125),(11,143),(12,160),
  (15,168),(14,173),(13,181),(17,196),(16,213),(18,228),(20,239),(21,258),(22,None),(23,273),(24,276),(25,280),(26,284)],
-'eeuu':[(0,('lead',0.9,0)),(1,6),(2,16),(3,36),(5,47),(4,53),(6,68),(7,88),(8,107),(9,None),(10,122),(12,128),
- (13,155),(16,168),(18,212),(19,236),(20,None),(21,None)],
+'eeuu':[(0,('lead',0.9,0)),(1,6),(2,16),(3,36),(5,47),(4,53),(6,68),(7,88),(8,107),(9,None),(10,122),(11,128),(14,133),
+ (12,('x',0)),(13,149),(16,168),(18,212),(19,236),(20,None),(21,None)],
 'china':[(0,('lead',0.6,0)),(2,4),(1,36),(3,75),(8,94),(9,110),(10,128),(14,145),(13,164),(15,176)],
-'corea':[(0,('lead',0.6,0)),(1,12),(2,56),(3,67),(4,73),
- (('clip','real/kn_icbm_anim.mp4',47.6,3.6,['st_sep'],{'crop':'1120:630:800:140','nodrift':1,'flash':1}),91),
- (('clip','real/kn_icbm_anim.mp4',75.5,3.4,['st_esp'],{'crop':'1120:630:800:140','nodrift':1}),None),
- (('clip','real/kn_icbm_anim.mp4',107.4,4.4,['st_ojiva'],{'crop':'1671:940:124:0','nodrift':1}),113),
- (9,123),(10,130),(11,156)],
+'corea':[(0,('lead',0.6,0)),(1,12),(2,56),(4,67),(5,91),
+ (3,('x',0)),
+ (AN+(47.6,3.6,['st_sep'],{'crop':'1120:630:800:140','nodrift':1,'flash':1}),('x',5)),
+ (AN+(75.5,3.4,['st_esp'],{'crop':'1120:630:800:140','nodrift':1}),('x',12)),
+ (AN+(107.4,4.4,['st_ojiva'],{'crop':'1671:940:124:0','nodrift':1}),('x',25)),
+ (7,113),(9,123),(10,130),(11,156)],
+'cierre':[(('clip','out/CN_c1b.mp4',4,3,[],{'nodrift':1}),('lead',0.3,0)),(('clip','real/marcha_convoy.mp4',14,3,[],{}),4),
+ (('clip','real/bulava_noche.mp4',0.3,3,[],{}),8),(('map','out/FN_f1.mp4',0,8,[],{'flash':1}),12),(('map','out/FN_f2.mp4',0,10,[],{}),29)],
 }[CAP]
-TAIL=0.4;SMIN,SMAX=0.75,2.0
+TAIL=3.0 if CAP=='cierre' else 0.4;SMIN,SMAX=0.75,2.0
 vend=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',VOZ]))
 def wt(k):return max(0,W[k][1]-0.06)
 # ventanas de voz
 groups=[];lead=0
 for q,(idx,w) in enumerate(PLAN):
   if isinstance(idx,tuple):SH.append(idx);idx=len(SH)-1
-  if isinstance(w,tuple):
-    lead=w[1];groups.append({'shots':[idx],'a':None if len(w)<3 else wt(w[2]),'lead':lead if len(w)>2 else 0});continue
+  if isinstance(w,tuple) and w[0]=='lead':
+    lead=w[1];groups.append({'shots':[idx],'a':None if len(w)<3 else wt(mw(w[2])),'lead':lead if len(w)>2 else 0});continue
   if w is None:groups[-1]['shots'].append(idx)
-  else:groups.append({'shots':[idx],'a':wt(w)})
+  else:groups.append({'shots':[idx],'a':wt(mw(w))})
 for j,gr in enumerate(groups):
   if gr['a'] is None:gr['T']=lead;continue
   gr.setdefault('lead',0)
