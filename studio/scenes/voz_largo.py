@@ -115,7 +115,7 @@ for n in range(len(segs)):
     ms=int(round(starts[n]*1000));ins+=['-i',w];fc.append(f'[{k}:a]adelay={ms}|{ms}[x{k}]');lab.append(f'[x{k}]');k+=1
 fc.append(''.join(lab)+f'amix=inputs={len(lab)}:normalize=0,apad,atrim=duration={TOT:.3f},alimiter=limit=0.95[a]')
 subprocess.run(['ffmpeg','-v','error','-y']+ins+['-filter_complex',';'.join(fc),'-map','[a]','-t',f'{TOT:.3f}','-c:a','pcm_s16le',f'{TMP}/audio.wav'],check=True)
-subprocess.run(['ffmpeg','-v','error','-y','-i',f'{TMP}/vid.mp4','-i',f'{TMP}/audio.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'out/{CAP.upper()}_voz.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',f'{TMP}/vid.mp4','-i',f'{TMP}/audio.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-shortest','-movflags','+faststart',f'out/{CAP.upper()}_voz.mp4'],check=True)
 gaps=[(round(gr['t'],1),round(gr['act']-gr['T'],1)) for gr in vg if gr['act']-gr['T']>.3]
 for n,(i,d,spd,hold,skip) in enumerate(segs):print(f'{starts[n]:6.1f} {SH[i][1].split("/")[-1]:24s} d={d:5.2f} vel={spd:.2f} salta={skip:.1f} congela={hold:.1f}')
 print('FIN',CAP,round(TOT,1),'s  pausas (inicio, seg):',gaps)
