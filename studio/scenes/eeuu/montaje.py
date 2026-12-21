@@ -15,7 +15,7 @@ SH=[
  ('clip','real/tri_lanza.mp4',1.5,5.5,['lt_tri'],{'flash':1}),
  ('clip','real/tri_cerca.mp4',0,3.5,[],{}),
  ('clip','real/b2_vision.mp4',3,4,['lt_b2'],{}),
- ('clip','real/b2_vuelo.mp4',3.5,3.5,['st_radar'],{}),
+ ('clip','real/b2_vuelo.mp4',3.5,3.5,['st_radar'],{}), ('map','out/US_b2radar3d.mp4',0,17,[],{'flash':1}),
  ('map','out/US_u4.mp4',0,8.5,[],{}),
  ('clip','real/b2_rampa.mp4',7,3.5,[],{}),
  ('clip','real/b2_vision.mp4',14,2.5,[],{}),

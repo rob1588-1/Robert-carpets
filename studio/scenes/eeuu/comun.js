@@ -4,7 +4,7 @@ regMap('eu2','assets/na_day.jpg',[-130,56],[-60,22]);
 // Rusia sin Crimea (el contorno de Crimea va aparte, sin color)
 const RUP=subPath('Russia',b=>!(b[0][0]>32&&b[1][0]<37&&b[0][1]>44&&b[1][1]<46.6));
 const NB=['Ukraine','Belarus','Poland','Lithuania','Latvia','Estonia','Finland','Norway','Sweden','Kazakhstan','Mongolia','China','Georgia','Azerbaijan','Germany','Uzbekistan','Turkmenistan','Kyrgyzstan','Japan','North Korea','South Korea','Canada','United States of America','Denmark','Romania','Moldova','Turkey','Iran','Afghanistan','Czechia','Slovakia','Hungary','Austria','Greenland','Iceland','United Kingdom','France','Netherlands','Belgium','Mexico','India','Pakistan'].filter(n=>byName[n]);
-const NBP=NB.map(n=>CP(n)).join(' ');
+const NBP=NB.map(n=>byName[n]?path(simpFeat(byName[n],.08,.08)):'').join(' ');
 // texto blanco con sombra suave (estilo Google Earth)
 const sh=(x,y,txt,fs,o,an='middle',w=800,col='#fff',ls=2)=>o<=0?'':`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" letter-spacing="${ls}" fill="#000" opacity="${.7*o}" filter="url(#bl2)" transform="translate(2,3)">${txt}</text><text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" letter-spacing="${ls}" fill="${col}" opacity="${o}">${txt}</text>`;
 // mapa base: mundo + Europa detallada (borde difuminado)
@@ -36,7 +36,17 @@ const STF=topojson.feature(STATESTOPO,STATESTOPO.objects.states).features;const 
 const STP=STF.filter(f=>!['Alaska','Hawaii','Puerto Rico','Guam','American Samoa','Commonwealth of the Northern Mariana Islands','United States Virgin Islands'].includes(f.properties.name)).map(f=>path(f)).join(' ');
 const stateLines=(z,o=1)=>o<=0?'':`<path d="${STP}" fill="none" stroke="#fff" stroke-opacity="${.45*o}" stroke-width="${1/z}"/>`;
 const SP=n=>path(STB[n]);
-const usHL=(u,o=1,fo=.1)=>traceV(CP('United States of America'),'#3de0ff',u,o,fo);
+// contorno simplificado (sin islitas ni fiordos) para que el neon no tiemble
+function simpFeat(f,tol=.12,minA=.15){const ringA=r=>{let a=0;for(let i=0;i<r.length-1;i++)a+=r[i][0]*r[i+1][1]-r[i+1][0]*r[i][1];return Math.abs(a/2);};
+ const dec=r=>{const o=[r[0]];for(let i=1;i<r.length-1;i++){const q=o[o.length-1];if(Math.hypot(r[i][0]-q[0],r[i][1]-q[1])>=tol)o.push(r[i]);}o.push(r[r.length-1]);return o;};
+ const g=f.geometry;const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+ const out=polys.filter(pl=>ringA(pl[0])>=minA).map(pl=>[dec(pl[0])]);
+ return {type:'Feature',properties:{},geometry:{type:'MultiPolygon',coordinates:out}};}
+const USS=path(simpFeat(byName['United States of America'],.15,.8));
+// borde neon estable: brillo con trazos anchos semitransparentes (sin filtro de desenfoque)
+function traceS(d,col,u,o=1,fo=.1){if(u<=0||o<=0)return '';const da=`vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="${u} 1" stroke-linejoin="round" stroke-linecap="round"`;
+ return `<g opacity="${o}"><path d="${d}" fill="${col}" fill-opacity="${fo*u}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="16" opacity=".10" ${da}/><path d="${d}" fill="none" stroke="${col}" stroke-width="9" opacity=".22" ${da}/><path d="${d}" fill="none" stroke="${col}" stroke-width="3.5" ${da}/></g>`;}
+const usHL=(u,o=1,fo=.1)=>traceS(USS,'#3de0ff',u,o,fo);
 // icono extra: B-2 (ala volante vista desde arriba) y escudo
 const _icon0=icon;icon=function(kind,x,y,e,s=1){if(kind==='b2'){if(e<=0)return '';const k=back(clamp(e/.35,0,1))*s;return `<g transform="translate(${x},${y}) scale(${k})" opacity="${clamp(e/.15,0,1)}"><circle r="34" fill="#000" opacity=".35" filter="url(#bl6)" transform="translate(3,5)"/><circle r="30" fill="#ffd60a" stroke="#000" stroke-width="4"/><path d="M0 -12 L23 8 L15 8 L11 12 L6 8 L0 12 L-6 8 L-11 12 L-15 8 L-23 8Z" fill="#111"/></g>`;}
  if(kind==='shield'){if(e<=0)return '';const k=back(clamp(e/.35,0,1))*s;return `<g transform="translate(${x},${y}) scale(${k})" opacity="${clamp(e/.15,0,1)}"><circle r="34" fill="#000" opacity=".35" filter="url(#bl6)" transform="translate(3,5)"/><circle r="30" fill="#ffd60a" stroke="#000" stroke-width="4"/><path d="M0 -17 L14 -11 L14 2 Q14 12 0 18 Q-14 12 -14 2 L-14 -11Z" fill="#111"/></g>`;}
