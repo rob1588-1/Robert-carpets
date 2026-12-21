@@ -16,8 +16,8 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
  // 1) la herida sigue abierta en el mar
  g+=`<g opacity="${1-clamp((t-2.6)/.3,0,1)}">${stickerV(540,330,'LA HERIDA SIGUE ABIERTA',t-.3,52,0,'#c8102e','#fff')}</g>`;
  // islotes
- if(z>1.6&&t<27.6){const zo=clamp((z-1.6)/.6,0,1)*(1-winE(t,5.1,11.3,.4,.3));[['TAIWÁN',[121.6,24.4],38],['ISHIGAKI (JAPÓN)',[124.2,24.25],26],['MAR DE CHINA ORIENTAL',[124.6,27.0],24]].forEach(([n,ll,fs])=>{const q=S(ll);if(q[0]>120&&q[0]<960&&q[1]>380&&q[1]<1450)g+=sh(q[0],q[1],n,fs,zo,'middle',900,'#fff',3);});}
- if(z>2&&t<27.6){const o=clamp((z-2)/1,0,1);ISL.forEach(([n,ll,s],i)=>{const q=S(ll);const k=back(clamp((t-4.8-i*.12)/.35,0,1));if(k<=0)return;
+ if(z>1.6&&t<27.6){const zo=clamp((z-1.6)/.6,0,1)*(1-winE(t,5.1,17.6,.4,.3));[['TAIWÁN',[121.6,24.4],38],['ISHIGAKI (JAPÓN)',[124.2,24.25],26],['MAR DE CHINA ORIENTAL',[124.6,27.0],24]].forEach(([n,ll,fs])=>{const q=S(ll);if(q[0]>120&&q[0]<960&&q[1]>380&&q[1]<1450)g+=sh(q[0],q[1],n,fs,zo,'middle',900,'#fff',3);});}
+ if(z>2&&t<27.6){const o=clamp((z-2)/1,0,1);[].forEach(([n,ll,s],i)=>{const q=S(ll);const k=back(clamp((t-4.8-i*.12)/.35,0,1));if(k<=0)return;
    g+=`<g opacity="${o}" transform="translate(${q[0]},${q[1]}) scale(${k})"><ellipse rx="${22*s+6}" ry="${14*s+4}" fill="#e8dcb0" stroke="#fff" stroke-width="3"/><ellipse rx="${16*s+3}" ry="${9*s+2}" fill="#4e7d3a"/></g>`;});
   const q=S([123.9,26.25]);g+=`<g opacity="${o*(1-clamp((t-16.8)/.3,0,1))}">`+stickerV(540,1390,'5 ISLOTES + 3 ROCAS',t-5.6,52,0)+stickerV(540,1475,'NO VIVE NADIE',t-6.4,44,0,'#fff','#000')+`</g>`;
   // nombres Senkaku / Diaoyu
@@ -25,10 +25,10 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
   // linea de tiempo 1895 / 1972 / China las reclama
   if(t>11.2&&t<17.6){const a=winE(t,11.2,17.6,.3,.3);const isl=S([123.75,25.82]);
    const st=t<13.2?['jp','1895','JAPÓN LAS TOMA']:t<15.2?['us','1972','EE. UU. SE LAS DEVUELVE A JAPÓN']:['cn','','CHINA LAS RECLAMA'];
-   g+=`<g opacity="${a}">${flagCirc(isl[0],isl[1]-210,62,st[0],t-(t<13.2?11.3:t<15.2?13.3:15.3))}${st[1]?stampV(540,1220,st[1],t-(t<13.2?11.4:13.4),'#ffd60a',0,86):''}${stickerV(540,330,st[2],t-(t<13.2?11.5:t<15.2?13.5:15.4),st[2].length>20?38:54,0,st[0]=='cn'?'#de2910':'#ffd60a',st[0]=='cn'?'#fff':'#000')}</g>`;
-   if(t>15.2){const u=ease(clamp((t-15.4)/1.4,0,1));const q0=S([123.35,25.62]);g+=`<g opacity="${a}"><ellipse cx="${(S([123.75,25.8]))[0]}" cy="${(S([123.75,25.8]))[1]}" rx="380" ry="240" fill="none" stroke="#de2910" stroke-width="9" stroke-dasharray="${u*2000} 4000"/></g>`;}}}
+   g+=`<g opacity="${a}">${flagCirc(880,500,72,st[0],t-(t<13.2?11.3:t<15.2?13.3:15.3))}${st[1]?stampV(195,480,st[1],t-(t<13.2?11.4:13.4),'#ffd60a',0,86):''}${stickerV(540,330,st[2],t-(t<13.2?11.5:t<15.2?13.5:15.4),st[2].length>20?38:54,0,st[0]=='cn'?'#de2910':'#ffd60a',st[0]=='cn'?'#fff':'#000')}</g>`;
+   if(t>15.2){const u=ease(clamp((t-15.4)/1.4,0,1));const q0=S([123.35,25.62]);g+=`<g opacity="${a}"><circle cx="540" cy="860" r="428" fill="none" stroke="#de2910" stroke-width="10" stroke-dasharray="${u*2700} 4000" transform="rotate(-90 540 860)"/></g>`;}}}
  // lupa: imagen satelital real de las islas (NASA HLS / Sentinel-2, 22-mar-2025)
- if(t>5.0&&t<11.4){const q=S([123.52,25.74]);g+=lupaV('assets/senkaku_hls.jpg',q[0],q[1],540,860,400,t,5.1,11.3,[[.32,.46,'UOTSURI',6.0,0],[.67,.55,'KITA Y MINAMI KOJIMA',6.6,'b']],'IMAGEN SATELITAL REAL');}
+ if(t>5.0&&t<17.8){const q=S([123.52,25.74]);g+=lupaV('assets/senkaku_hls.jpg',q[0],q[1],540,860,400,t,5.1,17.6,[[.32,.46,'UOTSURI',6.0,0],[.67,.55,'KITA Y MINAMI KOJIMA',6.6,'b']],'IMAGEN SATELITAL REAL');}
  // 2) guardacostas casi todos los dias
  if(t>17.2&&t<21.0){const o=winE(t,17.2,21.0,.3,.4);const cx=123.7,cy=25.85;
   for(let i=0;i<3;i++){const an=t*.35+i*2.1;const ll=[cx+2.2*Math.cos(an),cy+1.4*Math.sin(an)];const q=S(ll);const dir=Math.atan2(1.4*Math.cos(an),-2.2*Math.sin(an))*180/Math.PI;
