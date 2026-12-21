@@ -50,3 +50,47 @@ const bigNum=(y,txt,sub,e,col='#fff',fs=150)=>{if(e<=0)return '';const a=clamp(e
 const bigTxt2=(y,l1,l2,e,fs=72)=>{if(e<=0)return '';const a=clamp(e/.3,0,1),k=back(clamp(e/.45,0,1));return `<g opacity="${a}" transform="translate(540,${y}) scale(${k})"><text text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${fs}" fill="#fff" stroke="#000" stroke-width="${fs/7}" paint-order="stroke">${l1}</text><text y="${fs*1.2}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${fs}" fill="#ffd60a" stroke="#000" stroke-width="${fs/7}" paint-order="stroke">${l2}</text></g>`;};
 const NAMES=[['CHINA',[110,34],54],['JAPÓN',[138.6,36.6],46],['COREA',[127.6,39.6],32],['MONGOLIA',[104,46],30],['RUSIA',[130,50],32],['TAIWÁN',[121,23.6],30],['MAR AMARILLO',[123.2,35.3],24],['OCÉANO PACÍFICO',[141,29],26],['MAR DE CHINA ORIENTAL',[125.5,29.2],22]];
 function names(S,list,o){let g='';list.forEach(([n,ll,fs])=>{const q=S(ll);if(q[0]<(n.length>6?220:140)||q[0]>(n.length>6?860:940)||q[1]<200||q[1]>1800)return;g+=sh(q[0],q[1],n,fs,o*(n.startsWith('MAR')||n.startsWith('OCÉ')?.9:1),'middle',n.length>8?800:900);});return g;}
+// ===== mejoras v2 =====
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+// temblor de camara: lista de [t0,amplitud]; decae en .5 s
+function shakeW(g,t,L){let dx=0,dy=0;L.forEach(([t0,a])=>{const e=t-t0;if(e>0&&e<.5){const k=a*(1-e/.5);dx+=k*Math.sin(e*83);dy+=k*Math.cos(e*71);}});return dx||dy?`<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)})">${g}</g>`:g;}
+// destello blanco corto
+const flashV=(t,t0,o=.6,d=.3)=>{const e=t-t0;return e>0&&e<d?`<rect width="1080" height="1920" fill="#fff" opacity="${o*(1-e/d)}"/>`:'';};
+// gancho: dos banderas que chocan + pregunta grande
+function hookV(t,l1,l2,f1,f2,t1=1.7){if(t>t1+.35)return '';const out=1-clamp((t-t1)/.35,0,1);const u=ease(clamp(t/.45,0,1));
+ let g=`<rect width="1080" height="1920" fill="#000" opacity="${.55*out}"/>`;
+ const x1=-160+u*(400+160),x2=1240-u*(1240-680);
+ g+=`<g opacity="${out}">${flagCirc(x1,1060,120,f1,1)}${flagCirc(x2,1060,120,f2,1)}</g>`;
+ const e=t-.45;if(e>0){g+=burstV(540,1060,clamp(e/.5,0,1),'#ffd60a',220);
+  const k=back(clamp(e/.35,0,1));g+=`<g opacity="${out*clamp(e/.15,0,1)}" transform="translate(540,700) scale(${k})"><text text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="94" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke">${l1}</text><text y="112" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="94" fill="#ffd60a" stroke="#000" stroke-width="14" paint-order="stroke">${l2}</text></g>`;}
+ return g+flashV(t,.45,.75,.3);}
+// lupa circular con imagen satelital real; nace en (x0,y0) y crece hasta (cx,cy)
+function lupaV(img,x0,y0,cx,cy,R,t,t0,t1,labels=[],cap=''){const o=winE(t,t0,t1,.45,.35);if(o<=0)return '';
+ const k=ease(clamp((t-t0)/.6,0,1));const x=x0+(cx-x0)*k,y=y0+(cy-y0)*k,r=Math.max(1,R*k);const zm=1.6+.25*clamp((t-t0)/(t1-t0),0,1);const id=uid('lp');const W=2*R*zm;
+ let g=`<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" stroke="#ffd60a" stroke-width="4" opacity="${.8*o}"/><circle cx="${x0}" cy="${y0}" r="16" fill="none" stroke="#ffd60a" stroke-width="4" opacity="${o}"/>`;
+ g+=`<defs><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs><circle cx="${x}" cy="${y+10}" r="${r+14}" fill="#000" opacity="${.5*o}" filter="url(#bl6)"/>`;
+ g+=`<g clip-path="url(#${id})" opacity="${o}"><rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#0b1a4a"/><image href="${img}" x="${x-W/2*k}" y="${y-W/2*k}" width="${W*k}" height="${W*k}" preserveAspectRatio="none"/>`;
+ if(k>=1)labels.forEach(([fx,fy,txt,tl,side])=>{const a=clamp((t-tl)/.3,0,1);if(a<=0)return;const px=x+(fx-.5)*W,py=y+(fy-.5)*W;
+  g+=`<circle cx="${px}" cy="${py}" r="${6+30*(1-a)}" fill="none" stroke="#ffd60a" stroke-width="4" opacity="${a}"/>`+sh(clamp(px,x-R+txt.length*13+60,x+R-txt.length*13-60),py+(side=='b'?110:-90),txt,36,a,'middle',900,'#fff',2);});
+ g+=`</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffd60a" stroke-width="8" opacity="${o}"/><circle cx="${x}" cy="${y}" r="${r+8}" fill="none" stroke="#000" stroke-width="3" opacity="${.5*o}"/>`;
+ if(cap&&k>=1)g+=`<g opacity="${o}"><rect x="${cx-190}" y="${cy+R-26}" width="380" height="48" rx="24" fill="#ffd60a" stroke="#000" stroke-width="3"/><text x="${cx}" y="${cy+R+8}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="24" fill="#000" letter-spacing="2">${cap}</text></g>`;
+ return g;}
+// grabado historico en marco, con paneo lento (Ken Burns) y grano de pelicula
+function printV(img,iw,ih,t,t0,t1,cy=930,pw=1000,ph=660,cap='',pan=[1,0]){const o=winE(t,t0,t1,.3,.3);if(o<=0)return '';const u=clamp((t-t0)/(t1-t0),0,1);
+ const zm=1.04+.12*ease(u);const H=ph*zm,W=H*iw/ih;const sx=W-pw;const fx=pan[0]+(pan[1]-pan[0])*ease(u);const x0=540-pw/2,y0=cy-ph/2;const id=uid('pr');const k=.92+.08*ease(clamp((t-t0)/.4,0,1));
+ let g=`<g opacity="${o}" transform="translate(540,${cy}) scale(${k}) translate(-540,${-cy})"><rect x="${x0-14}" y="${y0-14}" width="${pw+28}" height="${ph+28}" fill="#000" opacity=".6" filter="url(#bl6)" transform="translate(6,12)"/><rect x="${x0-12}" y="${y0-12}" width="${pw+24}" height="${ph+24}" fill="#efe4c8"/>`;
+ g+=`<defs><clipPath id="${id}"><rect x="${x0}" y="${y0}" width="${pw}" height="${ph}"/></clipPath><filter id="${id}n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${Math.floor(t*24)%50}"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .6 0"/></filter></defs>`;
+ g+=`<g clip-path="url(#${id})"><image href="${img}" x="${x0-fx*sx}" y="${cy-H/2}" width="${W}" height="${H}" preserveAspectRatio="none" style="filter:sepia(.25) contrast(1.08)"/><rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" filter="url(#${id}n)" opacity=".22"/><rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" fill="none" stroke="#000" stroke-width="40" opacity=".25" filter="url(#bl6)"/></g>`;
+ if(cap)g+=sh(540,y0+ph+64,cap,28,1,'middle',800,'#efe4c8',3);
+ return g+'</g>';}
+// fuego nocturno sobre una ciudad: resplandor, humo y brasas que suben
+function fireV(x,y,t,o,sc=1){if(o<=0)return '';const fl=.8+.2*Math.sin(t*13)+.1*Math.sin(t*29);let g='';
+ const gid=uid('fg');g+=`<defs><radialGradient id="${gid}"><stop offset="0" stop-color="#fff2b0" stop-opacity="1"/><stop offset=".18" stop-color="#ffb02e" stop-opacity=".9"/><stop offset=".45" stop-color="#ff4d00" stop-opacity=".45"/><stop offset="1" stop-color="#ff2a00" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${(300+20*Math.sin(t*7))*sc}" fill="url(#${gid})" opacity="${o*fl}" style="mix-blend-mode:screen"/>`;
+ for(let i=0;i<7;i++){const a=rnd(i+20)*6.28,d=rnd(i+30)*70*sc;const f2=.6+.4*Math.sin(t*(11+i)+i);g+=`<circle cx="${x+Math.cos(a)*d}" cy="${y+Math.sin(a)*d*.6}" r="${(14+rnd(i)*16)*sc}" fill="url(#${gid})" opacity="${o*f2}"/>`;}
+ for(let i=0;i<9;i++){const k=((t*.18+rnd(i))%1);g+=`<circle cx="${x+(rnd(i+9)-.5)*160*sc+k*120*sc}" cy="${y-k*520*sc}" r="${(30+k*110)*sc}" fill="#2a2a2a" opacity="${.42*o*(1-k)*Math.min(1,k*5)}" filter="url(#bl6)"/>`;}
+ for(let i=0;i<46;i++){const sp=.25+rnd(i+40)*.35,k=((t*sp+rnd(i))%1);const ex=x+(rnd(i+70)-.5)*420*sc+Math.sin(t*2+i)*20+k*90*sc,ey=y+60*sc-k*760*sc;const fk=.55+.45*Math.sin(t*(9+i%5)+i);
+  g+=`<circle cx="${ex}" cy="${ey}" r="${(2+rnd(i+5)*4)*sc}" fill="${i%3?'#ffb347':'#ffe9a8'}" opacity="${o*fk*(1-k)}"/>`;}
+ return g;}
+// salpicaduras de cañonazos alrededor de un punto
+function splashV(x,y,t,t0,n=6,R=90){let g='';for(let i=0;i<n;i++){const e=t-t0-i*.22;if(e<0||e>.8)continue;const k=e/.8;const px=x+(rnd(i+3)-.5)*R*2,py=y+(rnd(i+8)-.5)*R*1.4;
+ g+=`<circle cx="${px}" cy="${py}" r="${6+k*26}" fill="#fff" opacity="${.85*(1-k)}"/><circle cx="${px}" cy="${py}" r="${10+k*44}" fill="none" stroke="#fff" stroke-width="3" opacity="${.6*(1-k)}"/>`;}return g;}

@@ -16,33 +16,35 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
  // 1) la herida sigue abierta en el mar
  g+=`<g opacity="${1-clamp((t-2.6)/.3,0,1)}">${stickerV(540,330,'LA HERIDA SIGUE ABIERTA',t-.3,52,0,'#c8102e','#fff')}</g>`;
  // islotes
- if(z>1.6){const zo=clamp((z-1.6)/.6,0,1);[['TAIWÁN',[121.6,24.4],38],['ISHIGAKI (JAPÓN)',[124.2,24.25],26],['MAR DE CHINA ORIENTAL',[124.6,27.0],24]].forEach(([n,ll,fs])=>{const q=S(ll);if(q[0]>120&&q[0]<960&&q[1]>380&&q[1]<1450)g+=sh(q[0],q[1],n,fs,zo,'middle',900,'#fff',3);});}
+ if(z>1.6){const zo=clamp((z-1.6)/.6,0,1)*(1-winE(t,5.1,11.3,.4,.3));[['TAIWÁN',[121.6,24.4],38],['ISHIGAKI (JAPÓN)',[124.2,24.25],26],['MAR DE CHINA ORIENTAL',[124.6,27.0],24]].forEach(([n,ll,fs])=>{const q=S(ll);if(q[0]>120&&q[0]<960&&q[1]>380&&q[1]<1450)g+=sh(q[0],q[1],n,fs,zo,'middle',900,'#fff',3);});}
  if(z>2){const o=clamp((z-2)/1,0,1);ISL.forEach(([n,ll,s],i)=>{const q=S(ll);const k=back(clamp((t-4.8-i*.12)/.35,0,1));if(k<=0)return;
    g+=`<g opacity="${o}" transform="translate(${q[0]},${q[1]}) scale(${k})"><ellipse rx="${22*s+6}" ry="${14*s+4}" fill="#e8dcb0" stroke="#fff" stroke-width="3"/><ellipse rx="${16*s+3}" ry="${9*s+2}" fill="#4e7d3a"/></g>`;});
-  const q=S([123.9,26.25]);g+=`<g opacity="${o*(1-clamp((t-16.8)/.3,0,1))}">`+stickerV(540,1520,'5 ISLOTES + 3 ROCAS',t-5.6,52,0)+stickerV(540,1620,'NO VIVE NADIE',t-6.4,44,0,'#fff','#000')+`</g>`;
+  const q=S([123.9,26.25]);g+=`<g opacity="${o*(1-clamp((t-16.8)/.3,0,1))}">`+stickerV(540,1390,'5 ISLOTES + 3 ROCAS',t-5.6,52,0)+stickerV(540,1475,'NO VIVE NADIE',t-6.4,44,0,'#fff','#000')+`</g>`;
   // nombres Senkaku / Diaoyu
-  if(t>8.0&&t<11.4){const a=winE(t,8.0,11.4,.3,.3);const q1=S([123.2,26.35]),q2=S([124.4,25.45]);
-   g+=`<g opacity="${a}">${flagCirc(q1[0]-170,q1[1]-60,40,'jp',t-8.1)}${sh(q1[0]-170,q1[1]+20,'SENKAKU',46,clamp((t-8.2)/.3,0,1),'middle',900,'#fff',3)}${flagCirc(q2[0]+150,q2[1]+20,40,'cn',t-9.0)}${sh(q2[0]+150,q2[1]+100,'DIAOYU',46,clamp((t-9.1)/.3,0,1),'middle',900,'#fff',3)}</g>`;}
+  if(t>8.0&&t<11.4){const a=winE(t,8.0,11.4,.3,.3);g+=`<g opacity="${a}">${flagCirc(250,300,44,'jp',t-8.1)}${sh(250,390,'SENKAKU',50,clamp((t-8.2)/.3,0,1),'middle',900,'#fff',3)}${sh(540,330,'/',60,clamp((t-8.9)/.3,0,1),'middle',900,'#ffd60a',0)}${flagCirc(830,300,44,'cn',t-9.0)}${sh(830,390,'DIAOYU',50,clamp((t-9.1)/.3,0,1),'middle',900,'#fff',3)}</g>`;}
   // linea de tiempo 1895 / 1972 / China las reclama
   if(t>11.2&&t<17.6){const a=winE(t,11.2,17.6,.3,.3);const isl=S([123.75,25.82]);
    const st=t<13.2?['jp','1895','JAPÓN LAS TOMA']:t<15.2?['us','1972','EE. UU. SE LAS DEVUELVE A JAPÓN']:['cn','','CHINA LAS RECLAMA'];
-   g+=`<g opacity="${a}">${flagCirc(isl[0],isl[1]-210,62,st[0],t-(t<13.2?11.3:t<15.2?13.3:15.3))}${st[1]?stampV(540,1300,st[1],t-(t<13.2?11.4:13.4),'#ffd60a',-6,86):''}${stickerV(540,330,st[2],t-(t<13.2?11.5:t<15.2?13.5:15.4),st[2].length>20?38:54,0,st[0]=='cn'?'#de2910':'#ffd60a',st[0]=='cn'?'#fff':'#000')}</g>`;
+   g+=`<g opacity="${a}">${flagCirc(isl[0],isl[1]-210,62,st[0],t-(t<13.2?11.3:t<15.2?13.3:15.3))}${st[1]?stampV(540,1220,st[1],t-(t<13.2?11.4:13.4),'#ffd60a',-6,86):''}${stickerV(540,330,st[2],t-(t<13.2?11.5:t<15.2?13.5:15.4),st[2].length>20?38:54,0,st[0]=='cn'?'#de2910':'#ffd60a',st[0]=='cn'?'#fff':'#000')}</g>`;
    if(t>15.2){const u=ease(clamp((t-15.4)/1.4,0,1));const q0=S([123.35,25.62]);g+=`<g opacity="${a}"><ellipse cx="${(S([123.75,25.8]))[0]}" cy="${(S([123.75,25.8]))[1]}" rx="380" ry="240" fill="none" stroke="#de2910" stroke-width="9" stroke-dasharray="${u*2000} 4000"/></g>`;}}}
+ // lupa: imagen satelital real de las islas (NASA HLS / Sentinel-2, 22-mar-2025)
+ if(t>5.0&&t<11.4){const q=S([123.52,25.74]);g+=lupaV('assets/senkaku_hls.jpg',q[0],q[1],540,860,400,t,5.1,11.3,[[.32,.46,'UOTSURI',6.0,0],[.67,.55,'KITA Y MINAMI KOJIMA',6.6,'b']],'IMAGEN SATELITAL REAL');}
  // 2) guardacostas casi todos los dias
  if(t>17.2&&t<21.0){const o=winE(t,17.2,21.0,.3,.4);const cx=123.7,cy=25.85;
   for(let i=0;i<3;i++){const an=t*.35+i*2.1;const ll=[cx+2.2*Math.cos(an),cy+1.4*Math.sin(an)];const q=S(ll);const dir=Math.atan2(1.4*Math.cos(an),-2.2*Math.sin(an))*180/Math.PI;
    g+=`<g opacity="${o}">${cgTop(q[0],q[1],150,-dir,{cn:1,flag:'cn',t:t+i})}</g>`;
    const an2=an+1.05;const l2=[cx+3.1*Math.cos(an2),cy+2.0*Math.sin(an2)];const q2=S(l2);const d2=Math.atan2(2.0*Math.cos(an2),-3.1*Math.sin(an2))*180/Math.PI;
    g+=`<g opacity="${o}">${cgTop(q2[0],q2[1],140,-d2,{flag:'jp',t:t+i+5})}</g>`;}
-  const q=S([cx,cy]);g+=`<g opacity="${o}"><circle cx="${q[0]}" cy="${q[1]}" r="12" fill="#ffd60a" stroke="#000" stroke-width="3"/>${sh(q[0],q[1]-24,'SENKAKU / DIAOYU',26,1,'middle',900,'#ffd60a',2)}${stickerV(540,330,'CASI TODOS LOS DÍAS DEL AÑO',t-17.6,44,0)}${stickerV(540,1520,'GUARDACOSTAS CHINOS',t-18.2,40,0,'#de2910','#fff')}${stickerV(540,1610,'Y JAPONESES',t-18.6,40,0,'#fff','#000')}</g>`;}
+  const q=S([cx,cy]);g+=`<g opacity="${o}"><circle cx="${q[0]}" cy="${q[1]}" r="12" fill="#ffd60a" stroke="#000" stroke-width="3"/>${sh(q[0],q[1]-24,'SENKAKU / DIAOYU',26,1,'middle',900,'#ffd60a',2)}${stickerV(540,330,'CASI TODOS LOS DÍAS DEL AÑO',t-17.6,44,0)}${stickerV(540,1370,'GUARDACOSTAS CHINOS',t-18.2,40,0,'#de2910','#fff')}${stickerV(540,1455,'Y JAPONESES',t-18.6,40,0,'#fff','#000')}</g>`;}
  // 3) noviembre 2025: Taiwan y la primera ministra
  if(t>20.6&&t<27.6){const o=winE(t,20.6,27.6,.3,.4);const qt=S([121,23.6]),qy=S([123.0,24.45]);
   g+=`<g opacity="${o}">${stampV(540,330,'NOVIEMBRE 2025',t-20.8,'#ffd60a',-4,64)}<line x1="${qt[0]+40}" y1="${qt[1]}" x2="${qy[0]}" y2="${qy[1]}" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>${sh((qt[0]+qy[0])/2+60,(qt[1]+qy[1])/2+40,'110 KM',30,clamp((t-21.4)/.3,0,1),'middle',900,'#fff',2)}</g>`;
-  const e=t-21.6;if(e>0){const a=clamp(e/.3,0,1)*o,k=ease(clamp(e/.4,0,1));g+=`<g opacity="${a}" transform="translate(0,${(1-k)*60})"><rect x="70" y="1330" width="940" height="270" rx="18" fill="#0b0f16" fill-opacity=".88" stroke="#ffd60a" stroke-width="4"/>${flagCirc(150,1410,40,'jp',e)}<text x="215" y="1400" font-family="Montserrat" font-weight="800" font-size="26" fill="#ffd60a" letter-spacing="2">PRIMERA MINISTRA DE JAPÓN</text><text x="540" y="1480" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#fff">«UN ATAQUE A TAIWÁN PODRÍA</text><text x="540" y="1535" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#fff">AMENAZAR LA SUPERVIVENCIA</text><text x="540" y="1585" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#fff">DE JAPÓN»</text></g>`;}
+  const e=t-21.6;if(e>0){const a=clamp(e/.3,0,1)*o,k=ease(clamp(e/.4,0,1));g+=`<g opacity="${a}" transform="translate(0,${(1-k)*60})"><rect x="70" y="1150" width="940" height="270" rx="18" fill="#0b0f16" fill-opacity=".88" stroke="#ffd60a" stroke-width="4"/>${flagCirc(150,1230,40,'jp',e)}<text x="215" y="1220" font-family="Montserrat" font-weight="800" font-size="26" fill="#ffd60a" letter-spacing="2">PRIMERA MINISTRA DE JAPÓN</text><text x="540" y="1300" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#fff">«UN ATAQUE A TAIWÁN PODRÍA</text><text x="540" y="1355" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#fff">AMENAZAR LA SUPERVIVENCIA</text><text x="540" y="1405" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="40" fill="#fff">DE JAPÓN»</text></g>`;}
   if(t>24.8)g+=`<g opacity="${o}">${stickerV(540,450,'PEKÍN ESTALLA',t-24.9,64,0,'#de2910','#fff')}</g>`;}
  // 4) vuelven a medirse en el mar: buques modernos frente a frente
  if(t>27.6){const o=clamp((t-27.6)/.5,0,1);const pos=[[[122.7,31.2],0,'cn'],[[122.9,29.4],0,'cn'],[[129.6,31.0],180,'jp'],[[129.8,29.2],180,'jp']];
   pos.forEach(([ll,an,f],i)=>{const q=S(ll);const dx=(an?-1:1)*clamp((t-27.8)/5,0,1)*30;g+=`<g opacity="${o}">${destroyerTop(q[0]+dx,q[1],170,an,{flag:f,moving:1})}</g>`;});
   g+=bigTxt2(300,'EL ALUMNO Y EL MAESTRO','VUELVEN A MEDIRSE',t-29.4,60);}
- g+=vignette();return g;});
-whenReady(['assets/easia_day.jpg']);
+ g+=vignette();g+=flashV(t,11.4,.45,.25)+flashV(t,20.8,.5,.3);
+ return shakeW(g,t,[[11.4,10],[24.9,14]]);});
+whenReady(['assets/easia_day.jpg','assets/senkaku_hls.jpg']);
