@@ -15,16 +15,16 @@ SH=[
  ('clip','real/tri_lanza.mp4',1.5,5.5,['lt_tri'],{'flash':1}),
  ('clip','real/tri_cerca.mp4',0,3.5,[],{}),
  ('clip','real/b2_vision.mp4',3,4,['lt_b2'],{}),
- ('clip','real/b2_vuelo.mp4',2,3.5,['st_radar'],{}),
+ ('clip','real/b2_vuelo.mp4',3.5,3.5,['st_radar'],{}),
  ('map','out/US_u4.mp4',0,8.5,[],{}),
- ('clip','real/b2_aterriza.mp4',2,3.5,[],{}),
- ('clip','real/b2_rampa.mp4',4,2.5,[],{}),
+ ('clip','real/b2_rampa.mp4',7,3.5,[],{}),
+ ('clip','real/b2_vision.mp4',14,2.5,[],{}),
  ('map','out/US_u5.mp4',0,12,[],{}),
  ('clip','real/mm_espacio.mp4',1,4,['st_esp'],{}),
  ('map','out/US_u6.mp4',0,11,[],{}),
  ('clip','real/tri_cerca.mp4',6,2,[],{'flash':1}),
- ('clip','real/mm_salida.mp4',2,2,[],{'flash':1}),
- ('clip','real/b2_despegue.mp4',8,2.5,[],{'fadeout':1}),
+ ('clip','real/b2_vuelo.mp4',4,2,[],{'flash':1}),
+ ('clip','real/mm_salida.mp4',1.5,2.5,[],{'flash':1,'fadeout':1}),
 ]
 ENC=['-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-r','30','-an']
 def seg(i):
