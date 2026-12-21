@@ -45,4 +45,4 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
   pos.forEach(([ll,an,f],i)=>{const q=S(ll);const dx=(an?-1:1)*clamp((t-27.8)/5,0,1)*30;g+=`<g opacity="${o}">${destroyerTop(q[0]+dx,q[1],170,an,{flag:f,moving:1})}</g>`;});
   g+=bigTxt2(300,'EL ALUMNO Y EL MAESTRO','VUELVEN A MEDIRSE',t-29.4,60);}
  g+=vignette();return g;});
-whenReady(['assets/asia_day.jpg']);
+whenReady(['assets/easia_day.jpg']);

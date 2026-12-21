@@ -47,4 +47,4 @@ setScene(t=>{const c=cam(K,t),z=c.z;const S=ll=>scr(c,ll);let M='',g='';
   g+=`<g opacity="${1-clamp((t-24.4)/.3,0,1)}">${stickerV(540,330,'200 MILLONES DE TAELES DE PLATA',t-23.3,40,0)}</g>`;
   const e=t-24.5;if(e>0){const a=clamp(e/.3,0,1),k=back(clamp(e/.45,0,1));g+=`<g opacity="${a}" transform="translate(540,300) scale(${k})">${bigT?'':''}<text text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="72" fill="#fff" stroke="#000" stroke-width="12" paint-order="stroke">EL ALUMNO</text><text y="88" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="72" fill="#ffd60a" stroke="#000" stroke-width="12" paint-order="stroke">VENCIÓ AL MAESTRO</text></g>`;}}
  g+=vignette();return g;});
-whenReady(['assets/asia_day.jpg']);
+whenReady(['assets/easia_day.jpg']);

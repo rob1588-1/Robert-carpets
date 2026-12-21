@@ -1,5 +1,5 @@
 // ===== Serie CHINA y JAPON (vertical 1080x1920): mapa satelital de Asia oriental, paises en colores claros
-regMap('asia','assets/asia_day.jpg',[95,68],[180,8]);
+regMap('asia','assets/easia_day.jpg',[70,72],[160,-10]);
 const sh=(x,y,txt,fs,o,an='middle',w=800,col='#fff',ls=2)=>o<=0?'':`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" letter-spacing="${ls}" fill="#000" opacity="${.7*o}" filter="url(#bl2)" transform="translate(2,3)">${txt}</text><text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" letter-spacing="${ls}" fill="${col}" opacity="${o}">${txt}</text>`;
 const head=(pts,u,col,s=1)=>{if(u<=0)return '';const [p,a]=headOf(pts,u);return `<path transform="translate(${p[0]},${p[1]}) rotate(${a}) scale(${s})" d="M18 0 L-14 -16 L-7 0 L-14 16Z" fill="${col}" stroke="#111" stroke-width="2"/>`;};
 const BDN=['China','Japan','North Korea','South Korea','Taiwan','Mongolia','Russia','Vietnam','Laos','Myanmar','Philippines','Kazakhstan','India','Nepal','Bhutan','Bangladesh','Thailand','Cambodia','Kyrgyzstan','Tajikistan','Pakistan','Afghanistan'].filter(n=>byName[n]);
