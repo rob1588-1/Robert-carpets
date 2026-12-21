@@ -1,0 +1,33 @@
+# Videos ya hechos / subidos (NO repetir el tema)
+Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al terminar cada video.
+
+## Hechos en este estudio (hay escenas en `scenes/`)
+- Cuba: bloqueo petrolero, promesa de 1962, apagones, éxodo (`scenes/cuba`)
+- Irán: drones Shahed, interceptores, bases del Golfo (`scenes/iran`)
+- Israel e Irán: de aliados a enemigos, 5 partes (`scenes/isir`)
+- Islas Kuriles: Japón contra Rusia (`scenes/kuriles`)
+- Normandía, Día D, 4 partes (`scenes/normandia`)
+- Crimea: 300 años de historia, 5 partes (`scenes/crimea`)
+- Video LARGO: los misiles más poderosos del mundo, Rusia, EE. UU., China y Corea del Norte (`scenes/rusia`, `eeuu`, `china`, `corea`, `cierre`)
+- Short: «30 minutos» (sacado del video largo)
+- Short: el Sarmat (sacado del video largo)
+- China y Japón: por qué se odian (`scenes/chjp`), dic-2026
+
+## Subidos antes (sin carpeta aquí o en la carpeta perdida)
+- Los 5 misiles más poderosos (viral)
+- Misiles intercontinentales
+- Misiles hipersónicos
+- Los 5 escudos antimisiles
+- Las marinas más fuertes
+- China y la rebelión de los Bóxers
+- China y Pakistán
+- Alaska (venta de Rusia a EE. UU.)
+- La URSS
+- Paraguay, Palomares, África, México (historia local; funcionaron poco)
+- Opio y Hong Kong (probable)
+- Kaliningrado (probable; hay borrador en `narracion/kaliningrado.txt`)
+- Vietnam contra tres potencias (hay notas de investigación; confirmar si se subió)
+
+## Pendientes pedidos por el usuario
+- Cómo Corea del Norte se salta las sanciones
+- Por qué nadie ha podido conquistar Rusia (Napoleón, Hitler, invierno, distancias)

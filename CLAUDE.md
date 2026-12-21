@@ -9,6 +9,7 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - Temas actuales y de presente/futuro (geopolítica, ejércitos, armas, países).
 
 ## Flujo de trabajo (no saltarse pasos)
+0. ANTES de proponer un tema: revisar `studio/VIDEOS_HECHOS.md` (videos ya subidos) para NO repetir. Al terminar cada video, añadirlo ahí.
 1. Investigar con fuentes y datos verificados.
 2. Narración primero, para aprobación.
 3. Mostrar las imágenes parte por parte en video SIN audio.
