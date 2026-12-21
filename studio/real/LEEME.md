@@ -68,3 +68,9 @@ Sin logos ni marcas de agua. Se dejaron fuera: la cartela de créditos del Minut
 - kn_icbm_anim.mp4: misil en plataforma (5–20 s), despegue (21–30 s), separación de etapas (45–70 s), ojiva y reentrada (100–115 s), trayectoria sobre la Tierra (116–125 s). OJO: barra de logos y "UNCLASSIFIED" abajo y recuadro de mapa arriba a la izquierda → recortar siempre (zoom ~1.25 hacia abajo-derecha). No usar inicio ni final (logos).
 ## Bombarderos B-1B con F-15K sobre Corea (US Air Force, dominio público, 480p con franjas negras)
 - b1_corea.mp4 (59.5 s): formación sobre nubes y sobre el campo coreano (36–55 s). Usar en marco.
+
+# CHINA (fotos)
+## Desfile de Pekín, 1-oct-2019 — el usuario verificó que son libres (dic-2026). FALTA anotar fuente/autor para el crédito.
+- fotos_china/df31ag_desfile2019.jpg: DF-31AG en camiones, soldados y público delante.
+- fotos_china/df41_zl703_desfile2019.jpg: DF-41 (ZL703) de cerca, fotógrafos delante.
+- fotos_china/df41_fila_desfile2019.jpg: cuatro DF-41 en fila frente a la tribuna.
