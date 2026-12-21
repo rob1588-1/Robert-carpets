@@ -82,3 +82,10 @@ const camTXv=c=>`translate(${Wd/2},${Hd/2}) scale(${c.z}) translate(${-c.f[0]},$
 const scrXv=(c,ll)=>{const p=PX(ll);return [Wd/2+(p[0]-c.f[0])*c.z,Hd/2+(p[1]-c.f[1])*c.z];};
 const bigTxt=(y,txt,fs,col,o=1)=>o<=0?'':`<text x="${Wd/2}" y="${y}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${fs}" fill="${col}" stroke="#000" stroke-width="${fs/7}" paint-order="stroke" opacity="${o}">${txt}</text>`;
 const topShade=()=>`<defs><linearGradient id="tsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient></defs><rect width="${Wd}" height="${Hd}" fill="url(#tsh)"/>`;
+// curva suave por puntos [lon,lat] (Catmull-Rom), para rutas por los polos
+function crv(P,n=30){const r=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];
+ for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;r.push([0,1].map(j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)));}}
+ r.push(P[P.length-1]);return r;}
+// borde difuminado arriba y abajo de la imagen del mapa (donde se acaba la foto satelital)
+function mapEdges(c){const a=scrXv(c,[0,82])[1],b=scrXv(c,[0,-20])[1];
+ return `<defs><linearGradient id="me1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02060d"/><stop offset="1" stop-color="#02060d" stop-opacity="0"/></linearGradient><linearGradient id="me2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#02060d"/><stop offset="1" stop-color="#02060d" stop-opacity="0"/></linearGradient></defs><rect y="${a-2}" width="${Wd}" height="90" fill="url(#me1)"/><rect y="${b-88}" width="${Wd}" height="90" fill="url(#me2)"/>`;}
