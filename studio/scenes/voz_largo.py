@@ -11,14 +11,14 @@ g={'__name__':'x'};sys.argv=[sys.argv[0],'x'];exec(src,g);SH=g['SH'];O=g['O']
 W=json.load(open(f'voces/misiles/w{N}.json'))
 VOZ=f'voces/misiles/v{N}.mp3'
 PLAN={
-'rusia':[(0,('lead',4.0)),(1,0),(2,25),(3,29),(4,37),(5,50),(6,66),(7,73),(8,90),(9,101),(10,125),(11,143),(12,160),
+'rusia':[(0,('lead',1.2,0)),(1,8),(2,25),(3,29),(4,37),(5,50),(6,66),(7,73),(8,90),(9,101),(10,125),(11,143),(12,160),
  (15,168),(14,173),(13,181),(17,196),(16,213),(18,228),(20,239),(21,258),(22,None),(23,273),(24,276),(25,280),(26,284)],
-'eeuu':[(0,('lead',4.0)),(1,0),(2,16),(3,36),(5,47),(4,53),(6,68),(7,88),(8,107),(9,None),(10,122),(11,128),(12,133),
- (13,149),(16,168),(18,212),(19,236),(20,None),(21,None)],
-'china':[(0,('lead',3.5)),(2,0),(1,36),(3,75),(8,94),(9,118),(10,128),(11,145),(14,153),(13,164),(15,176)],
-'corea':[(0,('lead',1.5,0)),(1,12),(2,56),(3,67),(4,73),(5,95),(7,113),(9,123),(10,130),(11,156)],
+'eeuu':[(0,('lead',0.9,0)),(1,6),(2,16),(3,36),(5,47),(4,53),(6,68),(7,88),(8,107),(9,None),(10,122),(12,128),
+ (13,155),(16,168),(18,212),(19,236),(20,None),(21,None)],
+'china':[(0,('lead',0.6,0)),(2,4),(1,36),(3,75),(8,94),(9,110),(10,128),(14,145),(13,164),(15,176)],
+'corea':[(0,('lead',0.6,0)),(1,12),(2,56),(3,67),(4,73),(5,95),(7,113),(9,123),(10,130),(11,156)],
 }[CAP]
-TAIL=1.8;SMIN,SMAX=0.75,1.6
+TAIL=0.4;SMIN,SMAX=0.75,2.0
 vend=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',VOZ]))
 def wt(k):return max(0,W[k][1]-0.06)
 # ventanas de voz
@@ -38,24 +38,24 @@ segs=[]  # (shot, d, spd, hold)
 for gr in groups:
   sh=[SH[i] for i in gr['shots']];tot=sum(s[3] for s in sh);act=0
   for i in gr['shots']:
-    kind,s,st,d0,ovs,op=SH[i];d=gr['T']*d0/tot;spd=1;hold=0
+    kind,s,st,d0,ovs,op=SH[i];d=gr['T']*d0/tot;spd=1;hold=0;skip=0
     if kind=='map':
       spd=d0/d
-      if spd>SMAX:spd=SMAX;d=d0/spd
+      if spd>SMAX:spd=SMAX;skip=d0-d*SMAX
       elif spd<SMIN:spd=SMIN;hold=d-d0/spd
     elif kind=='clip':
       av=srcdur(s)-st-.05
       if d>av:spd=max(.6,av/d);d=min(d,av/spd)
-    d=round(max(d,1.0),3);segs.append((i,d,spd,hold));act+=d
+    d=round(max(d,1.0)*30)/30;segs.append((i,d,spd,hold,skip));act+=d
   gr['act']=act
 t=0
 for gr in groups:gr['t']=t;t+=gr['act']
 TOT=t
 TMP=f'out/segv_{CAP}';os.makedirs(TMP,exist_ok=True)
-ENC=['-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-r','30','-c:a','aac','-b:a','160k','-ar','48000','-ac','2']
+ENC=['-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-r','30','-an']
 def hasaud(p):return bool(subprocess.run(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=index','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip())
 def seg(n):
-  i,d,spd,hold=segs[n];kind,src,st,d0,ovs,op=SH[i];out=f'{TMP}/{n:02d}.mp4'
+  i,d,spd,hold,skip=segs[n];kind,src,st,d0,ovs,op=SH[i];st=round(st+skip,3);out=f'{TMP}/{n:02d}.mp4'
   need=d*spd+.1
   cmd=['ffmpeg','-v','error','-y']+(['-loop','1','-framerate','30','-t',str(d),'-i',src] if kind=='photo' else ['-ss',str(st),'-t',str(need),'-i',src])
   for o in ovs:cmd+=['-loop','1','-t',str(d),'-framerate','30','-i',O+o+'.png']
@@ -85,28 +85,37 @@ def seg(n):
   if n==0:post.append('fade=in:st=0:d=.5')
   if op.get('fadeout') or n==len(segs)-1:post.append(f'fade=out:st={d-1.2}:d=1.2')
   f.append(f'[{cur}]'+(','.join(post) if post else 'null')+f',trim=duration={d}[out]')
-  # sonido real del clip, bajo (la voz manda)
   if kind=='clip' and hasaud(src):
     at=f'atempo={max(.5,spd):.4f},' if spd!=1 else ''
     vol=.35 if n==0 else .16
-    f.append(f'[0:a]{at}aresample=48000,volume={vol},afade=in:d=.3,afade=out:st={max(0,d-.4)}:d=.4,apad,atrim=duration={d}[aout]')
-  else:
-    f.append(f'anullsrc=r=48000:cl=stereo,atrim=duration={d}[aout]')
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(st),'-t',str(need),'-i',src,'-vn','-af',f'{at}aresample=48000,volume={vol},afade=in:d=0.3,afade=out:st={max(0,d-.4):.3f}:d=0.4,atrim=duration={d}','-ac','2',f'{TMP}/{n:02d}.wav'],check=True)
   fc=re.sub(r'(st|d)=\.(\d)',r'\1=0.\2',';'.join(f))
-  subprocess.run(cmd+['-filter_complex',fc,'-map','[out]','-map','[aout]']+ENC+[out],check=True)
+  subprocess.run(cmd+['-filter_complex',fc,'-map','[out]']+ENC+[out],check=True)
   return out
 with ThreadPoolExecutor(4) as ex:outs=list(ex.map(seg,range(len(segs))))
 open(f'{TMP}/list.txt','w').write(''.join(f"file '{os.path.basename(o)}'\n" for o in outs))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{TMP}/list.txt','-c','copy',f'{TMP}/vid.mp4'],check=True)
-# voz: cada ventana empieza cuando empieza su toma
-fc=[];k=0
+# tiempos REALES de cada toma (cuadros) para que la voz caiga exacta
+def vdur(p):return int(subprocess.check_output(['ffprobe','-v','error','-count_frames','-select_streams','v','-show_entries','stream=nb_read_frames','-of','csv=p=0',p]))/30
+real=[vdur(o) for o in outs];starts=[sum(real[:k]) for k in range(len(real))]
+n=0
+for gr in groups:
+  gr['t']=starts[n];n+=len(gr['shots'])
+TOT=sum(real)
+ins=['-i',VOZ];fc=[];lab=[]
 vg=[gr for gr in groups if gr['a'] is not None]
-fc.append(f'[1:a]aresample=48000,asplit={len(vg)}'+''.join(f'[s{j}]' for j in range(len(vg))))
+fc.append(f'[0:a]aresample=48000,asplit={len(vg)}'+''.join(f'[s{j}]' for j in range(len(vg))))
 for j,gr in enumerate(vg):
-  ms=int((gr['t']+gr['lead'])*1000)
-  fc.append(f"[s{j}]atrim={gr['a']:.3f}:{gr['b']:.3f},asetpts=PTS-STARTPTS,adelay={ms}|{ms}[c{j}]")
-fc.append(''.join(f'[c{j}]' for j in range(len(vg)))+f'amix=inputs={len(vg)}:normalize=0[voz]')
-fc.append('[0:a][voz]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]')
-subprocess.run(['ffmpeg','-v','error','-y','-i',f'{TMP}/vid.mp4','-i',VOZ,'-filter_complex',';'.join(fc),'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',f'out/{CAP.upper()}_voz.mp4'],check=True)
+  ms=int(round((gr['t']+gr.get('lead',0))*1000))
+  fc.append(f"[s{j}]atrim={gr['a']:.3f}:{gr['b']:.3f},asetpts=PTS-STARTPTS,adelay={ms}|{ms}[c{j}]");lab.append(f'[c{j}]')
+k=1
+for n in range(len(segs)):
+  w=f'{TMP}/{n:02d}.wav'
+  if os.path.exists(w) and os.path.getmtime(w)>=os.path.getmtime(outs[n])-600:
+    ms=int(round(starts[n]*1000));ins+=['-i',w];fc.append(f'[{k}:a]adelay={ms}|{ms}[x{k}]');lab.append(f'[x{k}]');k+=1
+fc.append(''.join(lab)+f'amix=inputs={len(lab)}:normalize=0,apad,atrim=duration={TOT:.3f},alimiter=limit=0.95[a]')
+subprocess.run(['ffmpeg','-v','error','-y']+ins+['-filter_complex',';'.join(fc),'-map','[a]','-t',f'{TOT:.3f}','-c:a','pcm_s16le',f'{TMP}/audio.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',f'{TMP}/vid.mp4','-i',f'{TMP}/audio.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f'out/{CAP.upper()}_voz.mp4'],check=True)
 gaps=[(round(gr['t'],1),round(gr['act']-gr['T'],1)) for gr in vg if gr['act']-gr['T']>.3]
+for n,(i,d,spd,hold,skip) in enumerate(segs):print(f'{starts[n]:6.1f} {SH[i][1].split("/")[-1]:24s} d={d:5.2f} vel={spd:.2f} salta={skip:.1f} congela={hold:.1f}')
 print('FIN',CAP,round(TOT,1),'s  pausas (inicio, seg):',gaps)
