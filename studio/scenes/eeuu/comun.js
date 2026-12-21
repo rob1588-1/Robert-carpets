@@ -34,7 +34,9 @@ function legend(items,t,o=1){let g='';items.forEach(([k,txt,t0],i)=>{const e=t-t
 // estados de EE. UU.
 const STF=topojson.feature(STATESTOPO,STATESTOPO.objects.states).features;const STB={};STF.forEach(f=>STB[f.properties.name]=f);
 const STP=STF.filter(f=>!['Alaska','Hawaii','Puerto Rico','Guam','American Samoa','Commonwealth of the Northern Mariana Islands','United States Virgin Islands'].includes(f.properties.name)).map(f=>path(f)).join(' ');
-const stateLines=(z,o=1)=>o<=0?'':`<path d="${STP}" fill="none" stroke="#fff" stroke-opacity="${.45*o}" stroke-width="${1/z}"/>`;
+const STPS=STF.filter(f=>!['Alaska','Hawaii','Puerto Rico','Guam','American Samoa','Commonwealth of the Northern Mariana Islands','United States Virgin Islands'].includes(f.properties.name)).map(f=>path(simpFeat(f,.06,0))).join(' ');
+// lineas de estados: trazo fijo en pantalla (sin parpadeo al hacer zoom)
+const stateLines=(z,o=1)=>o<=0?'':`<path d="${STPS}" fill="none" stroke="#fff" stroke-opacity="${.3*o}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
 const SP=n=>path(STB[n]);
 // contorno simplificado (sin islitas ni fiordos) para que el neon no tiemble
 function simpFeat(f,tol=.12,minA=.15){const ringA=r=>{let a=0;for(let i=0;i<r.length-1;i++)a+=r[i][0]*r[i+1][1]-r[i+1][0]*r[i][1];return Math.abs(a/2);};
