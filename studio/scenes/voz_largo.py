@@ -16,14 +16,19 @@ PLAN={
 'eeuu':[(0,('lead',0.9,0)),(1,6),(2,16),(3,36),(5,47),(4,53),(6,68),(7,88),(8,107),(9,None),(10,122),(12,128),
  (13,155),(16,168),(18,212),(19,236),(20,None),(21,None)],
 'china':[(0,('lead',0.6,0)),(2,4),(1,36),(3,75),(8,94),(9,110),(10,128),(14,145),(13,164),(15,176)],
-'corea':[(0,('lead',0.6,0)),(1,12),(2,56),(3,67),(4,73),(5,95),(7,113),(9,123),(10,130),(11,156)],
+'corea':[(0,('lead',0.6,0)),(1,12),(2,56),(3,67),(4,73),
+ (('clip','real/kn_icbm_anim.mp4',47.6,3.6,['st_sep'],{'crop':'1120:630:800:140','nodrift':1,'flash':1}),91),
+ (('clip','real/kn_icbm_anim.mp4',75.5,3.4,['st_esp'],{'crop':'1120:630:800:140','nodrift':1}),None),
+ (('clip','real/kn_icbm_anim.mp4',107.4,4.4,['st_ojiva'],{'crop':'1671:940:124:0','nodrift':1}),113),
+ (9,123),(10,130),(11,156)],
 }[CAP]
 TAIL=0.4;SMIN,SMAX=0.75,2.0
 vend=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',VOZ]))
 def wt(k):return max(0,W[k][1]-0.06)
 # ventanas de voz
 groups=[];lead=0
-for idx,w in PLAN:
+for q,(idx,w) in enumerate(PLAN):
+  if isinstance(idx,tuple):SH.append(idx);idx=len(SH)-1
   if isinstance(w,tuple):
     lead=w[1];groups.append({'shots':[idx],'a':None if len(w)<3 else wt(w[2]),'lead':lead if len(w)>2 else 0});continue
   if w is None:groups[-1]['shots'].append(idx)
