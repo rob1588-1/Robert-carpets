@@ -85,3 +85,5 @@ Sin logos ni marcas de agua. Se dejaron fuera: la cartela de créditos del Minut
 ## Satélite: campo de silos de Yumen (Gansu)
 - assets/yumen_hls.jpg: NASA HLS (Sentinel-2) 15-sep-2023, lon 96.26–96.74, lat 40.44–40.15. Crédito: NASA HLS / Copernicus Sentinel-2.
 - assets/cn_day.jpg: NASA Blue Marble (GIBS), lon 70–140, lat 55–15.
+- assets/kr_day.jpg: NASA Blue Marble (GIBS), Asia del noreste lon 115–180, lat 52–22 (capítulo 4, Corea del Norte).
+- kn_icbm_anim.mp4 usado en el cap. 4: 20.5–26.7 s (despegue) y 108.3–112 s (reentrada), recortado crop=1671:940:124:0 (quita la barra de logos); entre 27 y 108 s aparece el recuadro del mapa.
