@@ -60,3 +60,11 @@ Sin logos ni marcas de agua. Se dejaron fuera: la cartela de créditos del Minut
 - b2_rampa.mp4 (16 s): B-2 en la plataforma de la base Whiteman (Missouri).
 ## B-2 despegue nocturno, Operation Epic Fury (1080p)
 - b2_despegue.mp4 (12.5 s): despegue de noche con luces.
+
+# COREA DEL NORTE
+## Desfile del Día de la Victoria, Pionyang, 27-jun-2013 (1080p) — Stefan Krasowski, CC BY 2.0 (citar en la descripción)
+- kn_desfile2.mp4 (4.2 s): lanzador de 8 ejes (KN-08) pasando ante el público.
+## Animación NASIC "North Korea ICBM Launch" (US Air Force, dominio público, 1080p, 2 min 15 s)
+- kn_icbm_anim.mp4: misil en plataforma (5–20 s), despegue (21–30 s), separación de etapas (45–70 s), ojiva y reentrada (100–115 s), trayectoria sobre la Tierra (116–125 s). OJO: barra de logos y "UNCLASSIFIED" abajo y recuadro de mapa arriba a la izquierda → recortar siempre (zoom ~1.25 hacia abajo-derecha). No usar inicio ni final (logos).
+## Bombarderos B-1B con F-15K sobre Corea (US Air Force, dominio público, 480p con franjas negras)
+- b1_corea.mp4 (59.5 s): formación sobre nubes y sobre el campo coreano (36–55 s). Usar en marco.
