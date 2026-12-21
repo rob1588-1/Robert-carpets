@@ -53,7 +53,7 @@ function names(S,list,o){let g='';list.forEach(([n,ll,fs])=>{const q=S(ll);if(q[
 // ===== mejoras v2 =====
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 // temblor de camara: lista de [t0,amplitud]; decae en .5 s
-function shakeW(g,t,L){let dx=0,dy=0;L.forEach(([t0,a])=>{const e=t-t0;if(e>0&&e<.5){const k=a*(1-e/.5);dx+=k*Math.sin(e*83);dy+=k*Math.cos(e*71);}});return dx||dy?`<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)})">${g}</g>`:g;}
+function shakeW(g,t,L){let dx=0,dy=0;L.forEach(([t0,a])=>{const e=t-t0;if(e>0&&e<.5){const k=a*(1-e/.5);dx+=k*Math.sin(e*83);dy+=k*Math.cos(e*71);}});if(!dx&&!dy)return g;const m=Math.max(Math.abs(dx),Math.abs(dy));const sc=1+(2*m+4)/1080;return `<g transform="translate(${(540+dx).toFixed(1)},${(960+dy).toFixed(1)}) scale(${sc.toFixed(4)}) translate(-540,-960)">${g}</g>`;}
 // destello blanco corto
 const flashV=(t,t0,o=.6,d=.3)=>{const e=t-t0;return e>0&&e<d?`<rect width="1080" height="1920" fill="#fff" opacity="${o*(1-e/d)}"/>`:'';};
 // gancho: dos banderas que chocan + pregunta grande
@@ -63,7 +63,7 @@ function hookV(t,l1,l2,f1,f2,t1=1.7){if(t>t1+.35)return '';const out=1-clamp((t-
  g+=`<g opacity="${out}">${flagCirc(x1,1060,120,f1,1)}${flagCirc(x2,1060,120,f2,1)}</g>`;
  const e=t-.45;if(e>0){g+=burstV(540,1060,clamp(e/.5,0,1),'#ffd60a',220);
   const k=back(clamp(e/.35,0,1));g+=`<g opacity="${out*clamp(e/.15,0,1)}" transform="translate(540,700) scale(${k})"><text text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="94" fill="#fff" stroke="#000" stroke-width="14" paint-order="stroke">${l1}</text><text y="112" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="94" fill="#ffd60a" stroke="#000" stroke-width="14" paint-order="stroke">${l2}</text></g>`;}
- return g+flashV(t,.45,.75,.3);}
+ return g+flashV(t,.45,.35,.25);}
 // lupa circular con imagen satelital real; nace en (x0,y0) y crece hasta (cx,cy)
 function lupaV(img,x0,y0,cx,cy,R,t,t0,t1,labels=[],cap=''){const o=winE(t,t0,t1,.45,.35);if(o<=0)return '';
  const k=ease(clamp((t-t0)/.6,0,1));const x=x0+(cx-x0)*k,y=y0+(cy-y0)*k,r=Math.max(1,R*k);const zm=1.6+.25*clamp((t-t0)/(t1-t0),0,1);const id=uid('lp');const W=2*R*zm;
