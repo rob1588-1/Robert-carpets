@@ -50,15 +50,31 @@ function mkMissile(){const G0=new THREE.Group(),G=new THREE.Group();G.position.y
  WH.visible=false;G.add(WH);G0.userData={body,cop,WH,noseM,lathe};return G0;}
 // ---------- escenas ----------
 const SC=[];
-// 1) nubes
-{const s=new THREE.Scene();s.environment=ENV_SKY;s.background=new THREE.Color(0x3d4a5c);s.fog=new THREE.Fog(0x46556a,300,1300);
+// 1) nubes: el misil VUELA de verdad (trayectoria en el mundo, llama, estela de humo, giro y vibracion; camara que lo persigue con retraso)
+const smokeT=tex(128,128,(g,w,h)=>{const r=rng(3);for(let i=0;i<30;i++){const x=w/2+(r()-.5)*w*.4,y=h/2+(r()-.5)*h*.4,rr=w*(.12+r()*.18);const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,'rgba(235,235,238,.5)');gr.addColorStop(1,'rgba(235,235,238,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);}});
+const flameT=tex(64,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.12,'rgba(255,240,190,1)');gr.addColorStop(.4,'rgba(255,170,70,.8)');gr.addColorStop(1,'rgba(255,90,20,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);const g2=g.createLinearGradient(0,0,w,0);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(.5,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=g2;g.fillRect(0,0,w,h);});
+function mkPlume(){const P=new THREE.Group();const add=THREE.AdditiveBlending;
+ const m1=new THREE.MeshBasicMaterial({map:flameT,transparent:true,blending:add,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+ for(let i=0;i<3;i++){const pl=new THREE.Mesh(new THREE.PlaneGeometry(3.2,26),m1);pl.position.y=-13.5;pl.rotation.y=i*Math.PI/3;pl.rotation.z=Math.PI;P.add(pl);}
+ const core=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xfff2c8,blending:add,transparent:true,depthWrite:false,toneMapped:false}));core.scale.set(6,6,1);core.position.y=-1.2;P.add(core);
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xff9a40,blending:add,transparent:true,depthWrite:false,toneMapped:false,opacity:.6}));halo.scale.set(16,16,1);halo.position.y=-3;P.add(halo);
+ P.position.y=-15.6;P.userData={core,halo};return P;}
+{const s=new THREE.Scene();s.environment=ENV_SKY;s.background=new THREE.Color(0x4a596d);s.fog=new THREE.Fog(0x55657a,220,900);
  s.add(new THREE.HemisphereLight(0xdfe8f5,0x30343a,1.1));const k=new THREE.DirectionalLight(0xfff4e6,2.6);k.position.set(30,60,40);s.add(k);
- const m=mkMissile();s.add(m);const cl=[];const r=rng(21);
- for(let i=0;i<260;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudT,transparent:true,depthWrite:false,opacity:.75+r()*.25,color:0xe8ecf2}));
-  const sc=50+r()*110;sp.scale.set(sc,sc*.5,1);sp.userData={x:(r()-.5)*900,y:(r()<.7?-34-r()*30:18+r()*40),z:(r()<.7?-500+r()*520:-600+r()*200)};cl.push(sp);s.add(sp);}
- SC.push({s,go(t){const u=t/3.2;m.rotation.set(0,0,0);m.rotation.z=-Math.PI/2-.55;m.rotation.y=.3;m.position.set(lerp(-5,5,u),lerp(3,-3,u),0);
-  cl.forEach(c=>{const d=c.userData;let x=((d.x-t*160)%900+900)%900-450;c.position.set(x,d.y,d.z);});
-  C.fov=30;C.position.set(lerp(-8,4,u),lerp(10,7,u),lerp(118,104,u));C.lookAt(m.position.x+2,m.position.y-1,0);}});}
+ const m=mkMissile();s.add(m);const pl=mkPlume();m.add(pl);const fL=new THREE.PointLight(0xffa050,600,90,1.6);s.add(fL);
+ const dir=new THREE.Vector3(1,-.22,-.32).normalize(),V=95,P0=new THREE.Vector3(-40,0,30);const pos=tau=>P0.clone().addScaledVector(dir,V*tau);
+ const r=rng(21);const cl=[];
+ for(let i=0;i<300;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudT,transparent:true,depthWrite:false,opacity:.8+r()*.2,color:0xeef1f5}));
+  const sa=-80+r()*520,base=pos(sa/V);let lat=-320+r()*350,up=r()<.75?-28-r()*45:(r()-.5)*30;if(lat>-45&&up>-24)lat-=60;
+  const sc=up<-25?60+r()*120:22+r()*40;sp.scale.set(sc,sc*.5,1);sp.position.set(base.x+lat*.32,base.y+up,base.z+lat);cl.push(sp);s.add(sp);}
+ const SM=[];for(let i=0;i<80;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeT,transparent:true,depthWrite:false,color:0xe2e2e6}));s.add(sp);SM.push(sp);}
+ const q0=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
+ SC.push({s,go(t){const p=pos(t);const j=.06;m.position.copy(p).add(new THREE.Vector3(Math.sin(t*61)*j,Math.sin(t*47)*j,Math.sin(t*53)*j));
+  m.quaternion.copy(q0);m.rotateY(t*1.4);
+  const f=1+.18*Math.sin(t*90)+.1*Math.sin(t*37);pl.scale.set(1,f,1);pl.userData.core.scale.set(6*f,6*f,1);fL.position.copy(pos(t-.08));fL.intensity=600*f;
+  SM.forEach((sp,i)=>{const age=i*.022+((t*45)%1)*.022,tau=t-age;if(tau<-1){sp.visible=false;return;}sp.visible=true;const q=pos(tau).addScaledVector(dir,-17.5);sp.position.copy(q).add(new THREE.Vector3(0,age*1.5,0));const sz=4+age*20;sp.scale.set(sz,sz,1);sp.material.opacity=.85*clamp(1-age/1.75,0,1)*clamp(age/.05,0,1);});
+  const u=t/3.2;const lag=pos(t-.06+lerp(.05,-.04,u));const off=new THREE.Vector3(lerp(-34,18,u),lerp(16,9,u),lerp(118,104,u));
+  C.fov=32;C.position.copy(lag).add(off).add(new THREE.Vector3(Math.sin(t*23)*.12,Math.sin(t*29)*.12,0));C.lookAt(lag.clone().addScaledVector(dir,lerp(-2,2,u)));}});}
 // 2) estudio oscuro con persona diminuta
 {const s=new THREE.Scene();s.environment=ENV_DARK;s.background=new THREE.Color(0x07080a);s.fog=new THREE.Fog(0x07080a,40,160);
  s.add(new THREE.HemisphereLight(0x8a96aa,0x050505,.35));const sp=new THREE.SpotLight(0xffffff,2600,260,.5,.6,1.5);sp.position.set(0,45,20);sp.target.position.set(0,0,0);s.add(sp,sp.target);
@@ -74,9 +90,9 @@ const SC=[];
  const atm=new THREE.Mesh(new THREE.SphereGeometry(915,96,64),new THREE.MeshBasicMaterial({color:0x5fa8ff,transparent:true,opacity:.28,side:THREE.BackSide,blending:THREE.AdditiveBlending}));atm.position.copy(earth.position);s.add(atm);
  const m=mkMissile();s.add(m);
  SC.push({s,earth,m,go(t){const u=t/3.2;if(earthT&&!earth.material.map){earth.material.emissiveMap=earthT;earth.material.needsUpdate=true;}earth.quaternion.setFromUnitVectors(ll3(48,42,1).normalize(),new THREE.Vector3(0,1,0));earth.rotateY(t*.01);
-  m.rotation.set(0,0,-Math.PI/2+.5);m.rotation.y=-.35;m.position.set(lerp(-3,3,u),lerp(-1,1,u),0);
+  m.rotation.set(0,0,-Math.PI/2+.5);m.rotation.y=-.35;m.rotateY(t*.6);m.position.set(lerp(-6,5,u),lerp(-2.5,2.2,u),0);
   const op=1-ease(clamp((t-1.0)/.9,0,1))*.85;m.userData.cop.opacity=Math.max(.18,op);m.userData.cop.depthWrite=op>.5;m.userData.WH.visible=t>.9;
-  C.fov=30;const np=new THREE.Vector3(0,8,0).applyEuler(m.rotation).add(m.position);C.position.set(np.x-7,np.y+9,np.z+lerp(34,26,u));C.lookAt(np.x+1,np.y-6,np.z);}});}
+  C.fov=30;const np=new THREE.Vector3(0,8,0).applyEuler(new THREE.Euler(0,-.35,-Math.PI/2+.5)).add(new THREE.Vector3(lerp(-1.5,1,u),lerp(-.6,.5,u),0));const nr=new THREE.Vector3(0,4,0).applyEuler(new THREE.Euler(0,-.35,-Math.PI/2+.5)).add(m.position);const cm=np.clone().lerp(nr,.75);C.position.set(cm.x-9,cm.y+10,cm.z+lerp(40,32,u));C.lookAt(cm.x+1,cm.y-5,cm.z);}});}
 // 4) globo: ruta por el Polo Sur
 const ll3=(lat,lon,r)=>{const ph=(lon+180)/360*Math.PI*2,th=(90-lat)/180*Math.PI;return new THREE.Vector3(-Math.cos(ph)*Math.sin(th)*r,Math.cos(th)*r,Math.sin(ph)*Math.sin(th)*r);};
 {const s=new THREE.Scene();s.background=new THREE.Color(0x000002);s.add(new THREE.AmbientLight(0xffffff,.35));const k=new THREE.DirectionalLight(0xffffff,2.4);k.position.set(-60,20,80);s.add(k);
@@ -111,7 +127,9 @@ function cap(txt,e){if(e<=0)return '';const o=clamp(e/.12,0,1);const L=txt.split
 function proj(v){const p=v.clone().project(C);return [(p.x+1)/2*W,(1-p.y)/2*H];}
 const DEFS=`<defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset=".45" stop-color="#9aa4ae"/><stop offset=".5" stop-color="#505a64"/><stop offset="1" stop-color="#d8dee4"/></linearGradient><linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a6a"/><stop offset=".5" stop-color="#d4141c"/><stop offset=".52" stop-color="#8a0a10"/><stop offset="1" stop-color="#ff3a3a"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
 const CAPS=[[0,'EN 2018, PUTIN|PRESENTÓ UN MISIL NUEVO'],[3.3,'SU NOMBRE:|RS-28 SARMAT'],[4.9,'EN OCCIDENTE LO LLAMAN|SATÁN II'],[6.5,'PUEDE LLEVAR|HASTA DIEZ OJIVAS'],[9.7,'Y PUEDE LLEGAR|POR EL POLO SUR'],[12.9,'UNA SOLA OJIVA:|36 VECES NAGASAKI']];
-function render(t){const i=Math.min(4,CUTS.filter(c=>t>=c).length-1),lt=t-CUTS[i],sc=SC[i];sc.go(lt);C.updateProjectionMatrix();R.render(sc.s,C);
+const ACC=document.createElement('canvas');ACC.width=W;ACC.height=H;document.body.insertBefore(ACC,document.getElementById('ov'));R.domElement.style.visibility='hidden';const AX=ACC.getContext('2d');
+function render(t){const i=Math.min(4,CUTS.filter(c=>t>=c).length-1),lt=t-CUTS[i],sc=SC[i];const NS=4;
+ for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);sc.go(tt);C.updateProjectionMatrix();R.render(sc.s,C);AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}AX.globalAlpha=1;sc.go(lt);C.updateProjectionMatrix();
  let o=DEFS;
  if(i==1){o+=lt<1.7?chrome(540,560,'RS-28 SARMAT',118,lt-.15):chrome(540,560,'SATAN II',150,lt-1.7,1);const q=proj(new THREE.Vector3(-2,.6,3.4));o+=`<line x1="${q[0]}" y1="${q[1]-20}" x2="${q[0]+60}" y2="${q[1]-120}" stroke="#ffd60a" stroke-width="3" opacity="${clamp((lt-.6)/.3,0,1)}"/><text x="${q[0]+66}" y="${q[1]-126}" font-family="Montserrat" font-weight="900" font-size="30" fill="#ffd60a" stroke="#000" stroke-width="6" paint-order="stroke" opacity="${clamp((lt-.6)/.3,0,1)}">1,8 M</text>`;}
  if(i==4){const a=proj(new THREE.Vector3(-7,-.5,0)),b=proj(new THREE.Vector3(4,-.5,0));
