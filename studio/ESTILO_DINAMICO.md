@@ -32,3 +32,17 @@ Referencia: Short de @VeritasX sobre el Sarmat (~61 s, en inglés, la grabación
 - **Subtítulos**: nuestra regla dice NO subtítulos, y ellos los usan todo el tiempo.
 - **Globo terráqueo**: ellos lo usan para la trayectoria por el Polo Sur, y nuestra regla dice NO globo.
 - **Imágenes generadas con IA**: sus tomas 3D parecen hechas con IA, y nuestra regla prohíbe el video de stock con IA. Lo nuestro: 3D propio en three.js (`scenes3d/`), mapas NASA y clips reales libres.
+
+## Comparación toma por toma: referencia frente a mi prueba 3D (22-dic-2026)
+Errores encontrados y lo que se corrigió en `scenes3d/ref3d.html` (render `out/PRUEBA3D_v3.mp4`):
+1. **Misil tieso** (solo se movía la cámara) → ahora recorre el mundo, gira sobre sí mismo y vibra, y la cámara lo persigue.
+2. **Cielo claro y plano** → la referencia tiene un cielo gris oscuro lleno de nubes con contraste, en capas delante y detrás. Corregido.
+3. **Llama** → en la referencia el misil va en fase media, sin llama, con estelas blancas de aire a lo largo del casco. Corregido (`mkPlume` queda guardado para despegues).
+4. **Encuadre** → teleobjetivo (fov 19) con el misil llenando el ancho de la pantalla.
+5. **Cambio de título** → la referencia usa un efecto de falla de pantalla (glitch) entre "RS-28 SARMAT" y "SATAN II". Hecho.
+6. **Explosión** → no son dos bolas: primero Fat Man dentro de una burbuja con su rótulo; luego la bola grande sube con tallo, anillo de condensación, polvo en el suelo, cuadrícula y el número grande en perspectiva.
+7. **Color** → contraste alto, negros profundos: filtro de gradación en el lienzo.
+8. **Subtítulos** → más pequeños y discretos, abajo.
+9. **Desenfoque de movimiento** → 4 subcuadros por cuadro.
+
+Todavía falta frente a la referencia: nubes volumétricas de verdad (las nuestras son sprites), casco con más detalle (paneles y ventanas), humo realista en los despegues, una toma de reentrada con plasma, y una toma de interceptor con separación de etapas.
