@@ -12,6 +12,7 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 - Short: «30 minutos» (sacado del video largo)
 - Short: el Sarmat (sacado del video largo)
 - China y Japón: por qué se odian (`scenes/chjp`), dic-2026
+- Por qué nadie puede conquistar Rusia: Napoleón, Hitler, invierno, vías de tren, mongoles (`scenes/rinv`), 22-dic-2026
 
 ## Subidos antes (sin carpeta aquí o en la carpeta perdida)
 - Los 5 misiles más poderosos (viral)
@@ -30,4 +31,3 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 
 ## EN ESPERA (ideas del usuario, 21-dic-2026; hacer cuando él diga)
 - Cómo Corea del Norte se salta las sanciones
-- Por qué nadie ha podido conquistar Rusia (Napoleón, Hitler, invierno, distancias)
