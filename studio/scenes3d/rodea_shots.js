@@ -14,7 +14,7 @@ const SHOTS=[
   RING.forEach((k,i)=>{const a=t-1.0-i*.12;if(a>0){AP.pulse(P(k),a,lerp(9,3,eo(clamp(a/.6,0,1))),0x5fe8ff);AP.dot(P(k),2.2,0x9ff2ff);}});
   const c=AP.xy(25,122);AP.look(V3(c.x-6,c.y-lerp(40,60,e),lerp(240,95,e)),V3(c.x,c.y+lerp(10,2,e),0),40);return [[AP.s,AP.cam]];},
  // 1 +80.000 soldados en un arco de islas de Corea a Australia: el haz de luz recorre la cadena
- t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=0;AP.CN.material.opacity=.8;AP.BD.material.opacity=.7;AP.AL.material.opacity=0;const p=eo(clamp((t-.15)/2.6,0,1));
+ t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=0;AP.CN.material.opacity=.8;AP.BD.material.opacity=.7;AP.AL.material.opacity=eo(clamp((t-.4)/1.5,0,1))*.85;const p=eo(clamp((t-.15)/2.6,0,1));
   AP.beam('ch',AP.chainC,p,.35,0x4fd8ff);const hp=AP.chainC.getPoint(Math.max(.001,p));AP.dot(hp,5,0xffffff);AP.dot(hp,9,0x4fd8ff,.8);
   ['hum','misawa','yokosuka','kadena','taiwan','luzon','palawan','darwin'].forEach((k,i)=>{const a=t-.3-i*.3;if(a>0){AP.dot(P(k),2.6,0x9ff2ff);AP.pulse(P(k),a,3.2,0x5fe8ff,.8);}});
   const u=ease(clamp(t/3.2,0,1));const c=AP.xy(lerp(30,6,u),lerp(124,126,u));AP.look(V3(c.x-30,c.y-42,72),V3(c.x+2,c.y+4,0),44);return [[AP.s,AP.cam]];},
@@ -30,16 +30,16 @@ const SHOTS=[
    if(t>2.5){const q=t-2.5-i*.05;if(q>0){AP.pulse(b,q,3,0xff3a2a);AP.dot(b,3,0xff5a3a);}}});
   const u=ease(clamp(t/3.6,0,1));const c=AP.xy(26,123);AP.look(V3(c.x-lerp(20,10,u),c.y-lerp(30,24,u),lerp(30,22,u)),V3(c.x+2,c.y+3,0),46);return [[AP.s,AP.cam]];},
  // 4 Corea del Sur ≈24.000 (mapa de día, alejado) con soldados de EE. UU. sobre el mapa
- t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.55;AP.BD.material.opacity=.9;AP.AL.material.opacity=.35;
+ t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.55;AP.BD.material.opacity=.9;AP.AL.material.opacity=.8;
   ['hum','osan'].forEach((k,i)=>{AP.pulse(P(k),t+i*.3,2.4,0x5fe8ff);AP.dot(P(k),1.4,0xffffff);});
   const c=AP.xy(36.2,127.9);troops(t,c,1.25);TROOPS_ON=true;const u=ease(clamp(t/3.2,0,1));AP.look(V3(c.x-lerp(8,4,u),c.y-lerp(34,30,u),lerp(30,26,u)),V3(c.x,c.y+2,0),42);return [[AP.s,AP.cam]];},
  // 5 Japón ≈53.000: la cámara recorre Japón, las bases se encienden, sale un portaaviones
- t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.45;AP.BD.material.opacity=.9;AP.AL.material.opacity=.3;
+ t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.45;AP.BD.material.opacity=.9;AP.AL.material.opacity=eo(clamp(t/.5,0,1))*.72;
   ['misawa','yokota','yokosuka','iwakuni','sasebo'].forEach((k,i)=>{const a=t-.2-i*.45;if(a>0){AP.dot(P(k),1.8,0xffffff);AP.pulse(P(k),a,2.6,0x5fe8ff);}});
   const y0=P('yokosuka');AP.CV.visible=true;AP.CV.position.copy(y0).add(V3(.5+t*.7,-1.2-t*.5,.12));AP.CV.rotation.z=-.6;AP.CV.scale.setScalar(.8);
   const u=ease(clamp(t/4,0,1));const c=AP.xy(lerp(38,34,u),lerp(139,132.5,u));AP.look(V3(c.x+lerp(10,6,u),c.y-lerp(24,20,u),lerp(40,32,u)),V3(c.x,c.y+1.5,0),44);return [[AP.s,AP.cam]];},
  // 6 la mitad en Okinawa: noche, abanicos de radar desde Kadena
- t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=.25;AP.CN.material.opacity=.4;AP.BD.material.opacity=.9;AP.AL.material.opacity=.55;const k=P('kadena');
+ t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=.25;AP.CN.material.opacity=.4;AP.BD.material.opacity=.9;AP.AL.material.opacity=.85;const k=P('kadena');
   AP.fan(0,k,eo(clamp((t-.3)/.5,0,1)),14,1.9+Math.sin(t*1.2)*.5);AP.fan(1,k,eo(clamp((t-.6)/.5,0,1)),11,3.3+Math.sin(t*1.5+1)*.45);
   AP.pulse(k,t,3,0xffa040);AP.dot(k,2.4,0xffd0a0);AP.dot(P('futenma'),1.6,0xffd0a0);
   const u=ease(clamp(t/3.9,0,1));AP.look(V3(k.x+lerp(-9,-4,u),k.y-lerp(15,10,u),lerp(16,11,u)),V3(k.x+.5,k.y+1,0),44);return [[AP.s,AP.cam]];},
@@ -63,13 +63,13 @@ function counter(n,e){return Math.round(n*eo(clamp(e/1.2,0,1))).toLocaleString('
 function labels(i,lt){let o='';const A=AP.xy;
  if(i==0){o+=topL('CHINA','RODEADA',lt-1.1);o+=tag(A(34,103),'CHINA',lt-.5,64);}
  if(i==1){o+=topL('+80.000','SOLDADOS DE EE. UU.',lt-.3);o+=flagC('us',540,560,58,lt-.6);o+=tag(A(36,128.5),'COREA DEL SUR',lt-.3,38);o+=tag(A(37,138),'JAPÓN',lt-.6,44);o+=tag(A(23.7,121),'TAIWÁN',lt-1.2,38);o+=tag(A(13,122.5),'FILIPINAS',lt-1.6,40);o+=tag(A(-24,134),'AUSTRALIA',lt-2.2,48);}
- if(i==2){o+=topL('PRIMERA CADENA','DE ISLAS',lt-.3);o+=tag(A(34,108),'CHINA',lt,60);o+=tag(A(14,140),'OCÉANO PACÍFICO',lt-.6,40,'#9fe8ff');}
+ if(i==2){o+=topL('PRIMERA CADENA','DE ISLAS',lt-.3);o+=tag(A(37.5,139),'JAPÓN',lt-.3,40);o+=tag(A(36,128),'COREA DEL SUR',lt-.4,30);o+=tag(A(23.7,121),'TAIWÁN',lt-.5,32);o+=tag(A(12.5,122),'FILIPINAS',lt-.6,36);o+=tag(A(34,108),'CHINA',lt,60);o+=tag(A(14,140),'OCÉANO PACÍFICO',lt-.6,40,'#9fe8ff');}
  if(i==3){o+=topL('CERRADO','EL PASO AL PACÍFICO',lt-2.4);o+=tag(A(30.5,124.8),'MAR DE CHINA ORIENTAL',lt-.2,32,'#cfe9ff');}
  if(i==4){o+=topL('≈'+counter(24000,lt-.3),'SOLDADOS EN COREA DEL SUR',lt-.3);o+=flagC('kr',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);o+=tag(A(34.2,126.9),'SOLDADOS DE EE. UU.',lt-.9,40,'#fff');o+=tag(A(39,126),'COREA DEL NORTE',lt,32,'#ddd');}
- if(i==5){o+=topL('≈'+counter(53000,lt-.3),'SOLDADOS EN JAPÓN',lt-.3);o+=flagC('jp',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);
+ if(i==5){o+=tag(A(38.6,139.6),'JAPÓN',lt-.2,78,'#fff');o+=tag(A(35.6,128.1),'COREA DEL SUR',lt-.3,38);o+=tag(A(43.5,128),'CHINA',lt-.3,50);o+=tag(A(46,137),'RUSIA',lt-.4,44,'#ddd');o+=tag(A(33,145),'OCÉANO PACÍFICO',lt-.5,36,'#9fe8ff');o+=tag(A(39.2,134.5),'MAR DE JAPÓN',lt-.5,30,'#9fe8ff');o+=topL('≈'+counter(53000,lt-.3),'SOLDADOS EN JAPÓN',lt-.3);o+=flagC('jp',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);
   [['misawa','MISAWA'],['yokota','YOKOTA'],['yokosuka','YOKOSUKA'],['iwakuni','IWAKUNI'],['sasebo','SASEBO']].forEach(([k,n],j)=>o+=tag(P(k),n,lt-.2-j*.45,32,'#ffd21a',-34));}
- if(i==6){o+=topL('LA MITAD','EN UNA SOLA ISLA',lt-.4);o+=tag(P('kadena'),'OKINAWA',lt-.2,52,'#fff',90);o+=tag(P('kadena'),'KADENA',lt-.7,32,'#ffd21a',-36);}
- if(i==7){o+=tag(A(34,108),'CHINA',lt,60);o+=tag(P('guam'),'GUAM',lt-1.3,46,'#ffd21a',-40);}
+ if(i==6){o+=topL('LA MITAD','EN UNA SOLA ISLA',lt-.4);o+=tag(A(27.4,128.6),'JAPÓN',lt-.2,40,'#fff');o+=tag(A(24.6,121.1),'TAIWÁN',lt-.3,40);o+=tag(A(28.5,123.5),'CHINA ▸',lt-.4,36,'#ffb0a0');o+=tag(P('kadena'),'OKINAWA',lt-.2,52,'#fff',90);o+=tag(P('kadena'),'KADENA',lt-.7,32,'#ffd21a',-36);}
+ if(i==7){o+=tag(A(34,108),'CHINA',lt,60);o+=tag(A(37.5,139),'JAPÓN',lt,40);o+=tag(A(36,128.2),'COREA DEL SUR',lt,28);o+=tag(A(23.7,121.3),'TAIWÁN',lt,30);o+=tag(A(12.5,122),'FILIPINAS',lt,36);o+=tag(A(-22,134),'AUSTRALIA',lt,44);o+=tag(P('guam'),'GUAM',lt-1.3,46,'#ffd21a',-40);}
  return o;}
 const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
 const ov=document.getElementById('ov');

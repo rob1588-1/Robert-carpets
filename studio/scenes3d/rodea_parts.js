@@ -1,5 +1,5 @@
 // ---------- EE. UU. rodea a China: mapa 3D del Indo-Pacífico (lon 88..162, lat 52..-38, Mercator) ----------
-ld('ipD','indopac_day.jpg');ld('ipN','indopac_night.jpg');ld('ipCN','ip_cn.png');ld('ipAL','ip_al.png');ld('ipBD','ip_bord.png');
+ld('ipD','indopac_day.jpg');ld('ipN','indopac_night.jpg');ld('ipCN','ip_cn.png');ld('ipAL','ip_fl.png');ld('ipBD','ip_bord.png');
 function flagTex(code){return tex(192,128,(g,w,h)=>{
  if(code=='cn'){g.fillStyle='#de2910';g.fillRect(0,0,w,h);const st=(x,y,r,a)=>{g.beginPath();for(let i=0;i<10;i++){const q=-Math.PI/2+i*Math.PI/5+(a||0),rr=i%2?r*.38:r;g.lineTo(x+Math.cos(q)*rr,y+Math.sin(q)*rr);}g.closePath();g.fillStyle='#ffde00';g.fill();};st(32,32,19);[[64,13],[76,26],[76,44],[64,56]].forEach(p=>st(p[0],p[1],7,.4));}
  else if(code=='us'){for(let i=0;i<13;i++){g.fillStyle=i%2?'#fff':'#b22234';g.fillRect(0,i*h/13,w,h/13+1);}g.fillStyle='#3c3b6e';g.fillRect(0,0,w*.42,h*7/13);g.fillStyle='#fff';for(let i=0;i<5;i++)for(let j=0;j<6;j++)g.fillRect(6+j*13,5+i*13,4,4);}
