@@ -29,5 +29,6 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 - Kaliningrado (probable; hay borrador en `narracion/kaliningrado.txt`)
 - Vietnam contra tres potencias (hay notas de investigación; confirmar si se subió)
 
+- Corea del Norte → EE. UU.: Hwasong-20, ruta por Alaska, daño y escudo GMD (Short 3D estilo dinámico, dic-2026; textos en `narracion/corea_eeuu_textos.md`)
 ## EN ESPERA (ideas del usuario, 21-dic-2026; hacer cuando él diga)
 - Cómo Corea del Norte se salta las sanciones
