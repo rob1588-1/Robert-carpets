@@ -117,3 +117,34 @@ const IB=(()=>{const s=new THREE.Scene();s.background=tex(4,512,(g,w,h)=>{const 
   mis.position.set(0,y,0);mis.rotation.z=Math.sin(tm*1.3)*.03;const lit=tm>tig;pl.visible=lit;pl.position.set(0,y-L/2,0);animPlume(pl,t);FL.intensity=lit?60:0;FL.position.set(0,y-L/2-2,0);
   smoke.forEach((sp,i)=>{const rr=rng(i+60);const T=tm-tig-i*.03;if(T<0){sp.material.opacity=0;return;}const yy=16+Math.pow(Math.max(0,tm-tig-(T)),2)*26;const by=Math.max(1,y-L/2-2-T*6);sp.position.set((rr()-.5)*(1+T*4),Math.min(by,16+i*.4),(rr()-.5)*(1+T*4));const sz=3+T*6;sp.scale.set(sz,sz,1);sp.material.opacity=Math.max(0,.85-T*.25);sp.material.rotation=i;});
   const ty=Math.max(8,y*.7);cam.position.set(lerp(30,26,t/3.4),lerp(6,8,t/3.4),lerp(44,40,t/3.4));cam.lookAt(0,Math.min(ty,8+t*7),0);cam.fov=44;cam.updateProjectionMatrix();}};})();
+// ---------- vista de satélite espía sobre el hielo (no lo encuentra) ----------
+const SV=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0b0f12);s.add(new THREE.HemisphereLight(0xffffff,0x445566,1.6));const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-30,50,20);s.add(sun);
+ const leadT=tex(1024,1024,(g,w,h)=>{const r=rng(14),N=140,P=[];for(let i=0;i<N;i++)P.push([r()*w,r()*h,200+r()*45,r()]);const n=vnoise(71);const d=g.createImageData(w,h),a=d.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let d1=1e9,d2=1e9,k=0;for(let i=0;i<N;i++){let dx=Math.abs(x-P[i][0]),dy=Math.abs(y-P[i][1]);if(dx>w/2)dx=w-dx;if(dy>h/2)dy=h-dy;const dd=dx*dx+dy*dy;if(dd<d1){d2=d1;d1=dd;k=i;}else if(dd<d2)d2=dd;}
+   const e=Math.sqrt(d2)-Math.sqrt(d1);const nv=n(x/w*30,y/h*30);const water=P[k][3]<.08?1:Math.max(0,1-e/(2.5+nv*4));const b=P[k][2]-nv*40;const i=(y*w+x)*4;
+   a[i]=b*(1-water)+18*water;a[i+1]=(b+4)*(1-water)+38*water;a[i+2]=(b+12)*(1-water)+52*water;a[i+3]=255;}
+  g.putImageData(d,0,0);});leadT.wrapS=leadT.wrapT=THREE.RepeatWrapping;
+ const ice=new THREE.Mesh(new THREE.PlaneGeometry(2000,2000),new THREE.MeshStandardMaterial({map:leadT,roughness:.7}));ice.material.map.repeat.set(5,5);ice.material.color.set(0xd8e2ea);ice.rotation.x=-Math.PI/2;s.add(ice);
+ const cl=Array.from({length:14},(_,i)=>{const r=rng(i+200);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:PT[i%3],color:0xffffff,transparent:true,opacity:.35+r()*.25,depthWrite:false}));sp.position.set((r()-.5)*260,30+r()*30,(r()-.5)*260);const sc=40+r()*70;sp.scale.set(sc,sc,1);s.add(sp);return sp;});
+ const cam=new THREE.PerspectiveCamera(30,W/H,1,4000);
+ return {s,cam,go(t){cam.position.set(-40+t*9,420-t*30,20+t*4);cam.up.set(0,0,-1);cam.lookAt(-40+t*9,0,20+t*4);cam.updateProjectionMatrix();}};})();
+// ---------- el Bulava sube sobre el Polo Norte (curva de la Tierra) y suelta la 1.ª etapa ----------
+const SP=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);s.add(new THREE.AmbientLight(0xffffff,.25));const sun=new THREE.DirectionalLight(0xfff2e0,3.2);sun.position.set(40,60,70);s.add(sun);
+ const RE=260;const em=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9});const earth=new THREE.Mesh(new THREE.SphereGeometry(RE,128,96),em);earth.position.set(10,-RE-30,-40);s.add(earth);
+ const atm=new THREE.Mesh(new THREE.SphereGeometry(RE*1.02,96,64),new THREE.ShaderMaterial({transparent:true,blending:add,side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 vN,vV;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:'varying vec3 vN,vV;void main(){float f=pow(1.-abs(dot(vN,vV)),4.);gl_FragColor=vec4(vec3(.35,.65,1.)*f*1.6,f);}'}));atm.position.copy(earth.position);s.add(atm);
+ const stars=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(Array.from({length:9000},(_,i)=>{const r=rng(i+5);return (r()-.5)*3000;}),3)),new THREE.PointsMaterial({color:0xffffff,size:1,sizeAttenuation:false,transparent:true,opacity:.8}));s.add(stars);
+ const mis=mkBulava(ENV_SKY);s.add(mis);const st1=new THREE.Group();{const sm=new THREE.MeshStandardMaterial({color:0x3d4240,metalness:.4,roughness:.5,envMap:ENV_SKY});const c=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,3.4,40),sm);st1.add(c);const nz=new THREE.Mesh(new THREE.CylinderGeometry(.32,.45,.6,32,1,true),new THREE.MeshStandardMaterial({color:0x151617,metalness:.8,roughness:.4,side:THREE.DoubleSide}));nz.position.y=-2;st1.add(nz);const rim=new THREE.Mesh(new THREE.TorusGeometry(.5,.05,8,40),new THREE.MeshStandardMaterial({color:0xd8d8d0}));rim.rotation.x=Math.PI/2;rim.position.y=1.7;st1.add(rim);}s.add(st1);const pl=mkPlume(.55);s.add(pl);const pl2=mkPlume(.35);s.add(pl2);
+ // la 1.ª etapa: recortamos la parte de arriba con un plano
+ const L=mis.userData.L;
+ const smoke=Array.from({length:50},(_,i)=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:PT[i%3],color:0xdfe6ee,transparent:true,depthWrite:false,opacity:0}));s.add(sp);return sp;});
+ const cam=new THREE.PerspectiveCamera(36,W/H,.3,5000);let tx=false;
+ return {s,cam,go(t){if(!tx&&TX.earth){em.map=TX.earth;em.emissiveMap=TX.earth;em.emissive.set(0x707a86);em.needsUpdate=true;tx=true;earth.rotation.set(.25,0,0);}
+  const tsep=2.4;const y=t*7;const dir=new THREE.Vector3(.35,1,0).normalize();const P=dir.clone().multiplyScalar(y);
+  const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
+  mis.quaternion.copy(q);mis.position.copy(P);st1.visible=t>tsep;mis.scale.set(1,1,1);
+  if(t>tsep){const T=t-tsep;// etapa superior sigue, la de abajo cae y gira
+   mis.scale.set(1,.55,1);mis.position.copy(P).addScaledVector(dir,L*.22+T*2.5);
+   st1.position.copy(P).addScaledVector(dir,-L*.28-T*3).add(new THREE.Vector3(-T*1.2,-T*T*1.4,0));st1.quaternion.copy(q).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0,0,T*.7)));}
+  const tail=mis.position.clone().addScaledVector(dir,-L*mis.scale.y/2);pl.visible=t<tsep-.05||t>tsep+.35;pl.position.copy(tail);pl.quaternion.copy(q);animPlume(pl,t);pl2.visible=false;
+  smoke.forEach((sp,i)=>{const age=i*.05;const tt=t-age;if(tt<0){sp.material.opacity=0;return;}const p=dir.clone().multiplyScalar(tt*7-L/2-1);sp.position.copy(p).add(new THREE.Vector3(Math.sin(i)*age,Math.cos(i*1.3)*age*.6,Math.sin(i*.7)*age));const sz=1.2+age*3;sp.scale.set(sz,sz,1);sp.material.opacity=Math.max(0,.55-age*.2);});
+  const c=mis.position.clone();cam.position.set(c.x+24-t*.8,c.y+2,c.z+40);cam.up.set(0,1,0);cam.lookAt(c.x-3,c.y-9,c.z);cam.updateProjectionMatrix();}};})();
