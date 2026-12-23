@@ -63,10 +63,11 @@ const rayT=tex(64,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addC
 const UI=(()=>{const s=new THREE.Scene();const bg=new THREE.Color(0x0a3a48);s.background=bg;s.fog=new THREE.FogExp2(0x0a3a48,.016);
  s.add(new THREE.HemisphereLight(0xaef0ff,0x0a2a33,2.2));const sun=new THREE.DirectionalLight(0xe8fbff,3.4);sun.position.set(10,60,20);s.add(sun);const fill=new THREE.DirectionalLight(0x6fc8e0,1.6);fill.position.set(40,-5,40);s.add(fill);
  const sub=mkBorei(ENV_CL);s.add(sub);
+ const FLEET=[[-34,-7,-34],[30,-11,-52],[-70,-14,-78],[64,-5,-30],[0,-18,-96],[-100,-9,-58],[96,-13,-88]].map(p=>{const b=mkBorei(ENV_CL);b.position.set(p[0],p[1],p[2]);b.visible=false;s.add(b);return b;});
  const ice=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshBasicMaterial({map:iceBelowT,side:THREE.DoubleSide,fog:true}));ice.material.map.repeat.set(9,9);ice.rotation.x=Math.PI/2;ice.position.y=16;s.add(ice);
  // quillas de hielo colgando
  const kg=new THREE.IcosahedronGeometry(1,1);const kM=new THREE.MeshStandardMaterial({color:0x9fd8e6,roughness:.4,metalness:0,emissive:0x0a3440,flatShading:true});const keels=new THREE.InstancedMesh(kg,kM,180);const r=rng(77);const mm=new THREE.Matrix4();
- for(let i=0;i<180;i++){const x=(r()-.5)*500;let z=(r()-.5)*400;if(Math.abs(z)<45)z+=z<0?-45:45;const sx=3+r()*12,sy=.6+r()*1.6,sz=2+r()*6;mm.compose(new THREE.Vector3(x,16-sy*.3,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(r(),r()*6,r())),new THREE.Vector3(sx,sy,sz));keels.setMatrixAt(i,mm);}s.add(keels);
+ for(let i=0;i<180;i++){const x=(r()-.5)*500;let z=(r()-.5)*400;if(Math.abs(z)<140)z+=z<0?-140:140;const sx=3+r()*12,sy=.6+r()*1.6,sz=2+r()*6;mm.compose(new THREE.Vector3(x,16-sy*.3,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(r(),r()*6,r())),new THREE.Vector3(sx,sy,sz));keels.setMatrixAt(i,mm);}s.add(keels);
  // rayos de luz
  const rays=Array.from({length:22},(_,i)=>{const r=rng(i*13+2);const m=new THREE.Mesh(new THREE.PlaneGeometry(2+r()*4,60),new THREE.MeshBasicMaterial({map:rayT,transparent:true,opacity:.18+r()*.18,blending:add,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.position.set((r()-.5)*120,-14,(r()-.5)*70);m.rotation.z=.18+(r()-.5)*.1;m.userData={ph:r()*6,y:r()*6,b:m.material.opacity};s.add(m);return m;});
  // partículas en el agua
@@ -79,18 +80,20 @@ const UI=(()=>{const s=new THREE.Scene();const bg=new THREE.Color(0x0a3a48);s.ba
  const SX=(t)=>t*1.6;// la nave avanza
  function rays_(t,k){rays.forEach(m=>{m.material.opacity=m.userData.b*k*(.75+.25*Math.sin(t*.8+m.userData.ph));m.rotation.z=.18+.04*Math.sin(t*.3+m.userData.ph);});}
  function look(px,py,pz,lx,ly,lz,fov){cam.position.set(px,py,pz);cam.lookAt(lx,ly,lz);cam.fov=fov||40;cam.updateProjectionMatrix();}
- return {s,cam,sub,go(t,mode){const x=SX(t);sub.position.set(x,0,0);sub.rotation.set(0,0,Math.sin(t*.4)*.01);parts.position.x=0;mis.visible=false;bub.forEach(b=>b.material.opacity=0);sub.userData.HT.forEach(h=>h.rotation.x=0);
+ return {s,cam,sub,go(t,mode){const x=SX(t);sub.position.set(x,0,0);sub.rotation.set(0,0,Math.sin(t*.4)*.01);parts.position.x=0;mis.visible=false;FLEET.forEach(b=>b.visible=false);bub.forEach(b=>b.material.opacity=0);sub.userData.HT.forEach(h=>h.rotation.x=0);
    s.fog.density=.016;rays_(t,1);
    if(mode=='ancho'){// se acerca de frente, de tres cuartos
     look(x+lerp(44,34,t/5),lerp(-1,2,t/5),lerp(36,28,t/5),x-2,1.5,0,40);}
    else if(mode=='escotillas'){// cámara sobre la joroba: se abren las 16 escotillas
     sub.userData.HT.forEach((h,i)=>{const e=eo(clamp((t-.6-i*.12)/.5,0,1));h.rotation.x=(h.userData.row?1:-1)*e*1.9;});
     look(x+lerp(12,7,(t-5)/5),lerp(12,9.5,(t-5)/5),lerp(14,11,(t-5)/5),x-1.6,2.4,0,40);}
-   else if(mode=='lado'){look(x-6+t*.6,-.8,26,x-3+t*.6,.6,0,36);}
+   else if(mode=='lado'){// de lado y lejos: se ve entero (170 m)
+    s.fog.density=.0055;const u=(t-6.6)/6;look(x-1+u*3,lerp(1.5,.5,u),lerp(118,104,u),x-1+u*3,1,0,36);}
    else if(mode=='arriba'){// desde abajo: la nave pasa bajo el hielo
     look(x-6,-20,20,x+1,4,0,50);}
-   else if(mode=='fin'){// se aleja hacia la oscuridad
-    sub.position.x=t*1.6;s.fog.density=.014+t*.003;rays_(t,1-t/10);look(-26,1,14,sub.position.x+1,1.5,0,38);}
+   else if(mode=='fin'){// los ocho Borei aparecen en la niebla y se pierden
+    sub.position.x=t*1.6;FLEET.forEach((b,k)=>{b.visible=true;b.position.x=[-34,30,-70,64,0,-100,96][k]+t*1.6;});const u=t/8;s.fog.density=lerp(.006,.016,clamp((u-.55)*2.2,0,1));rays_(t,1-u*.7);
+    look(lerp(-24,-46,ease(u)),lerp(2,6,ease(u)),lerp(34,96,ease(u)),t*1.6-8,lerp(1,-5,ease(u)),lerp(0,-70,ease(u)),40);}
    else if(mode=='lanza'){// lanzamiento en frío: burbuja y el misil sube hacia el hielo
     sub.position.set(0,0,0);const h=sub.userData.HT[4];sub.userData.HT.forEach(q=>q.rotation.x=0);h.rotation.x=(h.userData.row?1:-1)*1.9;
     const hp=new THREE.Vector3();h.getWorldPosition(hp);const k=clamp((t-.35)/2.2,0,1);mis.visible=t>.35;mis.position.set(hp.x,hp.y+4.3+eo(k)*k*26,hp.z+(h.userData.row?.42:-.42));

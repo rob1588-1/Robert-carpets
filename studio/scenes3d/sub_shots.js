@@ -1,35 +1,32 @@
 // ---------- tomas: submarino bajo el hielo (64 s; 19–32 y 44–56 son mapas del video original) ----------
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 function proj(p,cam){const v=p.clone().project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H,v.z<1];}
-const MAPS=[5,9];
+const MAPS=[5];
 const SHOTS=[
  t=>{UI.go(t,'ancho');return [[UI.s,UI.cam]];},        // 0 se acerca bajo el hielo
  t=>{UI.go(t+5,'escotillas');return [[UI.s,UI.cam]];},  // 1 dieciséis escotillas
- t=>{UI.go(t+10,'lado');return [[UI.s,UI.cam]];},       // 2 Borei ruso, de lado
- t=>{UI.go(t+13.5,'arriba');return [[UI.s,UI.cam]];},   // 3 el hielo lo tapa
+ t=>{UI.go(t+6.6,'lado');return [[UI.s,UI.cam]];},      // 2 Borei ruso entero, 170 m
+ t=>{UI.go(t+12.6,'arriba');return [[UI.s,UI.cam]];},   // 3 marineros sin ver el sol
  t=>{SV.go(t);return [[SV.s,SV.cam]];},                 // 4 vista de satélite: no lo encuentra
- t=>[],                                                 // 5 MAPA 1 (video original)
- t=>{UI.go(t,'lanza');return [[UI.s,UI.cam]];},         // 6 lanzamiento en frío
- t=>{IB.go(t);return [[IB.s,IB.cam]];},                 // 7 rompe el hielo y enciende
- t=>{SP.go(t);return [[SP.s,SP.cam]];},                 // 8 sube sobre el Polo y suelta la 1.ª etapa
- t=>[],                                                 // 9 MAPA 2 (video original)
- t=>{UI.go(t,'fin');return [[UI.s,UI.cam]];},           // 10 se aleja
+ t=>[],                                                 // 5 VIDEO ORIGINAL 19–56 (mapa, lanzamiento, radares)
+ t=>{UI.go(t,'fin');return [[UI.s,UI.cam]];},           // 6 los ocho Borei se pierden en la niebla
 ];
-const CAPS=[[0,'¿SABÍAS QUE HAY UN SUBMARINO'],[2.2,'ESCONDIDO BAJO EL HIELO'],[4.6,'QUE PUEDE LANZAR|DIECISÉIS MISILES'],[7.6,'SIN SALIR A LA SUPERFICIE?'],
- [10,'ES UN BOREI RUSO'],[11.6,'Y NAVEGA POR EL ÁRTICO'],[13.4,'DONDE EL HIELO LO TAPA'],[15.4,'DE LOS SATÉLITES'],[17,'DESDE AHÍ, SUS MISILES BULAVA'],
- [19.8,'PUEDEN VOLAR UNOS|OCHO MIL KILÓMETROS'],[22.6,'SEGÚN LAS ESTIMACIONES'],[24.6,'Y CADA UNO PUEDE|SOLTAR VARIAS CABEZAS'],[27.6,'QUE CAEN SOBRE|BLANCOS DISTINTOS'],
- [30.4,'EL PROBLEMA PARA ESTADOS|UNIDOS ES EL CAMINO'],[33.6,'NO VIENEN DEL OTRO|LADO DEL PLANETA'],[36.6,'VIENEN DESDE EL NORTE'],[38.6,'POR ENCIMA DE CANADÁ'],[40.6,'Y EL TIEMPO PARA|REACCIONAR SE ACORTA'],
- [43.8,'SUS RADARES MIRAN|HACIA EL ÁRTICO'],[46.6,'Y SUS INTERCEPTORES ESPERAN'],[48.6,'EN ALASKA Y CALIFORNIA'],[50.8,'PERO PRIMERO TIENEN|QUE ENCONTRAR'],[53.4,'UN SUBMARINO QUE NO|QUIERE SER ENCONTRADO'],
- [56.6,'¿CREES QUE EL HIELO ES'],[58.6,'EL MEJOR ESCONDITE|DEL MUNDO?']];
+const CAPS=[[0,'¿SABÍAS QUE HAY UN SUBMARINO'],[1.8,'ESCONDIDO BAJO EL HIELO'],[3.4,'QUE PUEDE LANZAR|DIECISÉIS MISILES'],[5.2,'SIN SALIR A LA SUPERFICIE?'],
+ [6.6,'ES UN BOREI RUSO'],[7.8,'MIDE CIENTO SETENTA METROS'],[9.2,'MÁS QUE UN CAMPO Y MEDIO|DE FÚTBOL'],[10.8,'UNO DE LOS MÁS|SILENCIOSOS DE RUSIA'],
+ [12.6,'DENTRO VIVEN MÁS|DE CIEN MARINEROS'],[14.2,'MESES SIN VER EL SOL'],[15.4,'NAVEGA POR EL ÁRTICO'],[16.6,'DONDE EL HIELO LO TAPA|DE LOS SATÉLITES'],[17.9,'DESDE AHÍ, SUS MISILES BULAVA'],
+ [19,''],[56,'RUSIA YA TIENE OCHO|COMO ESTE'],[57.8,'Y ESTÁ CONSTRUYENDO MÁS'],[59.2,'Y NADIE SABE DÓNDE ESTÁN|AHORA MISMO'],[61.2,'¿CREES QUE EL HIELO ES EL|MEJOR ESCONDITE DEL MUNDO?']];
 const CY=1610;
-function cap(txt,e){if(e<=0)return '';const o=clamp(e/.1,0,1),k=1+.06*(1-eo(clamp(e/.18,0,1)));const L=txt.split('|');return `<g transform="translate(540,${CY}) scale(${k})" opacity="${o}">`+L.map((l,i)=>`<text y="${i*74}" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="64" fill="#fff" filter="url(#sh)">${l}</text>`).join('')+'</g>';}
+function cap(txt,e){if(e<=0||!txt)return '';const o=clamp(e/.1,0,1),k=1+.06*(1-eo(clamp(e/.18,0,1)));const L=txt.split('|');return `<g transform="translate(540,${CY}) scale(${k})" opacity="${o}">`+L.map((l,i)=>`<text y="${i*74}" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="64" fill="#fff" filter="url(#sh)">${l}</text>`).join('')+'</g>';}
 function topL(a,b,e){if(e<=0)return '';const o=clamp(e/.2,0,1),k=1+.1*(1-eo(clamp(e/.3,0,1)));return `<g opacity="${o}" transform="translate(540,330) scale(${k})"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="96" fill="#ffd21a" stroke="#000" stroke-width="2" filter="url(#sh)">${a}</text>`+(b?`<text y="70" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="54" fill="#fff" filter="url(#sh)">${b}</text>`:'')+'</g>';}
-const TOPS={0:['16 MISILES','BAJO EL HIELO',.4],1:['16 ESCOTILLAS','',.5],2:['CLASE BOREI','RUSIA',.3],8:['POR EL POLO NORTE','',.3],7:['BULAVA','LANZAMIENTO EN FRÍO',.9],10:['¿EL MEJOR','ESCONDITE?',.6]};
+const TOPS={0:['16 MISILES','BAJO EL HIELO',.4],1:['16 ESCOTILLAS','',.3],2:['CLASE BOREI','RUSIA',.3],3:['+100 MARINEROS','MESES BAJO EL HIELO',.3]};
 function flagRU(x,y,r,e){if(e<=0)return '';const o=clamp(e/.3,0,1);return `<g opacity="${o}"><clipPath id="fc"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#fc)"><rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r/3}" fill="#fff"/><rect x="${x-r}" y="${y-r/3}" width="${2*r}" height="${2*r/3}" fill="#1c3f94"/><rect x="${x-r}" y="${y+r/3}" width="${2*r}" height="${2*r/3}" fill="#d52b1e"/></g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="5"/></g>`;}
 function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[i][2]);
- if(i==2)o+=flagRU(540,560,58,lt-.6);
+ if(i==2){o+=flagRU(540,560,58,lt-.6);o+=sizeBar(lt);}
+ if(i==6){o+=lt<5.2?topL('8 BOREI','EN SERVICIO',lt-.2):topL('¿EL MEJOR','ESCONDITE?',lt-5.2);}
  if(i==4)o+=hud(lt);
  return o;}
+function sizeBar(t){if(t<1.2)return '';const e=eo(clamp((t-1.2)/.8,0,1));const b=UI.sub.localToWorld(new THREE.Vector3(20,-3.2,0)),st=UI.sub.localToWorld(new THREE.Vector3(-20.5,-3.2,0));const [x1,y1]=proj(b,UI.cam),[x0,y0]=proj(st,UI.cam);const xm=x0+(x1-x0)*e;
+ return `<g stroke="#ffd21a" stroke-width="5" fill="#ffd21a"><line x1="${x0}" y1="${y0}" x2="${xm}" y2="${y1}"/><line x1="${x0}" y1="${y0-22}" x2="${x0}" y2="${y0+22}"/>${e>.98?`<line x1="${x1}" y1="${y1-22}" x2="${x1}" y2="${y1+22}"/>`:''}</g><text x="${(x0+x1)/2}" y="${y0+80}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="72" fill="#ffd21a" opacity="${e}" filter="url(#sh)">170 M</text>`;}
 function hud(t){const bl=Math.floor(t*3)%2;const sy=300+((t*420)%1300);let o=`<g fill="none" stroke="#bfffd0" stroke-width="4" opacity=".9"><path d="M90 260h90M90 260v90M990 260h-90M990 260v90M90 1480h90M90 1480v-90M990 1480h-90M990 1480v-90"/><circle cx="540" cy="870" r="120"/><path d="M540 700v80M540 960v80M370 870h80M630 870h80"/></g>`;
  o+=`<rect x="80" y="${sy}" width="920" height="6" fill="#bfffd0" opacity=".35"/>`;
  o+=`<g font-family="Oswald" font-weight="600" fill="#bfffd0" filter="url(#sh)"><text x="110" y="240" font-size="40">SATÉLITE · OCÉANO ÁRTICO</text><text x="970" y="240" font-size="40" text-anchor="end">${(84.2+t*.01).toFixed(2)}°N</text></g>`;
@@ -43,7 +40,7 @@ function render(t){const [i,lt]=shotAt(t);const NS=3;
  else for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
  AX.globalAlpha=1;
  let o=DEFS;o+=labels(i,lt);const cc=CAPS.filter(c=>t>=c[0]).pop();o+=cap(cc[1],t-cc[0]);
- if(!window.OVL)[4,6,7,8,10].forEach(j=>{const d=t-CUTS[j];if(d>=0&&d<.18)o+=`<rect width="1080" height="1920" fill="#fff" opacity="${.45*(1-d/.18)}"/>`;});
+ if(!window.OVL)[4,6].forEach(j=>{const d=t-CUTS[j];if(d>=0&&d<.18)o+=`<rect width="1080" height="1920" fill="#fff" opacity="${.45*(1-d/.18)}"/>`;});
  ov.innerHTML=o;}
 window.render=render;
 (function wait(){if(pend>0||!document.fonts){setTimeout(wait,50);return;}document.fonts.load('600 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();

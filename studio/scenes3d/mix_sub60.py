@@ -4,7 +4,7 @@ import sys,os,subprocess,glob
 from PIL import Image,ImageFilter
 src,name=sys.argv[1],sys.argv[2]
 FPS=30;D=64
-MAPS=[(19,32),(44,56)]
+MAPS=[(19,56)]
 tmp='out/tmp_submap';os.makedirs(tmp,exist_ok=True)
 seq='out/fr_SUB_all';os.makedirs(seq,exist_ok=True)
 for f in glob.glob(seq+'/*'):os.remove(f)
