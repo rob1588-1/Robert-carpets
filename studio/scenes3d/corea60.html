@@ -243,10 +243,25 @@ const PD=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x03050b);
  stoneT.wrapS=stoneT.wrapT=THREE.RepeatWrapping;stoneT.repeat.set(60,60);
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.MeshPhysicalMaterial({map:stoneT,roughness:.42,metalness:.15,clearcoat:.5,clearcoatRoughness:.35,envMap:ENV_CL,envMapIntensity:.35}));gr.rotation.x=-Math.PI/2;s.add(gr);
  for(const z of [-7.5,7.5]){const ln=new THREE.Mesh(new THREE.PlaneGeometry(1200,.35),new THREE.MeshBasicMaterial({color:0xd8d8d0}));ln.rotation.x=-Math.PI/2;ln.position.set(0,.02,z);s.add(ln);}
- // soldados en formación a ambos lados
- const olive=new THREE.MeshStandardMaterial({color:0x4a5236,roughness:.85});const N=3600;const bodyI=new THREE.InstancedMesh(new THREE.BoxGeometry(.5,1.35,.32),olive,N),headI=new THREE.InstancedMesh(new THREE.CylinderGeometry(.17,.19,.22,10),new THREE.MeshStandardMaterial({color:0x3e472c,roughness:.7}),N),faceI=new THREE.InstancedMesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshStandardMaterial({color:0x9a7a60,roughness:.8}),N);
- const M=new THREE.Matrix4();let n=0;for(const side of [-1,1])for(let blk=0;blk<5;blk++)for(let i=0;i<12;i++)for(let j=0;j<30;j++){if(n>=N)break;const x=-110+blk*46+j*1.0,z=side*(12+i*1.05);M.makeTranslation(x,.95,z);bodyI.setMatrixAt(n,M);M.makeTranslation(x,1.82,z);headI.setMatrixAt(n,M);M.makeTranslation(x,1.7,z+(side<0?.06:-.06));faceI.setMatrixAt(n,M);n++;}
- bodyI.count=headI.count=faceI.count=n;s.add(bodyI,headI,faceI);
+ // soldados en formación: figura humana por partes (instanciada), mirando a la avenida
+ const uni=new THREE.MeshStandardMaterial({color:0x2c3322,roughness:.8}),uniD=new THREE.MeshStandardMaterial({color:0x252b1d,roughness:.85}),bootM=new THREE.MeshStandardMaterial({color:0x111111,roughness:.4,metalness:.2}),
+  skin=new THREE.MeshStandardMaterial({color:0xa07858,roughness:.75}),beltM=new THREE.MeshStandardMaterial({color:0x2a2418,roughness:.6}),redM2=new THREE.MeshStandardMaterial({color:0xa01418,roughness:.6}),gunM=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.5,metalness:.5});
+ const P=[// [geometría, material, x, y, z, rotX, rotZ]
+  [new THREE.CylinderGeometry(.095,.08,.84,8),uniD,-.11,.48,0,0,0],[new THREE.CylinderGeometry(.095,.08,.84,8),uniD,.11,.48,0,0,0],
+  [new THREE.BoxGeometry(.13,.1,.27),bootM,-.1,.05,.04,0,0],[new THREE.BoxGeometry(.13,.1,.27),bootM,.1,.05,.04,0,0],
+  [new THREE.CylinderGeometry(.25,.2,.64,12),uni,0,1.18,0,0,0],[new THREE.CylinderGeometry(.205,.205,.07,12),beltM,0,.92,0,0,0],[new THREE.CylinderGeometry(.21,.23,.2,12),uni,0,.82,0,0,0],
+  [new THREE.SphereGeometry(.25,12,6,0,Math.PI*2,0,Math.PI/2),uni,0,1.48,0,0,0],
+  [new THREE.CylinderGeometry(.07,.06,.62,8),uni,-.3,1.17,0,0,.06],[new THREE.CylinderGeometry(.07,.06,.62,8),uni,.3,1.17,.0,0,-.06],
+  [new THREE.SphereGeometry(.055,6,5),skin,-.32,.85,0,0,0],[new THREE.SphereGeometry(.055,6,5),skin,.32,.85,0,0,0],
+  [new THREE.CylinderGeometry(.05,.06,.1,8),skin,0,1.52,0,0,0],[new THREE.SphereGeometry(.1,10,8),skin,0,1.63,.01,0,0],
+  [new THREE.CylinderGeometry(.17,.115,.1,14),uni,0,1.76,0,0,0],[new THREE.CylinderGeometry(.112,.112,.035,12),redM2,0,1.715,0,0,0],
+  [new THREE.BoxGeometry(.16,.015,.08),bootM,0,1.7,.12,.3,0],
+  [new THREE.BoxGeometry(.045,.95,.07),gunM,.36,1.25,-.05,0,-.12]];
+ const SOL=[];const N=3600;const mtx=[];
+ for(const side of [-1,1])for(let blk=0;blk<5;blk++)for(let i=0;i<12;i++)for(let j=0;j<30;j++){if(mtx.length>=N)break;const x=-110+blk*46+j*1.0,z=side*(12+i*1.05);
+  const M=new THREE.Matrix4().makeRotationY(side<0?0:Math.PI);M.setPosition(x,0,z);mtx.push(M);}
+ P.forEach(q=>{const im=new THREE.InstancedMesh(q[0],q[1],mtx.length);const L=new THREE.Matrix4().compose(new THREE.Vector3(q[2],q[3],q[4]),new THREE.Quaternion().setFromEuler(new THREE.Euler(q[5],0,q[6])),new THREE.Vector3(1,1,1));
+  mtx.forEach((M,k)=>im.setMatrixAt(k,M.clone().multiply(L)));s.add(im);SOL.push(im);});
  // tribuna con banderas rojas y edificio iluminado al fondo
  const bld=new THREE.Mesh(new THREE.BoxGeometry(260,26,20),new THREE.MeshStandardMaterial({color:0x8a8476,roughness:.8}));bld.position.set(0,13,-95);s.add(bld);
  const roof=new THREE.Mesh(new THREE.BoxGeometry(270,4,26),new THREE.MeshStandardMaterial({color:0x2f5a3a,roughness:.6}));roof.position.set(0,28,-95);s.add(roof);
