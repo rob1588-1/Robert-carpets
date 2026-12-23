@@ -46,3 +46,12 @@ Errores encontrados y lo que se corrigió en `scenes3d/ref3d.html` (render `out/
 9. **Desenfoque de movimiento** → 4 subcuadros por cuadro.
 
 Todavía falta frente a la referencia: nubes volumétricas de verdad (las nuestras son sprites), casco con más detalle (paneles y ventanas), humo realista en los despegues, una toma de reentrada con plasma, y una toma de interceptor con separación de etapas.
+
+## Mapas más creativos (referencia del usuario, dic-2026: Short "submarino bajo el hielo")
+Al usuario le gustaron estos efectos de mapa; usarlos SIEMPRE que se pueda:
+1. Abanicos de radar: cono naranja brillante (borde fuerte + relleno degradado) que BARRE de lado a lado como un faro; muestra qué zona vigila y cuál queda ciega.
+2. Pulsos: anillos que se expanden en bucle sobre cada base o blanco (no círculos quietos).
+3. Trayectorias como rayos de luz que se dibujan, con destello y ondas al llegar.
+4. Arcos punteados animados entre bases que se van dibujando.
+5. Mapa nocturno con luces de ciudades, hielo ártico iluminado, cámara inclinada en perspectiva (no vista plana).
+6. Un dato grande arriba que dura toda la toma ("≈8.000 KM", "ALASKA · CALIFORNIA").
