@@ -27,6 +27,7 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 - Paraguay, Palomares, África, México (historia local; funcionaron poco)
 - Opio y Hong Kong (probable)
 - Kaliningrado (probable; hay borrador en `narracion/kaliningrado.txt`)
+- Taiwán (Short; el usuario confirma que ya se hizo, 23-dic-2026; probablemente en la carpeta perdida)
 - Vietnam contra tres potencias (hay notas de investigación; confirmar si se subió)
 
 - Corea del Norte → EE. UU.: Hwasong-20, ruta por Alaska, daño y escudo GMD (Short 3D estilo dinámico, dic-2026; textos en `narracion/corea_eeuu_textos.md`)
