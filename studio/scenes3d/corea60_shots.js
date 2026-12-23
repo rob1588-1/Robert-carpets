@@ -3,7 +3,7 @@ const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const LBL=[];// etiquetas 2D proyectadas de la toma actual
 function proj(p,cam){const v=p.clone().project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H,v.z<1];}
 function cloudShot(t,side){CL.go(t);const p=CL.pos(t);CAM.fov=side?30:52;
- if(side){CAM.position.copy(p).add(V3(lerp(3,-1,t/1.6),lerp(3,2.2,t/1.6),44)).add(V3(Math.sin(t*31)*.08,Math.sin(t*37)*.08,0));CAM.lookAt(p.clone().add(V3(4.5,0,0)));}
+ if(side){CAM.position.copy(p).add(V3(lerp(-30,-22,t/1.6),lerp(9,7,t/1.6),lerp(92,86,t/1.6))).add(V3(Math.sin(t*31)*.08,Math.sin(t*37)*.08,0));CAM.lookAt(p.clone().add(V3(-1,0,0)));}
  else{const u=t/1.8;CAM.position.copy(p).add(V3(lerp(-8,-5,u),-3.6,5.6)).add(V3(Math.sin(t*41)*.05,Math.sin(t*33)*.05,0));CAM.lookAt(p.clone().add(V3(lerp(7,9,u),.8,-1.3)));}
  CAM.up.set(0,1,0);CAM.updateProjectionMatrix();return [[CL.s,CAM]];}
 function smokeTrail(SM,m,t,n,spread){const d=V3(0,1,0).applyQuaternion(m.quaternion);const tail=m.position.clone().addScaledVector(d,-m.userData.L/2-1);
