@@ -16,8 +16,8 @@ for ln in src:
         continue
     head.append(ln)
 h='\n'.join(head)
-h=h.replace('const W=1080,H=1920,D=30;','const W=1080,H=1920,D=67;')
-h=re.sub(r'const CUTS=\[[^\]]*\];','const CUTS=[0,1.6,3.4,6.0,10.6,14.4,16.4,18.6,23.0,30.6,32.9,38.0,41.8,44.6,47.0,49.8,52.8,55.4,57.6,63.0,64.8,67];',h)
+h=h.replace('const W=1080,H=1920,D=30;','const W=1080,H=1920,D=72.2;')
+h=re.sub(r'const CUTS=\[[^\]]*\];','const CUTS=[0,1.6,3.4,6.0,10.6,14.4,16.4,18.6,21.2,23.8,28.2,35.8,38.1,43.2,47.0,49.8,52.2,55.0,58.0,60.6,62.8,68.2,70.0,72.2];',h)
 h=h.replace("ld('sa','clouds_sa.jpg');","ld('sa','clouds_sa.jpg');ld('dc','dc_hls.jpg');")
 parts=open('scenes3d/corea60_parts.js').read()
 shots=open('scenes3d/corea60_shots.js').read()
