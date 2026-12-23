@@ -4,7 +4,7 @@ Video: out/COREA_VOZ_v5.mp4 (1080x1920, 79,6 s). Portada: out/PORTADA_COREA.jpg
 ## YouTube
 Título: ¿Puede el misil Hwasong-20 de Corea del Norte llegar a Estados Unidos? #shorts
 Descripción:
-▶ Video completo: los misiles más poderosos del mundo (Rusia, EE. UU., China y Corea del Norte) en el canal.
+▶ Video completo: los misiles más poderosos del mundo (Rusia, EE. UU., China y Corea del Norte) 👉 https://youtu.be/Czaiq1Wn1e4
 En octubre de 2025 Corea del Norte mostró en Pionyang el Hwasong-20, su misil intercontinental más grande, de combustible sólido. ¿Qué ruta seguiría hacia Washington, cuánto daño haría y cómo intentaría pararlo el escudo antimisiles de Estados Unidos?
 Datos y matices:
 • Alcance de más de 15.000 km: estimación de analistas; a diciembre de 2026 no se ha informado de un vuelo de prueba.
