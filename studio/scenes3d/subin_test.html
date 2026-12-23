@@ -696,10 +696,13 @@ const SAILM={suit:new THREE.MeshStandardMaterial({color:0x22324e,roughness:.85})
 function mkSailor(o){o=o||{};const M=SAILM;const G=new THREE.Group();const sk=o.dark?M.skin2:M.skin,hr=o.blond?M.hair2:M.hair;
  const cyl=(r1,r2,h,m,seg)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg||12),m);const sph=(r,m)=>new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);
  const hipY=o.sit?.5:.94;const H=new THREE.Group();H.position.y=hipY;G.add(H);
- const pel=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.14,4,12),M.suit);pel.rotation.z=Math.PI/2;pel.scale.set(1,1,.85);H.add(pel);
+ const pel=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.14,4,12),M.suit);pel.rotation.z=Math.PI/2;pel.scale.set(1.05,1,.9);H.add(pel);
  const T=new THREE.Group();T.rotation.x=o.sit?-.14:0;H.add(T);
- const ch=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.3,6,14),M.suit);ch.position.y=.3;ch.scale.set(1.22,1,.78);T.add(ch);
- const belt=cyl(.165,.165,.05,M.suitD);belt.position.y=.06;belt.scale.z=.78;T.add(belt);
+ const prof=[[0,.0],[.15,.0],[.165,.08],[.16,.18],[.175,.3],[.19,.42],[.185,.5],[.15,.56],[.07,.6],[0,.6]].map(q=>new THREE.Vector2(q[0],q[1]));
+ const ch=new THREE.Mesh(new THREE.LatheGeometry(prof,20),M.suit);ch.scale.set(1.25,1,.8);ch.position.y=.02;T.add(ch);
+ const col=new THREE.Mesh(new THREE.TorusGeometry(.062,.018,6,16),M.suitD);col.rotation.x=Math.PI/2;col.position.y=.6;T.add(col);
+ for(const s2 of [-1,1]){const pk=new THREE.Mesh(new THREE.BoxGeometry(.08,.07,.012),M.suitD);pk.position.set(s2*.09,.38,-.145);T.add(pk);}
+ const belt=cyl(.17,.17,.045,M.suitD);belt.position.y=.07;belt.scale.set(1.24,1,.82);T.add(belt);const bk=new THREE.Mesh(new THREE.BoxGeometry(.05,.035,.01),M.hs);bk.position.set(0,.07,-.142);T.add(bk);
  const pt=new THREE.Mesh(new THREE.BoxGeometry(.07,.05,.01),M.patch);pt.position.set(-.1,.42,-.12);T.add(pt);
  const nk=cyl(.05,.055,.1,sk);nk.position.y=.6;T.add(nk);
  const HD=new THREE.Group();HD.position.y=.72;T.add(HD);
@@ -707,6 +710,8 @@ function mkSailor(o){o=o||{};const M=SAILM;const G=new THREE.Group();const sk=o.
  const hair=new THREE.Mesh(new THREE.SphereGeometry(.104,16,10,0,Math.PI*2,0,Math.PI*.55),hr);hair.position.set(0,.012,.012);hair.scale.set(.9,1.06,1);HD.add(hair);
  for(const s of [-1,1]){const e=sph(.022,sk);e.position.set(s*.088,-.005,.005);e.scale.set(.5,1,.8);HD.add(e);}
  const ns=new THREE.Mesh(new THREE.ConeGeometry(.018,.04,8),sk);ns.rotation.x=-Math.PI/2;ns.position.set(0,-.01,-.1);HD.add(ns);
+ for(const s2 of [-1,1]){const ey=sph(.011,M.hair);ey.position.set(s2*.035,.015,-.088);HD.add(ey);const br=new THREE.Mesh(new THREE.BoxGeometry(.035,.007,.01),hr);br.position.set(s2*.035,.038,-.09);HD.add(br);}
+ const jaw=sph(.08,sk);jaw.position.set(0,-.045,-.015);jaw.scale.set(.95,.7,1);HD.add(jaw);
  if(o.headset){const band=new THREE.Mesh(new THREE.TorusGeometry(.11,.01,6,20,Math.PI),M.hs);band.position.y=.0;HD.add(band);for(const s of [-1,1]){const cup=cyl(.04,.04,.03,M.hs);cup.rotation.z=Math.PI/2;cup.position.set(s*.1,-.01,0);HD.add(cup);}}
  if(o.cap){const c=cyl(.105,.108,.06,M.suitD);c.position.y=.07;HD.add(c);const v=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.01,16,1,false,Math.PI*.5,Math.PI),M.suitD);v.position.set(0,.045,-.06);HD.add(v);}
  const ARM=[];for(const s of [-1,1]){const S=new THREE.Group();S.position.set(s*.2,.5,0);T.add(S);const sh=sph(.07,M.suit);S.add(sh);
@@ -751,7 +756,7 @@ const CR=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0a3a48);
  const ceil=new THREE.Mesh(new THREE.BoxGeometry(18,.12,11),wallM);ceil.position.y=2.65;RM.add(ceil);
  // tuberías y luces del techo
  for(let i=0;i<5;i++){const p=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,18,10),i%2?darkM:new THREE.MeshStandardMaterial({color:0xb08a3a,roughness:.4,metalness:.6}));p.rotation.z=Math.PI/2;p.position.set(0,2.4,-4.6+i*.22);RM.add(p);}
- const lampM=new THREE.MeshBasicMaterial({color:0xcfefff,toneMapped:false});for(let i=0;i<4;i++)for(const z of [-2.5,1.5]){const l=new THREE.Mesh(new THREE.BoxGeometry(2.2,.05,.18),lampM);l.position.set(-6+i*4,2.57,z);RM.add(l);}
+ const lampM=new THREE.MeshBasicMaterial({color:0x9fd8f0,toneMapped:false});for(let i=0;i<4;i++)for(const z of [-2.5,1.5]){const l=new THREE.Mesh(new THREE.BoxGeometry(2.2,.05,.18),lampM);l.position.set(-6+i*4,2.57,z);RM.add(l);}
  const pl=[[0,2,-1,0x9fdcff,16],[-5,2,1,0x9fdcff,10],[5,2,1,0x9fdcff,10],[-3,.4,-3.8,0x58ffb0,7],[3,.4,-3.8,0xff6a4a,5]];pl.forEach(q=>{const L=new THREE.PointLight(q[3],q[4],16,1.6);L.position.set(q[0],q[1],q[2]);RM.add(L);});
  // paneles con indicadores en la pared del fondo
  const gaugeT=tex(1024,256,(g,w,h)=>{g.fillStyle='#5f676e';g.fillRect(0,0,w,h);const r=rng(8);for(let i=0;i<18;i++){const x=30+i*55,y=60+(i%2)*90;g.fillStyle='#e8e2cf';g.beginPath();g.arc(x,y,22,0,7);g.fill();g.strokeStyle='#222';g.lineWidth=3;g.beginPath();g.moveTo(x,y);const a=r()*6;g.lineTo(x+Math.cos(a)*18,y+Math.sin(a)*18);g.stroke();}
@@ -785,10 +790,10 @@ const CR=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0a3a48);
  const r=rng(91);const pg=new THREE.BufferGeometry();const pp=[];for(let i=0;i<2500;i++)pp.push(26+(r()-.5)*200,(r()-.5)*80,(r()-.5)*160);pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
  s.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xcff6ff,size:.12,transparent:true,opacity:.6,depthWrite:false})));
  const cam=new THREE.PerspectiveCamera(40,W/H,.1,3000);
- function go(t){SCR.upd(t);const x=clamp((t-1)/1.8,0,1),e=x*x*(3-2*x);
+ function go(t,T){T=T||7;SCR.upd(t);const x=clamp((t-T*.14)/(T*.26),0,1),e=x*x*(3-2*x);
   XR.forEach(m=>{m.opacity=1-e*.9;m.depthWrite=e<.5;});fres.uniforms.k.value=e*1.4;ribM.opacity=e*.35;
-  RM.visible=e>0;crew.forEach(([p,ph])=>poseSailor(p,t,ph));wk.position.set(6-t*1.0,-1.53,-2.3);
-  const u=ease(clamp(t/7,0,1));cam.position.set(lerp(44,31,u),lerp(9,2.0,u),lerp(78,15,u));cam.lookAt(lerp(28,26,u),lerp(3,-.3,u),lerp(0,-2,u));cam.fov=lerp(38,44,u);cam.updateProjectionMatrix();}
+  RM.visible=e>0;crew.forEach(([p,ph])=>poseSailor(p,t,ph));wk.position.set(6-t*7/T,-1.53,-2.3);
+  const u=ease(clamp(t/T,0,1));cam.position.set(lerp(44,31,u),lerp(9,2.0,u),lerp(78,15,u));cam.lookAt(lerp(28,26,u),lerp(3,-.3,u),lerp(0,-2,u));cam.fov=lerp(38,44,u);cam.updateProjectionMatrix();}
  return {s,cam,go};})();
 
 // ---------- tomas: submarino bajo el hielo (64 s; 19–32 y 44–56 son mapas del video original) ----------
