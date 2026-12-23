@@ -15,7 +15,7 @@ P = [(ws(w, a) if w != '¿sabías' else 0.0, v) for w, a, v in A]
 # pausas: en el tramo del video original, hasta 0.4 s en cada cambio de subtítulo
 pause = {}
 for (v0, s0), (v1, s1) in zip(P, P[1:]):
-    if 19 <= s0 < 56 and (s1 - s0) / (v1 - v0) > 1.3:
+    if False:
         pause[v1] = round(min(.4, (s1 - s0) / 1.3 - (v1 - v0)), 3)
 end = W[-1][2] + .15
 shift = lambda t: t + sum(p for k, p in pause.items() if k <= t + 1e-6)
