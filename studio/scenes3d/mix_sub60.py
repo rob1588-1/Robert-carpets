@@ -1,5 +1,5 @@
 # Monta el Short del submarino: cuadros 3D (out/fr_SUB) + mapas del video original (19–32 s y 44–56 s)
-# con sus subtítulos difuminados y nuestros rótulos encima (out/ov_SUB). Uso: python3 scenes3d/mix_sub60.py ORIGINAL.mp4 NOMBRE
+# con sus subtítulos originales intactos. Uso: python3 scenes3d/mix_sub60.py ORIGINAL.mp4 NOMBRE
 import sys,os,subprocess,glob
 from PIL import Image,ImageFilter
 src,name=sys.argv[1],sys.argv[2]
@@ -14,10 +14,7 @@ for a,b in MAPS:
     fr=sorted(glob.glob(tmp+'/*.jpg'))
     for k in range((b-a)*FPS):
         n=a*FPS+k;im=Image.open(fr[min(k,len(fr)-1)]).convert('RGB')
-        band=im.crop((0,1545,1080,1745)).filter(ImageFilter.GaussianBlur(18));im.paste(band,(0,1545))
-        ov=f'out/ov_SUB/{n:04d}.png'
-        if os.path.exists(ov):
-            o=Image.open(ov).convert('RGBA');im=im.convert('RGBA');im.alpha_composite(o);im=im.convert('RGB')
+        # mapas del original: se dejan con sus propios subtítulos (sin difuminar ni rótulos encima)
         im.save(f'{seq}/{n:04d}.jpg',quality=92)
 for n in range(D*FPS):
     p=f'{seq}/{n:04d}.jpg'
