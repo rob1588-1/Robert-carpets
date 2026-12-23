@@ -76,6 +76,62 @@ const MS=(()=>{const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xcfe0f
  const SM=[];for(let i=0;i<70;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:PT[i%3],transparent:true,depthWrite:false,color:0xf2f2f4}));s.add(sp);SM.push(sp);}
  const cam=new THREE.PerspectiveCamera(32,W/H,.5,3000);
  return {s,m,st,pl,SM,cam};})();
+// ---------- lanzador de 11 ejes (camuflaje en manchas, cabina cuadrada, llantas grandes, erector) ----------
+const camoT=tex(1024,512,(g,w,h)=>{g.fillStyle='#3c4630';g.fillRect(0,0,w,h);const r=rng(77);const C=['#252d1c','#56603f','#1b2114','#6c7258','#323c26'];
+ for(let i=0;i<45;i++){g.fillStyle=C[i%5];g.globalAlpha=.8;g.beginPath();const x=r()*w,y=r()*h,rx=70+r()*160,ry=40+r()*90;for(let k=0;k<=14;k++){const a=k/14*Math.PI*2,q=.65+.35*Math.sin(a*3+i);g.lineTo(x+Math.cos(a)*rx*q,y+Math.sin(a)*ry*q);}g.fill();}
+ g.globalAlpha=1;for(let i=0;i<5000;i++){g.fillStyle=`rgba(0,0,0,${r()*.06})`;g.fillRect(r()*w,r()*h,1+r()*3,1+r()*14);}});
+const panT=tex(512,256,(g,w,h)=>{g.drawImage(camoT.image,0,0,w,h);g.strokeStyle='rgba(15,18,12,.8)';g.lineWidth=3;g.strokeRect(5,5,w-10,h-10);g.beginPath();g.moveTo(w/2,5);g.lineTo(w/2,h-5);g.stroke();
+ g.fillStyle='rgba(20,24,16,.9)';for(let i=0;i<16;i++){[12,h-12].forEach(y=>{g.beginPath();g.arc(12+i*(w-24)/15,y,3.2,0,7);g.fill();});}g.fillStyle='rgba(30,30,26,.8)';g.fillRect(w*.42,h*.45,w*.06,h*.08);g.fillRect(w*.92,h*.45,w*.06,h*.08);});
+function mkTEL(env){const T=new THREE.Group();const cm=new THREE.MeshStandardMaterial({map:camoT,roughness:.7,metalness:.2,envMap:env,envMapIntensity:.4}),pm=new THREE.MeshStandardMaterial({map:panT,roughness:.68,metalness:.2,envMap:env,envMapIntensity:.4});
+ const dk=new THREE.MeshStandardMaterial({color:0x1b1f17,roughness:.75,metalness:.35}),stl=new THREE.MeshStandardMaterial({color:0x3a3f36,roughness:.5,metalness:.6,envMap:env});
+ const tire=new THREE.MeshStandardMaterial({color:0x111111,roughness:.95}),glass=new THREE.MeshPhysicalMaterial({color:0x0a1218,metalness:.2,roughness:.05,clearcoat:1,envMap:env,envMapIntensity:1.5});
+ const box=(w,h,d,x,y,z,m,p)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||cm);o.position.set(x,y,z);(p||T).add(o);return o;};
+ box(33,1.0,2.4,-.5,1.75,0,dk);box(30,.3,3.6,-2,2.35,0,cm);
+ // cajones laterales con remaches (dos filas)
+ for(let i=0;i<6;i++)for(const z of [1.86,-1.86]){box(3.9,1.4,.12,-14+i*4.6,3.05,z,pm);}
+ for(let i=0;i<11;i++)for(const z of [1.9,-1.9]){box(1.9,.5,.16,i<2?17.4-i*2.3:12.2-(i-2)*2.7,1.95,z,cm);} // guardabarros
+ // cabina cuadrada (frente recto), rejilla, ventanas pequeñas, faros
+ const cab=box(5.2,3.3,3.7,16.6,3.55,0,pm);box(5.0,.25,3.8,16.6,5.32,0,cm);
+ for(let i=0;i<9;i++)box(.08,1.3,.12,19.22,2.75,-1.1+i*.27,dk);box(.1,1.4,2.6,19.21,2.75,0,dk).scale.set(1,1,1);
+ for(let i=0;i<9;i++)box(.1,1.2,.1,19.26,2.75,-1.1+i*.27,stl);
+ for(const z of [-.95,.95]){const g2=new THREE.Mesh(new THREE.PlaneGeometry(1.4,.9),glass);g2.position.set(19.22,4.4,z);g2.rotation.y=Math.PI/2;T.add(g2);}
+ for(const x of [15.0,17.4])for(const z of [-1.86,1.86]){const g2=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.85),glass);g2.position.set(x,4.4,z*1.002);if(z<0)g2.rotation.y=Math.PI;T.add(g2);}
+ box(.4,.6,3.9,19.4,1.75,0,stl);for(const z of [-1.3,1.3]){const hk=new THREE.Mesh(new THREE.TorusGeometry(.16,.05,6,12),stl);hk.position.set(19.65,1.75,z);hk.rotation.y=Math.PI/2;T.add(hk);}
+ for(const z of [-1.45,1.45]){const hl=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.1,16),new THREE.MeshStandardMaterial({color:0xfff2d0,emissive:0xffe8b0,emissiveIntensity:2}));hl.rotation.z=Math.PI/2;hl.position.set(19.27,2.4,z);T.add(hl);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xfff2d0,blending:add,transparent:true,depthWrite:false,toneMapped:false,opacity:.7}));sp.position.set(19.5,2.4,z);sp.scale.set(1.4,1.4,1);T.add(sp);}
+ box(1.4,2.6,3.5,12.9,3.7,0,pm);// caja de equipos detrás de la cabina
+ // llantas grandes con dibujo y bujes con pernos
+ const WL=[];for(let i=0;i<11;i++)for(const z of [-1.55,1.55]){const w=new THREE.Group();const ti=new THREE.Mesh(new THREE.CylinderGeometry(.95,.95,.72,36),tire);ti.rotation.x=Math.PI/2;w.add(ti);
+  for(let k=0;k<16;k++){const tr=new THREE.Mesh(new THREE.BoxGeometry(.2,.08,.7),tire);const a=k/16*Math.PI*2;tr.position.set(Math.cos(a)*.96,Math.sin(a)*.96,0);tr.rotation.z=a;w.add(tr);}
+  const hb=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.76,18),new THREE.MeshStandardMaterial({color:0x3a4430,roughness:.6,metalness:.3}));hb.rotation.x=Math.PI/2;w.add(hb);for(let k=0;k<8;k++){const bt=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.8,6),stl);const a=k/8*Math.PI*2;bt.position.set(Math.cos(a)*.32,Math.sin(a)*.32,0);bt.rotation.x=Math.PI/2;w.add(bt);}
+  w.position.set(i<2?17.4-i*2.3:12.2-(i-2)*2.7,.95,z);T.add(w);WL.push(w);}
+ // erector con pivote atrás: armazón en escalera + cuna + misil
+ const ER=new THREE.Group();ER.position.set(-15.5,3.75,0);T.add(ER);
+ for(const z of [-.95,.95])box(27.5,.45,.35,13.75,0,z,stl,ER);for(let i=0;i<12;i++)box(.3,.35,2.2,1+i*2.3,0,0,stl,ER);
+ for(let i=0;i<9;i++){box(.5,.8,.25,2+i*3,.8,1.05,cm,ER);box(.5,.8,.25,2+i*3,.8,-1.05,cm,ER);}
+ const mis=mkHwasong(env,.7);mis.rotation.z=-Math.PI/2;mis.position.set(13.5,1.45,0);ER.add(mis);
+ // cilindro hidráulico
+ const cyl=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,1,16),stl),rod=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,1,12),new THREE.MeshStandardMaterial({color:0xd0d4d8,metalness:1,roughness:.15,envMap:env}));T.add(cyl,rod);
+ const A=new THREE.Vector3(-4,2.6,0);
+ function erect(a){ER.rotation.z=a;ER.updateMatrix();const B=new THREE.Vector3(9,0,0).applyMatrix4(ER.matrix);const d=B.clone().sub(A),L=d.length(),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());
+  cyl.quaternion.copy(q);rod.quaternion.copy(q);cyl.scale.set(1,L*.55,1);cyl.position.copy(A).addScaledVector(d,.275);rod.scale.set(1,L*.5,1);rod.position.copy(A).addScaledVector(d,.75);cyl.visible=rod.visible=a>.02;}
+ erect(0);return {truck:T,WL,erect,mis};}
+// ---------- el lanzador sale del bosque y levanta el misil ----------
+const EL=(()=>{const s=new THREE.Scene();s.background=tex(4,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5d6a78');gr.addColorStop(.55,'#b9b2a4');gr.addColorStop(1,'#8a8070');g.fillStyle=gr;g.fillRect(0,0,w,h);});s.fog=new THREE.Fog(0xa8a496,60,420);
+ s.add(new THREE.HemisphereLight(0xdfe6ee,0x4a4232,1.1));const sun=new THREE.DirectionalLight(0xffe6c0,2.8);sun.position.set(60,50,40);s.add(sun);
+ const gT=tex(512,512,(g,w,h)=>{g.fillStyle='#6b5e44';g.fillRect(0,0,w,h);const r=rng(5);for(let i=0;i<20000;i++){g.fillStyle=r()<.5?`rgba(60,70,40,${r()*.3})`:`rgba(120,100,70,${r()*.25})`;g.fillRect(r()*w,r()*h,1+r()*3,1+r()*3);}});gT.wrapS=gT.wrapT=THREE.RepeatWrapping;gT.repeat.set(50,50);
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(1500,1500),new THREE.MeshStandardMaterial({map:gT,roughness:1}));gr.rotation.x=-Math.PI/2;s.add(gr);
+ // árboles sin hojas (troncos y ramas finas) al fondo
+ const trM=new THREE.MeshStandardMaterial({color:0x3a332c,roughness:1});const r=rng(19);
+ for(let i=0;i<160;i++){const tr=new THREE.Group();const h=10+r()*14;const tk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.35,h,6),trM);tk.position.y=h/2;tr.add(tk);
+  for(let k=0;k<7;k++){const bl=2+r()*4;const br=new THREE.Mesh(new THREE.CylinderGeometry(.04,.1,bl,4),trM);const a=r()*Math.PI*2;br.position.set(Math.cos(a)*bl*.3,h*(.45+r()*.5),Math.sin(a)*bl*.3);br.rotation.set(Math.sin(a)*.8,0,-Math.cos(a)*.8);tr.add(br);}
+  tr.position.set(-120+r()*260,0,-30-r()*120);s.add(tr);}
+ const TEL=mkTEL(ENV_CL);s.add(TEL.truck);TEL.truck.rotation.y=.0;
+ const dust=[];for(let i=0;i<24;i++){const d=new THREE.Sprite(new THREE.SpriteMaterial({map:PT[i%3],transparent:true,depthWrite:false,color:0xb0a080,opacity:.0}));s.add(d);dust.push(d);}
+ const cam=new THREE.PerspectiveCamera(34,W/H,.5,1500);
+ return {s,cam,go(t){const a=ease(clamp((t-.2)/2.2,0,1))*Math.PI/2*.985;TEL.erect(a);
+  dust.forEach((d,i)=>{const e=clamp(t-.1-i*.02,0,3);d.position.set(-16+Math.sin(i*2.1)*(2+e*3),.8+e*.8,Math.cos(i*1.7)*(2+e*3));d.scale.setScalar(2+e*3);d.material.opacity=e>0?.25*(1-e/3):0;});
+  const u=t/2.6;cam.position.set(lerp(40,34,u),lerp(5,7,u),lerp(52,56,u));cam.lookAt(lerp(0,-6,u),lerp(7,14,ease(u)),0);cam.updateProjectionMatrix();}};})();
 // ---------- desfile nocturno en Pionyang ----------
 const PD=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x03050b);s.fog=new THREE.Fog(0x070a14,80,420);
  s.add(new THREE.HemisphereLight(0x4a5a80,0x101010,.45));const moon=new THREE.DirectionalLight(0xc8d6ff,1.0);moon.position.set(-60,80,40);s.add(moon);
@@ -99,31 +155,7 @@ const PD=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x03050b);
  const BE=[];for(let i=0;i<10;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(6,.6,200,24,1,true),beamM);b.geometry.translate(0,100,0);b.position.set(-150+i*34,0,-110);b.rotation.z=(i%2?.25:-.25);b.rotation.x=-.15;s.add(b);BE.push(b);}
  const lamps=[];for(let i=0;i<30;i++){const L=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xffe6b0,blending:add,transparent:true,depthWrite:false,toneMapped:false}));L.position.set(-150+i*10,9,(i%2?-1:1)*30);L.scale.set(6,6,1);s.add(L);lamps.push(L);}
  const pL=new THREE.PointLight(0xffe0b0,2600,140,1.5);pL.position.set(0,22,26);const pL3=new THREE.PointLight(0xcfe0ff,1500,140,1.5);pL3.position.set(40,16,30);s.add(pL3);s.add(pL);const pL2=new THREE.PointLight(0xffe0b0,1200,120,1.6);pL2.position.set(-30,20,-22);s.add(pL2);
- // camión lanzador de 11 ejes con el Hwasong-20 (verde oliva, cabina en cuña, cajones y cuna)
- const truck=new THREE.Group();const camoT=tex(512,256,(g,w,h)=>{g.fillStyle='#2c3524';g.fillRect(0,0,w,h);const r=rng(21);for(let i=0;i<3000;i++){g.fillStyle=`rgba(0,0,0,${r()*.07})`;g.fillRect(r()*w,r()*h,1+r()*4,1+r()*20);}for(let i=0;i<300;i++){g.fillStyle=`rgba(160,150,110,${r()*.06})`;g.fillRect(r()*w,r()*h,2,2);}g.strokeStyle='rgba(10,12,8,.75)';g.lineWidth=3;g.strokeRect(6,6,w-12,h-12);g.beginPath();g.moveTo(w/2,6);g.lineTo(w/2,h-6);g.stroke();g.fillStyle='rgba(15,18,12,.8)';for(let i=0;i<14;i++){g.beginPath();g.arc(14+i*(w-28)/13,14,3,0,7);g.fill();g.beginPath();g.arc(14+i*(w-28)/13,h-14,3,0,7);g.fill();}g.fillStyle='rgba(200,200,180,.10)';g.fillRect(0,0,w,10);});
- const tG=new THREE.MeshStandardMaterial({map:camoT,roughness:.62,metalness:.25,envMap:ENV_CL,envMapIntensity:.5});const dkM=new THREE.MeshStandardMaterial({color:0x1d2218,roughness:.7,metalness:.3});
- const tireM=new THREE.MeshStandardMaterial({color:0x0d0d0d,roughness:.92});const hubM=new THREE.MeshStandardMaterial({color:0x4a5538,metalness:.5,roughness:.45});
- const glass=new THREE.MeshPhysicalMaterial({color:0x0a1016,metalness:.2,roughness:.05,clearcoat:1,envMap:ENV_CL,envMapIntensity:1.6});
- const box=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||tG);o.position.set(x,y,z);truck.add(o);return o;};
- box(31,.9,2.6,-.5,1.55,0,dkM);// chasis
- box(29,.35,3.5,-.8,2.15,0);// plataforma
- for(let i=0;i<10;i++){box(2.1,.9,.2,-13+i*2.5,1.55,1.75,tG);box(2.1,.9,.2,-13+i*2.5,1.55,-1.75,tG);}// faldones
- for(let i=0;i<5;i++){box(1.8,.7,.15,-12+i*5,2.6,1.78,dkM);box(1.8,.7,.15,-12+i*5,2.6,-1.78,dkM);}// cajones
- // cabina en cuña: perfil extruido
- const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(4.4,0);sh.lineTo(4.4,1.3);sh.lineTo(3.9,2.7);sh.lineTo(.4,2.9);sh.lineTo(0,2.9);sh.lineTo(0,0);
- const cg=new THREE.ExtrudeGeometry(sh,{depth:3.5,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:2});cg.translate(0,0,-1.75);const cab=new THREE.Mesh(cg,tG);cab.position.set(13.6,1.1,0);truck.add(cab);
- const wsh=new THREE.Mesh(new THREE.PlaneGeometry(1.45,3.0),glass);wsh.position.set(13.6+4.16,1.1+2.02,0);wsh.rotation.y=Math.PI/2;wsh.rotation.x=0;wsh.rotateX(-.34);truck.add(wsh);
- for(const z of [-1.82,1.82]){const sw=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.0),glass);sw.position.set(13.6+2.3,1.1+2.25,z);if(z<0)sw.rotation.y=Math.PI;truck.add(sw);}
- box(.25,.5,3.3,18.1,1.2,0,dkM);// parachoques
- for(const z of [-1.3,1.3]){const hl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:0xfff2d0,blending:add,transparent:true,depthWrite:false,toneMapped:false}));hl.position.set(18.3,1.7,z);hl.scale.set(1.6,1.6,1);truck.add(hl);}
- const WL=[];for(let i=0;i<11;i++)for(const z of [-1.5,1.5]){const w=new THREE.Group();const ti=new THREE.Mesh(new THREE.CylinderGeometry(.78,.78,.62,32),tireM);ti.rotation.x=Math.PI/2;w.add(ti);
-  for(let k=0;k<12;k++){const tr=new THREE.Mesh(new THREE.BoxGeometry(.16,.06,.6),tireM);const a=k/12*Math.PI*2;tr.position.set(Math.cos(a)*.79,Math.sin(a)*.79,0);tr.rotation.z=a;w.add(tr);}
-  const hb=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.66,16),hubM);hb.rotation.x=Math.PI/2;w.add(hb);const cp=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.72,10),dkM);cp.rotation.x=Math.PI/2;w.add(cp);
-  const x=i<2?15.6-i*1.9:11.3-(i-2)*2.45;w.position.set(x,.78,z);truck.add(w);WL.push(w);}
- // cuna del misil con costillas
- box(26.5,.35,1.6,-1.5,2.55,0,dkM);for(let i=0;i<7;i++){box(.5,1.0,2.2,-13+i*4,2.95,0,dkM);}
- box(1.2,2.2,3.2,12.4,3.2,0,tG);// caja de equipos detrás de la cabina
- const mis=mkHwasong(ENV_CL,.7);mis.rotation.z=-Math.PI/2;mis.position.set(-.8,3.95,0);truck.add(mis);
+ const TEL=mkTEL(ENV_CL);const truck=TEL.truck,WL=TEL.WL;
  s.add(truck);const cam=new THREE.PerspectiveCamera(36,W/H,.5,1500);
  return {s,cam,go(t){const x=-28+t*4.2;truck.position.set(x,0,0);WL.forEach(w=>w.rotation.z=-t*4.2/.82);BE.forEach((b,i)=>{b.rotation.z=(i%2?1:-1)*(.2+.12*Math.sin(t*.8+i));});lamps.forEach((l,i)=>l.material.opacity=.8+.2*Math.sin(t*5+i));
   if(t<1.6){const v=t/1.6;cam.position.set(x+lerp(30,25,v),lerp(2.0,2.4,v),lerp(8.5,7.5,v));cam.lookAt(x+lerp(2,5,v),3,0);}

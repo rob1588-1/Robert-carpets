@@ -18,7 +18,7 @@ const SHOTS=[
  t=>{PD.go(t);return [[PD.s,PD.cam]];},                          // 3 desfile
  t=>{ST.go(t);return [[ST.s,ST.cam]];},                          // 4 título
  t=>msShot(t,{d:2,lat:-22,lon:-4,a0:60,a1:56,hd:20,p0:-25,p1:-23,dir:V3(-.75,-.55,.35),r:1,x0:-1,x1:-4,y0:3,y1:0,z:-62,fire:true}), // 5 combustible sólido
- t=>msShot(t,{d:2.2,lat:-21.4,lon:-3,a0:40,a1:38,hd:40,p0:-30,p1:-28,dir:V3(.8,.35,-.45),r:3,x0:-1,x1:1,y0:-2,y1:.5,z:-48,fire:true,fov:38}), // 6 sale en minutos
+ t=>{EL.go(t);return [[EL.s,EL.cam]];},                          // 6 sale de su escondite: levanta el misil
  t=>{const u=t/2.6;EV1.set(-20.8+u*.1,-2.5-u*.15,92,60,-30,34);const m=MS.m;const op=1-ease(clamp((t-.35)/.8,0,1))*.82;m.userData.noseMat.opacity=op;m.userData.noseMat.depthWrite=op>.6;m.userData.WH.visible=t>.3;MS.pl.visible=false;smokeTrail(MS.SM,m,t,0,1);
   m.quaternion.setFromUnitVectors(V3(0,1,0),V3(-.72,-.3,.62).normalize());m.rotateY(t*.35);placeTip(m,V3(lerp(-1.6,-2.2,u),lerp(-.4,-1,u),-20));animStreams(MS.st,t);MS.cam.fov=38;MS.cam.position.set(0,0,0);MS.cam.up.set(0,1,0);MS.cam.lookAt(0,0,-20);MS.cam.updateProjectionMatrix();return [[EV1.s,EV1.cam],[MS.s,MS.cam]];}, // 7 punta transparente: ojivas
  t=>{MV.go(t);EVS.set(-23+t*.04,-3,420,60,-14,34);return [[EVS.s,EVS.cam],[MV.s,MV.cam]];}, // 8 las ojivas se separan
