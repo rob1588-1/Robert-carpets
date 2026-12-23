@@ -561,6 +561,32 @@ const AP=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  function reset(){[...PUL,...GL].forEach(o=>o.visible=false);pk=0;gk=0;FANS.forEach(f=>f.visible=false);SH.forEach(x=>x.visible=false);CV.visible=false;wall.visible=false;clearT();}
  function prep(){if(!mat.uniforms.d.value&&TX.ipD){mat.uniforms.d.value=TX.ipD;mat.uniforms.n.value=TX.ipN;CN.material.map=TX.ipCN;AL.material.map=TX.ipAL;BD.material.map=TX.ipBD;[CN,AL,BD].forEach(m=>m.material.needsUpdate=true);}}
  return {s,cam,xy,mat,CN,AL,BD,beam,tube,pulse,dot,fan,wall,chainC,SH,CV,look,reset,prep,clearT};})();
+// ---------- soldados de EE. UU. sobre el mapa (figura humana por partes, uniforme de camuflaje, casco y fusil) ----------
+const camoS=tex(256,256,(g,w,h)=>{g.fillStyle='#7a7458';g.fillRect(0,0,w,h);const r=rng(12);const C=['#5b5a3e','#8f8665','#4a4232','#a39a78'];for(let i=0;i<160;i++){g.fillStyle=C[i%4];g.beginPath();g.ellipse(r()*w,r()*h,4+r()*14,3+r()*9,r()*3,0,7);g.fill();}});
+camoS.wrapS=camoS.wrapT=THREE.RepeatWrapping;
+const SOLM={u:new THREE.MeshStandardMaterial({map:camoS,roughness:.85}),u2:new THREE.MeshStandardMaterial({map:camoS,color:0xcfcfcf,roughness:.9}),sk:new THREE.MeshStandardMaterial({color:0xc08a68,roughness:.7}),sk2:new THREE.MeshStandardMaterial({color:0x8a5a3c,roughness:.7}),
+ hel:new THREE.MeshStandardMaterial({color:0x6e6a4e,roughness:.7}),bt:new THREE.MeshStandardMaterial({color:0x5a4a36,roughness:.6}),gun:new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.4,metalness:.5}),vest:new THREE.MeshStandardMaterial({color:0x6a664a,roughness:.8})};
+function mkSoldier(dark){const M=SOLM;const O=new THREE.Group(),G=new THREE.Group();G.rotation.x=Math.PI/2;O.add(G);const sk=dark?M.sk2:M.sk;
+ const cyl=(a,b,h,m)=>new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,12),m);const sph=(r,m)=>new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);
+ const H=new THREE.Group();H.position.y=.94;G.add(H);const pel=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.14,4,12),M.u);pel.rotation.z=Math.PI/2;H.add(pel);
+ const T=new THREE.Group();H.add(T);const prof=[[0,0],[.15,0],[.165,.08],[.16,.18],[.18,.3],[.2,.42],[.19,.5],[.15,.56],[.07,.6],[0,.6]].map(q=>new THREE.Vector2(q[0],q[1]));
+ const ch=new THREE.Mesh(new THREE.LatheGeometry(prof,18),M.u);ch.scale.set(1.25,1,.8);ch.position.y=.02;T.add(ch);
+ const vs=new THREE.Mesh(new THREE.BoxGeometry(.4,.32,.3),M.vest);vs.position.y=.36;T.add(vs);for(const s of [-1,1]){const pc=new THREE.Mesh(new THREE.BoxGeometry(.09,.1,.05),M.vest);pc.position.set(s*.1,.3,-.17);T.add(pc);}
+ const nk=cyl(.05,.055,.1,sk);nk.position.y=.62;T.add(nk);const HD=new THREE.Group();HD.position.y=.73;T.add(HD);const hd=sph(.1,sk);hd.scale.set(.88,1.08,.98);HD.add(hd);
+ const hm=new THREE.Mesh(new THREE.SphereGeometry(.125,16,10,0,Math.PI*2,0,Math.PI*.52),M.hel);hm.position.y=.025;HD.add(hm);const rim=new THREE.Mesh(new THREE.TorusGeometry(.122,.012,6,20),M.hel);rim.rotation.x=Math.PI/2;rim.position.y=.03;HD.add(rim);
+ const ARM=[];for(const s of [-1,1]){const S=new THREE.Group();S.position.set(s*.21,.5,0);T.add(S);S.add(sph(.07,M.u));const u=new THREE.Mesh(new THREE.CapsuleGeometry(.06,.2,6,10),M.u);u.position.y=-.15;S.add(u);
+  const E=new THREE.Group();E.position.y=-.3;S.add(E);const f=new THREE.Mesh(new THREE.CapsuleGeometry(.05,.19,6,10),M.u);f.position.y=-.13;E.add(f);const hn=sph(.045,sk);hn.position.y=-.28;E.add(hn);ARM.push([S,E]);}
+ // fusil cruzado sobre el pecho
+ const gn=new THREE.Group();gn.position.set(0,.38,-.22);gn.rotation.z=.9;T.add(gn);const bd=new THREE.Mesh(new THREE.BoxGeometry(.06,.62,.07),M.gun);gn.add(bd);const mg=new THREE.Mesh(new THREE.BoxGeometry(.05,.12,.06),M.gun);mg.position.set(.05,-.02,0);gn.add(mg);
+ ARM[0][0].rotation.set(.7,0,.5);ARM[0][1].rotation.x=1.4;ARM[1][0].rotation.set(.6,0,-.4);ARM[1][1].rotation.x=1.2;
+ const LEG=[];for(const s of [-1,1]){const L=new THREE.Group();L.position.set(s*.095,0,0);H.add(L);const th=cyl(.1,.08,.46,M.u2);th.position.y=-.22;L.add(th);const kn=sph(.075,M.u2);kn.position.y=-.45;L.add(kn);
+  const K=new THREE.Group();K.position.y=-.45;L.add(K);const sn=cyl(.078,.062,.44,M.u2);sn.position.y=-.21;K.add(sn);const b=new THREE.Mesh(new THREE.BoxGeometry(.11,.1,.24),M.bt);b.position.set(0,-.44,-.04);K.add(b);LEG.push([L,K]);}
+ O.userData={LEG,T};return O;}
+const TROOPS=(()=>{const L=[];const r=rng(31);for(let i=0;i<5;i++)for(let j=0;j<6;j++){const s=mkSoldier(r()<.3);s.userData.g=[i,j];s.userData.ph=r()*6;s.visible=false;AP.s.add(s);L.push(s);}return L;})();
+function troops(t,C,sc){// formación sobre Corea del Sur: caen desde arriba y marchan en el sitio
+ TROOPS.forEach((s,k)=>{const [i,j]=s.userData.g;const d=k*.035;const a=clamp((t-.2-d)/.45,0,1);s.visible=a>0;if(!a)return;
+  s.position.set(C.x+(i-2)*1.25+(j%2)*.4,C.y+(2.5-j)*1.15,lerp(6,0,eo(a))+.1);s.rotation.z=Math.PI;s.scale.setScalar(sc);
+  const w=Math.sin(t*6+s.userData.ph)*(a>=1?1:0);s.userData.LEG.forEach(([L,K],q)=>{const v=q?-w:w;L.rotation.x=v*.35;K.rotation.x=-Math.max(0,-v)*.5;});});}
 
 // ---------- tomas: EE. UU. rodea a China, parte 1 (vertical, ~27 s) ----------
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -570,6 +596,7 @@ const B={hum:[36.96,127.03],osan:[37.09,127.03],misawa:[40.70,141.37],yokota:[35
 const P=(k,z)=>{const b=B[k];return AP.xy(b[0],b[1],z);};
 const RING=['hum','misawa','yokosuka','iwakuni','sasebo','kadena','taiwan','luzon','palawan','darwin','guam'];
 const T0=[38.2,126.8],CNc=[33,110];
+let TROOPS_ON=false;
 const SHOTS=[
  // 0 China está rodeada: caída desde lo alto, China se pinta con su bandera, anillos que se cierran
  t=>{AP.prep();AP.reset();const m=AP.mat.uniforms;m.k.value=0;m.li.value=1;const e=ease(clamp(t/2.6,0,1));
@@ -592,10 +619,10 @@ const SHOTS=[
   AP.SH.forEach((sh,i)=>{const k=clamp((t-.1)/2.4,0,1),e=eo(k);const a=AP.xy(...st[i]),b=AP.xy(...en[i]);sh.visible=true;sh.position.copy(a.clone().lerp(b,e)).setZ(.15);sh.rotation.z=Math.atan2(b.y-a.y,b.x-a.x);sh.userData.wk.material.opacity=.55*(1-k*k);
    if(t>2.5){const q=t-2.5-i*.05;if(q>0){AP.pulse(b,q,3,0xff3a2a);AP.dot(b,3,0xff5a3a);}}});
   const u=ease(clamp(t/3.6,0,1));const c=AP.xy(26,123);AP.look(V3(c.x-lerp(20,10,u),c.y-lerp(30,24,u),lerp(30,22,u)),V3(c.x+2,c.y+3,0),46);return [[AP.s,AP.cam]];},
- // 4 Corea del Sur ≈24.000 (mapa de día, cerca)
+ // 4 Corea del Sur ≈24.000 (mapa de día, alejado) con soldados de EE. UU. sobre el mapa
  t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.55;AP.BD.material.opacity=.9;AP.AL.material.opacity=.35;
   ['hum','osan'].forEach((k,i)=>{AP.pulse(P(k),t+i*.3,2.4,0x5fe8ff);AP.dot(P(k),1.4,0xffffff);});
-  const u=ease(clamp(t/3.2,0,1));const c=AP.xy(36.4,127.8);AP.look(V3(c.x-lerp(4,1,u),c.y-lerp(14,9,u),lerp(16,10,u)),V3(c.x,c.y+.5,0),42);return [[AP.s,AP.cam]];},
+  const c=AP.xy(36.2,127.9);troops(t,c,1.25);TROOPS_ON=true;const u=ease(clamp(t/3.2,0,1));AP.look(V3(c.x-lerp(8,4,u),c.y-lerp(34,30,u),lerp(30,26,u)),V3(c.x,c.y+2,0),42);return [[AP.s,AP.cam]];},
  // 5 Japón ≈53.000: la cámara recorre Japón, las bases se encienden, sale un portaaviones
  t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.45;AP.BD.material.opacity=.9;AP.AL.material.opacity=.3;
   ['misawa','yokota','yokosuka','iwakuni','sasebo'].forEach((k,i)=>{const a=t-.2-i*.45;if(a>0){AP.dot(P(k),1.8,0xffffff);AP.pulse(P(k),a,2.6,0x5fe8ff);}});
@@ -628,7 +655,7 @@ function labels(i,lt){let o='';const A=AP.xy;
  if(i==1){o+=topL('+80.000','SOLDADOS DE EE. UU.',lt-.3);o+=flagC('us',540,560,58,lt-.6);o+=tag(A(36,128.5),'COREA DEL SUR',lt-.3,38);o+=tag(A(37,138),'JAPÓN',lt-.6,44);o+=tag(A(23.7,121),'TAIWÁN',lt-1.2,38);o+=tag(A(13,122.5),'FILIPINAS',lt-1.6,40);o+=tag(A(-24,134),'AUSTRALIA',lt-2.2,48);}
  if(i==2){o+=topL('PRIMERA CADENA','DE ISLAS',lt-.3);o+=tag(A(34,108),'CHINA',lt,60);o+=tag(A(14,140),'OCÉANO PACÍFICO',lt-.6,40,'#9fe8ff');}
  if(i==3){o+=topL('CERRADO','EL PASO AL PACÍFICO',lt-2.4);o+=tag(A(30.5,124.8),'MAR DE CHINA ORIENTAL',lt-.2,32,'#cfe9ff');}
- if(i==4){o+=topL('≈'+counter(24000,lt-.3),'SOLDADOS EN COREA DEL SUR',lt-.3);o+=flagC('kr',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);o+=tag(P('hum'),'CAMP HUMPHREYS',lt-.6,34,'#ffd21a',-40);o+=tag(P('osan'),'OSAN',lt-.9,34,'#ffd21a',-86);o+=tag(A(39,126),'COREA DEL NORTE',lt,32,'#ddd');}
+ if(i==4){o+=topL('≈'+counter(24000,lt-.3),'SOLDADOS EN COREA DEL SUR',lt-.3);o+=flagC('kr',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);o+=tag(A(34.2,126.9),'SOLDADOS DE EE. UU.',lt-.9,40,'#fff');o+=tag(A(39,126),'COREA DEL NORTE',lt,32,'#ddd');}
  if(i==5){o+=topL('≈'+counter(53000,lt-.3),'SOLDADOS EN JAPÓN',lt-.3);o+=flagC('jp',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);
   [['misawa','MISAWA'],['yokota','YOKOTA'],['yokosuka','YOKOSUKA'],['iwakuni','IWAKUNI'],['sasebo','SASEBO']].forEach(([k,n],j)=>o+=tag(P(k),n,lt-.2-j*.45,32,'#ffd21a',-34));}
  if(i==6){o+=topL('LA MITAD','EN UNA SOLA ISLA',lt-.4);o+=tag(P('kadena'),'OKINAWA',lt-.2,52,'#fff',90);o+=tag(P('kadena'),'KADENA',lt-.7,32,'#ffd21a',-36);}
@@ -637,7 +664,7 @@ function labels(i,lt){let o='';const A=AP.xy;
 const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
 const ov=document.getElementById('ov');
 function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=3;
+function render(t){const [i,lt]=shotAt(t);const NS=3;TROOPS.forEach(x=>x.visible=false);
  for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
  AX.globalAlpha=1;let o=DEFS;o+=labels(i,lt);
  CUTS.slice(1).forEach(c=>{const d=t-c;if(d>=0&&d<.16)o+=`<rect width="1080" height="1920" fill="#fff" opacity="${.4*(1-d/.16)}"/>`;});

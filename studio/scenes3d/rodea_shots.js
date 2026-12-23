@@ -6,6 +6,7 @@ const B={hum:[36.96,127.03],osan:[37.09,127.03],misawa:[40.70,141.37],yokota:[35
 const P=(k,z)=>{const b=B[k];return AP.xy(b[0],b[1],z);};
 const RING=['hum','misawa','yokosuka','iwakuni','sasebo','kadena','taiwan','luzon','palawan','darwin','guam'];
 const T0=[38.2,126.8],CNc=[33,110];
+let TROOPS_ON=false;
 const SHOTS=[
  // 0 China está rodeada: caída desde lo alto, China se pinta con su bandera, anillos que se cierran
  t=>{AP.prep();AP.reset();const m=AP.mat.uniforms;m.k.value=0;m.li.value=1;const e=ease(clamp(t/2.6,0,1));
@@ -28,10 +29,10 @@ const SHOTS=[
   AP.SH.forEach((sh,i)=>{const k=clamp((t-.1)/2.4,0,1),e=eo(k);const a=AP.xy(...st[i]),b=AP.xy(...en[i]);sh.visible=true;sh.position.copy(a.clone().lerp(b,e)).setZ(.15);sh.rotation.z=Math.atan2(b.y-a.y,b.x-a.x);sh.userData.wk.material.opacity=.55*(1-k*k);
    if(t>2.5){const q=t-2.5-i*.05;if(q>0){AP.pulse(b,q,3,0xff3a2a);AP.dot(b,3,0xff5a3a);}}});
   const u=ease(clamp(t/3.6,0,1));const c=AP.xy(26,123);AP.look(V3(c.x-lerp(20,10,u),c.y-lerp(30,24,u),lerp(30,22,u)),V3(c.x+2,c.y+3,0),46);return [[AP.s,AP.cam]];},
- // 4 Corea del Sur ≈24.000 (mapa de día, cerca)
+ // 4 Corea del Sur ≈24.000 (mapa de día, alejado) con soldados de EE. UU. sobre el mapa
  t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.55;AP.BD.material.opacity=.9;AP.AL.material.opacity=.35;
   ['hum','osan'].forEach((k,i)=>{AP.pulse(P(k),t+i*.3,2.4,0x5fe8ff);AP.dot(P(k),1.4,0xffffff);});
-  const u=ease(clamp(t/3.2,0,1));const c=AP.xy(36.4,127.8);AP.look(V3(c.x-lerp(4,1,u),c.y-lerp(14,9,u),lerp(16,10,u)),V3(c.x,c.y+.5,0),42);return [[AP.s,AP.cam]];},
+  const c=AP.xy(36.2,127.9);troops(t,c,1.25);TROOPS_ON=true;const u=ease(clamp(t/3.2,0,1));AP.look(V3(c.x-lerp(8,4,u),c.y-lerp(34,30,u),lerp(30,26,u)),V3(c.x,c.y+2,0),42);return [[AP.s,AP.cam]];},
  // 5 Japón ≈53.000: la cámara recorre Japón, las bases se encienden, sale un portaaviones
  t=>{AP.prep();AP.reset();AP.mat.uniforms.k.value=1;AP.CN.material.opacity=.45;AP.BD.material.opacity=.9;AP.AL.material.opacity=.3;
   ['misawa','yokota','yokosuka','iwakuni','sasebo'].forEach((k,i)=>{const a=t-.2-i*.45;if(a>0){AP.dot(P(k),1.8,0xffffff);AP.pulse(P(k),a,2.6,0x5fe8ff);}});
@@ -64,7 +65,7 @@ function labels(i,lt){let o='';const A=AP.xy;
  if(i==1){o+=topL('+80.000','SOLDADOS DE EE. UU.',lt-.3);o+=flagC('us',540,560,58,lt-.6);o+=tag(A(36,128.5),'COREA DEL SUR',lt-.3,38);o+=tag(A(37,138),'JAPÓN',lt-.6,44);o+=tag(A(23.7,121),'TAIWÁN',lt-1.2,38);o+=tag(A(13,122.5),'FILIPINAS',lt-1.6,40);o+=tag(A(-24,134),'AUSTRALIA',lt-2.2,48);}
  if(i==2){o+=topL('PRIMERA CADENA','DE ISLAS',lt-.3);o+=tag(A(34,108),'CHINA',lt,60);o+=tag(A(14,140),'OCÉANO PACÍFICO',lt-.6,40,'#9fe8ff');}
  if(i==3){o+=topL('CERRADO','EL PASO AL PACÍFICO',lt-2.4);o+=tag(A(30.5,124.8),'MAR DE CHINA ORIENTAL',lt-.2,32,'#cfe9ff');}
- if(i==4){o+=topL('≈'+counter(24000,lt-.3),'SOLDADOS EN COREA DEL SUR',lt-.3);o+=flagC('kr',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);o+=tag(P('hum'),'CAMP HUMPHREYS',lt-.6,34,'#ffd21a',-40);o+=tag(P('osan'),'OSAN',lt-.9,34,'#ffd21a',-86);o+=tag(A(39,126),'COREA DEL NORTE',lt,32,'#ddd');}
+ if(i==4){o+=topL('≈'+counter(24000,lt-.3),'SOLDADOS EN COREA DEL SUR',lt-.3);o+=flagC('kr',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);o+=tag(A(34.2,126.9),'SOLDADOS DE EE. UU.',lt-.9,40,'#fff');o+=tag(A(39,126),'COREA DEL NORTE',lt,32,'#ddd');}
  if(i==5){o+=topL('≈'+counter(53000,lt-.3),'SOLDADOS EN JAPÓN',lt-.3);o+=flagC('jp',440,560,52,lt-.4);o+=flagC('us',640,560,52,lt-.6);
   [['misawa','MISAWA'],['yokota','YOKOTA'],['yokosuka','YOKOSUKA'],['iwakuni','IWAKUNI'],['sasebo','SASEBO']].forEach(([k,n],j)=>o+=tag(P(k),n,lt-.2-j*.45,32,'#ffd21a',-34));}
  if(i==6){o+=topL('LA MITAD','EN UNA SOLA ISLA',lt-.4);o+=tag(P('kadena'),'OKINAWA',lt-.2,52,'#fff',90);o+=tag(P('kadena'),'KADENA',lt-.7,32,'#ffd21a',-36);}
@@ -73,7 +74,7 @@ function labels(i,lt){let o='';const A=AP.xy;
 const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
 const ov=document.getElementById('ov');
 function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=3;
+function render(t){const [i,lt]=shotAt(t);const NS=3;TROOPS.forEach(x=>x.visible=false);
  for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
  AX.globalAlpha=1;let o=DEFS;o+=labels(i,lt);
  CUTS.slice(1).forEach(c=>{const d=t-c;if(d>=0&&d<.16)o+=`<rect width="1080" height="1920" fill="#fff" opacity="${.4*(1-d/.16)}"/>`;});
