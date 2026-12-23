@@ -35,7 +35,8 @@ const SHOTS=[
  t=>{KV.go(t,'choque');EVS.set(-23.2,-3.1,420,70,-12,34);return [[EVS.s,EVS.cam],[KV.s,KV.cam]];},     // 17 choque
  t=>{NM.go(t,'muchos');return [[NM.s,NM.cam]];},                 // 18 muchos a la vez
  t=>{PD.go(3.1+t*.8);return [[PD.s,PD.cam]];},                   // 19 y Kim lo sabe
- t=>cloudShot(t*.6+.0,true),                                     // 20 vuelta al inicio
+ t=>{PD.go(1.6+t*.55);return [[PD.s,PD.cam]];},   // fabrica más misiles
+ t=>msShot(t,{d:4.4,lat:-22,lon:-4,a0:60,a1:55,hd:20,p0:-25,p1:-22,dir:V3(-.75,-.55,.35),r:1,x0:0,x1:-4,y0:4,y1:0,z:-66,fire:true}), // pregunta final                                     // 20 vuelta al inicio
 ];
 // ---------- textos ----------
 const CAPS=[[0,'EN OCTUBRE DE 2025'],[1.6,'KIM JONG UN SACÓ A DESFILAR|EN PIONYANG'],[3.4,'EL ARMA MÁS PODEROSA|DE COREA DEL NORTE'],
@@ -52,7 +53,7 @@ const CAPS=[[0,'EN OCTUBRE DE 2025'],[1.6,'KIM JONG UN SACÓ A DESFILAR|EN PIONY
  [55,'ENTONCES DESPEGAN|LOS INTERCEPTORES'],[56.5,'DESDE ALASKA O CALIFORNIA'],
  [58,'CON VEHÍCULOS DE IMPACTO'],[60.6,'QUE CHOCAN DE FRENTE|CONTRA LA OJIVA'],[61.7,'A UNA VELOCIDAD ENORME'],
  [62.8,'CONTRA UN SOLO MISIL, EL ESCUDO|TIENE BUENAS OPCIONES'],[65.5,'CONTRA MUCHOS A LA VEZ,|NO LE ALCANZARÍAN'],
- [68.2,'Y KIM LO SABE'],[70,'POR ESO, EN OCTUBRE DE 2025…']];
+ [68.2,'Y KIM LO SABE'],[70,'POR ESO CADA AÑO|FABRICA MÁS MISILES'],[72.6,'¿CREES QUE EL ESCUDO DE|ESTADOS UNIDOS AGUANTARÍA?'],[75.0,'TE LEO EN LOS COMENTARIOS']];
 function cap(txt,e){if(e<=0)return '';const o=clamp(e/.1,0,1),k=1+.06*(1-eo(clamp(e/.18,0,1)));const L=txt.split('|');return `<g transform="translate(540,1480) scale(${k})" opacity="${o}">`+L.map((l,i)=>`<text y="${i*74}" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="64" fill="#fff" filter="url(#sh)">${l}</text>`).join('')+'</g>';}
 // etiqueta naranja con alfiler (estilo mapa del video de referencia)
 function pinTag(x,y,txt,e,dx,dy,col){if(e<=0)return '';col=col||'#ffb02e';const o=clamp(e/.25,0,1),k=eo(clamp(e/.4,0,1));const tx=x+dx*k,ty=y+dy*k;
