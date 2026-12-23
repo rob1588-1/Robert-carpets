@@ -13,7 +13,7 @@ for k in range(n):
     os.symlink(os.path.abspath(f'{src}/{s:04d}.jpg'), f'{dst}/{k:04d}.jpg')
 d1 = c['d1']; d2 = round(c['dur'] - d1, 3)
 subprocess.run(['python3', 'sfx.py', 'sync/corea.json', 'c1', 'out/sfx_corea.wav'], check=True)
-fc = (f"[1:a]atrim=0:{d1},asetpts=PTS-STARTPTS[a1];[2:a]atrim=0:{d2},asetpts=PTS-STARTPTS[a2];"
+fc = (f"[1:a]apad,atrim=0:{d1},asetpts=PTS-STARTPTS[a1];[2:a]apad,atrim=0:{d2},asetpts=PTS-STARTPTS[a2];"
       "[a1][a2]concat=n=2:v=0:a=1[v];[3:a]volume=0.10[s];[v][s]amix=inputs=2:duration=first:normalize=0,"
       "aresample=48000,aformat=channel_layouts=stereo[a]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{dst}/%04d.jpg',
