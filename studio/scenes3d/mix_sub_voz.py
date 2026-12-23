@@ -15,7 +15,7 @@ subprocess.run(['python3', 'sfx.py', 'sync/submarino.json', 'c1', 'out/sfx_sub.w
 fc = (f"[1:a]apad,atrim=0:{c['dur']},asetpts=PTS-STARTPTS[v];[2:a]volume=0.10[s];[v][s]amix=inputs=2:duration=first:normalize=0,"
       "aresample=48000,aformat=channel_layouts=stereo[a]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{dst}/%04d.jpg',
-                '-i', 'voces/submarino/v1.mp3', '-i', 'out/sfx_sub.wav',
+                '-i', c['voz'], '-i', 'out/sfx_sub.wav',
                 '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                 '-crf', '17', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'out/{name}.mp4'], check=True)
 print('ok', f'out/{name}.mp4', n / 30)
