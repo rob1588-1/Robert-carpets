@@ -785,7 +785,7 @@ const CR=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0a3a48);
  const ph=new THREE.Mesh(new THREE.BoxGeometry(.5,.35,.4),pm);ph.position.set(3.6,.1,-.35);RM.add(ph);for(const s2 of [-1,1]){const hh=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.35,8),darkM);hh.rotation.z=Math.PI/2;hh.position.set(3.6+s2*.42,.05,-.35);RM.add(hh);}
  const o3=mkSailor({stand:true,blond:true});o3.position.set(3.6,-1.53,.25);o3.rotation.y=Math.PI;RM.add(o3);crew.push([o3,4]);
  // marinero que camina por la sala
- const wk=mkSailor({walk:true});wk.rotation.y=-Math.PI/2;RM.add(wk);crew.push([wk,0]);
+ const wk=mkSailor({walk:true});wk.rotation.y=Math.PI/2;RM.add(wk);crew.push([wk,0]);
  // agua: partículas
  const r=rng(91);const pg=new THREE.BufferGeometry();const pp=[];for(let i=0;i<2500;i++)pp.push(26+(r()-.5)*200,(r()-.5)*80,(r()-.5)*160);pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
  s.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xcff6ff,size:.12,transparent:true,opacity:.6,depthWrite:false})));
