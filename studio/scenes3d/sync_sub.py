@@ -7,7 +7,7 @@ def ws(word, after=0):
         if w[1] >= after and w[0].strip('¿?,.:').lower() == word.strip('¿'): return w[1]
     raise SystemExit(word)
 A = [('¿sabías',0,0),('escondido',0,1.8),('que',2.2,3.4),('sin',0,5.2),('es',5,6.6),('mide',0,7.8),('más',8.5,9.2),('y',10.5,10.8),
-     ('dentro',0,12.6),('meses',0,14.2),('navega',0,15.4),('donde',18,16.6),('desde',20,17.9),
+     ('dentro',0,12.6),('meses',0,14.2),('navega',0,15.4),('donde',18,16.6),('desde',20,19.02),
      ('pueden',0,19.73),('según',0,22.87),('y',25,24.87),('que',27,28.0),('el',29,30.73),('no',31.5,34.37),('vienen',33.5,37.33),
      ('por',34.5,39.27),('y',36,41.13),('sus',38,44.23),('y',40,47.0),('en',41.5,49.3),('pero',0,51.3),('un',44,54.03),
      ('rusia',46,56),('y',48,57.8),('y',49.9,59.2),('¿crees',0,61.2)]
@@ -31,6 +31,6 @@ out.append(x[last:]); y = np.concatenate(out)
 w = wave.open('voces/submarino/v2p.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(y.tobytes()); w.close()
 dur = round(shift(end), 3)
 m = [[0, 0]] + [[round(max(0, shift(v) - .08), 3), s] for v, s in P[1:]] + [[dur, 64.0]]
-json.dump({'c1': {'dur': dur, 'voz': 'voces/submarino/v2p.wav', 'map': m, 'trace': [[20.0, 27.5]]}}, open('sync/submarino.json', 'w'))
+json.dump({'c1': {'dur': dur, 'voz': 'voces/submarino/v2p.wav', 'map': m, 'trace': [[20.0, 27.5]], 'words': [[w[0], round(shift(w[1]), 3)] for w in W]}}, open('sync/submarino.json', 'w'))
 r = np.diff(np.array(m)[:, 1]) / np.diff(np.array(m)[:, 0])
 print('pausas', len(pause), round(sum(pause.values()), 2), 's  dur', dur); print(np.round(r, 2))
