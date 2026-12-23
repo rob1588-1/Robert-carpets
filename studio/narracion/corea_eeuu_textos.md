@@ -1,5 +1,5 @@
 # Short: Hwasong-20, Corea del Norte → Estados Unidos
-Video: out/COREA_VOZ_v4.mp4 (1080x1920, 79,6 s). Portada: out/PORTADA_COREA.jpg
+Video: out/COREA_VOZ_v5.mp4 (1080x1920, 79,6 s). Portada: out/PORTADA_COREA.jpg
 
 ## YouTube
 Título: ¿Puede el misil Hwasong-20 de Corea del Norte llegar a Estados Unidos? #shorts
