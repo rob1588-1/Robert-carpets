@@ -13,6 +13,11 @@ const L={
  lt_ucr:lt('RUSIA INVADE UCRANIA','24 DE FEBRERO DE 2022'),
  lt_kim:lt('COREA DEL NORTE','KIM JONG-UN'),
  st_q:st('¿LO ABANDONARON… O LO AYUDAN EN SECRETO?'),
+ st_nombres:st('XI JINPING · VLADÍMIR PUTIN · KIM JONG-UN'),
+ lt_presi:lt('MASUD PEZESHKIAN','PRESIDENTE DE IRÁN · CHINA, SEPTIEMBRE DE 2025'),
+ lt_jamenei:lt('ALÍ JAMENEÍ','LÍDER SUPREMO DE IRÁN'),
+ st_5m:st('+5 MILLONES DE SOLDADOS'),
+ cr:`<div style="position:absolute;right:40px;bottom:34px;font:800 26px M;color:#fff;opacity:.85;text-shadow:0 2px 6px #000">Foto: kremlin.ru</div>`,
 };
 (async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:1920,height:1080}});
  for(const [k,h] of Object.entries(L)){await p.setContent(`<html><head><style>${FONT}body{margin:0;background:transparent}</style></head><body><div style="position:relative;width:1920px;height:1080px">${h}</div></body></html>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(80);
