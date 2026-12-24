@@ -39,7 +39,7 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - Símbolos nazis: el usuario decidió (dic-2026) usar la bandera alemana histórica `FL.dn` SOLO para marcar las tropas alemanas en mapas de la 2.ª GM (riesgo de alcance avisado). Nada más fuera de ese contexto. Sin imágenes con marca de agua o con derechos. Fotos reales solo de dominio público/libres. Nada de video de stock con IA. Nada de voz o animación con IA de personas reales.
 
 ## Sonido
-- "Pasitos" suaves (tick) SOLO mientras se dibuja una línea, flecha o borde. Nunca al principio del video. Volumen 0.10 en la mezcla.
+- "Pasitos" suaves (tick) SOLO mientras se dibuja una línea, flecha o borde. Nunca al principio del video. Volumen 0.07 en la mezcla (dic-2026 el usuario los pidió más bajitos; probó otros sonidos y prefirió seguir con los pasitos).
 
 ## Textos
 - Facebook: un bloque = línea de título, descripción de 200–400 caracteres, hashtags. Sin etiquetas.
