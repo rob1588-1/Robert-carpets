@@ -2,15 +2,16 @@
 // petrolero 3D (casco rojo/negro, cubierta con tuberías, castillo blanco a popa) con bandera
 function mkTanker(code){const G=new THREE.Group();const L=3,Bm=.5;
  const sh=new THREE.Shape();sh.moveTo(-L/2,-Bm/2);sh.lineTo(L*.36,-Bm/2);sh.quadraticCurveTo(L/2,-Bm*.4,L/2,0);sh.quadraticCurveTo(L/2,Bm*.4,L*.36,Bm/2);sh.lineTo(-L/2,Bm/2);sh.closePath();
- const red=new THREE.MeshStandardMaterial({color:0x7a1c18,roughness:.6}),deckM=new THREE.MeshStandardMaterial({color:0x3f5a45,roughness:.8}),wh=new THREE.MeshStandardMaterial({color:0xe8e8e8,roughness:.5}),pipe=new THREE.MeshStandardMaterial({color:0xb8b090,roughness:.5,metalness:.4});
- const h=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:false}),red);G.add(h);
+ const red=new THREE.MeshStandardMaterial({color:0x1d1f22,roughness:.55,metalness:.2}),deckM=new THREE.MeshStandardMaterial({color:0x3f5a45,roughness:.8}),wh=new THREE.MeshStandardMaterial({color:0xe8e8e8,roughness:.5}),pipe=new THREE.MeshStandardMaterial({color:0xb8b090,roughness:.5,metalness:.4});
+ const h=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:false}),red);G.add(h);const bt=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0x9a2a20,roughness:.7}));bt.scale.set(1.01,1.04,1);G.add(bt);
  const dk=new THREE.Mesh(new THREE.ShapeGeometry(sh),deckM);dk.position.z=.161;G.add(dk);
  const pp=new THREE.Mesh(new THREE.BoxGeometry(L*.7,.03,.03),pipe);pp.position.set(.05,0,.18);G.add(pp);
  for(let i=0;i<7;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.03,10),pipe);c.rotation.x=Math.PI/2;c.position.set(-.85+i*.3,(i%2?.12:-.12),.18);G.add(c);}
  const cs=new THREE.Mesh(new THREE.BoxGeometry(.36,.44,.32),wh);cs.position.set(-L/2+.24,0,.32);G.add(cs);const fu=new THREE.Mesh(new THREE.BoxGeometry(.14,.16,.22),new THREE.MeshStandardMaterial({color:0x222222}));fu.position.set(-L/2+.12,0,.55);G.add(fu);
  const wk=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.6),new THREE.MeshBasicMaterial({map:glowT,color:0xdff6ff,transparent:true,opacity:.45,blending:add,depthWrite:false}));wk.position.set(-2.8,0,.02);G.add(wk);
- const f=new THREE.Sprite(new THREE.SpriteMaterial({map:flagTex(code),toneMapped:false,depthTest:false}));f.scale.set(.6,.4,1);f.position.set(-L/2+.24,0,.95);G.add(f);
- G.visible=false;AP.s.add(G);return G;}
+ const f=new THREE.Sprite(new THREE.SpriteMaterial({map:flagTex(code),toneMapped:false,depthTest:false}));f.scale.set(.45,.3,1);f.position.set(-L/2+.24,0,.85);G.add(f);
+ const wn=new THREE.Mesh(new THREE.BoxGeometry(.37,.45,.04),new THREE.MeshBasicMaterial({color:0x2a3a4a}));wn.position.set(-L/2+.24,0,.42);G.add(wn);const rf=new THREE.Mesh(new THREE.BoxGeometry(.3,.5,.05),wh);rf.position.set(-L/2+.26,0,.5);G.add(rf);
+ G.userData.wk=wk;G.visible=false;AP.s.add(G);return G;}
 // isla artificial: arrecife de arena con pista de aterrizaje, hangares y radar
 function mkIsle(){const G=new THREE.Group();const sh=new THREE.Shape();const P_=[[-1.6,-.35],[-.6,-.42],[1.5,-.3],[1.7,0],[1.4,.38],[.2,.5],[-.4,.9],[-.9,.85],[-1,.4],[-1.7,.2]];P_.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));sh.closePath();
  const sand=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelThickness:.03,bevelSize:.06,bevelSegments:2}),new THREE.MeshStandardMaterial({color:0xd9cfb0,roughness:.9}));G.add(sand);
@@ -20,7 +21,9 @@ function mkIsle(){const G=new THREE.Group();const sh=new THREE.Shape();const P_=
  const bm=new THREE.MeshStandardMaterial({color:0xbfc3c8,roughness:.6});for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.2,.16,.1),bm);b.position.set(-.6+i*.25,.25,.14);G.add(b);}
  const dome=new THREE.Mesh(new THREE.SphereGeometry(.1,14,8,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4}));dome.rotation.x=Math.PI/2;dome.position.set(-.6,.62,.1);G.add(dome);
  G.visible=false;AP.s.add(G);return G;}
-const TK=[0,1,2,3,4,5].map(()=>mkTanker('cn'));const ISL=[0,1,2,3].map(mkIsle);
+const TK=[0,1,2,3,4,5].map(()=>mkTanker('cn'));
+const SEA=new THREE.CatmullRomCurve3([[6.6,97.6],[5.2,98.8],[4.0,99.9],[3.0,100.75],[2.1,101.55],[1.45,102.7],[1.15,103.6]].map(p=>AP.xy(p[0],p[1],.12)));
+const SEA2=new THREE.CatmullRomCurve3(SEA.getPoints(60).map(p=>p.clone().add(new THREE.Vector3(.25,-.75,0))));const ISL=[0,1,2,3].map(mkIsle);
 const NAVY=Array.from({length:14},(_,i)=>{const g=AP.SH[i%5].clone();g.visible=false;AP.s.add(g);return g;});
 window.HIDE=[...B2,...SUBS,...TK,...ISL,...NAVY];
 Object.assign(B,{fiery:[9.55,112.89],subi:[10.92,114.08],mischief:[9.9,115.53],woody:[16.83,112.33],sing:[1.29,103.85],shang:[31.2,121.6],guang:[22.3,113.6],dalian:[38.9,121.6],qingdao:[36.0,120.3],sanya:[18.2,109.5]});
@@ -29,10 +32,9 @@ const OIL2=new THREE.CatmullRomCurve3([[1.4,103.9],[6,108.5],[15,114],[24,120],[
 function lightsCN(v){AP.mat.uniforms.li.value=v;}
 const S3=[
  // 0 Malaca de cerca: fila de petroleros con bandera china entre Malasia e Indonesia
- t=>{base(1);MYL.material.opacity=.55;AP.CN.material.opacity=0;AP.BD.material.opacity=.9;AP.AL.material.opacity=0;
-  AP.beam('ml',MALACA,1,.12,0xff6a3a);
-  TK.forEach((k,i)=>{const u=clamp(.1+i*.12+t*.015,0,1);const p=MALACA.getPoint(u),q=MALACA.getPoint(Math.min(1,u+.01));k.visible=true;k.position.copy(p).setZ(.12);k.rotation.z=Math.atan2(q.y-p.y,q.x-p.x);k.scale.setScalar(1.05);});
-  const u=ease(clamp(t/3.4,0,1));const c=AP.xy(lerp(4.4,2.8,u),lerp(100,101.6,u));AP.look(V3(c.x-lerp(6,3,u),c.y-lerp(16,13,u),lerp(14,11,u)),V3(c.x+.5,c.y+1.5,0),44);return [[AP.s,AP.cam]];},
+ t=>{base(1);MYL.material.opacity=.45;AP.CN.material.opacity=0;AP.BD.material.opacity=.9;AP.AL.material.opacity=0;
+  AP.tube('rt',SEA2,eo(clamp(t/2.5,0,1)),.05,0xffa040,.55);TK.forEach((k,i)=>{if(i>4)return;const u=clamp(.16+i*.125+t*.016,0,1);const p=SEA.getPoint(u),q=SEA.getPoint(Math.min(1,u+.01));k.visible=true;k.position.copy(p).setZ(.12);k.rotation.z=Math.atan2(q.y-p.y,q.x-p.x);k.scale.setScalar(.55);});
+  const u=ease(clamp(t/3.4,0,1));const c=AP.xy(lerp(3.6,2.5,u),lerp(100.4,101.4,u));AP.look(V3(c.x-lerp(4.5,3,u),c.y-lerp(9,8,u),lerp(6.5,5.5,u)),V3(c.x+.3,c.y+.6,0),44);return [[AP.s,AP.cam]];},
  // 1 la mayor parte del petróleo de China pasa por aquí: rutas de luz naranja hasta la costa china
  t=>{base(.1);MYL.material.opacity=.7;AP.CN.material.opacity=.75;AP.BD.material.opacity=.8;AP.AL.material.opacity=.4;
   AP.beam('o1',OIL,eo(clamp(t/2,0,1)),.3,0xff9a1a);AP.beam('o2',OIL2,eo(clamp((t-.8)/1.8,0,1)),.24,0xff9a1a);
