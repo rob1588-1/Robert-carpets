@@ -26,7 +26,11 @@ const tw=(()=>{const [[x0,y0],[x1,y1]]=bb('Taiwan');const xm=(x0+x1)/2,ym=(y0+y1
 const au=(()=>{const [[x0,y0],[x1,y1]]=bb('Australia');const w=x1-x0,h=y1-y0;const cx=x0+w*.25,cy=y0+h*.25,uw=w*.5,uh=h*.5;
  const uj=`<rect x="${x0-50}" y="${y0-50}" width="${uw+50}" height="${uh+50}" fill="#012169"/><path d="M${x0-50},${y0-50}L${x0+uw},${y0+uh}M${x0+uw},${y0-50}L${x0-50},${y0+uh}" stroke="#fff" stroke-width="${h*.07}"/><path d="M${x0-50},${y0-50}L${x0+uw},${y0+uh}M${x0+uw},${y0-50}L${x0-50},${y0+uh}" stroke="#c8102e" stroke-width="${h*.025}"/><path d="M${cx},${y0-50}V${y0+uh}M${x0-50},${cy}H${x0+uw}" stroke="#fff" stroke-width="${h*.11}"/><path d="M${cx},${y0-50}V${y0+uh}M${x0-50},${cy}H${x0+uw}" stroke="#c8102e" stroke-width="${h*.06}"/>`;
  const st=(sx,sy,r)=>star(sx,sy,r).replace('#ffde00','#fff');return full('#012169')+uj+st(x0+w*.25,y0+h*.78,h*.09)+st(x0+w*.75,y0+h*.2,h*.05)+st(x0+w*.65,y0+h*.48,h*.05)+st(x0+w*.85,y0+h*.4,h*.05)+st(x0+w*.75,y0+h*.8,h*.055);})();
-files_extra={ip_fl:svg(flagAt('Japan',jp)+flagAt('South Korea',kr)+flagAt('Philippines',ph)+flagAt('Taiwan',tw)+flagAt('Australia',au))};
+const my_=(()=>{const [[x0,y0],[x1,y1]]=bb('Malaysia');const h=(y1-y0)*.9,yt=y0-10;let o='';for(let i=0;i<14;i++)o+=`<rect x="0" y="${yt+i*h/14}" width="${W}" height="${h/14+1}" fill="${i%2?'#fff':'#cc0001'}"/>`;
+ o+=`<rect x="0" y="${yt-200}" width="${x0+(x1-x0)*.45}" height="${200+h*8/14}" fill="#010066"/>`;const cx=x0+(x1-x0)*.2,cy=yt+h*.28,r=h*.17;o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fc0"/><circle cx="${cx+r*.3}" cy="${cy}" r="${r*.85}" fill="#010066"/>`+star(cx+r*1.5,cy,r*.75).replace('#ffde00','#fc0');return full('#cc0001')+o;})();
+const id_=(()=>{const [[x0,y0],[x1,y1]]=bb('Indonesia');const [,ym]=P_(-3.5,110);return `<rect width="${W}" height="${ym}" fill="#ce1126"/><rect y="${ym}" width="${W}" height="${H}" fill="#ffffff"/>`;})();
+const fl2=flagAt('Malaysia',my_)+flagAt('Indonesia',id_);
+files_extra={ip_my:svg(fl2),ip_fl:svg(flagAt('Japan',jp)+flagAt('South Korea',kr)+flagAt('Philippines',ph)+flagAt('Taiwan',tw)+flagAt('Australia',au))};
 const files={
  ip_bord:svg(`<path d="${path(bord)}" fill="none" stroke="#e8f6ff" stroke-width="2.2" stroke-opacity=".85"/><path d="${path(coast)}" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity=".35"/>`),
  ip_cn:svg(`<clipPath id="c"><path d="${cnd}"/></clipPath><g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#de2910"/>${stars}</g><path d="${cnd}" fill="none" stroke="#ffd0c0" stroke-width="5"/>`),

@@ -691,13 +691,14 @@ function mkSub(){const G=new THREE.Group();const m=new THREE.MeshStandardMateria
  G.visible=false;AP.s.add(G);return G;}
 const _ft=flagTex;flagTex=function(code){if(code!='au')return _ft(code);return tex(192,128,(g,w,h)=>{g.fillStyle='#012169';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=14;g.beginPath();g.moveTo(0,0);g.lineTo(96,64);g.moveTo(96,0);g.lineTo(0,64);g.stroke();g.strokeStyle='#c8102e';g.lineWidth=5;g.stroke();
  g.fillStyle='#fff';g.fillRect(40,0,16,64);g.fillRect(0,24,96,16);g.fillStyle='#c8102e';g.fillRect(44,0,8,64);g.fillRect(0,28,96,8);g.fillStyle='#fff';[[48,100,11],[150,30,7],[130,64,7],[170,56,6],[150,104,7]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill();});});};
+ld('ipMY','ip_my.png');const MYL=new THREE.Mesh(new THREE.PlaneGeometry(160,160*6630/4800),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));MYL.position.z=.04;AP.s.add(MYL);
 const B2=[0,1,2].map(mkB2),SUBS=[0,1].map(mkSub);window.HIDE=[...B2,...SUBS];
 Object.assign(B,{andersen:[13.58,144.93],stirling:[-32.24,115.69],
  basa:[14.99,120.49],magsaysay:[15.43,121.09],lumbia:[8.41,124.61],bautista:[9.74,118.76],mactan:[10.31,123.98],
  osias:[18.47,122.15],lallo:[18.12,121.74],melchor:[16.94,121.78],balabac:[7.99,117.06]});
 const OLD5=['basa','magsaysay','lumbia','bautista','mactan'],NEW4=['osias','lallo','melchor','balabac'];
 const MALACA=new THREE.CatmullRomCurve3([[7.5,97.6],[5.6,99.4],[3.9,100.6],[2.6,101.6],[1.6,102.9],[1.2,103.8],[1.5,104.6]].map(p=>AP.xy(p[0],p[1],.3)));
-function base(t){AP.prep();AP.reset();const m=AP.mat.uniforms;m.k.value=t;m.li.value=1;}
+function base(t){AP.prep();AP.reset();if(!MYL.material.map&&TX.ipMY){MYL.material.map=TX.ipMY;MYL.material.needsUpdate=true;}MYL.material.opacity=0;const m=AP.mat.uniforms;m.k.value=t;m.li.value=1;}
 const S2=[
  // 0 Guam: la cámara sale de la cadena hacia el Pacífico abierto
  t=>{base(0);AP.CN.material.opacity=.8;AP.BD.material.opacity=.7;AP.AL.material.opacity=.75;AP.beam('ch',AP.chainC,1,.3,0x4fd8ff);RING.slice(0,10).forEach(k=>AP.dot(P(k),2.2,0x9ff2ff));
@@ -729,9 +730,9 @@ const S2=[
  t=>{base(1);AP.CN.material.opacity=.6;AP.BD.material.opacity=.8;AP.AL.material.opacity=.45;const d=P('darwin');
   SUBS.forEach((s,i)=>{const a=AP.xy(-11.2-i*.6,129.6+i*1.4,.15),b=AP.xy(-6.5-i*.4,127.8+i*2.8,.15);const e=ease(clamp(t/3.6,0,1));s.visible=true;s.position.copy(a.clone().lerp(b,e));s.rotation.z=Math.atan2(b.y-a.y,b.x-a.x);s.scale.setScalar(1.4);
    AP.pulse(s.position,t*.8+i*.4,7,0x5fe8ff,.6);});AP.dot(d,2.4,0xffe080);
-  const u=ease(clamp(t/3.6,0,1));const c=AP.xy(lerp(-10.8,-8.4,u),lerp(130.2,129.6,u));AP.look(V3(c.x+lerp(9,6,u),c.y-lerp(5,4,u),lerp(4.5,3.6,u)),V3(c.x-.5,c.y+.8,0),44);return [[AP.s,AP.cam]];},
+  const u=ease(clamp(t/3.6,0,1));const c=AP.xy(lerp(-10.8,-8.4,u),lerp(130.2,129.6,u));AP.look(V3(c.x+lerp(15,12,u),c.y-lerp(14,11,u),lerp(15,12,u)),V3(c.x-1,c.y+2,0),44);return [[AP.s,AP.cam]];},
  // 6 el punto más débil: un pasillo de mar (Malaca) que late en rojo
- t=>{base(0);AP.mat.uniforms.li.value=.8;AP.CN.material.opacity=.7;AP.BD.material.opacity=.8;AP.AL.material.opacity=.4;
+ t=>{base(0);MYL.material.opacity=eo(clamp((t-1.2)/.8,0,1))*.9;AP.mat.uniforms.li.value=.8;AP.CN.material.opacity=.7;AP.BD.material.opacity=.8;AP.AL.material.opacity=.4;
   const p=eo(clamp((t-.8)/1.6,0,1));AP.beam('ml',MALACA,p,.28+.08*Math.sin(t*8),0xff3a2a);if(p>0)AP.dot(MALACA.getPoint(Math.max(.001,p)),5,0xffffff);
   if(t>2.4){const m=MALACA.getPoint(.55);AP.pulse(m,t,lerp(4,9,eo(clamp((t-2.4)/.8,0,1))),0xff3a2a);}
   const u=ease(clamp(t/5,0,1));const c=AP.xy(lerp(18,3.5,u),lerp(114,102,u));AP.look(V3(c.x+lerp(-6,3,u),c.y-lerp(55,22,u),lerp(80,26,u)),V3(c.x,c.y+lerp(6,2,u),0),44);return [[AP.s,AP.cam]];},
