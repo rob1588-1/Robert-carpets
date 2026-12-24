@@ -1,6 +1,6 @@
 // ---------- CRINK: mapa 3D de Europa a Washington (lon 0..305, lat 75..-15, Mercator), noche/día, cada país con su bandera ----------
 ld('cwD','crw_day.jpg');ld('cwN','crw_night.jpg');['bord','ru','cn','ir','kp','us','ua','west'].forEach(k=>ld('cw_'+k,'crw_'+k+'.png'));
-const DREG={ua:[18,52,60,40,['bord','ru','ua','west']],ko:[117,147,46,28,['bord','cn','kp','ru','west']],ir:[38,68,42,20,['bord','ir']]};
+const DREG={ua:[18,52,60,40,['bord','ru','ua','west','occ14','occ22','occ25']],ko:[117,147,46,28,['bord','cn','kp','ru','west']],ir:[38,68,42,20,['bord','ir']]};
 for(const r in DREG){ld('cd_'+r+'D','crd_'+r+'_day.jpg');ld('cd_'+r+'N','crd_'+r+'_night.jpg');DREG[r][4].forEach(k=>ld('cd_'+r+'_'+k,'crw_d_'+r+'_'+k+'.png'));}
 const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  const L0=0,L1=305,A0=75,A1=-15;const Wm=659,Hm=Wm*3528/8192;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
@@ -8,16 +8,16 @@ const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  const mat=new THREE.ShaderMaterial({uniforms:{d:{value:null},n:{value:null},k:{value:0},li:{value:1}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'uniform sampler2D d,n;uniform float k,li;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb*vec3(1.02,1.06,1.12);vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 nb=b*.55+vec3(1.,.72,.38)*smoothstep(.05,.4,L)*.95*li;vec3 dn=a*.04+nb;vec3 c=mix(dn,a,k);float e=smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);}'});
  s.add(new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mat));
- const lay=(z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));m.position.z=z;s.add(m);return m;};
+ let lo_=1;const lay=(z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false}));m.position.z=z;m.renderOrder=Math.round(z*100);s.add(m);return m;};
  const L={bord:lay(.09),ru:lay(.03),cn:lay(.05),ir:lay(.04),kp:lay(.06),us:lay(.045),ua:lay(.035),west:lay(.032)};
  // zonas de detalle (textura 100 px/grado encima del mapa general)
- const DM={};const LZ={west:.01,ru:.02,ua:.025,ir:.03,cn:.035,kp:.04,bord:.06};
+ const DM={};const LZ={west:.01,ru:.02,ua:.025,occ14:.026,occ22:.027,occ25:.028,ir:.03,cn:.035,kp:.04,bord:.06};const O={occ14:0,occ22:0,occ25:0};
  for(const r in DREG){const [l0,l1,a0,a1,ks]=DREG[r];const p0=xy(a1,l0),p1=xy(a0,l1);const w=p1.x-p0.x,h=p1.y-p0.y;
-  const m=mat.clone();m.transparent=true;m.depthWrite=false;m.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);','gl_FragColor=vec4(pow(max(c,0.),vec3(1./2.2)),e);').replace('smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y)','smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y)');
+  const m=mat.clone();m.transparent=true;m.depthWrite=false;m.depthTest=false;m.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);','gl_FragColor=vec4(pow(max(c,0.),vec3(1./2.2)),e);').replace('smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y)','smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y)');
   const base=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);base.position.set(p0.x+w/2,p0.y+h/2,.1);base.renderOrder=10;s.add(base);const ly={};
-  ks.forEach(k=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));q.position.set(p0.x+w/2,p0.y+h/2,.1+LZ[k]);q.renderOrder=11+Object.keys(LZ).indexOf(k);s.add(q);ly[k]=q;});
+  ks.forEach(k=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false}));q.position.set(p0.x+w/2,p0.y+h/2,.1+LZ[k]);q.renderOrder=11+Object.keys(LZ).indexOf(k);s.add(q);ly[k]=q;});
   DM[r]={base,m,ly};}
- function sync(){for(const r in DM){const d=DM[r];d.m.uniforms.k.value=mat.uniforms.k.value;d.m.uniforms.li.value=mat.uniforms.li.value;for(const k in d.ly)d.ly[k].material.opacity=L[k].material.opacity;}}
+ function sync(){for(const r in DM){const d=DM[r];d.m.uniforms.k.value=mat.uniforms.k.value;d.m.uniforms.li.value=mat.uniforms.li.value;for(const k in d.ly)d.ly[k].material.opacity=L[k]?L[k].material.opacity:O[k];}}
  const add_=o=>{s.add(o);return o;};
  const glow=(col,sz)=>{const g=add_(new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:col,blending:add,transparent:true,depthWrite:false,toneMapped:false})));g.scale.set(sz,sz,1);g.visible=false;return g;};
  const tubes={};function tube(key,curve,p,r,col,op,p0){const old=tubes[key];if(old){s.remove(old);old.geometry.dispose();old.material.dispose();tubes[key]=null;}p0=p0||0;if(p-p0<=.005)return;const N=160;const pts=curve.getPoints(N);const a=Math.floor(p0*N),b=Math.max(a+2,Math.round(p*N));const sub=new THREE.CatmullRomCurve3(pts.slice(a,b+1));const n=b-a;const m=new THREE.Mesh(new THREE.TubeGeometry(sub,n*2,r,6,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op==null?1:op,toneMapped:false,depthWrite:false,blending:op==null?THREE.NormalBlending:add}));m.renderOrder=50;s.add(m);tubes[key]=m;}
@@ -43,10 +43,10 @@ const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  // destellos de explosion (esfera de fuego que crece)
  const FB=Array.from({length:6},()=>{const m=add_(new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshBasicMaterial({color:0xffa030,transparent:true,blending:add,depthWrite:false,toneMapped:false})));m.visible=false;return m;});
  function fire(k,P,e,R){const m=FB[k];if(e<=0||e>1.6){m.visible=false;return;}m.visible=true;const u=eo(clamp(e/.5,0,1));m.position.copy(P);m.scale.set(R*u,R*u,R*u*.6);m.material.opacity=(1-clamp((e-.3)/1.3,0,1))*.9;m.material.color.setHSL(.08-.05*clamp(e,0,1),1,.6);}
- const cam=new THREE.PerspectiveCamera(40,W/H,.1,4000);cam.up.set(0,0,1);
+ const cam=new THREE.PerspectiveCamera(40,W/H,.5,4000);cam.up.set(0,0,1);
  function look(p,t,fov){cam.position.copy(p);cam.lookAt(t);cam.fov=fov||40;cam.updateProjectionMatrix();}
- function reset(){[...PUL,...GL].forEach(o=>o.visible=false);pk=0;gk=0;FANS.forEach(f=>f.visible=false);FB.forEach(f=>f.visible=false);WP.visible=false;clearT();for(const k in L)L[k].material.opacity=0;L.bord.material.opacity=.6;}
+ function reset(){[...PUL,...GL].forEach(o=>o.visible=false);pk=0;gk=0;FANS.forEach(f=>f.visible=false);FB.forEach(f=>f.visible=false);WP.visible=false;clearT();for(const k in L)L[k].material.opacity=0;for(const k in O)O[k]=0;L.bord.material.opacity=.6;}
  function prep(){if(!mat.uniforms.d.value&&TX.cwD){mat.uniforms.d.value=TX.cwD;mat.uniforms.n.value=TX.cwN;for(const k in L){L[k].material.map=TX['cw_'+k];L[k].material.needsUpdate=true;}
   for(const r in DM){const d=DM[r];d.m.uniforms.d.value=TX['cd_'+r+'D'];d.m.uniforms.n.value=TX['cd_'+r+'N'];for(const k in d.ly){d.ly[k].material.map=TX['cd_'+r+'_'+k];d.ly[k].material.needsUpdate=true;}}
   s.traverse(o=>{if(o.renderOrder==0&&o!==s&&!o.geometry?.parameters?.width)o.renderOrder=50;});}}
- return {s,cam,xy,mat,L,DM,sync,pathC,beam,tube,arc,pulse,dot,fan,fire,warheads,look,reset,prep,clearT};})();
+ return {s,cam,xy,mat,L,O,DM,sync,pathC,beam,tube,arc,pulse,dot,fan,fire,warheads,look,reset,prep,clearT};})();

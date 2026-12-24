@@ -30,7 +30,7 @@ SHS={'intro':[
 'c1':[
  ('map','real/crink/m3d/c1_0.mp4',0,3.0,[],{}),
  ('clip','real/crink/r05_tanque_avanza.mp4',.5,3.0,['lt_ucr'],{'flash':1}),
- ('map','real/crink/m3d/c1_1.mp4',0,3.6,[],{'flash':1}),
+ ('map','real/crink/m3d/c1_1.mp4',0,4.4,[],{'flash':1}),
  ('clip','real/crink/r09_tanque_dispara_torreta.mp4',0,1.8,[],{}),
  ('map','real/crink/m3d/c1_2.mp4',0,3.8,[],{'flash':1}),
  ('map','real/crink/m3d/c1_3.mp4',0,3.8,[],{}),

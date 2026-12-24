@@ -24,10 +24,11 @@ const SHOTS=[
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;CAPS.forEach(([k,ci,col],i)=>{LO(k).opacity=.45;const p=eo(clamp((t-.2-i*.15)/2.2,0,1));WM.beam('cv'+i,CV1.conv[i],p,.5,col);WM.dot(CV1.conv[i].getPoint(Math.max(.001,p)),6,0xffffff);WM.pulse(X(ci),t+i*.3,i==3?4:7,col,.8);});
   if(t>2.4){WM.pulse(LL(...C1.conv),t-2.4,10,0xffffff);WM.dot(LL(...C1.conv,.4),9,0xffffff);}
   const u=ease(clamp(t/3,0,1));const c=LL(45,85);WM.look(V3(c.x+lerp(-25,15,u),c.y-lerp(170,150,u),lerp(170,150,u)),V3(c.x,c.y+10,0),42);return [[WM.s,WM.cam]];},
- // 1 Rusia invade Ucrania (2022): flechas rojas
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ru').opacity=.5;LO('ua').opacity=eo(clamp(t/.5,0,1))*.55;
-  CV1.ua.forEach((a,i)=>{const p=eo(clamp((t-.5-i*.2)/1.3,0,1));WM.beam('ua'+i,a,p,.3,0xff2a1a);if(p>0){WM.dot(a.getPoint(Math.max(.001,p)),2.6,0xffffff);}if(p>.98)WM.pulse(a.getPoint(1),t-1.8-i*.2,2.2,0xff3a2a);});
-  const u=ease(clamp(t/3.6,0,1));const c=LL(49.2,33.5);WM.look(V3(c.x+lerp(-6,4,u),c.y-lerp(30,25,u),lerp(24,19,u)),V3(c.x,c.y+1.5,0),42);return [[WM.s,WM.cam]];},
+ // 1 Rusia invade Ucrania: la bandera rusa va ocupando el territorio (2014 -> marzo 2022 -> hoy), frente en rojo
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ru').opacity=.3;LO('ua').opacity=eo(clamp(t/.4,0,1))*.6;const O=WM.O;
+  const a14=eo(clamp((t-.35)/.4,0,1)),a22=eo(clamp((t-1.35)/.5,0,1)),a25=eo(clamp((t-2.85)/.5,0,1));O.occ14=a14*.95*(1-a22);O.occ22=a22*.95*(1-a25);O.occ25=a25*.95;
+  if(t>1.35&&t<3.1)CV1.ua.forEach((a,i)=>{const p=eo(clamp((t-1.35-i*.1)/.8,0,1));WM.beam('ua'+i,a,p,.3,0xff2a1a,0,1-eo(clamp((t-2.7)/.4,0,1)));if(p>0&&t<2.8)WM.dot(a.getPoint(Math.max(.001,p)),2.6,0xffffff);});
+  const u=ease(clamp(t/4.4,0,1));const c=LL(48.6,33.5);WM.look(V3(c.x+lerp(-6,4,u),c.y-lerp(30,25,u),lerp(25,20,u)),V3(c.x,c.y+1.5,0),42);return [[WM.s,WM.cam]];},
  // 2 miles de sanciones: Europa (Occidente) dispara sanciones sobre Moscú
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('west').opacity=eo(clamp(t/.5,0,1))*.7;LO('ru').opacity=.55;
   CV1.sanc.forEach((a,i)=>{const p=eo(clamp((t-.3-i*.15)/1.1,0,1));WM.beam('sa'+i,a,p,.35,0x4f8dff);WM.dot(a.getPoint(Math.max(.001,p)),4,0xffffff);});
@@ -50,7 +51,7 @@ const SHOTS=[
   CV1.nk.forEach((a,i)=>WM.beam('nk'+i,a,1,.06,0xffd21a,0,(1-i*.22)*.7));WM.fire(0,P.clone().setZ(.4),t-.3,1.1);WM.fire(1,P.clone().setZ(.4),t-.55,1.6);if(t>.3){WM.pulse(P,t-.3,5,0xff7a2a);WM.dot(P,4,0xffe0b0);}
   const u=ease(clamp(t/3.6,0,1));WM.look(V3(P.x+lerp(-12,-6,u),P.y-lerp(26,22,u),lerp(22,18,u)),V3(P.x-3,P.y-1,0),42);return [[WM.s,WM.cam]];},
  // 7 Irán castigado desde 1979
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=eo(clamp((t-.2)/.5,0,1))*(.65+.3*Math.max(0,Math.sin(t*12))*(t<1.2?1:0));WM.pulse(X('teh'),t,4,0x2ecc71);WM.dot(X('teh'),3,0xffffff);
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=eo(clamp((t-.2)/.5,0,1))*.7;WM.pulse(X('teh'),t,4,0x2ecc71);WM.dot(X('teh'),3,0xffffff);
   const u=ease(clamp(t/3.6,0,1));const c=LL(32.5,54);WM.look(V3(c.x+lerp(8,-6,u),c.y-lerp(30,26,u),lerp(26,22,u)),V3(c.x,c.y+2,0),42);return [[WM.s,WM.cam]];},
  // 8 no puede vender su petróleo: rutas bloqueadas y una ruta oculta a China
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.6;LO('cn').opacity=.35;const bl=clamp((t-1.5)/.5,0,1);
@@ -79,7 +80,8 @@ function chipX(x,y,e){if(e<=0)return '';const k=.6+.4*eo(clamp(e/.35,0,1));let p
 const STP=[[58,45],[62,75],[56,100],[66,125],[60,140],[52,55],[64,60],[57,85]];
 function labels(i,lt){let o='';
  if(i==0){o+=topL('CADA UNO','LLEGÓ POR SU PROPIO CAMINO',lt-.4);[['RUSIA',[61,95],50],['CHINA',[33,103],46],['IRÁN',[32.5,54],36],['COREA DEL NORTE',[41,127],26]].forEach(([n,ll,s],j)=>o+=tag(LL(...ll),n,lt-.2,s));}
- if(i==1){o+=topL('24 · FEB · 2022','RUSIA INVADE UCRANIA',lt-.4);o+=tag(LL(49,31.5),'UCRANIA',lt-.3,58);o+=tag(LL(54,37),'RUSIA',lt-.3,52,'#cfe3ff');o+=tag(LL(50.45,30.5),'KIEV',lt-1.6,34,'#ffd21a',-30);}
+ if(i==1){if(lt<1.35)o+=topL('2014','RUSIA TOMA CRIMEA',lt-.35);else if(lt<2.85)o+=topL('24 · FEB · 2022','RUSIA INVADE UCRANIA',lt-1.35);else o+=topL('HOY','≈ 1/5 DE UCRANIA OCUPADA',lt-2.85);
+  o+=tag(LL(49.6,30.6),'UCRANIA',lt-.2,58);o+=tag(LL(51.6,40.5),'RUSIA',lt-.2,52,'#cfe3ff');o+=tag(LL(50.45,30.5),'KIEV',lt-1.4,32,'#ffd21a',-30);o+=tag(LL(45.3,34.2),'CRIMEA',lt-.5,30,'#fff',40);}
  if(i==2){o+=topL('MILES DE SANCIONES','OCCIDENTE CONTRA RUSIA',lt-.3);o+=tag(LL(50,9),'EUROPA',lt-.3,48,'#cfe3ff');o+=tag(X('mos'),'MOSCÚ',lt-1.3,44,'#fff',-40);
   STP.forEach((p,j)=>{const [x,y,ok]=proj(LL(...p),WM.cam);if(ok)o+=stamp('SANCIÓN',x,y,lt-1.4-j*.22,'#ff3b30',(j%3-1)*9,34);});}
  if(i==3){o+=listV([['❄','RESERVAS CONGELADAS','≈ 300.000 MILLONES DE DÓLARES'],['✖','BANCOS FUERA DE SWIFT','SIN PAGOS CON EL MUNDO'],['⛽','EUROPA DEJA SU GAS','SE APAGAN LOS GASODUCTOS']],lt-.3,1230,620);o+=tag(LL(57,40),'RUSIA',lt,52,'#cfe3ff');o+=tag(LL(51,10),'EUROPA',lt,44,'#cfe3ff');}

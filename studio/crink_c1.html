@@ -12,8 +12,8 @@ canvas{position:absolute;inset:0}#ov{position:absolute;inset:0}
 </head><body><svg id="ov" width="1920" height="1080"></svg><div id="vg"></div>
 <script>
 // ===== SARMAT 30 s: copia toma por toma del estilo de referencia (vertical 1080x1920) =====
-const W=1920,H=1080,D=45.8;
-const CUTS=[0,3,6.6,10.4,14.2,17.4,21,24.6,28.2,31.8,35.4,38.4,41.4,45.8];
+const W=1920,H=1080,D=46.6;
+const CUTS=[0,3,7.4,11.2,15,18.2,21.8,25.4,29,32.6,36.2,39.2,42.2,46.6];
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>{x=clamp(x,0,1);return 1-Math.pow(1-x,3)},ei=x=>{x=clamp(x,0,1);return x*x*x},lerp=(a,b,u)=>a+(b-a)*u,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 function rng(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);R.autoClear=false;
@@ -104,7 +104,7 @@ function text3D(txt,size,depth,mat,mat2){const {shapes,w}=textShapes(txt,size);c
 // ---------- mapa de Norteamérica con radares (tomas 10 y 11) ----------
 // ---------- CRINK: mapa 3D de Europa a Washington (lon 0..305, lat 75..-15, Mercator), noche/día, cada país con su bandera ----------
 ld('cwD','crw_day.jpg');ld('cwN','crw_night.jpg');['bord','ru','cn','ir','kp','us','ua','west'].forEach(k=>ld('cw_'+k,'crw_'+k+'.png'));
-const DREG={ua:[18,52,60,40,['bord','ru','ua','west']],ko:[117,147,46,28,['bord','cn','kp','ru','west']],ir:[38,68,42,20,['bord','ir']]};
+const DREG={ua:[18,52,60,40,['bord','ru','ua','west','occ14','occ22','occ25']],ko:[117,147,46,28,['bord','cn','kp','ru','west']],ir:[38,68,42,20,['bord','ir']]};
 for(const r in DREG){ld('cd_'+r+'D','crd_'+r+'_day.jpg');ld('cd_'+r+'N','crd_'+r+'_night.jpg');DREG[r][4].forEach(k=>ld('cd_'+r+'_'+k,'crw_d_'+r+'_'+k+'.png'));}
 const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  const L0=0,L1=305,A0=75,A1=-15;const Wm=659,Hm=Wm*3528/8192;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
@@ -112,16 +112,16 @@ const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  const mat=new THREE.ShaderMaterial({uniforms:{d:{value:null},n:{value:null},k:{value:0},li:{value:1}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'uniform sampler2D d,n;uniform float k,li;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb*vec3(1.02,1.06,1.12);vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 nb=b*.55+vec3(1.,.72,.38)*smoothstep(.05,.4,L)*.95*li;vec3 dn=a*.04+nb;vec3 c=mix(dn,a,k);float e=smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);}'});
  s.add(new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mat));
- const lay=(z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));m.position.z=z;s.add(m);return m;};
+ let lo_=1;const lay=(z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false}));m.position.z=z;m.renderOrder=Math.round(z*100);s.add(m);return m;};
  const L={bord:lay(.09),ru:lay(.03),cn:lay(.05),ir:lay(.04),kp:lay(.06),us:lay(.045),ua:lay(.035),west:lay(.032)};
  // zonas de detalle (textura 100 px/grado encima del mapa general)
- const DM={};const LZ={west:.01,ru:.02,ua:.025,ir:.03,cn:.035,kp:.04,bord:.06};
+ const DM={};const LZ={west:.01,ru:.02,ua:.025,occ14:.026,occ22:.027,occ25:.028,ir:.03,cn:.035,kp:.04,bord:.06};const O={occ14:0,occ22:0,occ25:0};
  for(const r in DREG){const [l0,l1,a0,a1,ks]=DREG[r];const p0=xy(a1,l0),p1=xy(a0,l1);const w=p1.x-p0.x,h=p1.y-p0.y;
-  const m=mat.clone();m.transparent=true;m.depthWrite=false;m.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);','gl_FragColor=vec4(pow(max(c,0.),vec3(1./2.2)),e);').replace('smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y)','smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y)');
+  const m=mat.clone();m.transparent=true;m.depthWrite=false;m.depthTest=false;m.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);','gl_FragColor=vec4(pow(max(c,0.),vec3(1./2.2)),e);').replace('smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y)','smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y)');
   const base=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);base.position.set(p0.x+w/2,p0.y+h/2,.1);base.renderOrder=10;s.add(base);const ly={};
-  ks.forEach(k=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));q.position.set(p0.x+w/2,p0.y+h/2,.1+LZ[k]);q.renderOrder=11+Object.keys(LZ).indexOf(k);s.add(q);ly[k]=q;});
+  ks.forEach(k=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false}));q.position.set(p0.x+w/2,p0.y+h/2,.1+LZ[k]);q.renderOrder=11+Object.keys(LZ).indexOf(k);s.add(q);ly[k]=q;});
   DM[r]={base,m,ly};}
- function sync(){for(const r in DM){const d=DM[r];d.m.uniforms.k.value=mat.uniforms.k.value;d.m.uniforms.li.value=mat.uniforms.li.value;for(const k in d.ly)d.ly[k].material.opacity=L[k].material.opacity;}}
+ function sync(){for(const r in DM){const d=DM[r];d.m.uniforms.k.value=mat.uniforms.k.value;d.m.uniforms.li.value=mat.uniforms.li.value;for(const k in d.ly)d.ly[k].material.opacity=L[k]?L[k].material.opacity:O[k];}}
  const add_=o=>{s.add(o);return o;};
  const glow=(col,sz)=>{const g=add_(new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:col,blending:add,transparent:true,depthWrite:false,toneMapped:false})));g.scale.set(sz,sz,1);g.visible=false;return g;};
  const tubes={};function tube(key,curve,p,r,col,op,p0){const old=tubes[key];if(old){s.remove(old);old.geometry.dispose();old.material.dispose();tubes[key]=null;}p0=p0||0;if(p-p0<=.005)return;const N=160;const pts=curve.getPoints(N);const a=Math.floor(p0*N),b=Math.max(a+2,Math.round(p*N));const sub=new THREE.CatmullRomCurve3(pts.slice(a,b+1));const n=b-a;const m=new THREE.Mesh(new THREE.TubeGeometry(sub,n*2,r,6,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op==null?1:op,toneMapped:false,depthWrite:false,blending:op==null?THREE.NormalBlending:add}));m.renderOrder=50;s.add(m);tubes[key]=m;}
@@ -147,13 +147,13 @@ const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  // destellos de explosion (esfera de fuego que crece)
  const FB=Array.from({length:6},()=>{const m=add_(new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshBasicMaterial({color:0xffa030,transparent:true,blending:add,depthWrite:false,toneMapped:false})));m.visible=false;return m;});
  function fire(k,P,e,R){const m=FB[k];if(e<=0||e>1.6){m.visible=false;return;}m.visible=true;const u=eo(clamp(e/.5,0,1));m.position.copy(P);m.scale.set(R*u,R*u,R*u*.6);m.material.opacity=(1-clamp((e-.3)/1.3,0,1))*.9;m.material.color.setHSL(.08-.05*clamp(e,0,1),1,.6);}
- const cam=new THREE.PerspectiveCamera(40,W/H,.1,4000);cam.up.set(0,0,1);
+ const cam=new THREE.PerspectiveCamera(40,W/H,.5,4000);cam.up.set(0,0,1);
  function look(p,t,fov){cam.position.copy(p);cam.lookAt(t);cam.fov=fov||40;cam.updateProjectionMatrix();}
- function reset(){[...PUL,...GL].forEach(o=>o.visible=false);pk=0;gk=0;FANS.forEach(f=>f.visible=false);FB.forEach(f=>f.visible=false);WP.visible=false;clearT();for(const k in L)L[k].material.opacity=0;L.bord.material.opacity=.6;}
+ function reset(){[...PUL,...GL].forEach(o=>o.visible=false);pk=0;gk=0;FANS.forEach(f=>f.visible=false);FB.forEach(f=>f.visible=false);WP.visible=false;clearT();for(const k in L)L[k].material.opacity=0;for(const k in O)O[k]=0;L.bord.material.opacity=.6;}
  function prep(){if(!mat.uniforms.d.value&&TX.cwD){mat.uniforms.d.value=TX.cwD;mat.uniforms.n.value=TX.cwN;for(const k in L){L[k].material.map=TX['cw_'+k];L[k].material.needsUpdate=true;}
   for(const r in DM){const d=DM[r];d.m.uniforms.d.value=TX['cd_'+r+'D'];d.m.uniforms.n.value=TX['cd_'+r+'N'];for(const k in d.ly){d.ly[k].material.map=TX['cd_'+r+'_'+k];d.ly[k].material.needsUpdate=true;}}
   s.traverse(o=>{if(o.renderOrder==0&&o!==s&&!o.geometry?.parameters?.width)o.renderOrder=50;});}}
- return {s,cam,xy,mat,L,DM,sync,pathC,beam,tube,arc,pulse,dot,fan,fire,warheads,look,reset,prep,clearT};})();
+ return {s,cam,xy,mat,L,O,DM,sync,pathC,beam,tube,arc,pulse,dot,fan,fire,warheads,look,reset,prep,clearT};})();
 
 // ---------- CRINK: utilidades comunes de las tomas 3D (16:9): rótulos, banderas, render ----------
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -208,10 +208,11 @@ const SHOTS=[
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;CAPS.forEach(([k,ci,col],i)=>{LO(k).opacity=.45;const p=eo(clamp((t-.2-i*.15)/2.2,0,1));WM.beam('cv'+i,CV1.conv[i],p,.5,col);WM.dot(CV1.conv[i].getPoint(Math.max(.001,p)),6,0xffffff);WM.pulse(X(ci),t+i*.3,i==3?4:7,col,.8);});
   if(t>2.4){WM.pulse(LL(...C1.conv),t-2.4,10,0xffffff);WM.dot(LL(...C1.conv,.4),9,0xffffff);}
   const u=ease(clamp(t/3,0,1));const c=LL(45,85);WM.look(V3(c.x+lerp(-25,15,u),c.y-lerp(170,150,u),lerp(170,150,u)),V3(c.x,c.y+10,0),42);return [[WM.s,WM.cam]];},
- // 1 Rusia invade Ucrania (2022): flechas rojas
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ru').opacity=.5;LO('ua').opacity=eo(clamp(t/.5,0,1))*.55;
-  CV1.ua.forEach((a,i)=>{const p=eo(clamp((t-.5-i*.2)/1.3,0,1));WM.beam('ua'+i,a,p,.3,0xff2a1a);if(p>0){WM.dot(a.getPoint(Math.max(.001,p)),2.6,0xffffff);}if(p>.98)WM.pulse(a.getPoint(1),t-1.8-i*.2,2.2,0xff3a2a);});
-  const u=ease(clamp(t/3.6,0,1));const c=LL(49.2,33.5);WM.look(V3(c.x+lerp(-6,4,u),c.y-lerp(30,25,u),lerp(24,19,u)),V3(c.x,c.y+1.5,0),42);return [[WM.s,WM.cam]];},
+ // 1 Rusia invade Ucrania: la bandera rusa va ocupando el territorio (2014 -> marzo 2022 -> hoy), frente en rojo
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ru').opacity=.3;LO('ua').opacity=eo(clamp(t/.4,0,1))*.6;const O=WM.O;
+  const a14=eo(clamp((t-.35)/.4,0,1)),a22=eo(clamp((t-1.35)/.5,0,1)),a25=eo(clamp((t-2.85)/.5,0,1));O.occ14=a14*.95*(1-a22);O.occ22=a22*.95*(1-a25);O.occ25=a25*.95;
+  if(t>1.35&&t<3.1)CV1.ua.forEach((a,i)=>{const p=eo(clamp((t-1.35-i*.1)/.8,0,1));WM.beam('ua'+i,a,p,.3,0xff2a1a,0,1-eo(clamp((t-2.7)/.4,0,1)));if(p>0&&t<2.8)WM.dot(a.getPoint(Math.max(.001,p)),2.6,0xffffff);});
+  const u=ease(clamp(t/4.4,0,1));const c=LL(48.6,33.5);WM.look(V3(c.x+lerp(-6,4,u),c.y-lerp(30,25,u),lerp(25,20,u)),V3(c.x,c.y+1.5,0),42);return [[WM.s,WM.cam]];},
  // 2 miles de sanciones: Europa (Occidente) dispara sanciones sobre Moscú
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('west').opacity=eo(clamp(t/.5,0,1))*.7;LO('ru').opacity=.55;
   CV1.sanc.forEach((a,i)=>{const p=eo(clamp((t-.3-i*.15)/1.1,0,1));WM.beam('sa'+i,a,p,.35,0x4f8dff);WM.dot(a.getPoint(Math.max(.001,p)),4,0xffffff);});
@@ -234,7 +235,7 @@ const SHOTS=[
   CV1.nk.forEach((a,i)=>WM.beam('nk'+i,a,1,.06,0xffd21a,0,(1-i*.22)*.7));WM.fire(0,P.clone().setZ(.4),t-.3,1.1);WM.fire(1,P.clone().setZ(.4),t-.55,1.6);if(t>.3){WM.pulse(P,t-.3,5,0xff7a2a);WM.dot(P,4,0xffe0b0);}
   const u=ease(clamp(t/3.6,0,1));WM.look(V3(P.x+lerp(-12,-6,u),P.y-lerp(26,22,u),lerp(22,18,u)),V3(P.x-3,P.y-1,0),42);return [[WM.s,WM.cam]];},
  // 7 Irán castigado desde 1979
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=eo(clamp((t-.2)/.5,0,1))*(.65+.3*Math.max(0,Math.sin(t*12))*(t<1.2?1:0));WM.pulse(X('teh'),t,4,0x2ecc71);WM.dot(X('teh'),3,0xffffff);
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=eo(clamp((t-.2)/.5,0,1))*.7;WM.pulse(X('teh'),t,4,0x2ecc71);WM.dot(X('teh'),3,0xffffff);
   const u=ease(clamp(t/3.6,0,1));const c=LL(32.5,54);WM.look(V3(c.x+lerp(8,-6,u),c.y-lerp(30,26,u),lerp(26,22,u)),V3(c.x,c.y+2,0),42);return [[WM.s,WM.cam]];},
  // 8 no puede vender su petróleo: rutas bloqueadas y una ruta oculta a China
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.6;LO('cn').opacity=.35;const bl=clamp((t-1.5)/.5,0,1);
@@ -263,7 +264,8 @@ function chipX(x,y,e){if(e<=0)return '';const k=.6+.4*eo(clamp(e/.35,0,1));let p
 const STP=[[58,45],[62,75],[56,100],[66,125],[60,140],[52,55],[64,60],[57,85]];
 function labels(i,lt){let o='';
  if(i==0){o+=topL('CADA UNO','LLEGÓ POR SU PROPIO CAMINO',lt-.4);[['RUSIA',[61,95],50],['CHINA',[33,103],46],['IRÁN',[32.5,54],36],['COREA DEL NORTE',[41,127],26]].forEach(([n,ll,s],j)=>o+=tag(LL(...ll),n,lt-.2,s));}
- if(i==1){o+=topL('24 · FEB · 2022','RUSIA INVADE UCRANIA',lt-.4);o+=tag(LL(49,31.5),'UCRANIA',lt-.3,58);o+=tag(LL(54,37),'RUSIA',lt-.3,52,'#cfe3ff');o+=tag(LL(50.45,30.5),'KIEV',lt-1.6,34,'#ffd21a',-30);}
+ if(i==1){if(lt<1.35)o+=topL('2014','RUSIA TOMA CRIMEA',lt-.35);else if(lt<2.85)o+=topL('24 · FEB · 2022','RUSIA INVADE UCRANIA',lt-1.35);else o+=topL('HOY','≈ 1/5 DE UCRANIA OCUPADA',lt-2.85);
+  o+=tag(LL(49.6,30.6),'UCRANIA',lt-.2,58);o+=tag(LL(51.6,40.5),'RUSIA',lt-.2,52,'#cfe3ff');o+=tag(LL(50.45,30.5),'KIEV',lt-1.4,32,'#ffd21a',-30);o+=tag(LL(45.3,34.2),'CRIMEA',lt-.5,30,'#fff',40);}
  if(i==2){o+=topL('MILES DE SANCIONES','OCCIDENTE CONTRA RUSIA',lt-.3);o+=tag(LL(50,9),'EUROPA',lt-.3,48,'#cfe3ff');o+=tag(X('mos'),'MOSCÚ',lt-1.3,44,'#fff',-40);
   STP.forEach((p,j)=>{const [x,y,ok]=proj(LL(...p),WM.cam);if(ok)o+=stamp('SANCIÓN',x,y,lt-1.4-j*.22,'#ff3b30',(j%3-1)*9,34);});}
  if(i==3){o+=listV([['❄','RESERVAS CONGELADAS','≈ 300.000 MILLONES DE DÓLARES'],['✖','BANCOS FUERA DE SWIFT','SIN PAGOS CON EL MUNDO'],['⛽','EUROPA DEJA SU GAS','SE APAGAN LOS GASODUCTOS']],lt-.3,1230,620);o+=tag(LL(57,40),'RUSIA',lt,52,'#cfe3ff');o+=tag(LL(51,10),'EUROPA',lt,44,'#cfe3ff');}

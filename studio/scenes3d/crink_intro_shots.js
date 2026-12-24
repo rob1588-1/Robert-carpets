@@ -17,10 +17,10 @@ const SHOTS=[
   const w=X('was');if(t>2.1){WM.pulse(w,t-2.1,14,0xff3b30);WM.dot(w,7,0xffffff);}
   const u=ease(clamp(t/3.6,0,1));const c=WM.xy(30,lerp(150,175,u));WM.look(V3(c.x,c.y-lerp(260,300,u),lerp(260,300,u)),V3(c.x,c.y+20,0),44);return [[WM.s,WM.cam]];},
  // 3 CRINK: los cuatro paises se encienden uno a uno
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;CAPS.forEach(([k,ci,col],i)=>{const a=t-.25-i*.9;if(a>0){LO(k).opacity=eo(clamp(a/.5,0,1))*(.7+.3*Math.max(0,Math.sin(a*12))*(a<.6?1:0));WM.pulse(X(ci),a,i==3?5:9,col);WM.dot(X(ci),4,0xffffff);}});
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;CAPS.forEach(([k,ci,col],i)=>{const a=t-.25-i*.9;if(a>0){LO(k).opacity=eo(clamp(a/.5,0,1))*.75;WM.pulse(X(ci),a,i==3?5:9,col);WM.dot(X(ci),4,0xffffff);}});
   const u=ease(clamp(t/5,0,1));const c=WM.xy(45,lerp(78,92,u));WM.look(V3(c.x+lerp(-30,20,u),c.y-lerp(190,175,u),lerp(195,175,u)),V3(c.x,c.y+4,0),42);return [[WM.s,WM.cam]];},
  // 4 un enemigo en comun: de las cuatro capitales a Washington
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;CAPS.forEach(([k],i)=>LO(k).opacity=.6);LO('us').opacity=.5+.2*Math.sin(t*8);
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;CAPS.forEach(([k],i)=>LO(k).opacity=.6);LO('us').opacity=eo(clamp(t/.5,0,1))*.6;
   ARC.fw.forEach((a,i)=>{const p=eo(clamp((t-.1-i*.1)/1.6,0,1));WM.beam('fw'+i,a,p,.55,CAPS[i][2]);WM.dot(a.getPoint(Math.max(.001,p)),6,0xffffff);});
   const w=X('was');if(t>1.4){WM.pulse(w,t-1.4,16,0xff3b30);WM.dot(w,8,0xffffff);}
   const u=ease(clamp(t/2.6,0,1));const c=WM.xy(35,150);WM.look(V3(c.x+lerp(-30,0,u),c.y-310,lerp(300,330,u)),V3(c.x,c.y+25,0),46);return [[WM.s,WM.cam]];},
