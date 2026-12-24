@@ -86,6 +86,30 @@ SHS={'intro':[
  ('map','real/crink/m3d/c2_9.mp4',0,3.6,[],{}),
  ('map','real/crink/m3d/c2_10.mp4',0,4.0,[],{'flash':1}),
 ],
+'c3':[
+ ('map','real/crink/m3d/c3_0.mp4',0,3.0,[],{}),
+ ('clip','real/sar_cam5.mp4',4,2.4,['lt_sarmat','crm'],{'flash':1}),
+ ('map','real/crink/m3d/c3_1.mp4',0,3.6,[],{'flash':1}),
+ ('clip','real/yars_silo.mp4',1.5,1.8,['crm'],{}),
+ ('map','real/crink/m3d/c3_2.mp4',0,3.4,[],{'flash':1}),
+ ('clip','real/crink/d07_lanzadores_arriba.mp4',0,2.2,['lt_cnmis'],{}),
+ ('map','real/crink/m3d/c3_3.mp4',0,2.4,[],{'flash':1}),
+ ('clip','real/kn_desfile2.mp4',0,2.0,['lt_kn08'],{}),
+ ('map','real/crink/m3d/c3_4.mp4',0,2.4,[],{'flash':1}),
+ ('map','real/crink/m3d/c3_5.mp4',0,3.6,[],{'flash':1}),
+ ('clip','real/crink/d02_tropas_diagonal.mp4',0,2.4,['lt_cnejer'],{'flash':1}),
+ ('map','real/crink/m3d/c3_6.mp4',0,3.6,[],{}),
+ ('map','real/crink/m3d/c3_7.mp4',0,3.4,[],{'flash':1}),
+ ('clip','real/crink/r04_tanque_bosque.mp4',0,1.8,[],{}),
+ ('map','real/crink/m3d/c3_8.mp4',0,3.4,[],{'flash':1}),
+ ('map','real/crink/m3d/c3_9.mp4',0,3.6,[],{'flash':1}),
+ ('clip','real/crink/fz_f09_portaaviones_fujian.mp4',0,2.6,['lt_fujian'],{'nodrift':1,'flash':1}),
+ ('map','real/crink/m3d/c3_10.mp4',0,3.6,[],{}),
+ ('clip','real/sub_escolta.mp4',2,2.4,['lt_subru','crm'],{'flash':1}),
+ ('clip','real/bulava_noche.mp4',3,2.0,['crm'],{}),
+ ('map','real/crink/m3d/c3_11.mp4',0,3.4,[],{'flash':1}),
+ ('map','real/crink/m3d/c3_12.mp4',0,4.0,[],{'flash':1}),
+],
 'c1_v1':[
  ('clip','real/crink/r05_tanque_avanza.mp4',.5,3.2,['lt_ucr'],{}),
  ('map','out/CR_c1.mp4',0,10.1,[],{'flash':1}),
@@ -113,7 +137,7 @@ def seg(i):
  for j,o in enumerate(ovs):
   k=j+1
   if o=='title':f.append(f'[{k}]format=rgba,fade=in:st=1.1:d=.7:alpha=1[o{k}]');x='0'
-  elif o=='cr':f.append(f'[{k}]format=rgba,fade=in:st=.3:d=.4:alpha=1,fade=out:st={d-.4}:d=.3:alpha=1[o{k}]');x='0'
+  elif o.startswith('cr'):f.append(f'[{k}]format=rgba,fade=in:st=.3:d=.4:alpha=1,fade=out:st={d-.4}:d=.3:alpha=1[o{k}]');x='0'
   elif o.startswith('lt'):f.append(f'[{k}]format=rgba,fade=in:st=.45:d=.25:alpha=1,fade=out:st={d-.55}:d=.4:alpha=1[o{k}]');x="'if(lt(t,.45),-500,-500*pow(max(0,1-(t-.45)/.5),3))'"
   else:f.append(f'[{k}]format=rgba,fade=in:st=.6:d=.2:alpha=1,fade=out:st={d-.5}:d=.35:alpha=1[o{k}]');x="'if(lt(t,.6),300,300*pow(max(0,1-(t-.6)/.35),3))'"
   f.append(f'[{cur}][o{k}]overlay=x={x}:y=0:shortest=1[w{k}]');cur=f'w{k}'
