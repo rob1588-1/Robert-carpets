@@ -10,6 +10,8 @@ const L={
  lt_desfile:lt('MISILES, DRONES Y TANQUES','DESFILAN FRENTE A LOS LÍDERES'),
  st_mensaje:st('UN MENSAJE PARA WASHINGTON'),
  lt_iran:lt('28 DE FEBRERO DE 2026','EE. UU. E ISRAEL BOMBARDEAN IRÁN'),
+ lt_ucr:lt('RUSIA INVADE UCRANIA','24 DE FEBRERO DE 2022'),
+ lt_kim:lt('COREA DEL NORTE','KIM JONG-UN'),
  st_q:st('¿LO ABANDONARON… O LO AYUDAN EN SECRETO?'),
 };
 (async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:1920,height:1080}});

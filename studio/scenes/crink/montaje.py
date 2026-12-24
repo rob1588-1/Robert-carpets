@@ -1,10 +1,10 @@
 # Montaje CRINK (16:9, sin audio). Uso desde studio/: python3 scenes/crink/montaje.py NOMBRE
 import subprocess,sys,os,json
 from concurrent.futures import ThreadPoolExecutor
-NAME=sys.argv[1] if len(sys.argv)>1 else 'CRINK_intro_mudo'
+CH=sys.argv[1] if len(sys.argv)>1 else 'intro';NAME=sys.argv[2] if len(sys.argv)>2 else 'CRINK_'+CH+'_mudo'
 O='scenes/crink/ovl/';TMP='out/seg_crink';os.makedirs(TMP,exist_ok=True)
 # (tipo, fuente, inicio, duracion, rotulos, opciones)
-SH=[
+SHS={'intro':[
  ('clip','real/crink/p03_xi_putin_kim_caminan.mp4',0,3.6,['lt_pekin'],{}),
  ('clip','real/crink/p06_entran_por_la_puerta.mp4',0,3.5,['st_juntos'],{}),
  ('clip','real/crink/p01_grupo_lideres.mp4',0,1.0,[],{}),
@@ -18,7 +18,19 @@ SH=[
  ('clip','real/crink/i01_iran_misil_lanzamiento.mp4',2.2,4.2,['lt_iran'],{'flash':1}),
  ('clip','real/crink/s05_explosion_cielo.mp4',0,2.2,[],{}),
  ('clip','real/crink/p08_xi_saluda.mp4',0,3.6,['st_q'],{}),
-]
+],
+'c1':[
+ ('clip','real/crink/r05_tanque_avanza.mp4',.5,3.2,['lt_ucr'],{}),
+ ('map','out/CR_c1.mp4',0,10.1,[],{'flash':1}),
+ ('clip','real/crink/r09_tanque_dispara_torreta.mp4',0,2.9,[],{}),
+ ('map','out/CR_c1.mp4',10.3,6.9,[],{'flash':1}),
+ ('clip','real/crink/fz_f01_kim_dispara.mp4',0,3,['lt_kim'],{'nodrift':1}),
+ ('map','out/CR_c1.mp4',17.3,7,[],{'flash':1}),
+ ('map','out/CR_c1.mp4',24.3,9.3,[],{}),
+ ('clip','real/crink/d06_tropas_marchan.mp4',.5,2.6,[],{}),
+ ('map','out/CR_c1.mp4',33.4,5.6,[],{'flash':1}),
+]}
+SH=SHS[CH]
 ENC=['-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-r','30','-an']
 def seg(i):
  kind,src,st,d,ovs,op=SH[i];out=f'{TMP}/{i:02d}.mp4'
