@@ -13,6 +13,7 @@ const L={
  g_tw:gq(968,548,'TAIWÁN','CHINA A 130 KM'),
  st_doscuatro:st('¿DOS GUERRAS? ¿O CUATRO?'),
  a_tw:hud(1,''),
+ lt_tratado:lt('PUTIN Y KIM','FIRMAN EL TRATADO · JUNIO 2024'),
  lt_jamenei_m:`<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center;filter:drop-shadow(0 6px 12px #000)"><div style="font:900 84px M;color:#fff;letter-spacing:3px">ALÍ JAMENEI</div><div style="font:800 40px M;color:#ffd60a;margin-top:6px">LÍDER SUPREMO DE IRÁN · 1989 – 2026</div></div>`,
  lt_b2:lt('28 DE FEBRERO DE 2026','BOMBARDEROS B-2 DE EE. UU.'),
  st_moscu:st('RUSIA: CONDENÓ LOS ATAQUES… Y NADA MÁS'),
