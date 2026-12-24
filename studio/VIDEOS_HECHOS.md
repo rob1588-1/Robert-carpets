@@ -29,6 +29,7 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 - Kaliningrado (probable; hay borrador en `narracion/kaliningrado.txt`)
 - Taiwán (Short; el usuario confirma que ya se hizo, 23-dic-2026; probablemente en la carpeta perdida)
 - Vietnam contra tres potencias (hay notas de investigación; confirmar si se subió)
+- Video LARGO (7:42): la flota fantasma de Rusia que mueve petróleo («¿Sabías que Rusia mueve petróleo con una flota fantasma…?»), 69 vistas (captura del 24-dic-2026)
 
 - Corea del Norte → EE. UU.: Hwasong-20, ruta por Alaska, daño y escudo GMD (Short 3D estilo dinámico, dic-2026; textos en `narracion/corea_eeuu_textos.md`)
 - Submarino Borei bajo el hielo: 16 misiles Bulava, ruta por el Polo, radares de Alaska (Short 3D + trozo del video IA del usuario, 23-dic-2026; textos en `narracion/submarino_hielo_textos.md`)
