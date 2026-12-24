@@ -74,9 +74,9 @@ function labels(i,lt){let o='';const A=AP.xy;
 const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
 const ov=document.getElementById('ov');
 function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=3;TROOPS.forEach(x=>x.visible=false);
+function render(t){const [i,lt]=shotAt(t);const NS=3;TROOPS.forEach(x=>x.visible=false);(window.HIDE||[]).forEach(x=>x.visible=false);
  for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
- AX.globalAlpha=1;let o=DEFS;o+=labels(i,lt);
+ AX.globalAlpha=1;let o=DEFS;o+=(window.LBL||labels)(i,lt);
  CUTS.slice(1).forEach(c=>{const d=t-c;if(d>=0&&d<.16)o+=`<rect width="1080" height="1920" fill="#fff" opacity="${.4*(1-d/.16)}"/>`;});
  ov.innerHTML=o;}
 window.render=render;
