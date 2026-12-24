@@ -1,0 +1,273 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Oswald;font-weight:600;src:url(../assets/Oswald-600.ttf)}
+@font-face{font-family:Oswald;font-weight:700;src:url(../assets/Oswald-700.ttf)}
+body{margin:0;background:#000;width:1920px;height:1080px;overflow:hidden}
+canvas{position:absolute;inset:0}#ov{position:absolute;inset:0}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+</style>
+<script src="../node_modules/three/build/three.min.js"></script>
+<script src="../node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="../node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="../node_modules/topojson-client/dist/topojson-client.min.js"></script>
+</head><body><svg id="ov" width="1920" height="1080"></svg><div id="vg"></div>
+<script>
+// ===== SARMAT 30 s: copia toma por toma del estilo de referencia (vertical 1080x1920) =====
+const W=1920,H=1080,D=46.8;
+const CUTS=[0,2.8,6.4,10,12.4,15.6,18.6,22.8,26.4,30.6,33,36.6,40,43.6,46.8];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>{x=clamp(x,0,1);return 1-Math.pow(1-x,3)},ei=x=>{x=clamp(x,0,1);return x*x*x},lerp=(a,b,u)=>a+(b-a)*u,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+function rng(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);R.autoClear=false;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.insertBefore(R.domElement,document.getElementById('ov'));
+const ACC=document.createElement('canvas');ACC.width=W;ACC.height=H;document.body.insertBefore(ACC,document.getElementById('ov'));R.domElement.style.visibility='hidden';const AX=ACC.getContext('2d');
+ACC.style.filter='contrast(1.1) saturate(1.06)';
+const add=THREE.AdditiveBlending;
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const TL=new THREE.TextureLoader();const TX={};let pend=0;
+function ld(k,f,cb){pend++;TL.load('../assets/'+f,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;TX[k]=t;cb&&cb(t);pend--;});}
+function xhr(f){const x=new XMLHttpRequest();x.open('GET',f,false);x.send();return JSON.parse(x.responseText);}
+ld('sa','clouds_sa.jpg');ld('nam','nam2_day.jpg');ld('earth','earth_eq.jpg');
+for(let i=0;i<10;i++){ld('c'+i,'cl3d/c'+i+'.png');ld('cb'+i,'cl3d/c'+i+'b.png');}
+const glowT=tex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.22,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const pm=new THREE.PMREMGenerator(R);
+// entorno degradado (cielo / horizonte / suelo) con un sol, para reflejos del metal
+function envGrad(top,hor,bot,sun,strips){const s=new THREE.Scene();const sh=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{a:{value:new THREE.Color(top)},b:{value:new THREE.Color(hor)},c:{value:new THREE.Color(bot)}},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a,b,c;varying vec3 p;void main(){float e=p.y;vec3 col=e>0.?mix(b,a,pow(e,.6)):mix(b,c,pow(-e,.5));gl_FragColor=vec4(col,1.);}'});
+ s.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),sh));if(sun){const m=new THREE.Mesh(new THREE.SphereGeometry(4,16,8),new THREE.MeshBasicMaterial({color:sun}));m.position.set(-25,30,20);s.add(m);}
+ (strips||[]).forEach(q=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(q[3],q[4]),new THREE.MeshBasicMaterial({color:q[5],side:THREE.DoubleSide}));m.position.set(q[0],q[1],q[2]);m.lookAt(0,0,0);s.add(m);});
+ return pm.fromScene(s,.02).texture;}
+const ENV_CL=envGrad(0x2a2f38,0x9aa3ad,0x3a3f46,0xffffff),ENV_SKY=envGrad(0x10244a,0xc8daef,0xe6eef7,0xffffff),ENV_ST=envGrad(0x020203,0x1a1c20,0x060607,null,[[0,40,0,60,10,0xffffff],[-40,10,20,10,40,0xaac4ff],[40,6,-10,8,30,0xffffff]]);
+// ---------- textura del casco (paneles, costuras, escotillas) ----------
+const hullT=tex(2048,1024,(g,w,h)=>{g.fillStyle='#30353c';g.fillRect(0,0,w,h);const r=rng(4);
+ for(let i=0;i<40000;i++){const v=r();g.fillStyle=v<.5?`rgba(0,0,0,${.04+r()*.06})`:`rgba(255,255,255,${.02+r()*.04})`;g.fillRect(r()*w,r()*h,1+r()*3,1+r()*60);}
+ g.strokeStyle='rgba(8,9,11,.85)';g.lineWidth=3;for(let i=0;i<16;i++){g.beginPath();g.moveTo(i*w/16,0);g.lineTo(i*w/16,h);g.stroke();}
+ for(let j=0;j<28;j++){const y=j*h/28;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+ for(let i=0;i<70;i++){const x=r()*w,y=r()*h,a=30+r()*90,b=20+r()*60;g.strokeStyle='rgba(10,11,13,.9)';g.lineWidth=2.5;g.strokeRect(x,y,a,b);g.fillStyle='rgba(255,255,255,.04)';g.fillRect(x+2,y+2,a-4,b-4);if(r()<.5){g.fillStyle='rgba(180,190,200,.5)';for(let k=0;k<4;k++){g.beginPath();g.arc(x+4+(k%2)*(a-8),y+4+(k>>1)*(b-8),2.2,0,7);g.fill();}}}
+ g.fillStyle='rgba(225,228,232,.75)';g.font='bold 26px sans-serif';for(let i=0;i<10;i++)g.fillText(['РС-28','№ 7 Л','НЕ СТУПАТЬ','А-12','ОПАСНО'][i%5],r()*w,r()*h);});
+const hullB=tex(2048,1024,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);g.strokeStyle='#202020';g.lineWidth=4;for(let i=0;i<16;i++){g.beginPath();g.moveTo(i*w/16,0);g.lineTo(i*w/16,h);g.stroke();}for(let j=0;j<28;j++){const y=j*h/28;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}const r=rng(4);for(let i=0;i<40000;i++)r();for(let i=0;i<70;i++){const x=r()*w,y=r()*h,a=30+r()*90,b=20+r()*60;g.strokeStyle='#303030';g.lineWidth=3;g.strokeRect(x,y,a,b);r();}});
+hullB.colorSpace=THREE.NoColorSpace;
+// ---------- el misil RS-28 (35 m x 3 m) ----------
+function mkSarmat(copper,env,eI){eI=eI||1;const G0=new THREE.Group(),G=new THREE.Group();const L=35,Rr=1.5;G.position.y=-L/2;G0.add(G);
+ const body=new THREE.MeshPhysicalMaterial({color:0xffffff,map:hullT,bumpMap:hullB,bumpScale:3,metalness:.82,roughness:.36,clearcoat:.35,clearcoatRoughness:.25,envMap:env,envMapIntensity:1.2*eI});
+ const noseMat=copper?new THREE.MeshPhysicalMaterial({color:0xb3714a,metalness:1,roughness:.24,clearcoat:.6,envMap:env,envMapIntensity:1.4,transparent:true}):new THREE.MeshPhysicalMaterial({color:0x22262c,metalness:.85,roughness:.22,clearcoat:.8,envMap:env,envMapIntensity:1.3,transparent:true});
+ const band=new THREE.MeshPhysicalMaterial({color:0x4a5058,metalness:1,roughness:.32,envMap:env,envMapIntensity:1.0});
+ const rv=new THREE.MeshStandardMaterial({color:0xc8cdd2,metalness:.9,roughness:.25,envMap:env,envMapIntensity:1.2});
+ const prof=[new THREE.Vector2(0,.2),new THREE.Vector2(Rr*.97,.2),new THREE.Vector2(Rr,.6),new THREE.Vector2(Rr,L*.72)];
+ const lathe=new THREE.Mesh(new THREE.LatheGeometry(prof,96),body);G.add(lathe);
+ const np=[];const Ln=L*.28;for(let i=0;i<=40;i++){const u=i/40;const rr=Rr*Math.sqrt(Math.max(0,1-Math.pow(u,1.9)));np.push(new THREE.Vector2(Math.max(rr,.04),L*.72+u*Ln));}
+ const noseM=new THREE.Mesh(new THREE.LatheGeometry(np,96),noseMat);G.add(noseM);
+ const BANDS=[.03,.15,.29,.43,.56,.66,.72];const rvG=new THREE.SphereGeometry(.055,6,5);const rvI=new THREE.InstancedMesh(rvG,rv,BANDS.length*2*56);let n=0;const M4=new THREE.Matrix4();
+ BANDS.forEach(f=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(Rr*1.025,Rr*1.025,.5,96,1,true),band);b.position.y=L*f;G.add(b);
+  const b2=new THREE.Mesh(new THREE.TorusGeometry(Rr*1.03,.05,8,96),band);b2.rotation.x=Math.PI/2;b2.position.y=L*f+.31;G.add(b2);const b3=b2.clone();b3.position.y=L*f-.31;G.add(b3);
+  for(const dy of [-.18,.18])for(let k=0;k<56;k++){const a=k/56*Math.PI*2;M4.makeTranslation(Math.cos(a)*Rr*1.04,L*f+dy,Math.sin(a)*Rr*1.04);rvI.setMatrixAt(n++,M4);}});G.add(rvI);
+ // canales de cables
+ for(const a of [0,Math.PI*.66]){const c=new THREE.Mesh(new THREE.BoxGeometry(.26,L*.68,.22),new THREE.MeshPhysicalMaterial({color:0x2a2e34,metalness:.8,roughness:.4,envMap:env}));c.position.set(Math.cos(a)*(Rr+.1),L*.37,Math.sin(a)*(Rr+.1));c.rotation.y=-a;G.add(c);}
+ const noz=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.42,1.0,64,1,true),new THREE.MeshStandardMaterial({color:0x1a1c20,metalness:.9,roughness:.45,side:THREE.DoubleSide,envMap:env}));noz.position.y=-.1;G.add(noz);
+ // ojivas doradas en anillo (visibles con la punta transparente)
+ const WH=new THREE.Group();const gold=new THREE.MeshPhysicalMaterial({color:0xd8ae4a,metalness:1,roughness:.18,clearcoat:.5,envMap:env,envMapIntensity:1.8,emissive:0x2a1800});
+ for(let i=0;i<10;i++){const a=i/10*Math.PI*2;const cn=new THREE.Mesh(new THREE.ConeGeometry(.34,2.6,40),gold);cn.position.set(Math.cos(a)*.86,L*.79,Math.sin(a)*.86);cn.rotation.z=-Math.cos(a)*.12;cn.rotation.x=Math.sin(a)*.12;WH.add(cn);
+  const bs=new THREE.Mesh(new THREE.CylinderGeometry(.34,.3,.4,32),new THREE.MeshPhysicalMaterial({color:0x6b5320,metalness:1,roughness:.3,envMap:env}));bs.position.set(Math.cos(a)*.86,L*.79-1.45,Math.sin(a)*.86);WH.add(bs);}
+ const bus=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.35,1.2,48),new THREE.MeshPhysicalMaterial({color:0x5a6068,metalness:.95,roughness:.3,envMap:env}));bus.position.y=L*.735;WH.add(bus);
+ WH.visible=false;G.add(WH);G0.userData={noseMat,WH,L};return G0;}
+// estelas de aire helicoidales alrededor del casco
+const strT=tex(256,16,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.15,'rgba(255,255,255,.9)');gr.addColorStop(.6,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);const g2=g.createLinearGradient(0,0,0,h);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(.5,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=g2;g.fillRect(0,0,w,h);});
+function mkStreams(n,len,r0){const G=new THREE.Group();const rs=rng(91);const L=[];
+ for(let i=0;i<n;i++){const a0=rs()*Math.PI*2,tw=(rs()-.5)*2.4,rr=r0+rs()*.9;const pts=[];for(let k=0;k<=40;k++){const u=k/40;const a=a0+tw*u;pts.push(new THREE.Vector3(Math.cos(a)*(rr+u*u*1.2),17.5-u*len,Math.sin(a)*(rr+u*u*1.2)));}
+  const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.035+rs()*.04,6,false),new THREE.MeshBasicMaterial({map:strT,transparent:true,depthWrite:false,blending:add,opacity:.6,color:0xe8f0ff}));
+  tb.material.map=strT.clone();tb.material.map.needsUpdate=true;tb.material.map.wrapS=THREE.RepeatWrapping;tb.userData={ph:rs(),sp:.8+rs()*.8};G.add(tb);L.push(tb);}
+ G.userData.L=L;return G;}
+function animStreams(G,t){G.userData.L.forEach(tb=>{tb.material.map.offset.x=-(t*tb.userData.sp+tb.userData.ph);tb.material.opacity=.35+.3*Math.sin(t*7+tb.userData.ph*9);});}
+// ---------- mundo de nubes oscuras (tomas 1 y 2) ----------
+// ---------- Tierra vista desde gran altura (tomas 3, 7, 8, 9) ----------
+const RE=6371;const ll3=(lat,lon,r)=>{const ph=(lon+180)/360*Math.PI*2,th=(90-lat)/180*Math.PI;return new THREE.Vector3(-Math.cos(ph)*Math.sin(th)*r,Math.cos(th)*r,Math.sin(ph)*Math.sin(th)*r);};
+function mkEarthView(texKey,la0,lo0,la1,lo1,haze,skyTop){const s=new THREE.Scene();
+ const geo=new THREE.SphereGeometry(RE,384,256,(lo0+180)/360*Math.PI*2,(lo1-lo0)/360*Math.PI*2,(90-la1)/180*Math.PI,(la1-la0)/180*Math.PI);
+ const mat=new THREE.ShaderMaterial({uniforms:{map:{value:null},cam:{value:new THREE.Vector3()},hz:{value:new THREE.Color(haze)},hs:{value:1}},
+  vertexShader:'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+  fragmentShader:'uniform sampler2D map;uniform vec3 cam,hz;uniform float hs;varying vec2 vU;varying vec3 vW;void main(){vec3 c=texture2D(map,vU).rgb;c=clamp((c-.02)*1.08,0.,1.);c=c*vec3(.95,1.,1.06);float d=length(vW-cam);float h=1.-exp(-d/(hs*380.));float e=min(min(vU.x,1.-vU.x),min(vU.y,1.-vU.y));h=max(h,1.-smoothstep(0.,.08,e));c=mix(c,hz,clamp(h*.85,0.,1.));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
+ const e=new THREE.Mesh(geo,mat);s.add(e);
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(20000,64,32),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{up:{value:new THREE.Vector3(0,1,0)},hd:{value:-.05},hz:{value:new THREE.Color(haze)},tp:{value:new THREE.Color(skyTop)}},
+  vertexShader:'varying vec3 vD;void main(){vD=normalize((modelMatrix*vec4(position,1.)).xyz-cameraPosition);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform vec3 up,hz,tp;uniform float hd;varying vec3 vD;void main(){float e=dot(normalize(vD),up)-hd;vec3 mid=vec3(.32,.5,.76);vec3 c=e<.06?mix(hz,mid,smoothstep(0.,.06,e)):mix(mid,tp,smoothstep(.06,.55,e));c+=vec3(.5,.65,.9)*exp(-abs(e)*60.)*.35;gl_FragColor=vec4(pow(c,vec3(2.2)),1.);\n#include <colorspace_fragment>\n}'}));
+ s.add(sky);s.renderOrder=0;
+ const cam=new THREE.PerspectiveCamera(32,W/H,1,40000);
+ return {s,cam,mat,sky,set(lat,lon,alt,heading,pitch,fov){if(!mat.uniforms.map.value&&TX[texKey])mat.uniforms.map.value=TX[texKey];const p=ll3(lat,lon,RE+alt);cam.position.copy(p);const up=p.clone().normalize();
+   const north=new THREE.Vector3(0,1,0).sub(up.clone().multiplyScalar(up.y)).normalize();const east=north.clone().cross(up).normalize();const hd=heading*Math.PI/180,pt=pitch*Math.PI/180;
+   const fw=north.clone().multiplyScalar(Math.cos(hd)).add(east.clone().multiplyScalar(Math.sin(hd))).multiplyScalar(Math.cos(pt)).add(up.clone().multiplyScalar(Math.sin(pt)));cam.up.copy(up);cam.lookAt(p.clone().add(fw));cam.fov=fov;cam.updateProjectionMatrix();
+   mat.uniforms.cam.value.copy(p);sky.position.copy(p);sky.material.uniforms.up.value.copy(up);sky.material.uniforms.hd.value=-Math.sqrt(2*alt/RE);}};}
+// escena del misil sobre la Tierra (se dibuja encima)
+// ---------- parlamento (toma 4) ----------
+// ---------- globo con la ruta por el Polo Sur (toma 5) ----------
+// ---------- estudio oscuro con el misil y una persona (toma 6) ----------
+const FONT=xhr('../node_modules/three/examples/fonts/helvetiker_bold.typeface.json');
+function textShapes(txt,size){const sc=size/FONT.resolution;let ox=0;const shapes=[];for(const ch of txt){const gph=FONT.glyphs[ch]||FONT.glyphs['?'];if(gph.o){const o=gph.o.split(' ');const p=new THREE.ShapePath();for(let i=0;i<o.length;){const a=o[i++];if(a==='m')p.moveTo(o[i++]*sc+ox,o[i++]*sc);else if(a==='l')p.lineTo(o[i++]*sc+ox,o[i++]*sc);else if(a==='q'){const x=o[i++]*sc+ox,y=o[i++]*sc,x1=o[i++]*sc+ox,y1=o[i++]*sc;p.quadraticCurveTo(x1,y1,x,y);}else if(a==='b'){const x=o[i++]*sc+ox,y=o[i++]*sc,x1=o[i++]*sc+ox,y1=o[i++]*sc,x2=o[i++]*sc+ox,y2=o[i++]*sc;p.bezierCurveTo(x1,y1,x2,y2,x,y);}}shapes.push(...p.toShapes());}ox+=gph.ha*sc;}return {shapes,w:ox};}
+function text3D(txt,size,depth,mat,mat2){const {shapes,w}=textShapes(txt,size);const g=new THREE.ExtrudeGeometry(shapes,{depth,bevelEnabled:true,bevelThickness:size*.04,bevelSize:size*.025,bevelSegments:3,curveSegments:8});g.translate(-w/2,0,0);return new THREE.Mesh(g,[mat,mat2||mat]);}
+// ---------- mapa de Norteamérica con radares (tomas 10 y 11) ----------
+// ---------- CRINK: mapa 3D de Europa a Washington (lon 0..305, lat 75..-15, Mercator), noche/día, cada país con su bandera ----------
+ld('cwD','crw_day.jpg');ld('cwN','crw_night.jpg');['bord','ru','cn','ir','kp','us','ua','west'].forEach(k=>ld('cw_'+k,'crw_'+k+'.png'));
+const DREG={ua:[18,52,60,40,['bord','ru','ua','west','occ14','occ22','occ25']],ko:[117,147,46,28,['bord','cn','kp','ru','west']],ir:[38,68,42,20,['bord','ir']]};
+for(const r in DREG){ld('cd_'+r+'D','crd_'+r+'_day.jpg');ld('cd_'+r+'N','crd_'+r+'_night.jpg');DREG[r][4].forEach(k=>ld('cd_'+r+'_'+k,'crw_d_'+r+'_'+k+'.png'));}
+const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
+ const L0=0,L1=305,A0=75,A1=-15;const Wm=659,Hm=Wm*3528/8192;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
+ const xy=(lat,lon,z)=>{if(lon<0)lon+=360;return new THREE.Vector3((lon-L0)/(L1-L0)*Wm-Wm/2,(my(lat)-m0)/(m1-m0)*Hm-Hm/2,z||0);};
+ const mat=new THREE.ShaderMaterial({uniforms:{d:{value:null},n:{value:null},k:{value:0},li:{value:1}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D d,n;uniform float k,li;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb*vec3(1.02,1.06,1.12);vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 nb=b*.55+vec3(1.,.72,.38)*smoothstep(.05,.4,L)*.95*li;vec3 dn=a*.04+nb;vec3 c=mix(dn,a,k);float e=smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);}'});
+ s.add(new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mat));
+ let lo_=1;const lay=(z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false}));m.position.z=z;m.renderOrder=Math.round(z*100);s.add(m);return m;};
+ const L={bord:lay(.09),ru:lay(.03),cn:lay(.05),ir:lay(.04),kp:lay(.06),us:lay(.045),ua:lay(.035),west:lay(.032)};
+ // zonas de detalle (textura 100 px/grado encima del mapa general)
+ const DM={};const LZ={west:.01,ru:.02,ua:.025,occ14:.026,occ22:.027,occ25:.028,ir:.03,cn:.035,kp:.04,bord:.06};const O={occ14:0,occ22:0,occ25:0};
+ for(const r in DREG){const [l0,l1,a0,a1,ks]=DREG[r];const p0=xy(a1,l0),p1=xy(a0,l1);const w=p1.x-p0.x,h=p1.y-p0.y;
+  const m=mat.clone();m.transparent=true;m.depthWrite=false;m.depthTest=false;m.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);','gl_FragColor=vec4(pow(max(c,0.),vec3(1./2.2)),e);').replace('smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y)','smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y)');
+  const base=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);base.position.set(p0.x+w/2,p0.y+h/2,.1);base.renderOrder=10;s.add(base);const ly={};
+  ks.forEach(k=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false,toneMapped:false}));q.position.set(p0.x+w/2,p0.y+h/2,.1+LZ[k]);q.renderOrder=11+Object.keys(LZ).indexOf(k);s.add(q);ly[k]=q;});
+  DM[r]={base,m,ly};}
+ function sync(){for(const r in DM){const d=DM[r];d.m.uniforms.k.value=mat.uniforms.k.value;d.m.uniforms.li.value=mat.uniforms.li.value;for(const k in d.ly)d.ly[k].material.opacity=L[k]?L[k].material.opacity:O[k];}}
+ const add_=o=>{s.add(o);return o;};
+ const glow=(col,sz)=>{const g=add_(new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:col,blending:add,transparent:true,depthWrite:false,toneMapped:false})));g.scale.set(sz,sz,1);g.visible=false;return g;};
+ const tubes={};function tube(key,curve,p,r,col,op,p0){const old=tubes[key];if(old){s.remove(old);old.geometry.dispose();old.material.dispose();tubes[key]=null;}p0=p0||0;if(p-p0<=.005)return;const N=160;const pts=curve.getPoints(N);const a=Math.floor(p0*N),b=Math.max(a+2,Math.round(p*N));const sub=new THREE.CatmullRomCurve3(pts.slice(a,b+1));const n=b-a;const m=new THREE.Mesh(new THREE.TubeGeometry(sub,n*2,r,6,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op==null?1:op,toneMapped:false,depthWrite:false,blending:op==null?THREE.NormalBlending:add}));m.renderOrder=50;s.add(m);tubes[key]=m;}
+ function beam(key,curve,p,r,col,p0,o){tube(key,curve,p,r*.45,0xffffff,o==null?null:o,p0);tube(key+'g',curve,p,r*2.4,col,.5*(o==null?1:o),p0);}
+ function clearT(){for(const k in tubes){if(tubes[k]){s.remove(tubes[k]);tubes[k].geometry.dispose();tubes[k]=null;}}}
+ function pathC(L,z,closed){return new THREE.CatmullRomCurve3(L.map(p=>xy(p[0],p[1],z==null?.35:z)),!!closed);}
+ function arc(a,b,h,z0){const A=xy(a[0],a[1],z0||.3),B=xy(b[0],b[1],z0||.3);const P=[];for(let i=0;i<=24;i++){const u=i/24;const p=A.clone().lerp(B,u);p.z+=h*Math.sin(Math.PI*u);P.push(p);}return new THREE.CatmullRomCurve3(P);}
+ const PUL=Array.from({length:40},()=>add_(new THREE.Mesh(new THREE.RingGeometry(.86,1,96),new THREE.MeshBasicMaterial({color:0x5fe8ff,transparent:true,blending:add,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}))));let pk=0;
+ function pulse(P,t,sz,col,o){for(let j=0;j<3;j++){const r=PUL[pk++%PUL.length];r.visible=true;r.material.color.set(col||0x5fe8ff);const ph=(t*.9+j/3)%1;r.position.copy(P).setZ(.15);r.scale.setScalar(sz*(.15+ph));r.material.opacity=(1-ph)*.95*(o==null?1:o);}}
+ const GL=Array.from({length:60},()=>glow(0x7fe8ff,1));let gk=0;
+ function dot(P,sz,col,o){const g=GL[gk++%GL.length];g.visible=true;g.material.color.set(col||0x7fe8ff);g.material.opacity=o==null?1:o;g.position.copy(P);if(P.z<.3)g.position.z=.3;g.scale.set(sz,sz,1);}
+ // ojivas: nube de puntos que sube desde los cuatro paises
+ const NW=900,wpos=new Float32Array(NW*3),wseed=[];const r=rng(99);
+ const AREAS=[[[50,70],[40,140]],[[25,42],[85,120]],[[27,37],[47,60]],[[38,42],[125,129.5]]];const WN=[560,240,0,100];
+ let q=0;AREAS.forEach((ar,i)=>{for(let j=0;j<WN[i];j++){if(q>=NW)break;wseed.push([ar[0][0]+r()*(ar[0][1]-ar[0][0]),ar[1][0]+r()*(ar[1][1]-ar[1][0]),r()]);q++;}});
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wpos,3));wg.setDrawRange(0,q);
+ const WP=add_(new THREE.Points(wg,new THREE.PointsMaterial({map:glowT,color:0xffb347,size:3.4,transparent:true,blending:add,depthWrite:false,toneMapped:false})));WP.visible=false;
+ const WA=[];{let c=0;WN.forEach((n,i)=>{for(let j=0;j<n;j++)WA.push(i);});}
+ function warheads(t,o,mask,sz,hs){WP.visible=o>0;WP.material.opacity=o;WP.material.size=sz||3.4;hs=hs||1;for(let i=0;i<q;i++){const [la,lo,sd]=wseed[i];const p=xy(la,lo);const u=mask&&!mask.includes(WA[i])?0:clamp((t-sd*1.2)/1.4,0,1);wpos[i*3]=p.x;wpos[i*3+1]=p.y;wpos[i*3+2]=.3+eo(u)*(8+sd*10)*hs;}wg.attributes.position.needsUpdate=true;}
+ const fanMat=()=>new THREE.ShaderMaterial({transparent:true,blending:add,depthWrite:false,side:THREE.DoubleSide,uniforms:{o:{value:0},col:{value:new THREE.Color(1,.5,.12)}},vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform float o;uniform vec3 col;varying vec2 vP;void main(){float d=length(vP);float an=atan(vP.y,vP.x);float sp=.35;float ed=smoothstep(.03,0.,sp-abs(an))*1.6;float rim=smoothstep(.04,0.,abs(d-.985))*.9;float fill=(.3+.6*(1.-d))*(1.-smoothstep(.97,1.,d));float a=(fill+ed*(1.-d*.55)+rim)*o;gl_FragColor=vec4(col*a+vec3(1.,.9,.7)*ed*.35*o,a);}'});
+ const FANS=[0,1].map(()=>{const m=add_(new THREE.Mesh(new THREE.CircleGeometry(1,64,-.35,.7),fanMat()));m.visible=false;return m;});
+ function fan(k,P,o,R,rot){const m=FANS[k];m.visible=o>0;m.position.copy(P).setZ(.2+k*.01);m.scale.setScalar(R);m.rotation.z=rot;m.material.uniforms.o.value=o;}
+ // destellos de explosion (esfera de fuego que crece)
+ const FB=Array.from({length:6},()=>{const m=add_(new THREE.Mesh(new THREE.SphereGeometry(1,24,16),new THREE.MeshBasicMaterial({color:0xffa030,transparent:true,blending:add,depthWrite:false,toneMapped:false})));m.visible=false;return m;});
+ function fire(k,P,e,R){const m=FB[k];if(e<=0||e>1.6){m.visible=false;return;}m.visible=true;const u=eo(clamp(e/.5,0,1));m.position.copy(P);m.scale.set(R*u,R*u,R*u*.6);m.material.opacity=(1-clamp((e-.3)/1.3,0,1))*.9;m.material.color.setHSL(.08-.05*clamp(e,0,1),1,.6);}
+ const cam=new THREE.PerspectiveCamera(40,W/H,.5,4000);cam.up.set(0,0,1);
+ function look(p,t,fov){cam.position.copy(p);cam.lookAt(t);cam.fov=fov||40;cam.updateProjectionMatrix();}
+ function reset(){[...PUL,...GL].forEach(o=>o.visible=false);pk=0;gk=0;FANS.forEach(f=>f.visible=false);FB.forEach(f=>f.visible=false);WP.visible=false;clearT();for(const k in L)L[k].material.opacity=0;for(const k in O)O[k]=0;L.bord.material.opacity=.6;}
+ function prep(){if(!mat.uniforms.d.value&&TX.cwD){mat.uniforms.d.value=TX.cwD;mat.uniforms.n.value=TX.cwN;for(const k in L){L[k].material.map=TX['cw_'+k];L[k].material.needsUpdate=true;}
+  for(const r in DM){const d=DM[r];d.m.uniforms.d.value=TX['cd_'+r+'D'];d.m.uniforms.n.value=TX['cd_'+r+'N'];for(const k in d.ly){d.ly[k].material.map=TX['cd_'+r+'_'+k];d.ly[k].material.needsUpdate=true;}}
+  s.traverse(o=>{if(o.renderOrder==0&&o!==s&&!o.geometry?.parameters?.width)o.renderOrder=50;});}}
+ return {s,cam,xy,mat,L,O,DM,sync,pathC,beam,tube,arc,pulse,dot,fan,fire,warheads,look,reset,prep,clearT};})();
+
+// ---------- CRINK: utilidades comunes de las tomas 3D (16:9): rótulos, banderas, render ----------
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+function proj(p,cam){const v=p.clone().project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H,v.z<1];}
+const CI={pek:[39.9,116.4],teh:[35.7,51.4],mos:[55.75,37.6],pyo:[39.03,125.75],was:[38.9,-77.04],isr:[31.6,34.9],ars:[20.5,63]};
+const X=(k,z)=>WM.xy(CI[k][0],CI[k][1],z);
+const CAPS=[['cn','pek',0xff3b30],['ru','mos',0x4da3ff],['ir','teh',0x2ecc71],['kp','pyo',0xffd21a]];
+const LO=k=>WM.L[k].material;
+function topL(a,b,e,y){if(e<=0)return '';y=y||150;const o=clamp(e/.2,0,1),k=1+.1*(1-eo(clamp(e/.3,0,1)));return `<g opacity="${o}" transform="translate(960,${y}) scale(${k})"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="96" fill="#ffd21a" stroke="#000" stroke-width="2" filter="url(#sh)" letter-spacing="2">${a}</text>`+(b?`<text y="66" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#fff" filter="url(#sh)" letter-spacing="3">${b}</text>`:'')+'</g>';}
+function flagC(code,x,y,r,e){if(e<=0)return '';const o=clamp(e/.25,0,1),k=.6+.4*eo(clamp(e/.35,0,1));let f='';const R2=2*r;
+ if(code=='us'){for(let i=0;i<13;i++)f+=`<rect x="${-r}" y="${-r+i*R2/13}" width="${R2}" height="${R2/13+1}" fill="${i%2?'#fff':'#b22234'}"/>`;f+=`<rect x="${-r}" y="${-r}" width="${r*.95}" height="${r*14/13}" fill="#3c3b6e"/>`;}
+ if(code=='cn'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#de2910"/><text x="${-r*.35}" y="${-r*.05}" font-size="${r*.9}" fill="#ffde00" text-anchor="middle">★</text>`;}
+ if(code=='ru'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#0039a6"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#d52b1e"/>`;}
+ if(code=='ir'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#239f40"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#da0000"/><circle r="${r*.18}" fill="none" stroke="#da0000" stroke-width="${r*.06}"/>`;}
+ if(code=='kp'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#024fa2"/><rect x="${-r}" y="${-r*.66}" width="${R2}" height="${r*1.32}" fill="#fff"/><rect x="${-r}" y="${-r*.6}" width="${R2}" height="${r*1.2}" fill="#ed1c27"/><circle cx="${-r*.3}" r="${r*.4}" fill="#fff"/><text x="${-r*.3}" y="${r*.2}" font-size="${r*.6}" fill="#ed1c27" text-anchor="middle">★</text>`;}
+ if(code=='il'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#fff"/><rect x="${-r}" y="${-r*.72}" width="${R2}" height="${r*.24}" fill="#0038b8"/><rect x="${-r}" y="${r*.48}" width="${R2}" height="${r*.24}" fill="#0038b8"/><path d="M0,${-r*.36} L${r*.31},${r*.18} L${-r*.31},${r*.18} Z M0,${r*.36} L${r*.31},${-r*.18} L${-r*.31},${-r*.18} Z" fill="none" stroke="#0038b8" stroke-width="${r*.07}"/>`;}
+ return `<g transform="translate(${x},${y}) scale(${k})" opacity="${o}"><clipPath id="fc${code}${x|0}${y|0}"><circle r="${r}"/></clipPath><g clip-path="url(#fc${code}${x|0}${y|0})">${f}</g><circle r="${r}" fill="none" stroke="#fff" stroke-width="5"/></g>`;}
+function tag(p,txt,e,sz,col,dy){if(e<=0)return '';const [x,y,ok]=proj(p,WM.cam);if(!ok)return '';const o=clamp(e/.25,0,1);return `<text x="${x}" y="${y+(dy||0)}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz||46}" fill="${col||'#fff'}" opacity="${o}" stroke="#000" stroke-width="1.5" filter="url(#sh)" letter-spacing="2">${txt}</text>`;}
+function counter(n,e,d){return Math.round(n*eo(clamp(e/(d||1.2),0,1))).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function stamp(txt,x,y,e,col,rot,fs){if(e<=0)return '';const k=1+1.2*(1-eo(clamp(e/.25,0,1)));const w=txt.length*fs*.62+60;return `<g transform="translate(${x},${y}) rotate(${rot||-8}) scale(${k})" opacity="${clamp(e/.12,0,1)}"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.5}" rx="10" fill="#000" fill-opacity=".45" stroke="${col}" stroke-width="9"/><text y="${fs*.36}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="4">${txt}</text></g>`;}
+const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
+const ov=document.getElementById('ov');
+function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
+function render(t){const [i,lt]=shotAt(t);const NS=3;
+ for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);WM.sync();R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
+ AX.globalAlpha=1;let o=DEFS;o+=labels(i,lt);ov.innerHTML=o;}
+window.render=render;
+(function wait(){if(pend>0||!document.fonts){setTimeout(wait,50);return;}document.fonts.load('600 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();
+
+// ---------- CRINK capítulo 5: la gran prueba, Irán 2026 ----------
+const LL=(a,b,z)=>WM.xy(a,b,z);
+const C5={isf:[32.65,51.67],nat:[33.72,51.73],for:[34.88,50.99],bnd:[27.18,56.27],tab:[38.08,46.29],ker:[34.31,47.06],
+ car:[24.2,60.2],bases:[[25.12,51.31],[24.25,54.55],[26.2,50.6],[29.35,47.52],[33.8,42.44]],
+ ports:[[27.18,56.27],[25.29,60.62],[28.97,50.84],[29.24,50.31]],
+ block:[[25.6,57.4],[25.0,58.4],[24.3,59.5],[23.7,60.6],[23.2,61.7]]};
+const CV5={
+ il:[CI.teh,C5.isf,C5.nat,C5.for,C5.tab].map((b,i)=>WM.arc(CI.isr,b,9+i)),
+ us:[C5.bnd,C5.isf,CI.teh].map((b,i)=>WM.arc(C5.car,b,4+i*1.5)),
+ ir:[[CI.isr,14],[C5.bases[0],6],[C5.bases[1],6],[C5.bases[2],6],[C5.bases[3],6],[C5.bases[4],7]].map(([b,h],i)=>WM.arc([[33,48],[32.5,51],[34,49],[30,52],[33.5,47],[34,46]][i],b,h)),
+ oil:Array.from({length:10},(_,i)=>WM.pathC([[26.9,56.4],[25,59],[17,66],[8,77],[5.8,80.5],[3,95],[2,103.8],[6,108],[15,113],[22,117.5]].map(p=>[p[0]+(i%3-1)*.4,p[1]]),.3)),
+ sec:WM.pathC([[46.3,48.0],[44,49.7],[41.5,50.6],[39,51],[37.5,49.6],[35.8,51.3]],.4),
+ sat:WM.pathC([[44,38],[38,46],[32,54],[26,62]],5)};
+function dark(lt,o){return `<rect width="1920" height="1080" fill="#04060b" opacity="${(o==null?.86:o)*clamp(lt/.25,0,1)}"/>`;}
+const SHOTS=[
+ // 0 en 2026 esta alianza tuvo su gran prueba
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.45+.2*Math.max(0,Math.sin(t*3));const u=ease(clamp(t/2.8,0,1));const c=LL(32.5,54);WM.look(V3(c.x,c.y-lerp(60,40,u),lerp(55,36,u)),V3(c.x,c.y+3,0),42);return [[WM.s,WM.cam]];},
+ // 1 28 de febrero: EE. UU. e Israel bombardean Irán
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.5;let f=0;CV5.il.forEach((a,i)=>{const p=eo(clamp((t-.2-i*.15)/1.1,0,1));WM.beam('il'+i,a,p,.12,0x5fa8ff);if(p>=1&&f<4)WM.fire(f++,a.getPoint(1),t-1.3-i*.15,1.6);});CV5.us.forEach((a,i)=>{const p=eo(clamp((t-.9-i*.2)/1.1,0,1));WM.beam('us'+i,a,p,.12,0xffffff);if(p>=1&&f<6)WM.fire(f++,a.getPoint(1),t-2-i*.2,1.6);});
+  const u=ease(clamp(t/3.6,0,1));const c=LL(30,lerp(46,52,u));WM.look(V3(c.x,c.y-lerp(46,40,u),lerp(40,34,u)),V3(c.x,c.y+3,0),44);return [[WM.s,WM.cam]];},
+ // 2 Irán responde con misiles contra Israel y las bases del Golfo
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.55;let f=0;C5.bases.forEach((p,i)=>{WM.dot(LL(...p),1.4,0x9fc8ff);});CV5.ir.forEach((a,i)=>{const p=eo(clamp((t-.2-i*.18)/1.2,0,1));WM.beam('ir'+i,a,p,.12,0xff5a2a);if(p>=1&&f<6)WM.fire(f++,a.getPoint(1),t-1.4-i*.18,1.4);});
+  const u=ease(clamp(t/3.6,0,1));const c=LL(29,lerp(44,48,u));WM.look(V3(c.x,c.y-lerp(44,48,u),lerp(38,42,u)),V3(c.x,c.y+3,0),44);return [[WM.s,WM.cam]];},
+ // 3 y cerró el estrecho de Ormuz
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=.15;LO('ir').opacity=.55;const g=WM.pathC([[27.15,56.1],[26.05,56.6]],.4);WM.beam('cl',g,eo(clamp((t-.3)/.5,0,1)),.5,0xff2a1a);WM.pulse(LL(26.56,56.3),t,3,0xff2a1a);
+  const u=ease(clamp(t/2.4,0,1));const c=LL(26.4,56.2);WM.look(V3(c.x+lerp(2,-1,u),c.y-lerp(11,9,u),lerp(9,7,u)),V3(c.x,c.y+.5,0),44);return [[WM.s,WM.cam]];},
+ // 4 el petróleo se disparó (gráfico)
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;const c=LL(26.4,56.2);WM.look(V3(c.x,c.y-12,9),V3(c.x,c.y,0),44);return [[WM.s,WM.cam]];},
+ // 5 el mundo miró a Moscú y a Pekín
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.5;LO('ru').opacity=eo(clamp((t-.5)/.4,0,1))*.55;LO('cn').opacity=eo(clamp((t-1)/.4,0,1))*.55;if(t>.5)WM.pulse(X('mos'),t-.5,7,0x4da3ff);if(t>1)WM.pulse(X('pek'),t-1,7,0xff3b30);
+  const u=ease(clamp(t/3,0,1));const c=LL(lerp(33,45,u),lerp(54,80,u));WM.look(V3(c.x,c.y-lerp(50,140,u),lerp(45,130,u)),V3(c.x,c.y+lerp(3,12,u),0),44);return [[WM.s,WM.cam]];},
+ // 6 Rusia: imágenes de satélite, ni un avión ni un soldado
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.5;LO('ru').opacity=.4;const p=clamp(t/4.2,0,1);const P=CV5.sat.getPoint(.15+.7*p);WM.dot(P,3.2,0xffffff);WM.dot(P,6,0x5fe8ff,.4);const g=P.clone();g.z=.3;WM.fan(0,g,.8,9,t*1.5);WM.pulse(g,t,4,0x5fe8ff,.6);
+  const u=ease(clamp(t/4.2,0,1));const c=LL(34,lerp(46,56,u));WM.look(V3(c.x,c.y-lerp(52,46,u),lerp(46,40,u)),V3(c.x,c.y+3,0),44);return [[WM.s,WM.cam]];},
+ // 7 China pidió paz y compró menos petróleo iraní
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.5;LO('cn').opacity=.55;const n=t<1.2?10:Math.max(2,Math.round(10-(t-1.2)*4));CV5.oil.forEach((a,i)=>{if(i>=n)return;const ph=((t*.14)+i/10)%1;WM.dot(a.getPoint(ph),3.2,0xffb347);WM.dot(a.getPoint(Math.max(0,ph-.015)),2,0xff7a2a,.6);});
+  const u=ease(clamp(t/3.6,0,1));const c=LL(18,lerp(76,92,u));WM.look(V3(c.x,c.y-lerp(120,108,u),lerp(105,95,u)),V3(c.x,c.y+8,0),44);return [[WM.s,WM.cam]];},
+ // 8 la marina de EE. UU. bloquea los puertos; Moscú y Pekín: «ilegal»
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=.1;LO('ir').opacity=.5;C5.ports.forEach((p,i)=>WM.pulse(LL(...p),t+i*.2,2.4,0xff2a1a,.7));C5.block.forEach((p,i)=>{const e=eo(clamp((t-.2-i*.15)/.4,0,1));if(e>0){WM.dot(LL(...p,.4),2.6*e,0xffffff);WM.dot(LL(...p,.4),5*e,0x4da3ff,.5);}});const b=WM.pathC(C5.block,.35);WM.beam('bk',b,eo(clamp((t-.4)/1.2,0,1)),.12,0x4da3ff,0,.8);
+  const u=ease(clamp(t/4.2,0,1));const c=LL(26,lerp(56,58.5,u));WM.look(V3(c.x+lerp(-4,3,u),c.y-lerp(26,22,u),lerp(22,19,u)),V3(c.x,c.y+1.5,0),44);return [[WM.s,WM.cam]];},
+ // 9 ¿lo dejaron solo?
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.7;LO('ru').opacity=.12;LO('cn').opacity=.12;WM.pulse(X('teh'),t,5,0x2ecc71,.8);
+  const u=ease(clamp(t/2.4,0,1));const c=LL(32.5,54);WM.look(V3(c.x,c.y-lerp(30,60,u),lerp(26,55,u)),V3(c.x,c.y+2,0),44);return [[WM.s,WM.cam]];},
+ // 10 enero 2026: pacto estratégico (documento)
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.5;LO('ru').opacity=.5;LO('cn').opacity=.5;const c=LL(43,80);WM.look(V3(c.x,c.y-150,140),V3(c.x,c.y+12,0),44);return [[WM.s,WM.cam]];},
+ // 11 no los obliga a pelear juntos… coordinación militar (triángulo)
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.55;LO('ru').opacity=.5;LO('cn').opacity=.5;[['teh','mos'],['mos','pek'],['pek','teh']].forEach(([a,b],i)=>{const p=eo(clamp((t-.2-i*.4)/1,0,1));WM.beam('tr'+i,WM.arc(CI[a],CI[b],10),p,.25,0xffd21a);});['teh','mos','pek'].forEach((k,i)=>WM.pulse(X(k),t+i*.3,6,[0x2ecc71,0x4da3ff,0xff3b30][i]));
+  const u=ease(clamp(t/3.2,0,1));const c=LL(43,lerp(72,82,u));WM.look(V3(c.x,c.y-lerp(150,135,u),lerp(140,125,u)),V3(c.x,c.y+12,0),44);return [[WM.s,WM.cam]];},
+ // 12 Rusia, en secreto: miles de misiles antiaéreos portátiles
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.5;LO('ru').opacity=.45;const p=eo(clamp((t-.3)/2.2,0,1));WM.beam('sc',CV5.sec,p,.1,0xc8d0dc,0,.55);for(let j=0;j<8;j++){const ph=((t*.25)+j/8)%1;if(ph<p)WM.dot(CV5.sec.getPoint(ph),1.3,0xffffff,.8);}
+  const u=ease(clamp(t/3.6,0,1));const c=LL(lerp(44,38,u),lerp(48,51,u));WM.look(V3(c.x+lerp(-6,4,u),c.y-lerp(30,26,u),lerp(26,22,u)),V3(c.x,c.y+2,0),44);return [[WM.s,WM.cam]];},
+ // 13 una ayuda que no se ve… pero que llega
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.6;LO('ru').opacity=.35;WM.beam('sc',CV5.sec,1,.08,0xc8d0dc,0,.35);if(t>1.2){WM.pulse(X('teh'),t-1.2,4,0x2ecc71);WM.dot(X('teh'),3,0xffffff);}
+  const u=ease(clamp(t/3,0,1));const c=LL(36,51.3);WM.look(V3(c.x,c.y-lerp(14,24,u),lerp(12,21,u)),V3(c.x,c.y+1,0),44);return [[WM.s,WM.cam]];},
+];
+function oilChart(lt){if(lt<=0)return '';let o=dark(lt,.9);const x0=300,y0=860,w=1320,h=520;o+=`<g opacity="${clamp(lt/.3,0,1)}"><line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="#556" stroke-width="3"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0-h}" stroke="#556" stroke-width="3"/>`;
+ const P=[];for(let i=0;i<=60;i++){const u=i/60;let v=.22+.03*Math.sin(u*20);if(u>.55)v+=Math.pow((u-.55)/.45,1.6)*.72+.02*Math.sin(u*40);P.push([x0+u*w,y0-v*h]);}
+ const n=Math.max(2,Math.floor(61*clamp((lt-.2)/2,0,1)));const pts=P.slice(0,n);const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+ o+=`<path d="${d} L${pts[n-1][0]},${y0} L${x0},${y0} Z" fill="#ff3a2a" fill-opacity=".18"/><path d="${d}" fill="none" stroke="#ff3a2a" stroke-width="10" stroke-linejoin="round" filter="url(#sh)"/>`;const L=pts[n-1];o+=`<circle cx="${L[0]}" cy="${L[1]}" r="16" fill="#fff"/><circle cx="${L[0]}" cy="${L[1]}" r="${20+10*Math.sin(lt*10)}" fill="none" stroke="#ff3a2a" stroke-width="4"/>`;
+ o+=`<text x="${x0+.55*w}" y="${y0+50}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="34" fill="#ff8a7a">28 · FEB · 2026</text><line x1="${x0+.55*w}" y1="${y0}" x2="${x0+.55*w}" y2="${y0-h}" stroke="#ff8a7a" stroke-width="2" stroke-dasharray="10 8"/></g>`;
+ o+=topL('EL PETRÓLEO','SE DISPARÓ EN TODO EL MUNDO',lt-.3);if(lt>1.6)o+=`<text x="${L[0]-30}" y="${L[1]+20}" text-anchor="end" font-family="Oswald" font-weight="700" font-size="120" fill="#ff3a2a" filter="url(#sh)" opacity="${clamp((lt-1.6)/.2,0,1)}">▲</text>`;return o;}
+function pactDoc(lt){let o=dark(lt,.8);const e=eo(clamp(lt/.6,0,1));o+=`<g transform="translate(960,${600+80*(1-e)}) rotate(${-3*e})" opacity="${e}"><rect x="-430" y="-360" width="860" height="720" rx="10" fill="#f3ecd9" filter="url(#sh)"/><rect x="-400" y="-330" width="800" height="660" fill="none" stroke="#b69a5a" stroke-width="3"/>
+ <text y="-250" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="60" fill="#222">PACTO ESTRATÉGICO</text><text y="-190" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#7a6a4a" letter-spacing="4">IRÁN · CHINA · RUSIA</text>`;
+ for(let i=0;i<5;i++)o+=`<rect x="-330" y="${-130+i*44}" width="${660-(i%2)*120}" height="12" rx="6" fill="#c9bfa6"/>`;o+='</g>';
+ o+=`<g transform="translate(960,${600+80*(1-e)}) rotate(${-3*e})">`;['ir','cn','ru'].forEach((c,i)=>{const x=-260+i*260;o+=flagC(c,x,150,46,lt-.6-i*.3);const q=clamp((lt-.9-i*.3)/.5,0,1);if(q>0)o+=`<path d="M${x-80},250 c20,-40 40,30 60,-10 s40,-30 50,10 s30,20 50,-20" fill="none" stroke="#1a3a8a" stroke-width="5" stroke-dasharray="300" stroke-dashoffset="${300*(1-q)}"/><line x1="${x-90}" y1="262" x2="${x+90}" y2="262" stroke="#555" stroke-width="2"/>`;});o+='</g>';
+ o+=topL('ENERO · 2026','UN MES ANTES DE LA GUERRA',lt-.2,130);o+=stamp('FIRMADO',1420,830,lt-2.4,'#c0392b',-12,64);return o;}
+function checks(lt){let o='';[['✗','NO LOS OBLIGA A PELEAR JUNTOS','#ff3a2a',.4],['✓','PERO HABLA DE COORDINACIÓN MILITAR','#2ecc71',1.5]].forEach(([s2,t2,c,d],j)=>{const q=lt-d;if(q<=0)return;const dx=-80*(1-eo(clamp(q/.35,0,1)));o+=`<g transform="translate(${360+dx},${820+j*110})" opacity="${clamp(q/.2,0,1)}"><rect x="0" y="-62" width="1200" height="96" rx="12" fill="#000" fill-opacity=".72"/><text x="30" y="10" font-family="Oswald" font-weight="700" font-size="64" fill="${c}">${s2}</text><text x="110" y="8" font-family="Oswald" font-weight="700" font-size="48" fill="#fff" letter-spacing="1">${t2}</text></g>`;});return o;}
+function labels(i,lt){let o='';
+ if(i==0){o+=`<g opacity="${clamp(lt/.3,0,1)}"><text x="960" y="560" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${260+40*eo(clamp(lt/2.8,0,1))}" fill="#ffd21a" stroke="#000" stroke-width="3" filter="url(#sh)" letter-spacing="10">2026</text></g>`;o+=`<text x="960" y="700" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="64" fill="#fff" filter="url(#sh)" letter-spacing="8" opacity="${clamp((lt-.6)/.3,0,1)}">LA GRAN PRUEBA</text>`;}
+ if(i==1){o+=topL('28 · FEB · 2026','EE. UU. E ISRAEL BOMBARDEAN IRÁN',lt-.2);o+=flagC('us',250,150,44,lt-.9);o+=flagC('il',350,150,44,lt-.2);o+=tag(LL(31.6,34.9),'ISRAEL',lt-.2,36,'#9fc8ff',40);o+=tag(LL(32.6,55),'IRÁN',lt-.3,56);}
+ if(i==2){o+=topL('IRÁN RESPONDE','MISILES CONTRA ISRAEL Y LAS BASES DE EE. UU.',lt-.2);o+=flagC('ir',250,150,48,lt-.2);o+=tag(LL(31.6,34.9),'ISRAEL',lt-.2,34,'#9fc8ff',40);o+=tag(LL(25.12,51.31),'QATAR',lt-.6,26,'#9fc8ff',34);o+=tag(LL(29.35,47.52),'KUWAIT',lt-.7,26,'#9fc8ff',34);o+=tag(LL(33.8,42.44),'IRAK',lt-.8,26,'#9fc8ff',34);}
+ if(i==3){o+=topL('ORMUZ','CERRADO',lt-.2);o+=stamp('CERRADO',1460,760,lt-.6,'#ff3a2a',-8,64);}
+ if(i==4)o+=oilChart(lt);
+ if(i==5){o+=topL('EL MUNDO MIRÓ…','¿QUÉ HARÍAN MOSCÚ Y PEKÍN?',lt-.2);o+=tag(X('mos'),'MOSCÚ',lt-.7,44,'#cfe3ff',-40);o+=tag(X('pek'),'PEKÍN',lt-1.2,44,'#ffb0a8',-40);o+=tag(X('teh'),'IRÁN',lt-.2,40,'#fff',50);}
+ if(i==6){o+=topL('RUSIA','IMÁGENES DE SATÉLITE, SEGÚN VARIOS INFORMES',lt-.2);o+=flagC('ru',250,150,48,lt-.2);[['0','AVIONES',1.6],['0','SOLDADOS',2.2]].forEach(([n,t2,d],j)=>{const q=lt-d;if(q>0)o+=`<g transform="translate(${1350+j*300},940)" opacity="${clamp(q/.2,0,1)}"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="150" fill="#ff3a2a" filter="url(#sh)">${n}</text><text y="60" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="40" fill="#fff" filter="url(#sh)">${t2}</text></g>`;});}
+ if(i==7){o+=topL('CHINA','PIDIÓ PAZ… Y COMPRÓ MENOS PETRÓLEO IRANÍ',lt-.2);o+=flagC('cn',250,150,48,lt-.2);o+=tag(LL(32,54),'IRÁN',lt-.2,40);o+=tag(LL(33,104),'CHINA',lt-.2,52);if(lt>1.4)o+=`<text x="1500" y="760" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="140" fill="#ff3a2a" filter="url(#sh)" opacity="${clamp((lt-1.4)/.2,0,1)}">▼</text>`;}
+ if(i==8){o+=topL('BLOQUEO','LA MARINA DE EE. UU. CIERRA LOS PUERTOS DE IRÁN',lt-.2);o+=flagC('us',250,150,48,lt-.2);o+=tag(LL(27.4,56.5),'BANDAR ABBAS',lt-.4,26,'#fff',-26);o+=tag(LL(25.29,60.62),'CHABAHAR',lt-.5,26,'#fff',-26);
+  [['ru','MOSCÚ',2],['cn','PEKÍN',2.6]].forEach(([c,n,d],j)=>{const q=lt-d;if(q<=0)return;o+=`<g transform="translate(${1250+j*0},${500+j*170})" opacity="${clamp(q/.2,0,1)}"><rect x="-20" y="-56" width="560" height="120" rx="12" fill="#000" fill-opacity=".72"/>${flagC(c,40,4,40,q)}<text x="100" y="-6" font-family="Oswald" font-weight="700" font-size="34" fill="#fff">${n}:</text><text x="100" y="44" font-family="Oswald" font-weight="700" font-size="46" fill="#ffd21a">«ES ILEGAL»</text></g>`;});
+  o+=stamp('PERO NINGÚN BARCO',700,880,lt-3.4,'#ff3a2a',-6,56);}
+ if(i==9){o+=`<text x="960" y="600" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${180-20*eo(clamp(lt/2.4,0,1))}" fill="#fff" stroke="#000" stroke-width="3" filter="url(#sh)" opacity="${clamp(lt/.3,0,1)}">¿SOLO?</text>`;o+=flagC('ir',960,820,60,lt-.4);}
+ if(i==10)o+=pactDoc(lt);
+ if(i==11){o+=topL('EL PACTO','ENTRE LOS TRES',lt-.2);o+=tag(X('teh'),'IRÁN',lt-.2,40,'#fff',50);o+=tag(X('mos'),'RUSIA',lt-.6,40,'#fff',-40);o+=tag(X('pek'),'CHINA',lt-1,40,'#fff',-40);o+=checks(lt);}
+ if(i==12){o+=topL('EN SECRETO','MILES DE MISILES ANTIAÉREOS PORTÁTILES',lt-.2);o+=flagC('ru',250,150,48,lt-.2);o+=tag(LL(44,48),'RUSIA',lt-.2,40);o+=tag(LL(34.2,52),'IRÁN',lt-.2,44);o+=tag(LL(42,50.5),'MAR CASPIO',lt-.4,26,'#9fe8ff');o+=stamp('SECRETO',1450,820,lt-1.4,'#ff3a2a',-10,70);o+=`<text x="960" y="1040" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="28" fill="#ccc" opacity="${clamp((lt-.8)/.3,0,1)}">SEGÚN LA PRENSA OCCIDENTAL</text>`;}
+ if(i==13){o+=topL('UNA AYUDA QUE NO SE VE…','…PERO QUE LLEGA',lt-.3);o+=tag(X('teh'),'TEHERÁN',lt-1.2,40,'#fff',50);}
+ return o;}
+
+</script></body></html>
