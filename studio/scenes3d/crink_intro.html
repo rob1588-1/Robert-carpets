@@ -103,7 +103,9 @@ function textShapes(txt,size){const sc=size/FONT.resolution;let ox=0;const shape
 function text3D(txt,size,depth,mat,mat2){const {shapes,w}=textShapes(txt,size);const g=new THREE.ExtrudeGeometry(shapes,{depth,bevelEnabled:true,bevelThickness:size*.04,bevelSize:size*.025,bevelSegments:3,curveSegments:8});g.translate(-w/2,0,0);return new THREE.Mesh(g,[mat,mat2||mat]);}
 // ---------- mapa de Norteamérica con radares (tomas 10 y 11) ----------
 // ---------- CRINK: mapa 3D de Europa a Washington (lon 0..305, lat 75..-15, Mercator), noche/día, cada país con su bandera ----------
-ld('cwD','crw_day.jpg');ld('cwN','crw_night.jpg');['bord','ru','cn','ir','kp','us'].forEach(k=>ld('cw_'+k,'crw_'+k+'.png'));
+ld('cwD','crw_day.jpg');ld('cwN','crw_night.jpg');['bord','ru','cn','ir','kp','us','ua','west'].forEach(k=>ld('cw_'+k,'crw_'+k+'.png'));
+const DREG={ua:[18,52,60,40,['bord','ru','ua','west']],ko:[117,147,46,28,['bord','cn','kp','ru','west']],ir:[38,68,42,20,['bord','ir']]};
+for(const r in DREG){ld('cd_'+r+'D','crd_'+r+'_day.jpg');ld('cd_'+r+'N','crd_'+r+'_night.jpg');DREG[r][4].forEach(k=>ld('cd_'+r+'_'+k,'crw_d_'+r+'_'+k+'.png'));}
 const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  const L0=0,L1=305,A0=75,A1=-15;const Wm=659,Hm=Wm*3528/8192;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
  const xy=(lat,lon,z)=>{if(lon<0)lon+=360;return new THREE.Vector3((lon-L0)/(L1-L0)*Wm-Wm/2,(my(lat)-m0)/(m1-m0)*Hm-Hm/2,z||0);};
@@ -111,10 +113,18 @@ const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
   fragmentShader:'uniform sampler2D d,n;uniform float k,li;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb*vec3(1.02,1.06,1.12);vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 nb=b*.55+vec3(1.,.72,.38)*smoothstep(.05,.4,L)*.95*li;vec3 dn=a*.04+nb;vec3 c=mix(dn,a,k);float e=smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);}'});
  s.add(new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mat));
  const lay=(z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));m.position.z=z;s.add(m);return m;};
- const L={bord:lay(.09),ru:lay(.03),cn:lay(.05),ir:lay(.04),kp:lay(.06),us:lay(.045)};
+ const L={bord:lay(.09),ru:lay(.03),cn:lay(.05),ir:lay(.04),kp:lay(.06),us:lay(.045),ua:lay(.035),west:lay(.032)};
+ // zonas de detalle (textura 100 px/grado encima del mapa general)
+ const DM={};const LZ={west:.01,ru:.02,ua:.025,ir:.03,cn:.035,kp:.04,bord:.06};
+ for(const r in DREG){const [l0,l1,a0,a1,ks]=DREG[r];const p0=xy(a1,l0),p1=xy(a0,l1);const w=p1.x-p0.x,h=p1.y-p0.y;
+  const m=mat.clone();m.transparent=true;m.depthWrite=false;m.fragmentShader=mat.fragmentShader.replace('gl_FragColor=vec4(pow(max(c*e,0.),vec3(1./2.2)),1.);','gl_FragColor=vec4(pow(max(c,0.),vec3(1./2.2)),e);').replace('smoothstep(0.,.03,vU.x)*smoothstep(1.,.97,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y)','smoothstep(0.,.12,vU.x)*smoothstep(1.,.88,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y)');
+  const base=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);base.position.set(p0.x+w/2,p0.y+h/2,.1);base.renderOrder=10;s.add(base);const ly={};
+  ks.forEach(k=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));q.position.set(p0.x+w/2,p0.y+h/2,.1+LZ[k]);q.renderOrder=11+Object.keys(LZ).indexOf(k);s.add(q);ly[k]=q;});
+  DM[r]={base,m,ly};}
+ function sync(){for(const r in DM){const d=DM[r];d.m.uniforms.k.value=mat.uniforms.k.value;d.m.uniforms.li.value=mat.uniforms.li.value;for(const k in d.ly)d.ly[k].material.opacity=L[k].material.opacity;}}
  const add_=o=>{s.add(o);return o;};
  const glow=(col,sz)=>{const g=add_(new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:col,blending:add,transparent:true,depthWrite:false,toneMapped:false})));g.scale.set(sz,sz,1);g.visible=false;return g;};
- const tubes={};function tube(key,curve,p,r,col,op,p0){const old=tubes[key];if(old){s.remove(old);old.geometry.dispose();old.material.dispose();tubes[key]=null;}p0=p0||0;if(p-p0<=.005)return;const N=160;const pts=curve.getPoints(N);const a=Math.floor(p0*N),b=Math.max(a+2,Math.round(p*N));const sub=new THREE.CatmullRomCurve3(pts.slice(a,b+1));const n=b-a;const m=new THREE.Mesh(new THREE.TubeGeometry(sub,n*2,r,6,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op==null?1:op,toneMapped:false,depthWrite:false,blending:op==null?THREE.NormalBlending:add}));s.add(m);tubes[key]=m;}
+ const tubes={};function tube(key,curve,p,r,col,op,p0){const old=tubes[key];if(old){s.remove(old);old.geometry.dispose();old.material.dispose();tubes[key]=null;}p0=p0||0;if(p-p0<=.005)return;const N=160;const pts=curve.getPoints(N);const a=Math.floor(p0*N),b=Math.max(a+2,Math.round(p*N));const sub=new THREE.CatmullRomCurve3(pts.slice(a,b+1));const n=b-a;const m=new THREE.Mesh(new THREE.TubeGeometry(sub,n*2,r,6,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op==null?1:op,toneMapped:false,depthWrite:false,blending:op==null?THREE.NormalBlending:add}));m.renderOrder=50;s.add(m);tubes[key]=m;}
  function beam(key,curve,p,r,col,p0,o){tube(key,curve,p,r*.45,0xffffff,o==null?null:o,p0);tube(key+'g',curve,p,r*2.4,col,.5*(o==null?1:o),p0);}
  function clearT(){for(const k in tubes){if(tubes[k]){s.remove(tubes[k]);tubes[k].geometry.dispose();tubes[k]=null;}}}
  function arc(a,b,h,z0){const A=xy(a[0],a[1],z0||.3),B=xy(b[0],b[1],z0||.3);const P=[];for(let i=0;i<=24;i++){const u=i/24;const p=A.clone().lerp(B,u);p.z+=h*Math.sin(Math.PI*u);P.push(p);}return new THREE.CatmullRomCurve3(P);}
@@ -139,19 +149,42 @@ const WM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
  const cam=new THREE.PerspectiveCamera(40,W/H,.1,4000);cam.up.set(0,0,1);
  function look(p,t,fov){cam.position.copy(p);cam.lookAt(t);cam.fov=fov||40;cam.updateProjectionMatrix();}
  function reset(){[...PUL,...GL].forEach(o=>o.visible=false);pk=0;gk=0;FANS.forEach(f=>f.visible=false);FB.forEach(f=>f.visible=false);WP.visible=false;clearT();for(const k in L)L[k].material.opacity=0;L.bord.material.opacity=.6;}
- function prep(){if(!mat.uniforms.d.value&&TX.cwD){mat.uniforms.d.value=TX.cwD;mat.uniforms.n.value=TX.cwN;for(const k in L){L[k].material.map=TX['cw_'+k];L[k].material.needsUpdate=true;}}}
- return {s,cam,xy,mat,L,beam,tube,arc,pulse,dot,fan,fire,warheads,look,reset,prep,clearT};})();
+ function prep(){if(!mat.uniforms.d.value&&TX.cwD){mat.uniforms.d.value=TX.cwD;mat.uniforms.n.value=TX.cwN;for(const k in L){L[k].material.map=TX['cw_'+k];L[k].material.needsUpdate=true;}
+  for(const r in DM){const d=DM[r];d.m.uniforms.d.value=TX['cd_'+r+'D'];d.m.uniforms.n.value=TX['cd_'+r+'N'];for(const k in d.ly){d.ly[k].material.map=TX['cd_'+r+'_'+k];d.ly[k].material.needsUpdate=true;}}
+  s.traverse(o=>{if(o.renderOrder==0&&o!==s&&!o.geometry?.parameters?.width)o.renderOrder=50;});}}
+ return {s,cam,xy,mat,L,DM,sync,beam,tube,arc,pulse,dot,fan,fire,warheads,look,reset,prep,clearT};})();
 
-// ---------- CRINK intro: tomas del mapa 3D (16:9) ----------
+// ---------- CRINK: utilidades comunes de las tomas 3D (16:9): rótulos, banderas, render ----------
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 function proj(p,cam){const v=p.clone().project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H,v.z<1];}
 const CI={pek:[39.9,116.4],teh:[35.7,51.4],mos:[55.75,37.6],pyo:[39.03,125.75],was:[38.9,-77.04],isr:[31.6,34.9],ars:[20.5,63]};
 const X=(k,z)=>WM.xy(CI[k][0],CI[k][1],z);
 const CAPS=[['cn','pek',0xff3b30],['ru','mos',0x4da3ff],['ir','teh',0x2ecc71],['kp','pyo',0xffd21a]];
+const LO=k=>WM.L[k].material;
+function topL(a,b,e,y){if(e<=0)return '';y=y||150;const o=clamp(e/.2,0,1),k=1+.1*(1-eo(clamp(e/.3,0,1)));return `<g opacity="${o}" transform="translate(960,${y}) scale(${k})"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="96" fill="#ffd21a" stroke="#000" stroke-width="2" filter="url(#sh)" letter-spacing="2">${a}</text>`+(b?`<text y="66" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#fff" filter="url(#sh)" letter-spacing="3">${b}</text>`:'')+'</g>';}
+function flagC(code,x,y,r,e){if(e<=0)return '';const o=clamp(e/.25,0,1),k=.6+.4*eo(clamp(e/.35,0,1));let f='';const R2=2*r;
+ if(code=='us'){for(let i=0;i<13;i++)f+=`<rect x="${-r}" y="${-r+i*R2/13}" width="${R2}" height="${R2/13+1}" fill="${i%2?'#fff':'#b22234'}"/>`;f+=`<rect x="${-r}" y="${-r}" width="${r*.95}" height="${r*14/13}" fill="#3c3b6e"/>`;}
+ if(code=='cn'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#de2910"/><text x="${-r*.35}" y="${-r*.05}" font-size="${r*.9}" fill="#ffde00" text-anchor="middle">★</text>`;}
+ if(code=='ru'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#0039a6"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#d52b1e"/>`;}
+ if(code=='ir'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#239f40"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#da0000"/><circle r="${r*.18}" fill="none" stroke="#da0000" stroke-width="${r*.06}"/>`;}
+ if(code=='kp'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#024fa2"/><rect x="${-r}" y="${-r*.66}" width="${R2}" height="${r*1.32}" fill="#fff"/><rect x="${-r}" y="${-r*.6}" width="${R2}" height="${r*1.2}" fill="#ed1c27"/><circle cx="${-r*.3}" r="${r*.4}" fill="#fff"/><text x="${-r*.3}" y="${r*.2}" font-size="${r*.6}" fill="#ed1c27" text-anchor="middle">★</text>`;}
+ return `<g transform="translate(${x},${y}) scale(${k})" opacity="${o}"><clipPath id="fc${code}${x|0}${y|0}"><circle r="${r}"/></clipPath><g clip-path="url(#fc${code}${x|0}${y|0})">${f}</g><circle r="${r}" fill="none" stroke="#fff" stroke-width="5"/></g>`;}
+function tag(p,txt,e,sz,col,dy){if(e<=0)return '';const [x,y,ok]=proj(p,WM.cam);if(!ok)return '';const o=clamp(e/.25,0,1);return `<text x="${x}" y="${y+(dy||0)}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz||46}" fill="${col||'#fff'}" opacity="${o}" stroke="#000" stroke-width="1.5" filter="url(#sh)" letter-spacing="2">${txt}</text>`;}
+function counter(n,e,d){return Math.round(n*eo(clamp(e/(d||1.2),0,1))).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function stamp(txt,x,y,e,col,rot,fs){if(e<=0)return '';const k=1+1.2*(1-eo(clamp(e/.25,0,1)));const w=txt.length*fs*.62+60;return `<g transform="translate(${x},${y}) rotate(${rot||-8}) scale(${k})" opacity="${clamp(e/.12,0,1)}"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.5}" rx="10" fill="#000" fill-opacity=".45" stroke="${col}" stroke-width="9"/><text y="${fs*.36}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="4">${txt}</text></g>`;}
+const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
+const ov=document.getElementById('ov');
+function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
+function render(t){const [i,lt]=shotAt(t);const NS=3;
+ for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);WM.sync();R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
+ AX.globalAlpha=1;let o=DEFS;o+=labels(i,lt);ov.innerHTML=o;}
+window.render=render;
+(function wait(){if(pend>0||!document.fonts){setTimeout(wait,50);return;}document.fonts.load('600 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();
+
+// ---------- CRINK intro: tomas del mapa 3D ----------
 const ARC={tp:WM.arc(CI.teh,CI.pek,26),mt:WM.arc(CI.mos,CI.teh,20),pt:WM.arc(CI.pek,CI.teh,22),
  pw:[0,1,2,3].map(i=>WM.arc([CI.pek[0]+(i-1.5)*.8,CI.pek[1]],CI.was,80+i*9)),
  fw:CAPS.map(([,k],i)=>WM.arc(CI[k],CI.was,70+i*12)),ia:WM.arc(CI.isr,CI.teh,14),aa:WM.arc(CI.ars,CI.teh,12)};
-const LO=k=>WM.L[k].material;
 const SHOTS=[
  // 0 caida desde el espacio sobre Pekin
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;const e=ease(clamp(t/2.8,0,1));const c=X('pek');
@@ -194,17 +227,6 @@ const SHOTS=[
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;CAPS.forEach(([k,ci,col],i)=>{LO(k).opacity=.7;WM.dot(X(ci),4,0xffffff);WM.pulse(X(ci),t+i*.2,i==3?4:7,col,.7);});
   const u=ease(clamp(t/3,0,1));const c=WM.xy(42,88);WM.look(V3(c.x,c.y-lerp(120,200,u),lerp(110,190,u)),V3(c.x,c.y+16,0),42);return [[WM.s,WM.cam]];},
 ];
-function topL(a,b,e,y){if(e<=0)return '';y=y||150;const o=clamp(e/.2,0,1),k=1+.1*(1-eo(clamp(e/.3,0,1)));return `<g opacity="${o}" transform="translate(960,${y}) scale(${k})"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="96" fill="#ffd21a" stroke="#000" stroke-width="2" filter="url(#sh)" letter-spacing="2">${a}</text>`+(b?`<text y="66" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#fff" filter="url(#sh)" letter-spacing="3">${b}</text>`:'')+'</g>';}
-function flagC(code,x,y,r,e){if(e<=0)return '';const o=clamp(e/.25,0,1),k=.6+.4*eo(clamp(e/.35,0,1));let f='';const R2=2*r;
- if(code=='us'){for(let i=0;i<13;i++)f+=`<rect x="${-r}" y="${-r+i*R2/13}" width="${R2}" height="${R2/13+1}" fill="${i%2?'#fff':'#b22234'}"/>`;f+=`<rect x="${-r}" y="${-r}" width="${r*.95}" height="${r*14/13}" fill="#3c3b6e"/>`;}
- if(code=='cn'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#de2910"/><text x="${-r*.35}" y="${-r*.05}" font-size="${r*.9}" fill="#ffde00" text-anchor="middle">★</text>`;}
- if(code=='ru'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#0039a6"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#d52b1e"/>`;}
- if(code=='ir'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#239f40"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#da0000"/><circle r="${r*.18}" fill="none" stroke="#da0000" stroke-width="${r*.06}"/>`;}
- if(code=='kp'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#024fa2"/><rect x="${-r}" y="${-r*.66}" width="${R2}" height="${r*1.32}" fill="#fff"/><rect x="${-r}" y="${-r*.6}" width="${R2}" height="${r*1.2}" fill="#ed1c27"/><circle cx="${-r*.3}" r="${r*.4}" fill="#fff"/><text x="${-r*.3}" y="${r*.2}" font-size="${r*.6}" fill="#ed1c27" text-anchor="middle">★</text>`;}
- return `<g transform="translate(${x},${y}) scale(${k})" opacity="${o}"><clipPath id="fc${code}${x|0}${y|0}"><circle r="${r}"/></clipPath><g clip-path="url(#fc${code}${x|0}${y|0})">${f}</g><circle r="${r}" fill="none" stroke="#fff" stroke-width="5"/></g>`;}
-function tag(p,txt,e,sz,col,dy){if(e<=0)return '';const [x,y,ok]=proj(p,WM.cam);if(!ok)return '';const o=clamp(e/.25,0,1);return `<text x="${x}" y="${y+(dy||0)}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz||46}" fill="${col||'#fff'}" opacity="${o}" stroke="#000" stroke-width="1.5" filter="url(#sh)" letter-spacing="2">${txt}</text>`;}
-function counter(n,e,d){return Math.round(n*eo(clamp(e/(d||1.2),0,1))).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-function stamp(txt,x,y,e,col,rot,fs){if(e<=0)return '';const k=1+1.2*(1-eo(clamp(e/.25,0,1)));const w=txt.length*fs*.62+60;return `<g transform="translate(${x},${y}) rotate(${rot||-8}) scale(${k})" opacity="${clamp(e/.12,0,1)}"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.5}" rx="10" fill="#000" fill-opacity=".45" stroke="${col}" stroke-width="9"/><text y="${fs*.36}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${fs}" fill="${col}" letter-spacing="4">${txt}</text></g>`;}
 function letters(lt){const L=['C','R','I','N','K'],cols=['#ff3b30','#4da3ff','#2ecc71','#ffd21a','#ffd21a'],tt=[.25,1.15,2.05,2.95,2.95];let g='';
  L.forEach((l,i)=>{const e=lt-tt[i];const on=e>0;const k=on?1+.5*(1-eo(clamp(e/.3,0,1))):1;g+=`<g transform="translate(${960+(i-2)*150},960) scale(${k})"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="170" fill="${on?cols[i]:'#fff'}" fill-opacity="${on?1:.15}" stroke="#000" stroke-width="3" filter="url(#sh)">${l}</text></g>`;});return g;}
 function labels(i,lt){let o='';const A=WM.xy;
@@ -220,13 +242,5 @@ function labels(i,lt){let o='';const A=WM.xy;
   if(lt>1.3&&lt<2.6)o+=stamp('SOLO',960,560,lt-1.4,'#ff3b30',-6,90);if(lt>2.5)o=o.replace(/NINGÚN SOLDADO/,'¿AYUDA').replace(/RUSO NI CHINO/,'EN SECRETO?');}
  if(i==9){o+=topL('¿QUÉ EMPUJÓ','A CADA UNO?',lt-.5);[['CHINA',[34,103],52],['RUSIA',[61,95],60],['IRÁN',[32.5,54],44],['COREA DEL NORTE',[41,127],30]].forEach(([n,ll,s])=>o+=tag(A(...ll),n,lt,s));}
  return o;}
-const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
-const ov=document.getElementById('ov');
-function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=3;
- for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
- AX.globalAlpha=1;let o=DEFS;o+=labels(i,lt);ov.innerHTML=o;}
-window.render=render;
-(function wait(){if(pend>0||!document.fonts){setTimeout(wait,50);return;}document.fonts.load('600 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();
 
 </script></body></html>

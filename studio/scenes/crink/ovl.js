@@ -17,6 +17,11 @@ const L={
  lt_presi:lt('MASUD PEZESHKIAN','PRESIDENTE DE IRÁN · CHINA, SEPTIEMBRE DE 2025'),
  lt_jamenei:lt('ALÍ JAMENEÍ','LÍDER SUPREMO DE IRÁN'),
  st_5m:st('+5 MILLONES DE SOLDADOS'),
+ lt_xi:lt('CHINA','XI JINPING'),
+ st_rival:st('EL GRAN RIVAL DEL SIGLO'),
+ st_necesita:st('CADA UNO TIENE ALGO QUE EL OTRO NECESITA'),
+ lt_jamenei2:lt('IRÁN','CASTIGADO DESDE LA REVOLUCIÓN DE 1979'),
+ st_proyectiles:st('SANCIONES DE LA ONU POR SUS BOMBAS ATÓMICAS'),
  cr:`<div style="position:absolute;right:40px;bottom:34px;font:800 26px M;color:#fff;opacity:.85;text-shadow:0 2px 6px #000">Foto: kremlin.ru</div>`,
 };
 (async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:1920,height:1080}});

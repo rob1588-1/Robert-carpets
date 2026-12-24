@@ -1,7 +1,11 @@
-# Arma crink_intro.html (16:9): base de sarmat30.html + crink_parts.js + crink_intro_shots.js
+# Arma crink_PARTE.html (16:9): base de sarmat30.html + crink_parts.js + crink_common.js + crink_PARTE_shots.js
+# uso: python3 scenes3d/mk_crink.py intro|c1
 import re
 src_=open('scenes3d/mk_sub60.py').read();exec(src_[:src_.index("h=h.replace('const W=1080")])
 h=h.replace('const W=1080,H=1920,D=30;','const W=1920,H=1080,D=33.4;').replace('width:1080px;height:1920px','width:1920px;height:1080px').replace('<svg id="ov" width="1080" height="1920">','<svg id="ov" width="1920" height="1080">')
-h=re.sub(r'const CUTS=\[[^\]]*\];','const CUTS=[0,3,5.8,9.4,14.4,17,20,23,25.8,30.4,33.4];',h)
+import sys
+P=sys.argv[1] if len(sys.argv)>1 else 'intro'
+CUTS={'intro':'[0,3,5.8,9.4,14.4,17,20,23,25.8,30.4,33.4]','c1':'[0,3,6.6,10.4,14.2,17.4,21,24.6,28.2,31.8,35.4,38.4,41.4,45.8]'}[P]
+h=re.sub(r'const CUTS=\[[^\]]*\];','const CUTS=%s;'%CUTS,h);h=h.replace('D=33.4;','D=%s;'%CUTS.strip('[]').split(',')[-1])
 tail='\n'.join(src[src.index('</script></body></html>'):])
-open('scenes3d/crink_intro.html','w').write(h+'\n'+open('scenes3d/crink_parts.js').read()+'\n'+open('scenes3d/crink_intro_shots.js').read()+'\n'+tail);print('ok')
+open('scenes3d/crink_%s.html'%P,'w').write(h+'\n'+open('scenes3d/crink_parts.js').read()+'\n'+open('scenes3d/crink_common.js').read()+'\n'+open('scenes3d/crink_%s_shots.js'%P).read()+'\n'+tail);print('ok')
