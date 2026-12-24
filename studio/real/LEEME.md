@@ -93,3 +93,5 @@ Fuente: grabación de pantalla del usuario de Euronews «No Comment» (24-dic-20
 - p01 grupo de líderes caminando (1 s) · p02 líderes bajan por la alfombra roja (6 s) · p03 Xi, Putin y Kim caminan hacia la cámara (3,6 s, el mejor para el gancho)
 - p04 banda con platillos · p05 banda marchando · p06 Putin, Xi y Kim entran por la puerta roja (3,6 s)
 - p07 vista aérea de Tiananmen (1 s) · p08 Xi saluda · p09/p10 multitud de jóvenes de blanco
+- Segunda grabación del usuario (desfile chino, 24-dic-2026), limpiada (sin reloj del reproductor), 1920x1080 sin audio:
+  d01 Tiananmen aérea · d02–d06 tropas marchando (diagonal, perfil, cascos, fusiles, de cerca) · d07 lanzadores desde arriba · d08 camiones de misiles FK · d09 lanzador HQ-20 · d10 guardias frente al misil CJ-1000 · d11/d13 columnas de lanzadores · d12 jeeps · d14 aviones · d15 avión cisterna con cazas · d16 cabina de pilotos · d17 monumento · d18 palomas · d19 multitud con banderas · d20 misiles y soldados saludando · d21/d22 Xi en limusina pasa revista · d23 Xi en el atril
