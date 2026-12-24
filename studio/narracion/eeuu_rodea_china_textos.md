@@ -1,4 +1,5 @@
 # Short: EE. UU. rodea a China (primera cadena de islas, Malaca)
+Portada: out/PORTADA_RODEA.jpg (node scenes3d/portada_rodea.js)
 
 ## YouTube
 Título: EE. UU. rodea a China con 80.000 soldados… y China prepara cómo romper el cerco #shorts
