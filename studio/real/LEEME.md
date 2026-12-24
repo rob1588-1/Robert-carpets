@@ -87,3 +87,9 @@ Sin logos ni marcas de agua. Se dejaron fuera: la cartela de créditos del Minut
 - assets/cn_day.jpg: NASA Blue Marble (GIBS), lon 70–140, lat 55–15.
 - assets/kr_day.jpg: NASA Blue Marble (GIBS), Asia del noreste lon 115–180, lat 52–22 (capítulo 4, Corea del Norte).
 - kn_icbm_anim.mp4 usado en el cap. 4: 20.5–26.7 s (despegue) y 108.3–112 s (reentrada), recortado crop=1671:940:124:0 (quita la barra de logos); entre 27 y 108 s aparece el recuadro del mapa.
+
+## crink/ — Desfile de Pekín, 3-sep-2025 (para el video largo CRINK)
+Fuente: grabación de pantalla del usuario de Euronews «No Comment» (24-dic-2026). Limpiados: sin fecha ni letrero «NO COMMENT» arriba, sin botones del reproductor, 1920x1080, sin audio.
+- p01 grupo de líderes caminando (1 s) · p02 líderes bajan por la alfombra roja (6 s) · p03 Xi, Putin y Kim caminan hacia la cámara (3,6 s, el mejor para el gancho)
+- p04 banda con platillos · p05 banda marchando · p06 Putin, Xi y Kim entran por la puerta roja (3,6 s)
+- p07 vista aérea de Tiananmen (1 s) · p08 Xi saluda · p09/p10 multitud de jóvenes de blanco
