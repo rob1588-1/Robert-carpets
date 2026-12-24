@@ -1,0 +1,5 @@
+Fotos kr_*.mp4: kremlin.ru (CC BY 4.0). Citar "Foto: kremlin.ru".
+kr_putin_kim_tratado_2024 = en.kremlin.ru/events/president/news/74330 (19-jun-2024, firma del tratado)
+kr_pionyang_ceremonia = 74330 (ceremonia en Pionyang)
+kr_kim_vostochny = 72264 (13-sep-2023, cosmódromo Vostochny)
+kr_submarino_desfile / kr_buques_baltico / kr_corbetas_desfile = 74651 (Desfile Naval, 28-jul-2024)

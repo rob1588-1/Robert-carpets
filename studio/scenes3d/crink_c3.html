@@ -170,6 +170,7 @@ function flagC(code,x,y,r,e){if(e<=0)return '';const o=clamp(e/.25,0,1),k=.6+.4*
  if(code=='ru'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#0039a6"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#d52b1e"/>`;}
  if(code=='ir'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2/3}" fill="#239f40"/><rect x="${-r}" y="${-r/3}" width="${R2}" height="${R2/3}" fill="#fff"/><rect x="${-r}" y="${r/3}" width="${R2}" height="${R2/3}" fill="#da0000"/><circle r="${r*.18}" fill="none" stroke="#da0000" stroke-width="${r*.06}"/>`;}
  if(code=='kp'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#024fa2"/><rect x="${-r}" y="${-r*.66}" width="${R2}" height="${r*1.32}" fill="#fff"/><rect x="${-r}" y="${-r*.6}" width="${R2}" height="${r*1.2}" fill="#ed1c27"/><circle cx="${-r*.3}" r="${r*.4}" fill="#fff"/><text x="${-r*.3}" y="${r*.2}" font-size="${r*.6}" fill="#ed1c27" text-anchor="middle">★</text>`;}
+ if(code=='il'){f=`<rect x="${-r}" y="${-r}" width="${R2}" height="${R2}" fill="#fff"/><rect x="${-r}" y="${-r*.72}" width="${R2}" height="${r*.24}" fill="#0038b8"/><rect x="${-r}" y="${r*.48}" width="${R2}" height="${r*.24}" fill="#0038b8"/><path d="M0,${-r*.36} L${r*.31},${r*.18} L${-r*.31},${r*.18} Z M0,${r*.36} L${r*.31},${-r*.18} L${-r*.31},${-r*.18} Z" fill="none" stroke="#0038b8" stroke-width="${r*.07}"/>`;}
  return `<g transform="translate(${x},${y}) scale(${k})" opacity="${o}"><clipPath id="fc${code}${x|0}${y|0}"><circle r="${r}"/></clipPath><g clip-path="url(#fc${code}${x|0}${y|0})">${f}</g><circle r="${r}" fill="none" stroke="#fff" stroke-width="5"/></g>`;}
 function tag(p,txt,e,sz,col,dy){if(e<=0)return '';const [x,y,ok]=proj(p,WM.cam);if(!ok)return '';const o=clamp(e/.25,0,1);return `<text x="${x}" y="${y+(dy||0)}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz||46}" fill="${col||'#fff'}" opacity="${o}" stroke="#000" stroke-width="1.5" filter="url(#sh)" letter-spacing="2">${txt}</text>`;}
 function counter(n,e,d){return Math.round(n*eo(clamp(e/(d||1.2),0,1))).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
@@ -177,7 +178,7 @@ function stamp(txt,x,y,e,col,rot,fs){if(e<=0)return '';const k=1+1.2*(1-eo(clamp
 const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
 const ov=document.getElementById('ov');
 function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=3;
+function render(t){t/=1.4;const [i,lt]=shotAt(t);const NS=3;
  for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);WM.sync();R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
  AX.globalAlpha=1;let o=DEFS;o+=labels(i,lt);ov.innerHTML=o;}
 window.render=render;
