@@ -124,7 +124,7 @@ SHS={'intro':[
  ('map','real/crink/m3d/c4_7.mp4',0,3.8,[],{'flash':1}),
  ('clip','real/crink/fz_f08_portaaviones_liaoning.mp4',0,2.4,['lt_portaav'],{'nodrift':1}),
  ('map','real/crink/m3d/c4_8.mp4',0,2.8,[],{'flash':1}),
- ('clip','real/b2_despegue.mp4',2,2.0,[],{}),
+ ('clip','real/b2_vuelo.mp4',7,2.0,[],{}),
  ('clip','real/crink/g4_cuatro_frentes.mp4',0,4.4,[],{'nodrift':1,'flash':1}),
  ('map','real/crink/m3d/c4_10.mp4',0,3.0,[],{'flash':1}),
  ('map','real/crink/m3d/c4_11.mp4',0,2.6,['a_tw'],{'flash':1}),
