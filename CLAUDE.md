@@ -21,6 +21,10 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - Dic-2026 el usuario aclaró: él NO puso reglas de derechos/fotos ni otras restricciones; muchas las añadió Claude. No presentarlas nunca como "nuestra regla": decir que es una recomendación y dejar que el usuario decida.
 - El usuario decidió (dic-2026) que se pueden usar clips/fotos de noticias u otros canales (incluso con marca de agua) si se transforman con narración, mapas y montaje propios. Claude solo avisa del riesgo de un clip concreto si lo ve (reclamo de Content ID o strike), sin prohibir.
 
+## Meta actual (dic-2026)
+- Prioridad: conseguir la monetización (1.000 suscriptores + 4.000 horas de reproducción pública de videos LARGOS en 12 meses; las vistas de Shorts no suman horas). Por eso: videos largos de 10–15 min, cada Short enlazado al largo («Video relacionado»), listas de reproducción y pantallas finales. Después de monetizar, contenido más original.
+- Ojo: en la revisión para entrar al programa YouTube mira si hay "contenido reutilizado"; que los clips ajenos sean trozos cortos y transformados.
+
 ## Narración
 - Gancho fuerte, emoción y el PORQUÉ. Frases cortas. Datos verificados.
 - Sin dudas en la voz; los matices van en la descripción.
