@@ -234,7 +234,7 @@ def seg(i):
  post=[]
  if op.get('flash'):post.append('fade=in:st=0:d=.22:color=white')
  if op.get('blk'):post.append('fade=in:st=0:d=.18:color=black')
- if op.get('zin'):post.append("crop=w='iw/(1+0.2*max(0,1-t/0.35))':h='ih/(1+0.2*max(0,1-t/0.35))',scale=1920:1080,setsar=1")
+ if op.get('zin'):post.append("scale=w='2*trunc(960*(1+0.2*max(0,1-t/0.35)))':h='2*trunc(540*(1+0.2*max(0,1-t/0.35)))':eval=frame,crop=1920:1080,setsar=1")
  if i==0:post.append('fade=in:st=0:d=.5')
  if i==len(SH)-1:pass
  f.append(f'[{cur}]'+(','.join(post) if post else 'null')+f',trim=duration={d}[out]')
