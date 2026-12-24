@@ -17,6 +17,9 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 5. El usuario prueba el video. Luego: portada, texto de Facebook, título y descripción de YouTube.
 6. Al terminar cada video: guardar los cambios de `studio/` en git y anotar lo aprendido abajo.
 
+## Importante
+- Dic-2026 el usuario aclaró: él NO puso reglas de derechos/fotos ni otras restricciones; muchas las añadió Claude. No presentarlas nunca como "nuestra regla": decir que es una recomendación y dejar que el usuario decida.
+
 ## Narración
 - Gancho fuerte, emoción y el PORQUÉ. Frases cortas. Datos verificados.
 - Sin dudas en la voz; los matices van en la descripción.
@@ -36,7 +39,7 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 - Misiles, barcos y aviones lo más REALES posible y bien animados. Nada de caricaturas (rechazados: barquitos de juguete, edificios de caricatura en vista lateral). Los barcos llevan la bandera del país del que se habla.
 - Preferir siempre escenas sobre el MAPA antes que diagramas de lado.
 - Portadas: el texto en la zona central segura (arriba y abajo se tapa).
-- Símbolos nazis: el usuario decidió (dic-2026) usar la bandera alemana histórica `FL.dn` SOLO para marcar las tropas alemanas en mapas de la 2.ª GM (riesgo de alcance avisado). Nada más fuera de ese contexto. Sin imágenes con marca de agua o con derechos. Fotos reales solo de dominio público/libres. Nada de video de stock con IA. Nada de voz o animación con IA de personas reales.
+- Símbolos nazis: el usuario decidió (dic-2026) usar la bandera alemana histórica `FL.dn` SOLO para marcar las tropas alemanas en mapas de la 2.ª GM (riesgo de alcance avisado). Nada más fuera de ese contexto. (Recomendación de Claude, NO regla del usuario; el usuario decide en cada caso: evitar imágenes con marca de agua o con derechos por riesgo de reclamo; preferir fotos libres —kremlin.ru y khamenei.ir son CC BY 4.0—; cuidado con voz o animación con IA de personas reales.)
 
 ## Sonido
 - "Pasitos" suaves (tick) SOLO mientras se dibuja una línea, flecha o borde. Nunca al principio del video. Volumen 0.07 en la mezcla (dic-2026 el usuario los pidió más bajitos; probó otros sonidos y prefirió seguir con los pasitos).
