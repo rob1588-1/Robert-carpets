@@ -19,6 +19,7 @@ Leer al empezar cada sesión. Contestar SIEMPRE en español.
 
 ## Importante
 - Dic-2026 el usuario aclaró: él NO puso reglas de derechos/fotos ni otras restricciones; muchas las añadió Claude. No presentarlas nunca como "nuestra regla": decir que es una recomendación y dejar que el usuario decida.
+- El usuario decidió (dic-2026) que se pueden usar clips/fotos de noticias u otros canales (incluso con marca de agua) si se transforman con narración, mapas y montaje propios. Claude solo avisa del riesgo de un clip concreto si lo ve (reclamo de Content ID o strike), sin prohibir.
 
 ## Narración
 - Gancho fuerte, emoción y el PORQUÉ. Frases cortas. Datos verificados.
