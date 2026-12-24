@@ -1,0 +1,18 @@
+// genera graficos transparentes (PNG 1920x1080) para poner encima de los clips reales
+// uso (desde studio/): node scenes/rusia/ovl.js
+const {chromium}=require('playwright');const path=require('path');
+const fs=require('fs');const b64=f=>fs.readFileSync(f).toString('base64');const FONT=`@font-face{font-family:M;font-weight:800;src:url(data:font/ttf;base64,${b64('assets/Montserrat-800.ttf')})}@font-face{font-family:M;font-weight:900;src:url(data:font/ttf;base64,${b64('assets/Montserrat-900.ttf')})}`;
+const lt=(a,b)=>`<div style="position:absolute;left:70px;bottom:120px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))"><div style="display:flex"><div style="width:14px;background:#d52b1e"></div><div style="background:#ffd60a;padding:10px 34px 8px 24px;font:900 58px M;color:#000;letter-spacing:1px">${a}</div></div>${b?`<div style="display:inline-block;background:rgba(0,0,0,.82);padding:10px 24px 9px 38px;font:800 26px M;color:#fff;letter-spacing:3px">${b}</div>`:''}</div>`;
+const st=(a,rot=-3)=>`<div style="position:absolute;left:50%;top:110px;transform:translateX(-50%);white-space:nowrap;background:#000;padding:8px"><div style="background:#ffd60a;padding:10px 36px;font:900 60px M;color:#000">${a}</div></div>`;
+const L={
+ lt_pekin:lt('PEKÍN · 3 DE SEPTIEMBRE DE 2025','GRAN DESFILE MILITAR DE CHINA'),
+ st_juntos:st('XI · PUTIN · KIM: JUNTOS POR PRIMERA VEZ'),
+ lt_desfile:lt('MISILES, DRONES Y TANQUES','DESFILAN FRENTE A LOS LÍDERES'),
+ st_mensaje:st('UN MENSAJE PARA WASHINGTON'),
+ lt_iran:lt('28 DE FEBRERO DE 2026','EE. UU. E ISRAEL BOMBARDEAN IRÁN'),
+ st_q:st('¿LO ABANDONARON… O LO AYUDAN EN SECRETO?'),
+};
+(async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:1920,height:1080}});
+ for(const [k,h] of Object.entries(L)){await p.setContent(`<html><head><style>${FONT}body{margin:0;background:transparent}</style></head><body><div style="position:relative;width:1920px;height:1080px">${h}</div></body></html>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(80);
+  await p.screenshot({path:`scenes/crink/ovl/${k}.png`,omitBackground:true});}
+ await br.close();})();

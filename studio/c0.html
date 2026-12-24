@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(assets/Montserrat-800.ttf)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(assets/Montserrat-900.ttf)}
+body{margin:0;background:#000}</style>
+<script src="node_modules/d3-array/dist/d3-array.min.js"></script><script src="node_modules/d3-geo/dist/d3-geo.min.js"></script><script src="node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script src="lib/world.js"></script><script src="lib/core16.js"></script><script src="lib/ships.js"></script><script src="lib/drones.js"></script><script src="lib/ficha.js"></script><script src="lib/states.js"></script>
+</head><body><div id="c"></div><script>
+// ===== Video largo CRINK (16:9): utilidades comunes =====
+regMap('world','assets/world_day.jpg',[-180,82],[180,-20]);
+regMap('eu2','assets/rw_day.jpg',[8,76],[62,47]);
+// Rusia sin Crimea (el contorno de Crimea va aparte, sin color)
+const RUP=subPath('Russia',b=>!(b[0][0]>32&&b[1][0]<37&&b[0][1]>44&&b[1][1]<46.6));
+const NB=['Ukraine','Belarus','Poland','Lithuania','Latvia','Estonia','Finland','Norway','Sweden','Kazakhstan','Mongolia','China','Georgia','Azerbaijan','Germany','Uzbekistan','Turkmenistan','Kyrgyzstan','Japan','North Korea','South Korea','Canada','United States of America','Denmark','Romania','Moldova','Turkey','Iran','Afghanistan','Czechia','Slovakia','Hungary','Austria','Greenland','Iceland','United Kingdom','France','Netherlands','Belgium','Mexico','India','Pakistan'].filter(n=>byName[n]);
+const NBP=NB.map(n=>CP(n)).join(' ');
+// texto blanco con sombra suave (estilo Google Earth)
+const sh=(x,y,txt,fs,o,an='middle',w=800,col='#fff',ls=2)=>o<=0?'':`<text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" letter-spacing="${ls}" fill="#000" opacity="${.7*o}" filter="url(#bl2)" transform="translate(2,3)">${txt}</text><text x="${x}" y="${y}" text-anchor="${an}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" letter-spacing="${ls}" fill="${col}" opacity="${o}">${txt}</text>`;
+// mapa base: mundo + Europa detallada (borde difuminado)
+function baseMap(z){return mapImg('world')+`<defs><filter id="fe"><feGaussianBlur stdDeviation="160"/></filter><mask id="m_eu2"><rect x="${MAPS.eu2.x+260}" y="${MAPS.eu2.y+260}" width="${MAPS.eu2.w-520}" height="${MAPS.eu2.h-520}" fill="#fff" filter="url(#fe)"/></mask></defs><g mask="url(#m_eu2)">${mapImg('eu2')}</g>`;}
+// bordes blancos finos de todos los paises
+const bordersW=(z,o=1)=>o<=0?'':`<path d="${NBP} ${RUP}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="${4/z}"/><path d="${NBP} ${RUP}" fill="none" stroke="#fff" stroke-opacity="${.75*o}" stroke-width="${1.4/z}"/>`;
+// Rusia resaltada: relleno rojo claro + borde neon
+const russiaHL=(u,o=1,fo=.22)=>traceV(RUP,'#ff4d4d',u,o,fo);
+// nombres de paises
+function countryNames(S,list,o){return list.map(([t,ll,fs])=>{const p=S(ll);return sh(p[0],p[1],t,fs||26,o,'middle',800,'#fff',3);}).join('');}
+FL.cn=(w,h)=>{const u=h/20;let g=`<rect width="${w}" height="${h}" fill="#de2910"/>`+starP(w/2-h*.2,h/2-h*.06,u*3.6,'#ffde00');[[10,2],[12,4],[12,7],[10,9]].forEach(([x,y])=>g+=starP(w/2-h*.2+(x-5)*u*1.25,h/2-h*.06+(y-5)*u*1.25,u*1.1,'#ffde00'));return g;};
+FL.kp=(w,h)=>`<rect width="${w}" height="${h}" fill="#024fa2"/><rect y="${h*.17}" width="${w}" height="${h*.66}" fill="#fff"/><rect y="${h*.2}" width="${w}" height="${h*.6}" fill="#ed1c27"/><circle cx="${w/2-h*.2}" cy="${h/2}" r="${h*.22}" fill="#fff"/>`+starP(w/2-h*.2,h/2,h*.2,'#ed1c27');
+const NB2=['Iran','Iraq','Turkey','Saudi Arabia','Afghanistan','Pakistan','India','Vietnam','Laos','Myanmar','Thailand','Taiwan','Syria','Jordan','Israel','Egypt','Oman','Yemen','United Arab Emirates','Armenia','Nepal','Bangladesh','Philippines','Malaysia','Indonesia'].filter(n=>byName[n]);
+const NBP2=NB2.map(n=>CP(n)).join(' ');
+const bordersA=(z,o=1)=>o<=0?'':`<path d="${NBP} ${NBP2} ${RUP}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="${4/z}"/><path d="${NBP} ${NBP2} ${RUP}" fill="none" stroke="#fff" stroke-opacity="${.7*o}" stroke-width="${1.3/z}"/>`;
+// los cuatro del CRINK: [nombre mapa, bandera, color, rotulo, letra, centro]
+const CRK=[['China','cn','#ff3b30','CHINA','C',[103,35]],['Russia','ru','#4da3ff','RUSIA','R',[98,60]],['Iran','ir','#2ecc71','IRÁN','I',[54,32.5]],['North Korea','kp','#ffd60a','COREA DEL NORTE','NK',[127,40]]];
+const cPath=n=>n==='Russia'?RUP:CP(n);
+// pais resaltado: bandera semitransparente + borde neon que se dibuja
+// Rusia: franjas de su bandera por latitud (la caja de Rusia cruza el meridiano 180 y deforma la bandera)
+function ruStripes(o){const y=l=>P([0,l])[1];const a=y(78),b=y(66),c=y(55),d=y(40);const id=uid('rs');
+ return `<defs><clipPath id="${id}"><path d="${RUP}"/></clipPath></defs><g clip-path="url(#${id})" opacity="${o}"><rect x="0" y="${a}" width="16000" height="${b-a}" fill="#fff"/><rect x="0" y="${b}" width="16000" height="${c-b}" fill="#0039a6"/><rect x="0" y="${c}" width="16000" height="${d-c}" fill="#d52b1e"/></g>`;}
+function crkHL(i,e,fo=.55){if(e<=0)return '';const [n,code,col]=CRK[i];const u=clamp(e/1.2,0,1);const o=fo*ease(clamp(e/.8,0,1));return (n==='Russia'?ruStripes(o):flagFill(n,code,o,cPath(n)))+traceV(cPath(n),col,u,1,0);}
+// CRINK c0: los cuatro paises se encienden, letras C-R-I-N-K y datos (14 s)
+const D=14;
+const K=[[0,72,45,.2],[1,72,45,.2],[6.5,92,44,.245],[9,92,44,.245],[14,92,46,.215]];
+function letters(t){const L=['C','R','I','N','K'],cols=['#ff3b30','#4da3ff','#2ecc71','#ffd60a','#ffd60a'],tt=[1.2,2.4,3.6,4.8,4.8];let g='';const w=130,x0=960-w*2;
+ const o=1-clamp((t-5.9)/.3,0,1);if(o<=0)return '';
+ L.forEach((l,i)=>{const e=t-tt[i];const on=e>0;const k=on?back(clamp(e/.35,0,1)):1;const x=x0+i*w,y=990;
+  g+=`<g transform="translate(${x},${y}) scale(${k})" opacity="${o}"><text y="40" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="128" fill="${on?cols[i]:'#ffffff'}" fill-opacity="${on?1:.18}" stroke="#000" stroke-width="10" paint-order="stroke">${l}</text></g>`;});
+ return g;}
+setScene(t=>{const c=cam(K,t);const S=ll=>scr(c,ll);let g=`<g transform="${camT(c)}">${baseMap(c.z)}<rect x="-99999" y="-99999" width="299999" height="299999" fill="#000" opacity="${.18*clamp((t-.8)/1,0,1)}"/>${bordersA(c.z)}`;
+ CRK.forEach((_,i)=>{g+=crkHL(i,t-(1.2+i*1.2));});g+='</g>';
+ CRK.forEach(([n,code,col,lab,,ll],i)=>{const e=t-(1.5+i*1.2);if(e<=0)return;const q=S(ll);const o=clamp(e/.4,0,1)*(1-.0*clamp((t-9)/.5,0,1));
+  g+=sh(q[0],q[1]+(i==3?70:46),lab,i==3?30:40,o,'middle',900,'#fff',3)+flagCirc(q[0],q[1]-30,i==3?30:38,code,e);});
+ g+=letters(t);
+ // un enemigo en comun: flechas hacia EE. UU. (fuera de pantalla, a la derecha)
+ {const e=t-6.2;if(e>0){const o=1-clamp((t-9)/.4,0,1);const tx=1830,ty=420;
+  CRK.forEach(([,,col,,,ll],i)=>{const a=S(ll);const pts=[a,[(a[0]+tx)/2,Math.min(a[1],ty)-180],[tx-60,ty]];const u=ease(clamp((e-i*.15)/1.1,0,1));
+   g+=`<path d="M${pts[0]} Q${pts[1]} ${pts[2]}" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="14 12" pathLength="1000" stroke-dashoffset="0" opacity="${o*.95}" style="clip-path:inset(0 ${100-u*100}% 0 0)"/>`;});
+  g+=`<g opacity="${o}">`+flagCirc(tx,ty,58,'us',e-.9)+sh(tx,ty+108,'EE. UU.',38,clamp((e-1)/.3,0,1),'middle',900,'#fff',3)+`</g>`;
+  g+=`<g opacity="${o}">`+stickerV(960,1000,'CUATRO PAÍSES · UN ENEMIGO EN COMÚN',e-.4,50,-2)+`</g>`;}}
+ // datos
+ g+=`<rect width="1920" height="1080" fill="#000" opacity="${.5*clamp((t-9)/.4,0,1)}"/>`;
+  [['+6.000 OJIVAS NUCLEARES',9.2],['+5 MILLONES DE SOLDADOS',10.6],['≈ 1/5 DE LA TIERRA FIRME',12]].forEach(([s,t0],i)=>{const e=t-t0;if(e<=0)return;const k=back(clamp(e/.35,0,1));const y=300+i*170;
+  g+=`<g transform="translate(960,${y}) scale(${k})"><rect x="-560" y="-70" width="1120" height="130" rx="14" fill="#000" fill-opacity=".72"/><rect x="-560" y="-70" width="14" height="130" fill="${['#ff3b30','#ffd60a','#2ecc71'][i]}"/><text y="22" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="72" fill="#fff">${s}</text></g>`;});
+ if(t>9){g+=`<g opacity="${clamp((t-9)/.3,0,1)}"><text x="960" y="150" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="64" fill="#ffd60a" stroke="#000" stroke-width="8" paint-order="stroke">JUNTOS TIENEN…</text></g>`;}
+ g+=vignette();return g;});
+whenReady(['assets/world_day.jpg','assets/rw_day.jpg']);
+</script></body></html>
