@@ -64,7 +64,7 @@ SHS={'intro':[
  ('clip','real/crink/s05_explosion_cielo.mp4',0,2.2,[],{}),
  ('clip','real/crink/p08_xi_saluda.mp4',0,3.6,['st_q'],{}),
 ],
-'c2':[
+'c2_v1':[
  ('map','real/crink/m3d/c2_0.mp4',0,3.2,[],{}),
  ('clip','real/crink/s02_shahed_sale_rampa.mp4',0,2.2,['lt_shahed'],{'flash':1}),
  ('map','real/crink/m3d/c2_1.mp4',0,3.6,[],{'flash':1}),
@@ -176,6 +176,29 @@ SHS={'intro':[
  ('map','real/crink/m3d/c6_11.mp4',0,4.0,[],{'flash':1}),
  ('map','real/crink/m3d/c6_12.mp4',0,3.6,[],{'flash':1}),
 ],
+'c2':[
+ ('clip','real/crink/r13_canon_torreta.mp4',0,2.0,[],{}),
+ ('map','real/crink/m3d/c2b_0.mp4',0,3.0,[],{'zin':1}),
+ ('clip','real/crink/r10_interior_tanque.mp4',0,1.8,['st_armas'],{'blk':1}),
+ ('clip','real/crink/sh3d_shahed.mp4',.6,6.6,[],{'nodrift':1,'flash':1}),
+ ('clip','real/crink/s12_rampas_desierto.mp4',0,1.6,[],{}),
+ ('clip','real/crink/s14_lanza_desde_arriba.mp4',0,1.6,[],{}),
+ ('map','real/crink/m3d/c2b_9.mp4',0,3.0,[],{'zin':1}),
+ ('clip','real/crink/sat_alabuga.mp4',0,4.2,[],{'nodrift':1,'blk':1}),
+ ('clip','real/crink/fz_f04_fabrica_lanzacohetes.mp4',0,2.4,['lt_fabrica'],{'nodrift':1,'flash':1}),
+ ('map','real/crink/m3d/c2b_1.mp4',0,4.0,[],{'blk':1}),
+ ('clip','real/crink/sat_khasan.mp4',0,4.0,[],{'nodrift':1,'zin':1}),
+ ('clip','real/crink/fz_f07_soldados_nk_plaza_roja.mp4',0,2.6,['lt_plaza'],{'nodrift':1,'flash':1}),
+ ('map','real/crink/m3d/c2b_2.mp4',0,3.4,[],{'zin':1}),
+ ('map','real/crink/m3d/c2b_3.mp4',0,2.8,[],{}),
+ ('map','real/crink/m3d/c2b_4.mp4',0,4.0,[],{'blk':1}),
+ ('map','real/crink/m3d/c2b_5.mp4',0,3.6,[],{}),
+ ('clip','real/isk_lanza.mp4',2,1.8,['crm'],{'flash':1}),
+ ('map','real/crink/m3d/c2b_6.mp4',0,3.4,[],{'blk':1}),
+ ('map','real/crink/m3d/c2b_7.mp4',0,3.8,[],{'zin':1}),
+ ('clip','real/crink/fz_f05_putin_kim_banderas.mp4',0,2.2,[],{'nodrift':1,'flash':1}),
+ ('map','real/crink/m3d/c2b_8.mp4',0,4.0,[],{'zin':1}),
+],
 'c1_v1':[
  ('clip','real/crink/r05_tanque_avanza.mp4',.5,3.2,['lt_ucr'],{}),
  ('map','out/CR_c1.mp4',0,10.1,[],{'flash':1}),
@@ -210,6 +233,8 @@ def seg(i):
   f.append(f'[{cur}][o{k}]overlay=x={x}:y=0:shortest=1[w{k}]');cur=f'w{k}'
  post=[]
  if op.get('flash'):post.append('fade=in:st=0:d=.22:color=white')
+ if op.get('blk'):post.append('fade=in:st=0:d=.18:color=black')
+ if op.get('zin'):post.append("crop=w='iw/(1+0.2*max(0,1-t/0.35))':h='ih/(1+0.2*max(0,1-t/0.35))',scale=1920:1080,setsar=1")
  if i==0:post.append('fade=in:st=0:d=.5')
  if i==len(SH)-1:pass
  f.append(f'[{cur}]'+(','.join(post) if post else 'null')+f',trim=duration={d}[out]')
