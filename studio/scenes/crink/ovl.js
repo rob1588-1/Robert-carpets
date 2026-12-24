@@ -4,7 +4,18 @@ const {chromium}=require('playwright');const path=require('path');
 const fs=require('fs');const b64=f=>fs.readFileSync(f).toString('base64');const FONT=`@font-face{font-family:M;font-weight:800;src:url(data:font/ttf;base64,${b64('assets/Montserrat-800.ttf')})}@font-face{font-family:M;font-weight:900;src:url(data:font/ttf;base64,${b64('assets/Montserrat-900.ttf')})}`;
 const lt=(a,b)=>`<div style="position:absolute;left:70px;bottom:120px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))"><div style="display:flex"><div style="width:14px;background:#d52b1e"></div><div style="background:#ffd60a;padding:10px 34px 8px 24px;font:900 58px M;color:#000;letter-spacing:1px">${a}</div></div>${b?`<div style="display:inline-block;background:rgba(0,0,0,.82);padding:10px 24px 9px 38px;font:800 26px M;color:#fff;letter-spacing:3px">${b}</div>`:''}</div>`;
 const st=(a,rot=-3)=>`<div style="position:absolute;left:50%;top:110px;transform:translateX(-50%);white-space:nowrap;background:#000;padding:8px"><div style="background:#ffd60a;padding:10px 36px;font:900 60px M;color:#000">${a}</div></div>`;
+const gq=(x,y,a,b)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:952px;height:532px;box-sizing:border-box;border:6px solid #ff2a1a;box-shadow:0 0 30px #ff2a1a"></div><div style="position:absolute;left:${x+24}px;top:${y+400}px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"><div style="background:#ff2a1a;padding:6px 20px;font:900 44px M;color:#fff;display:inline-block">${a}</div><br><div style="background:rgba(0,0,0,.8);padding:6px 20px;font:800 28px M;color:#fff;display:inline-block">${b}</div></div>`;
+const hud=(n,a)=>{const c='#ff2a1a';const br=(l,t,r2)=>`<div style="position:absolute;${l};${t};width:120px;height:120px;border:${r2};"></div>`;return br('left:40px','top:40px',`0;border-left:8px solid ${c};border-top:8px solid ${c}`)+br('right:40px','top:40px',`0;border-right:8px solid ${c};border-top:8px solid ${c}`)+br('left:40px','bottom:40px',`0;border-left:8px solid ${c};border-bottom:8px solid ${c}`)+br('right:40px','bottom:40px',`0;border-right:8px solid ${c};border-bottom:8px solid ${c}`)+`<div style="position:absolute;left:80px;top:80px;font:900 34px M;color:#fff;background:${c};padding:6px 18px">● ALERTA ${n}/4</div><div style="position:absolute;left:80px;top:140px;font:900 64px M;color:#fff;text-shadow:0 4px 12px #000">${a}</div><div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 5px)"></div>`;};
 const L={
+ g_eu:gq(8,8,'EUROPA','RUSIA FRENTE A LA OTAN'),
+ g_ho:gq(968,8,'ORMUZ','IRÁN Y EL PETRÓLEO'),
+ g_ko:gq(8,548,'COREA','KIM FRENTE A SEÚL'),
+ g_tw:gq(968,548,'TAIWÁN','CHINA A 130 KM'),
+ st_doscuatro:st('¿DOS GUERRAS? ¿O CUATRO?'),
+ a_tw:hud(1,''),
+ a_ko:hud(4,''),
+ a_eu:hud(2,'RUSIA PRESIONA EN EUROPA'),
+ a_ho:hud(3,'IRÁN CIERRA ORMUZ'),
  lt_pekin:lt('PEKÍN · 3 DE SEPTIEMBRE DE 2025','GRAN DESFILE MILITAR DE CHINA'),
  st_juntos:st('XI · PUTIN · KIM: JUNTOS POR PRIMERA VEZ'),
  lt_desfile:lt('MISILES, DRONES Y TANQUES','DESFILAN FRENTE A LOS LÍDERES'),

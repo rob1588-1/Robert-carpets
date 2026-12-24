@@ -125,13 +125,13 @@ SHS={'intro':[
  ('clip','real/crink/fz_f08_portaaviones_liaoning.mp4',0,2.4,['lt_portaav'],{'nodrift':1}),
  ('map','real/crink/m3d/c4_8.mp4',0,2.8,[],{'flash':1}),
  ('clip','real/b2_despegue.mp4',2,2.0,[],{}),
- ('map','real/crink/m3d/c4_9.mp4',0,3.2,[],{'flash':1}),
+ ('clip','real/crink/g4_cuatro_frentes.mp4',0,4.4,[],{'nodrift':1,'flash':1}),
  ('map','real/crink/m3d/c4_10.mp4',0,3.0,[],{'flash':1}),
- ('map','real/crink/m3d/c4_11.mp4',0,2.6,[],{'flash':1}),
- ('map','real/crink/m3d/c4_12.mp4',0,2.4,[],{'flash':1}),
- ('map','real/crink/m3d/c4_13.mp4',0,2.4,[],{'flash':1}),
- ('clip','real/crink/i01_iran_misil_lanzamiento.mp4',0,1.8,[],{}),
- ('map','real/crink/m3d/c4_14.mp4',0,3.2,[],{'flash':1}),
+ ('map','real/crink/m3d/c4_11.mp4',0,2.6,['a_tw'],{'flash':1}),
+ ('clip','real/crink/r09_tanque_dispara_torreta.mp4',0,2.4,['a_eu'],{'flash':1}),
+ ('map','real/crink/m3d/c4_13.mp4',0,1.6,[],{'flash':1}),
+ ('clip','real/crink/s05_explosion_cielo.mp4',0,2.0,['a_ho'],{}),
+ ('map','real/crink/m3d/c4_14.mp4',0,3.2,['a_ko'],{'flash':1}),
 ],
 'c1_v1':[
  ('clip','real/crink/r05_tanque_avanza.mp4',.5,3.2,['lt_ucr'],{}),
@@ -160,6 +160,7 @@ def seg(i):
  for j,o in enumerate(ovs):
   k=j+1
   if o=='title':f.append(f'[{k}]format=rgba,fade=in:st=1.1:d=.7:alpha=1[o{k}]');x='0'
+  elif o.startswith('a_'):f.append(f'[{k}]format=rgba,fade=in:st=0:d=.15:alpha=1[o{k}]');x='0'
   elif o.startswith('cr'):f.append(f'[{k}]format=rgba,fade=in:st=.3:d=.4:alpha=1,fade=out:st={d-.4}:d=.3:alpha=1[o{k}]');x='0'
   elif o.startswith('lt'):f.append(f'[{k}]format=rgba,fade=in:st=.45:d=.25:alpha=1,fade=out:st={d-.55}:d=.4:alpha=1[o{k}]');x="'if(lt(t,.45),-500,-500*pow(max(0,1-(t-.45)/.5),3))'"
   else:f.append(f'[{k}]format=rgba,fade=in:st=.6:d=.2:alpha=1,fade=out:st={d-.5}:d=.35:alpha=1[o{k}]');x="'if(lt(t,.6),300,300*pow(max(0,1-(t-.6)/.35),3))'"
