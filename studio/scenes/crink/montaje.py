@@ -42,7 +42,7 @@ SHS={'intro':[
  ('clip','real/crink/kr_kim_vostochny.mp4',0,3.4,['cr'],{'nodrift':1}),
  ('map','real/crink/m3d/c1_7.mp4',0,3.6,[],{'flash':1}),
  ('map','real/crink/m3d/c1_8.mp4',0,3.6,[],{}),
- ('clip','real/crink/d23_xi_discurso.mp4',0,2.4,['lt_xi'],{'flash':1}),
+ ('clip','real/crink/d23_xi_limpio.mp4',0,2.6,['lt_xi'],{'flash':1}),
  ('map','real/crink/m3d/c1_9.mp4',0,3.6,[],{}),
  ('map','real/crink/m3d/c1_10.mp4',0,3.0,[],{'flash':1}),
  ('map','real/crink/m3d/c1_11.mp4',0,3.0,[],{}),
