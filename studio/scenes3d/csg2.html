@@ -250,6 +250,7 @@ function tag(x,y,txt,e,dx,dy,col){if(e<=0)return '';col=col||'#ffd21a';const o=c
  return `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="9" fill="${col}"/><circle cx="${x}" cy="${y}" r="${16+8*Math.sin(e*6)}" fill="none" stroke="${col}" stroke-width="3" opacity=".6"/><line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="4"/>`+
  `<rect x="${bx}" y="${y2-34}" width="${w}" height="62" rx="8" fill="rgba(0,0,0,.72)" stroke="${col}" stroke-width="3"/><text x="${bx+w/2}" y="${y2+10}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="40" fill="#fff">${txt}</text></g>`;}
 function chip(x,y,txt,e,col){if(e<=0)return '';const o=clamp(e/.25,0,1);const w=txt.length*24+36;return `<g opacity="${o}"><rect x="${x-w/2}" y="${y-30}" width="${w}" height="56" rx="10" fill="rgba(0,0,0,.75)" stroke="${col||'#ffd21a'}" stroke-width="3"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="38" fill="${col||'#fff'}">${txt}</text></g>`;}
+const TL=new THREE.TextureLoader(),TX={};let pend=0;function ld(k,f){pend++;TL.load('../assets/'+f,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;TX[k]=t;pend--;});}
 //CUTS=[0,3.4,6.6,10.6,14.0,18.4,21.4,25.0,29.4]
 // ===== PARTE 2: disparar a lo que no ves · Aegis reparte · ESSM · señuelo =====
 // ---------- SM-6 ----------
@@ -397,5 +398,5 @@ function render(t){const [i,lt]=shotAt(t);const NS=2;
  const d=t-CUTS[i];if(i>0&&d<.25)o+=`<rect width="1080" height="1920" fill="#000" opacity="${.5*(1-d/.25)}"/>`;
  ov.innerHTML=o;}
 window.render=render;
-(function wait(){if(!document.fonts){setTimeout(wait,50);return;}document.fonts.load('700 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();
+(function wait(){if(!document.fonts||pend>0){setTimeout(wait,50);return;}document.fonts.load('700 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();
 </script></body></html>
