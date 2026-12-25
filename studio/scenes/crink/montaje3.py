@@ -31,7 +31,7 @@ def shots(ch):
  return out,vend
 def seg(a):
  ch,i,n,(sh,w)=a;kind,s,st,d,ovs,op=sh;ovs=[o for o in ovs if not o.startswith('cr')]  # sin créditos en pantalla (pedido del usuario): van en la descripción
-out=f'{TMP}/{ch}_{i:02d}.mp4'
+ out=f'{TMP}/{ch}_{i:02d}.mp4'
  L=w+(XF if i<n-1 else 0)
  if '/m3d/' in s:
   N=dur(s);sp=min(1.5,max(.8,N/L))      # mapa 3D: velocidad entre 0.8x y 1.5x
