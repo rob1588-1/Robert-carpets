@@ -8,7 +8,7 @@ SHS={'intro':[
  ('map','real/crink/m3d/m0.mp4',0,3.0,[],{}),
  ('clip','real/crink/d01_tiananmen_aerea.mp4',2,2.2,[],{'flash':1}),
  ('clip','real/crink/p03_xi_putin_kim_caminan.mp4',0,3.6,['st_nombres'],{}),
- ('clip','real/crink/p06_entran_por_la_puerta.mp4',0,3.2,[],{}),
+ ('clip','real/crink/p06_entran_limpio.mp4',0,3.2,[],{}),
  ('map','real/crink/m3d/m1.mp4',0,2.8,[],{'flash':1}),
  ('clip','real/crink/fz_z01_pezeshkian_putin_china2025.mp4',0,3.2,['lt_presi','cr'],{'nodrift':1}),
  ('clip','real/crink/d08_camiones_misiles_FK.mp4',1,2.0,['lt_desfile'],{'flash':1}),
