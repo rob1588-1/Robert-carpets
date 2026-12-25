@@ -12,6 +12,48 @@ const CV5={
  sec:WM.pathC([[46.3,48.0],[44,49.7],[41.5,50.6],[39,51],[37.5,49.6],[35.8,51.3]],.4),
  sat:WM.pathC([[44,38],[38,46],[32,54],[26,62]],5)};
 function dark(lt,o){return `<rect width="1920" height="1080" fill="#04060b" opacity="${(o==null?.86:o)*clamp(lt/.25,0,1)}"/>`;}
+
+// ---- radares 3D en las bases de EE. UU. del Golfo + misiles iraníes 3D que caen sobre ellos ----
+function cvT5(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const RDM=(()=>{const S=new THREE.Scene();const G=new THREE.Group();S.add(G);G.visible=false;
+ G.add(new THREE.HemisphereLight(0xe8eeff,0x2a2018,1.7));const dl=new THREE.DirectionalLight(0xfff2dd,2.6);dl.position.set(-30,-60,90);G.add(dl);
+ const mW=new THREE.MeshStandardMaterial({color:0xd9dde2,metalness:.35,roughness:.4,side:THREE.DoubleSide}),mG=new THREE.MeshStandardMaterial({color:0x5d6672,metalness:.55,roughness:.45}),
+  mS=new THREE.MeshStandardMaterial({color:0xb8a77c,roughness:.8}),mK=new THREE.MeshStandardMaterial({color:0x2c2f33,roughness:.6});
+ function radar(){const g=new THREE.Group();
+  const pad=new THREE.Mesh(new THREE.CylinderGeometry(.95,1.05,.08,28),mS);pad.rotation.x=Math.PI/2;g.add(pad);
+  const tr=new THREE.Mesh(new THREE.BoxGeometry(1.1,.5,.28),mG);tr.position.z=.18;g.add(tr);            // remolque
+  for(const x of [-.35,.35])for(const y of [-.27,.27]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.08,14),mK);w.position.set(x,y,.12);g.add(w);}
+  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,.6,10),mG);mast.rotation.x=Math.PI/2;mast.position.z=.6;g.add(mast);
+  const head=new THREE.Group();head.position.z=.92;g.add(head);
+  const tilt=new THREE.Group();tilt.rotation.x=-.9;head.add(tilt);
+  const dish=new THREE.Mesh(new THREE.SphereGeometry(.62,28,10,0,Math.PI*2,0,.6),mW);dish.position.y=.62;dish.rotation.x=Math.PI;tilt.add(dish);
+  const fd=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.42,6),mG);fd.position.y=.21;tilt.add(fd);
+  const rg=new THREE.Mesh(new THREE.RingGeometry(.93,1,64),new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));rg.position.z=.03;g.add(rg);
+  g.userData={head,rg};G.add(g);return g;}
+ const RD=C5.bases.map(()=>radar());
+ // misil balístico (cuerpo claro, punta oscura, aletas) + llama
+ const glowT=cvT5(128,128,(g,w,h)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,230,1)');r.addColorStop(.25,'rgba(255,200,80,.95)');r.addColorStop(.6,'rgba(255,90,20,.55)');r.addColorStop(1,'rgba(120,20,0,0)');g.fillStyle=r;g.fillRect(0,0,w,h);});
+ const smT=cvT5(128,128,(g,w,h)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(200,195,185,.7)');r.addColorStop(1,'rgba(150,150,150,0)');g.fillStyle=r;g.fillRect(0,0,w,h);});
+ const X=new THREE.Vector3(1,0,0);
+ const MS=[...Array(8)].map(()=>{const m=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.3,14),mW);b.rotation.z=Math.PI/2;m.add(b);
+  const n=new THREE.Mesh(new THREE.ConeGeometry(.09,.38,14),mK);n.rotation.z=-Math.PI/2;n.position.x=.84;m.add(n);
+  for(let k=0;k<4;k++){const f=new THREE.Mesh(new THREE.BoxGeometry(.22,.012,.16),mK);f.position.x=-.56;f.rotation.x=k*Math.PI/2;f.position.y=Math.sin(k*Math.PI/2)*.1;f.position.z=Math.cos(k*Math.PI/2)*.1;m.add(f);}
+  const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));fl.position.x=-.8;fl.scale.setScalar(.9);m.add(fl);
+  m.traverse(o=>o.renderOrder=70);G.add(m);return m;});
+ const SM=[...Array(90)].map(()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:smT,transparent:true,depthWrite:false}));G.add(sp);return sp;});
+ const EX=[...Array(8)].map(()=>{const f=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));const sm=new THREE.Sprite(new THREE.SpriteMaterial({map:smT,transparent:true,depthWrite:false,color:0x555048}));
+  const rg=new THREE.Mesh(new THREE.RingGeometry(.93,1,48),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));[sm,f,rg].forEach(o=>{o.visible=false;G.add(o);});return {f,sm,rg};});
+ let mk=0,sk=0,ek=0;
+ return {S,begin(){G.visible=true;mk=sk=ek=0;MS.forEach(m=>m.visible=false);SM.forEach(s=>s.visible=false);EX.forEach(x=>{x.f.visible=x.sm.visible=x.rg.visible=false;});RD.forEach(r=>r.visible=false);},
+  hide(){G.visible=false;},
+  radar(i,P,e,t,hit){const r=RD[i];const k=eo(clamp(e/.4,0,1));r.visible=k>0&&hit<.25;if(!r.visible)return;r.position.copy(P).setZ(.02);r.scale.setScalar(2.6*k);r.userData.head.rotation.z=t*1.8+i;
+   r.userData.rg.scale.setScalar(1+.9*((t*.8+i*.3)%1));r.userData.rg.material.opacity=.7*(1-((t*.8+i*.3)%1));},
+  missile(a,p){if(p<=0||p>=1||mk>=MS.length)return;const m=MS[mk++];m.visible=true;m.scale.setScalar(2.3);m.position.copy(a.getPoint(p));m.quaternion.setFromUnitVectors(X,a.getTangent(p).normalize());
+   for(let j=1;j<=11&&sk<SM.length;j++){const q=p-j*.022;if(q<=0)break;const s=SM[sk++];s.visible=true;s.position.copy(a.getPoint(q));const sz=.7+j*.14;s.scale.setScalar(sz);s.material.opacity=.55*(1-j/12);}},
+  boom(P,e,R){if(ek>=EX.length||e<0||e>1.8)return;const x=EX[ek++];const u=eo(clamp(e/.35,0,1));x.f.visible=x.sm.visible=x.rg.visible=true;x.f.position.copy(P).setZ(P.z+.4);x.f.scale.setScalar(R*(.8+2.2*u)*(e<.15?1.5:1));x.f.material.opacity=1-clamp((e-.25)/1.1,0,1);
+   x.sm.position.copy(P).setZ(P.z+.6+e*.8);x.sm.scale.setScalar(R*(.8+1.6*eo(clamp(e/1.6,0,1))));x.sm.material.opacity=.75*clamp(e/.3,0,1)*(1-clamp((e-.9)/.9,0,1));
+   x.rg.position.copy(P).setZ(.05);x.rg.scale.setScalar(R*(.2+1.3*eo(clamp(e/1.0,0,1))));x.rg.material.opacity=.9*(1-clamp(e/1.2,0,1));}};})();
+const _rs5=WM.reset;WM.reset=function(){_rs5();RDM.hide();};
 const SHOTS=[
  // 0 en 2026 esta alianza tuvo su gran prueba
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.45+.2*Math.max(0,Math.sin(t*3));const u=ease(clamp(t/2.8,0,1));const c=LL(32.5,54);WM.look(V3(c.x,c.y-lerp(60,40,u),lerp(55,36,u)),V3(c.x,c.y+3,0),42);return [[WM.s,WM.cam]];},
@@ -19,8 +61,8 @@ const SHOTS=[
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.5;let f=0;CV5.il.forEach((a,i)=>{const p=eo(clamp((t-.2-i*.15)/1.1,0,1));WM.beam('il'+i,a,p,.12,0x5fa8ff);if(p>=1&&f<4)WM.fire(f++,a.getPoint(1),t-1.3-i*.15,1.6);});CV5.us.forEach((a,i)=>{const p=eo(clamp((t-.9-i*.2)/1.1,0,1));WM.beam('us'+i,a,p,.12,0xffffff);if(p>=1&&f<6)WM.fire(f++,a.getPoint(1),t-2-i*.2,1.6);});
   const u=ease(clamp(t/3.6,0,1));const c=LL(30,lerp(46,52,u));WM.look(V3(c.x,c.y-lerp(46,40,u),lerp(40,34,u)),V3(c.x,c.y+3,0),44);return [[WM.s,WM.cam]];},
  // 2 Irán responde con misiles contra Israel y las bases del Golfo
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.55;let f=0;C5.bases.forEach((p,i)=>{WM.dot(LL(...p),1.4,0x9fc8ff);});CV5.ir.forEach((a,i)=>{const p=eo(clamp((t-.2-i*.18)/1.2,0,1));WM.beam('ir'+i,a,p,.12,0xff5a2a);if(p>=1&&f<6)WM.fire(f++,a.getPoint(1),t-1.4-i*.18,1.4);});
-  const u=ease(clamp(t/3.6,0,1));const c=LL(29,lerp(44,48,u));WM.look(V3(c.x,c.y-lerp(44,48,u),lerp(38,42,u)),V3(c.x,c.y+3,0),44);return [[WM.s,WM.cam]];},
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ir').opacity=.55;RDM.begin();CV5.ir.forEach((a,i)=>{const t0=.35+i*.2,p=clamp((t-t0)/1.5,0,1),te=t-t0-1.5;if(i>0)RDM.radar(i-1,LL(...C5.bases[i-1]),t-(i-1)*.12,t,te);RDM.missile(a,p);if(te>=0)RDM.boom(a.getPoint(1),te,i?2.6:3);});
+  const u=ease(clamp(t/3.6,0,1));const c=LL(29,lerp(44,48,u));WM.look(V3(c.x,c.y-lerp(44,48,u),lerp(38,42,u)),V3(c.x,c.y+3,0),44);return [[WM.s,WM.cam],[RDM.S,WM.cam]];},
  // 3 y cerró el estrecho de Ormuz
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=.15;LO('ir').opacity=.55;const g=WM.pathC([[27.15,56.1],[26.05,56.6]],.4);WM.beam('cl',g,eo(clamp((t-.3)/.5,0,1)),.5,0xff2a1a);WM.pulse(LL(26.56,56.3),t,3,0xff2a1a);
   const u=ease(clamp(t/2.4,0,1));const c=LL(26.4,56.2);WM.look(V3(c.x+lerp(2,-1,u),c.y-lerp(11,9,u),lerp(9,7,u)),V3(c.x,c.y+.5,0),44);return [[WM.s,WM.cam]];},
