@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(../assets/Montserrat-800.ttf)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(../assets/Montserrat-900.ttf)}
+body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0;background:url(../assets/shahed_bg.jpg);background-size:cover}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.75) 100%)}
+canvas{position:absolute;inset:0}#ov{position:absolute;inset:0}
+</style><script src="../node_modules/three/build/three.min.js"></script></head><body><div id="bg"></div><div id="vg"></div><svg id="ov" width="1920" height="1080"></svg>
+<script>
+// ===== Prueba 3D: Shahed-136 (Iran) que se desarma por piezas =====
+const W=1920,H=1080,D=10;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,u)=>a+(b-a)*u;
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.45;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.insertBefore(R.domElement,document.getElementById('ov'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(36,W/H,.1,500);
+S.add(new THREE.HemisphereLight(0xbfd4ff,0x0a1426,.9));
+const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(30,60,25);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-40,right:40,top:40,bottom:-40});S.add(key);
+const rim=new THREE.DirectionalLight(0x6fb3ff,1.6);rim.position.set(-40,20,-30);S.add(rim);
+// entorno para reflejos metalicos
+const pm=new THREE.PMREMGenerator(R);const envS=new THREE.Scene();envS.background=new THREE.Color(0x1a2840);
+const l1=new THREE.Mesh(new THREE.PlaneGeometry(40,10),new THREE.MeshBasicMaterial({color:0xffffff}));l1.position.set(0,30,0);l1.rotation.x=Math.PI/2;envS.add(l1);
+const l2=new THREE.Mesh(new THREE.PlaneGeometry(30,8),new THREE.MeshBasicMaterial({color:0x88aaff}));l2.position.set(-30,10,10);l2.lookAt(0,0,0);envS.add(l2);
+S.environment=pm.fromScene(envS,.04).texture;
+// texturas
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const carbon=tex(256,256,(g,w,h)=>{g.fillStyle='#141518';g.fillRect(0,0,w,h);for(let i=0;i<w;i+=8)for(let j=0;j<h;j+=8){g.fillStyle=((i+j)/8)%2?'#1d1f23':'#0f1012';g.fillRect(i,j,8,8);g.fillStyle='rgba(255,255,255,.04)';g.fillRect(i,j,8,2);}});carbon.wrapS=carbon.wrapT=THREE.RepeatWrapping;carbon.repeat.set(3,1);
+const batT=tex(512,256,(g,w,h)=>{g.fillStyle='#24272b';g.fillRect(0,0,w,h);g.fillStyle='#e8b400';g.fillRect(0,0,w,46);g.fillStyle='#111';g.font='bold 34px Arial';g.fillText('6S  LiPo  1300mAh',24,34);g.fillStyle='#3a3e44';g.fillRect(0,170,w,30);g.fillStyle='#888';g.font='bold 40px Arial';g.fillText('22.2V',30,140);});
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.2},o));
+const mCarbon=new THREE.MeshStandardMaterial({map:carbon,roughness:.35,metalness:.3});
+const mAl=M(0x8a929c,{metalness:.9,roughness:.3}),mDark=M(0x1b1d21,{roughness:.6}),mCopper=M(0xb87333,{metalness:.9,roughness:.35}),mOrange=M(0xe0701a,{roughness:.6});
+const mOlive=M(0x4b5a2a,{roughness:.55,metalness:.15}),mOlive2=M(0x5d6c35,{roughness:.5,metalness:.15});
+function mesh(g,m,p=[0,0,0],r=[0,0,0]){const o=new THREE.Mesh(g,m);o.position.set(...p);o.rotation.set(...r);o.castShadow=o.receiveShadow=true;return o;}
+
+// ---- Shahed-136: x = eje del fuselaje (morro +x), y arriba, z envergadura. Unidades: decimetros (3,5 m = 35)
+const mBody=M(0xb9bec4,{roughness:.55,metalness:.15}),mBody2=M(0xa9aeb4,{roughness:.6,metalness:.1}),mSeam=M(0x8d9298,{roughness:.8});
+const mEng=M(0x3a3d42,{metalness:.7,roughness:.35}),mProp=M(0x1c1d20,{roughness:.45});
+const drone=new THREE.Group();S.add(drone);const parts=[];
+function part(build,off,label,anchor){const g=new THREE.Group();build(g);drone.add(g);const p={g,off:new THREE.Vector3(...off),label,anchor:new THREE.Vector3(...anchor)};parts.push(p);return p;}
+function lathe(prof,m){const g=new THREE.LatheGeometry(prof.map(([x,r])=>new THREE.Vector2(r,x)),56);const o=new THREE.Mesh(g,m);o.rotation.z=-Math.PI/2;o.castShadow=o.receiveShadow=true;return o;}
+const ring=(x,r,g)=>{const o=mesh(new THREE.TorusGeometry(r,.06,6,56),mSeam,[x,0,0],[0,Math.PI/2,0]);g.add(o);};
+const R0=2.1;
+const nose=part(g=>{g.add(lathe([[11,0.0],[11,R0],[13.5,R0],[15,1.85],[16.3,1.35],[17.1,.75],[17.5,.25],[17.55,0]],mBody.clone()));ring(11.05,R0,g);
+  g.add(mesh(new THREE.CylinderGeometry(.08,.08,1.2,8),mAl,[17.9,0,0],[0,0,Math.PI/2]));},[13,0,0],'OJIVA 40-50 KG',[15,1.2,0]);
+const avi=part(g=>{g.add(lathe([[5,0],[5,R0],[11,R0],[11,0]],mBody2));ring(5.05,R0,g);
+  g.add(mesh(new THREE.CylinderGeometry(.9,1.0,.35,28),M(0xeeeeee,{roughness:.4}),[8.2,R0+.12,0]));
+  g.add(mesh(new THREE.BoxGeometry(2.4,.12,1.6),mSeam,[6.4,R0-.02,0]));},[4,8,0],'GPS',[8.2,R0+.3,0]);
+const fuel=part(g=>{g.add(lathe([[-6,0],[-6,R0],[5,R0],[5,0]],mBody));[-3,0,3].forEach(x=>ring(x,R0,g));
+  g.add(mesh(new THREE.CylinderGeometry(.25,.25,.3,12),mSeam,[1,R0+.1,0]));},[0,0,0],'COMBUSTIBLE',[-1,R0,0]);
+const rear=part(g=>{g.add(lathe([[-13,0],[-13,1.6],[-9,R0],[-6,R0],[-6,0]],mBody2));},[-1,0,0],null,[0,0,0]);
+// alas delta (forma recortada) con borde de salida recto y elevones
+function wing(sign){const s=new THREE.Shape();s.moveTo(4,sign*1.9);s.lineTo(-12.3,sign*12.4);s.lineTo(-15.6,sign*12.4);s.lineTo(-15.6,sign*1.9);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:.32,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:2});g.translate(0,0,-.16);const o=new THREE.Mesh(g,mBody);o.rotation.x=Math.PI/2;o.position.y=-.3;o.castShadow=o.receiveShadow=true;return o;}
+const wings=part(g=>{g.add(wing(1),wing(-1));[1,-1].forEach(sg=>{g.add(mesh(new THREE.BoxGeometry(1.0,.1,5.6),mBody2,[-15.05,-.05,sg*8.8]));
+  g.add(mesh(new THREE.BoxGeometry(.05,.06,5.6),mSeam,[-14.5,.04,sg*8.8]));
+  for(let k=0;k<5;k++){const x=-2-k*2.6,zz=1.9+(4-x)*(10.5/16.3);g.add(mesh(new THREE.BoxGeometry(.05,.05,Math.max(.5,zz-2.4)),mSeam,[x-1.2,.04,sg*(2.2+(zz-2.4)/2)]));}});},
+  [0,-5,0],'ALAS DELTA',[-11,0,-9]);
+// estabilizadores verticales en las puntas (arriba y abajo)
+function fin(sign){const s=new THREE.Shape();s.moveTo(-12.4,-2.0);s.lineTo(-15.7,-2.0);s.lineTo(-15.9,3.9);s.lineTo(-14.1,3.9);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:.22,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:1});const o=new THREE.Mesh(g,mBody2);o.position.z=sign*12.4-.11;o.castShadow=true;return o;}
+const fins=part(g=>{g.add(fin(1),fin(-1));},[0,3,0],'ALETAS',[-15,3.5,12.4]);
+// motor de piston (tipo MD-550) y helice impulsora de dos palas
+const eng=part(g=>{g.add(mesh(new THREE.CylinderGeometry(1.5,1.5,2.4,28),mEng,[-14.3,0,0],[0,0,Math.PI/2]));
+  for(let k=0;k<7;k++)g.add(mesh(new THREE.CylinderGeometry(1.65,1.65,.08,28),M(0x55595f,{metalness:.8,roughness:.3}),[-13.3-k*.3,0,0],[0,0,Math.PI/2]));
+  [[.9,1],[-.9,1],[.9,-1],[-.9,-1]].forEach(([y,z])=>g.add(mesh(new THREE.CylinderGeometry(.16,.16,1.4,8),mCopper,[-14,y*.9,z*1.45],[Math.PI/2,0,0])));
+  g.add(mesh(new THREE.CylinderGeometry(.55,.7,.8,20),mAl,[-15.8,0,0],[0,0,Math.PI/2]));},[-10,0,0],'MOTOR',[-14.3,1.6,0]);
+let propG,propDisc;
+const prop=part(g=>{propG=new THREE.Group();propG.position.x=-16.4;
+  [0,Math.PI].forEach(a=>{const b=mesh(new THREE.BoxGeometry(.25,3.9,.75),mProp,[0,1.95,0],[0,.35,0]);const h=new THREE.Group();h.rotation.x=a;h.add(b);propG.add(h);});
+  propG.add(mesh(new THREE.ConeGeometry(.45,.9,20),mAl,[-.45,0,0],[0,0,Math.PI/2]));
+  propDisc=new THREE.Mesh(new THREE.CircleGeometry(4.0,48),new THREE.MeshBasicMaterial({color:0xdfe6ee,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));propDisc.rotation.y=Math.PI/2;propG.add(propDisc);g.add(propG);},
+  [-19,0,0],'HÉLICE',[-16.4,3.6,0]);
+const war=nose;const warMats=[nose.g.children[0].material];const warBase=warMats[0].color.clone();
+const lab=[[nose,2.5,1,520],[avi,2.9,-1,560],[fuel,3.3,1,760],[wings,3.7,-1,980],[fins,4.1,-1,800],[eng,4.5,1,1150],[prop,4.9,-1,1260]];
+function proj(v){const p=v.clone().applyMatrix4(drone.matrixWorld).project(C);return [(p.x+1)/2*W,(1-p.y)/2*H];}
+const flag=`<g><clipPath id="fc"><circle r="44"/></clipPath><g clip-path="url(#fc)"><rect x="-70" y="-46" width="140" height="31" fill="#239f40"/><rect x="-70" y="-15" width="140" height="30" fill="#fff"/><rect x="-70" y="15" width="140" height="31" fill="#da0000"/><path d="M0 -11 C-7 -6 -7 6 0 10 C7 6 7 -6 0 -11Z M0 -11 L0 10" fill="none" stroke="#da0000" stroke-width="2.6"/></g><circle r="44" fill="none" stroke="#fff" stroke-width="5"/></g>`;
+function render(t){
+ const fl=ease((t-8.6)/1.4);
+ const ex=ease((t-2.0)/1.6)*(1-ease((t-7.6)/1.2));
+ parts.forEach(p=>p.g.position.copy(p.off).multiplyScalar(ex));
+ propG.rotation.x=t*lerp(55,3,ex);propDisc.material.opacity=.12*(1-ex);
+ const hl=clamp((t-5.9)/.3,0,1)*(1-clamp((t-7.3)/.3,0,1));warMats.forEach(m=>{m.color.copy(warBase).lerp(new THREE.Color(0xff5a00),hl*.85);m.emissive=new THREE.Color(0xff3a00);m.emissiveIntensity=.25*hl*(.7+.3*Math.sin(t*14))*(.75+.25*Math.sin(t*14));});
+ drone.rotation.set(0,-Math.PI/2+.55*Math.sin(t*.45)-.35,0);drone.rotation.x=.12*Math.sin(t*.8)*(1-ex);
+ drone.position.set(lerp(0,3,fl),lerp(0,10,fl)+Math.sin(t*1.6)*.5*(1-ex),lerp(0,40,fl));
+ drone.updateMatrixWorld(true);const nw=new THREE.Vector3(15,0,0).add(nose.off.clone().multiplyScalar(ex)).applyMatrix4(drone.matrixWorld);
+ C.position.set(0,lerp(58,50,ex)-fl*4,lerp(70,80,ex)-fl*6);C.lookAt(new THREE.Vector3(0,lerp(6,8,ex),lerp(-4,4,ex)).lerp(nw,hl*.5));C.fov=lerp(36,29,hl);C.updateProjectionMatrix();C.updateMatrixWorld();
+ R.render(S,C);
+ let o='';const tagAt=(x,y,txt,a,col='#fff',fs=34)=>`<g opacity="${a}"><text x="${x}" y="${y}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="${col}" text-anchor="middle" letter-spacing="3" stroke="#000" stroke-width="6" paint-order="stroke">${txt}</text></g>`;
+ const ta=clamp(t/.4,0,1)*(1-clamp((t-9.2)/.4,0,1));
+ o+=`<g opacity="${ta}" transform="translate(960,90)">${flag}</g>`+tagAt(960,190,'SHAHED-136',ta,'#ffd60a',64)+tagAt(960,240,'EL DRON KAMIKAZE DE IRÁN',clamp((t-.6)/.4,0,1)*(1-clamp((t-9.2)/.4,0,1)),'#fff',32);
+ const L=lab.map(([p,t0])=>{const [x,y]=proj(p.anchor.clone().add(p.off.clone().multiplyScalar(ex)));return {p,t0,x,y,side:x<960?-1:1};});
+ [-1,1].forEach(sd=>{const g=L.filter(l=>l.side===sd).sort((a,b)=>a.y-b.y);let last=-1e9;g.forEach(l=>{l.ey=Math.max(l.y,last+70,300);last=l.ey;});const over=last-1000;if(over>0)g.forEach(l=>l.ey-=over);});
+ L.forEach(({p,t0,x,y,side,ey})=>{const a=clamp((t-t0)/.35,0,1)*(1-clamp((t-7.4)/.3,0,1));if(a<=0)return;const isW=p===war;const aa=a*(hl>0&&!isW?1-hl:1);
+  const tw=p.label.length*((isW&&hl>0?32:27)*.72+2);const cx=side>0?Math.min(Math.max(x+50,1260),1880-32-tw):Math.max(52+tw,Math.min(x-50,660));const u=ease((t-t0)/.35);
+  const mx=lerp(x,cx,u),my=lerp(y,ey,u);const col=isW&&hl>0?'#ff7a1a':'#ff9a1f';const fs=isW&&hl>0?32:27;
+  o+=`<g opacity="${aa}"><circle cx="${x}" cy="${y}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/><polyline points="${x},${y} ${mx},${my} ${mx+side*24*u},${my}" fill="none" stroke="${col}" stroke-width="3"/>`;
+  if(u>.85)o+=`<text x="${cx+side*32}" y="${ey+10}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="#fff" text-anchor="${side>0?'start':'end'}" letter-spacing="2" stroke="#000" stroke-width="6" paint-order="stroke">${p.label}</text>`;
+  o+=`</g>`;});
+ if(hl>0)o+=tagAt(960,960,'CARGA EXPLOSIVA EN LA PUNTA',hl,'#ffd60a',44)+tagAt(960,1015,'GUIADO POR SATÉLITE HASTA EL BLANCO',hl,'#fff',34);
+ document.getElementById('ov').innerHTML=o;}
+window.READY=false;Promise.all([document.fonts.load('800 30px Montserrat'),new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='../assets/shahed_bg.jpg';})]).then(()=>{render(0);window.READY=true;});
+</script></body></html>

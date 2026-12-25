@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(../assets/Montserrat-800.ttf)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(../assets/Montserrat-900.ttf)}
+body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0;background:url(../assets/shahed_bg.jpg);background-size:cover}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.75) 100%)}
+canvas{position:absolute;inset:0}#ov{position:absolute;inset:0}
+</style><script src="../node_modules/three/build/three.min.js"></script></head><body><div id="bg"></div><div id="vg"></div><svg id="ov" width="1080" height="1920"></svg>
+<script>
+// ===== Prueba 3D: Hadid-110 (Iran) que se desarma por piezas =====
+const W=1080,H=1920,D=10;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,u)=>a+(b-a)*u;
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.45;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.insertBefore(R.domElement,document.getElementById('ov'));
+const S=new THREE.Scene();const C=new THREE.PerspectiveCamera(36,W/H,.1,500);
+S.add(new THREE.HemisphereLight(0xbfd4ff,0x0a1426,.9));
+const key=new THREE.DirectionalLight(0xffffff,2.6);key.position.set(30,60,25);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-40,right:40,top:40,bottom:-40});S.add(key);
+const rim=new THREE.DirectionalLight(0x6fb3ff,1.6);rim.position.set(-40,20,-30);S.add(rim);
+// entorno para reflejos metalicos
+const pm=new THREE.PMREMGenerator(R);const envS=new THREE.Scene();envS.background=new THREE.Color(0x1a2840);
+const l1=new THREE.Mesh(new THREE.PlaneGeometry(40,10),new THREE.MeshBasicMaterial({color:0xffffff}));l1.position.set(0,30,0);l1.rotation.x=Math.PI/2;envS.add(l1);
+const l2=new THREE.Mesh(new THREE.PlaneGeometry(30,8),new THREE.MeshBasicMaterial({color:0x88aaff}));l2.position.set(-30,10,10);l2.lookAt(0,0,0);envS.add(l2);
+S.environment=pm.fromScene(envS,.04).texture;
+// texturas
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const carbon=tex(256,256,(g,w,h)=>{g.fillStyle='#141518';g.fillRect(0,0,w,h);for(let i=0;i<w;i+=8)for(let j=0;j<h;j+=8){g.fillStyle=((i+j)/8)%2?'#1d1f23':'#0f1012';g.fillRect(i,j,8,8);g.fillStyle='rgba(255,255,255,.04)';g.fillRect(i,j,8,2);}});carbon.wrapS=carbon.wrapT=THREE.RepeatWrapping;carbon.repeat.set(3,1);
+const batT=tex(512,256,(g,w,h)=>{g.fillStyle='#24272b';g.fillRect(0,0,w,h);g.fillStyle='#e8b400';g.fillRect(0,0,w,46);g.fillStyle='#111';g.font='bold 34px Arial';g.fillText('6S  LiPo  1300mAh',24,34);g.fillStyle='#3a3e44';g.fillRect(0,170,w,30);g.fillStyle='#888';g.font='bold 40px Arial';g.fillText('22.2V',30,140);});
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:.2},o));
+const mCarbon=new THREE.MeshStandardMaterial({map:carbon,roughness:.35,metalness:.3});
+const mAl=M(0x8a929c,{metalness:.9,roughness:.3}),mDark=M(0x1b1d21,{roughness:.6}),mCopper=M(0xb87333,{metalness:.9,roughness:.35}),mOrange=M(0xe0701a,{roughness:.6});
+const mOlive=M(0x4b5a2a,{roughness:.55,metalness:.15}),mOlive2=M(0x5d6c35,{roughness:.5,metalness:.15});
+function mesh(g,m,p=[0,0,0],r=[0,0,0]){const o=new THREE.Mesh(g,m);o.position.set(...p);o.rotation.set(...r);o.castShadow=o.receiveShadow=true;return o;}
+
+// ---- Hadid-110: x = eje (morro +x), y arriba, z envergadura. Unidades dm (unos 3 m = 30)
+const mBody=M(0x74808d,{roughness:.6,metalness:.2,flatShading:true}),mBody2=M(0x6c7885,{roughness:.62,metalness:.18,flatShading:true}),mSeam=M(0x2a2d31,{roughness:.8});
+const mEng=M(0x3a3d42,{metalness:.75,roughness:.3}),mHot=M(0x6b5a4a,{metalness:.8,roughness:.35}),mPanel=M(0xc9ced3,{roughness:.7,metalness:.05});
+const drone=new THREE.Group();S.add(drone);const parts=[];
+function part(build,off,label,anchor){const g=new THREE.Group();build(g);drone.add(g);const p={g,off:new THREE.Vector3(...off),label,anchor:new THREE.Vector3(...anchor)};parts.push(p);return p;}
+// seccion hexagonal facetada: [x, ancho arista, y arista, y techo, ancho techo, y piso, ancho piso]
+function sec([x,cw,cy,ty,tw,by,bw]){return [[x,ty,-tw],[x,ty,tw],[x,cy,cw],[x,by,bw],[x,by,-bw],[x,cy,-cw]];}
+function loft(S2,m,cap0=true,cap1=true){const P=[];const tri=(a,b,c)=>P.push(...a,...b,...c);const ss=S2.map(sec);
+  for(let i=0;i<ss.length-1;i++){const A=ss[i],B=ss[i+1];for(let k=0;k<6;k++){const k2=(k+1)%6;tri(A[k],B[k],B[k2]);tri(A[k],B[k2],A[k2]);}}
+  const cap=(s,f)=>{for(let k=1;k<5;k++)f?tri(s[0],s[k+1],s[k]):tri(s[0],s[k],s[k+1]);};if(cap0)cap(ss[0],0);if(cap1)cap(ss[ss.length-1],1);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();
+  const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;const o2=new THREE.Mesh(g,m.clone());o2.material.side=THREE.BackSide;return [o,o2];}
+const nose=part(g=>{const mN=mBody.clone();g.add(...loft([[15.5,.02,-.2,-.15,.01,-.25,.01],[11,1.15,-.2,.75,.45,-.75,.45],[4,2.2,-.2,1.5,1.0,-1.3,1.0]],mN));
+  g.add(mesh(new THREE.CylinderGeometry(.06,.06,1.6,8),mAl,[16.2,-.2,0],[0,0,Math.PI/2]));g.add(...loft([[4.12,2.24,-.2,1.54,1.02,-1.34,1.02],[3.98,2.24,-.2,1.54,1.02,-1.34,1.02]],mSeam));},[6,0,0],'OJIVA 30 KG',[10,.6,0]);
+const nav=part(g=>{g.add(mesh(new THREE.BoxGeometry(2.6,.12,1.7),mPanel,[2.2,1.56,0]));g.add(mesh(new THREE.BoxGeometry(.5,.25,.35),mSeam,[1.1,1.6,.4]));
+  g.add(mesh(new THREE.BoxGeometry(1.6,.6,1.1),M(0x2d5a3a,{roughness:.5}),[2.2,1.1,0]));
+  g.add(mesh(new THREE.CylinderGeometry(.05,.05,1.2,6),mSeam,[3.4,-1.9,.8]));},[0,7,0],'NAVEGACIÓN GPS',[2.2,1.6,0]);
+const body=part(g=>{g.add(...loft([[4,2.2,-.2,1.5,1.0,-1.3,1.0],[-1,2.2,-.2,1.5,1.0,-1.3,1.0],[-3.5,2.15,-.2,2.3,.8,-1.3,1.0],[-12.5,2.0,-.2,2.3,.8,-1.2,.95],[-14,1.6,-.2,1.6,.75,-1.1,.85]],mBody2,true,false));
+  [-5.5,-8,-10.5].forEach(x=>g.add(mesh(new THREE.BoxGeometry(.05,.05,1.62),mSeam,[x,2.32,0])));
+  [1,-1].forEach(sg=>{for(let x=3.5;x>-13;x-=.9)g.add(mesh(new THREE.SphereGeometry(.07,6,4),mSeam,[x,-.2,sg*(x>-12.5?2.2:1.8)]));g.add(mesh(new THREE.BoxGeometry(17,.04,.04),mSeam,[-4.5,.9,sg*1.55]));});
+  g.add(...loft([[-1,.9,-1.6,-1.25,.8,-2.4,.6],[-6,.9,-1.6,-1.25,.8,-2.4,.6]],M(0x5e6874,{roughness:.6,flatShading:true})));
+  g.add(mesh(new THREE.CircleGeometry(.7,6),M(0x050505),[-.98,-1.8,0],[0,Math.PI/2,0]));
+  g.add(mesh(new THREE.BoxGeometry(.6,.9,.08),mSeam,[-9,-1.65,0]));g.add(mesh(new THREE.BoxGeometry(.06,.06,1.6),mSeam,[-8,2.32,0]));},[0,0,0],'CUERPO FACETADO',[-6,2.3,1.2]);
+function wingG(sign){const s=new THREE.Shape();s.moveTo(3,sign*1.9);s.lineTo(-11.2,sign*13);s.lineTo(-12.6,sign*13);s.lineTo(-12.6,sign*1.9);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:.26,bevelEnabled:true,bevelThickness:.08,bevelSize:.1,bevelSegments:1});g.translate(0,0,-.13);const o=new THREE.Mesh(g,mBody);o.rotation.x=Math.PI/2;o.position.y=-.25;o.castShadow=o.receiveShadow=true;return o;}
+const wings=part(g=>{g.add(wingG(1),wingG(-1));[1,-1].forEach(sg=>{g.add(mesh(new THREE.BoxGeometry(.9,.08,4.6),mBody2,[-12.15,-.2,sg*7.5]));g.add(mesh(new THREE.BoxGeometry(.04,.05,4.6),mSeam,[-11.7,-.1,sg*7.5]));});},
+  [0,-5,0],'ALAS DELTA',[-9,-.2,-9.5]);
+const fins=part(g=>{const s=new THREE.Shape();s.moveTo(-8.6,2.2);s.lineTo(-13.4,2.2);s.lineTo(-14.6,7.6);s.lineTo(-13.4,7.6);s.closePath();
+  const fg=new THREE.ExtrudeGeometry(s,{depth:.22,bevelEnabled:true,bevelThickness:.05,bevelSize:.06,bevelSegments:1});fg.translate(0,0,-.11);const o=new THREE.Mesh(fg,mBody2);o.castShadow=true;g.add(o);},[0,3,0],'ALETA',[-13.6,6.8,0]);
+// turborreactor: carcasa, anillos de compresor, tobera
+let flame;const engMat=mEng.clone();
+const eng=part(g=>{g.add(mesh(new THREE.CylinderGeometry(.95,.95,5.2,32),engMat,[-11.4,0,0],[0,0,Math.PI/2]));
+  for(let k=0;k<6;k++)g.add(mesh(new THREE.TorusGeometry(.97,.06,6,32),M(0x8a929c,{metalness:.9,roughness:.25}),[-9.2-k*.8,0,0],[0,Math.PI/2,0]));
+  g.add(mesh(new THREE.CylinderGeometry(.9,.9,.1,32),M(0x9aa3ad,{metalness:.9,roughness:.2}),[-8.78,0,0],[0,0,Math.PI/2]));
+  for(let k=0;k<14;k++){const a=k/14*Math.PI*2;g.add(mesh(new THREE.BoxGeometry(.04,.8,.16),mAl,[-8.72,Math.sin(a)*.42,Math.cos(a)*.42],[a,0,0]));}
+  g.add(mesh(new THREE.CylinderGeometry(.62,.9,1.6,32,1,true),mHot,[-14.6,0,0],[0,0,Math.PI/2]));
+  g.add(mesh(new THREE.CircleGeometry(.6,32),M(0x0a0a0a),[-15.35,0,0],[0,-Math.PI/2,0]));
+  flame=new THREE.Mesh(new THREE.ConeGeometry(.55,4.5,24,1,true),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));flame.rotation.z=Math.PI/2;flame.position.x=-17.6;g.add(flame);},
+  [-7,0,0],'MOTOR A REACCIÓN',[-11.5,1,0]);
+const war=eng;const warMats=[engMat];const warBase=engMat.color.clone();
+const lab=[[nose,2.5,1,0],[nav,2.9,-1,0],[body,3.3,1,0],[wings,3.7,-1,0],[fins,4.1,-1,0],[eng,4.5,1,0]];
+function proj(v){const p=v.clone().applyMatrix4(drone.matrixWorld).project(C);return [(p.x+1)/2*W,(1-p.y)/2*H];}
+const flag=`<g><clipPath id="fc"><circle r="44"/></clipPath><g clip-path="url(#fc)"><rect x="-70" y="-46" width="140" height="31" fill="#239f40"/><rect x="-70" y="-15" width="140" height="30" fill="#fff"/><rect x="-70" y="15" width="140" height="31" fill="#da0000"/><path d="M0 -11 C-7 -6 -7 6 0 10 C7 6 7 -6 0 -11Z M0 -11 L0 10" fill="none" stroke="#da0000" stroke-width="2.6"/></g><circle r="44" fill="none" stroke="#fff" stroke-width="5"/></g>`;
+function render(t){
+ const fl=ease((t-8.6)/1.4);
+ const ex=ease((t-2.0)/1.6)*(1-ease((t-7.6)/1.2));
+ parts.forEach(p=>p.g.position.copy(p.off).multiplyScalar(ex));
+ flame.material.opacity=(.55+.2*Math.sin(t*40)+.15*Math.sin(t*23))*(1-ex)*(.6+.4*fl);flame.scale.set(1,1+.15*Math.sin(t*31)+fl*.6,1);
+ const hl=clamp((t-5.9)/.3,0,1)*(1-clamp((t-7.3)/.3,0,1));warMats.forEach(m=>{m.color.copy(warBase).lerp(new THREE.Color(0xff5a00),hl*.85);m.emissive=new THREE.Color(0xff3a00);m.emissiveIntensity=.25*hl*(.7+.3*Math.sin(t*14))*(.75+.25*Math.sin(t*14));});
+ drone.rotation.set(0,-Math.PI/2+.8+.35*Math.sin(t*.4),0);drone.rotation.x=.12*Math.sin(t*.8)*(1-ex);
+ drone.position.set(lerp(0,3,fl),lerp(0,10,fl)+Math.sin(t*1.6)*.5*(1-ex),lerp(0,40,fl));
+ drone.updateMatrixWorld(true);const nw=new THREE.Vector3(-11.5,0,0).add(eng.off.clone().multiplyScalar(ex)).applyMatrix4(drone.matrixWorld);
+ C.position.set(0,lerp(44,40,ex)-fl*4,lerp(108,118,ex)-fl*6);C.lookAt(new THREE.Vector3(0,lerp(-1,0,ex),0).lerp(nw,hl*.6));C.fov=lerp(36,29,hl);C.updateProjectionMatrix();C.updateMatrixWorld();
+ R.render(S,C);
+ let o='';const tagAt=(x,y,txt,a,col='#fff',fs=34)=>`<g opacity="${a}"><text x="${x}" y="${y}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="${col}" text-anchor="middle" letter-spacing="3" stroke="#000" stroke-width="6" paint-order="stroke">${txt}</text></g>`;
+ const ta=clamp(t/.4,0,1)*(1-clamp((t-9.2)/.4,0,1));
+ o+=`<g opacity="${ta}" transform="translate(540,140)">${flag}</g>`+tagAt(540,250,'HADID-110',ta,'#ffd60a',64)+tagAt(540,305,'EL DRON A REACCIÓN DE IRÁN',clamp((t-.6)/.4,0,1)*(1-clamp((t-9.2)/.4,0,1)),'#fff',32);
+ const L=lab.map(([p,t0])=>{const [x,y]=proj(p.anchor.clone().add(p.off.clone().multiplyScalar(ex)));return {p,t0,x,y,side:x<540?-1:1};});
+ [-1,1].forEach(sd=>{const g=L.filter(l=>l.side===sd).sort((a,b)=>a.y-b.y);let last=-1e9;g.forEach(l=>{l.ey=Math.max(l.y,last+86,420);last=l.ey;});const over=last-1560;if(over>0)g.forEach(l=>l.ey-=over);});
+ L.forEach(({p,t0,x,y,side,ey})=>{const a=clamp((t-t0)/.35,0,1)*(1-clamp((t-7.4)/.3,0,1));if(a<=0)return;const isW=p===war;const aa=a*(hl>0&&!isW?1-hl:1);
+  const tw=p.label.length*((isW&&hl>0?32:27)*.72+2);const cx=side>0?Math.min(Math.max(x+50,760),1040-32-tw):Math.max(52+tw,Math.min(x-50,320));const u=ease((t-t0)/.35);
+  const mx=lerp(x,cx,u),my=lerp(y,ey,u);const col=isW&&hl>0?'#ff7a1a':'#ff9a1f';const fs=isW&&hl>0?32:27;
+  o+=`<g opacity="${aa}"><circle cx="${x}" cy="${y}" r="7" fill="${col}" stroke="#fff" stroke-width="2"/><polyline points="${x},${y} ${mx},${my} ${mx+side*24*u},${my}" fill="none" stroke="${col}" stroke-width="3"/>`;
+  if(u>.85)o+=`<text x="${cx+side*32}" y="${ey+10}" font-family="Montserrat" font-weight="800" font-size="${fs}" fill="#fff" text-anchor="${side>0?'start':'end'}" letter-spacing="2" stroke="#000" stroke-width="6" paint-order="stroke">${p.label}</text>`;
+  o+=`</g>`;});
+ if(hl>0)o+=tagAt(540,1640,'MOTOR A REACCIÓN',hl,'#ffd60a',44)+tagAt(540,1700,'CASI EL TRIPLE DE RÁPIDO QUE EL SHAHED',hl,'#fff',34);
+ document.getElementById('ov').innerHTML=o;}
+window.READY=false;Promise.all([document.fonts.load('800 30px Montserrat'),new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='../assets/shahed_bg.jpg';})]).then(()=>{render(0);window.READY=true;});
+</script></body></html>

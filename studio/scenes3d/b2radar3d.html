@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(../assets/Montserrat-800.ttf)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(../assets/Montserrat-900.ttf)}
+body{margin:0;background:#000;width:1920px;height:1080px;overflow:hidden}
+#bg{position:absolute;inset:0;background:linear-gradient(#2d5e95 0%,#6e9cc8 45%,#b9d0e2 75%,#cfdbe4 100%)}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6) 100%)}
+canvas{position:absolute;inset:0}#ov{position:absolute;inset:0}
+</style><script src="../node_modules/three/build/three.min.js"></script></head><body><div id="bg"></div><div id="vg"></div><svg id="ov" width="1920" height="1080"></svg>
+<script>
+// ===== 3D 16:9: por que el radar no ve al B-2 (avion normal vs B-2) =====
+const W=1920,H=1080,D=17,SWAP=5.75;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,u)=>a+(b-a)*u;
+function rng(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.25;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.insertBefore(R.domElement,document.getElementById('ov'));
+const S=new THREE.Scene();S.fog=new THREE.Fog(0xb9cfe0,140,420);
+const C=new THREE.PerspectiveCamera(38,W/H,.1,2000);
+const hemi=new THREE.HemisphereLight(0xd8e6ff,0x4a4436,1.0);S.add(hemi);
+const key=new THREE.DirectionalLight(0xfff4e0,2.6);key.position.set(60,120,50);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-120,right:120,top:120,bottom:-120,far:400});S.add(key);
+const rim=new THREE.DirectionalLight(0x9cc4ff,1.0);rim.position.set(-60,30,-50);S.add(rim);
+const pm=new THREE.PMREMGenerator(R);const envS=new THREE.Scene();envS.background=new THREE.Color(0x5d7fa6);
+const l1=new THREE.Mesh(new THREE.PlaneGeometry(60,14),new THREE.MeshBasicMaterial({color:0xffffff}));l1.position.set(0,30,0);l1.rotation.x=Math.PI/2;envS.add(l1);
+S.environment=pm.fromScene(envS,.04).texture;
+function tex(w,h,fn,rep){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);}return t;}
+const noise=(g,w,h,n,a,cols,seed=7)=>{const r=rng(seed);for(let i=0;i<n;i++){g.fillStyle=cols[Math.floor(r()*cols.length)];g.globalAlpha=a*r();g.fillRect(r()*w,r()*h,1+r()*3,1+r()*3);}g.globalAlpha=1;};
+// ===== suelo: imagen satelital real (NASA) del centro de EE. UU.
+const groundT=new THREE.TextureLoader().load('../assets/na_day.jpg');groundT.colorSpace=THREE.SRGBColorSpace;groundT.anisotropy=8;
+groundT.repeat.set(.42,.5);groundT.offset.set(.3,.3);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({map:groundT,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-42;ground.receiveShadow=true;S.add(ground);
+// ===== estacion de radar en tierra
+const radar=new THREE.Group();radar.position.set(-60,-42,28);S.add(radar);
+{const mG=new THREE.MeshStandardMaterial({color:0xdadcd8,roughness:.6,metalness:.2}),mD=new THREE.MeshStandardMaterial({color:0x5b6258,roughness:.8});
+ const pad=new THREE.Mesh(new THREE.CylinderGeometry(7,7,.6,32),new THREE.MeshStandardMaterial({color:0x8a8c88,roughness:.9}));pad.receiveShadow=true;radar.add(pad);
+ const hut=new THREE.Mesh(new THREE.BoxGeometry(6,3.2,4),mD);hut.position.set(3.5,1.9,2.5);hut.castShadow=true;radar.add(hut);
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.5,.8,6,12),mG);mast.position.y=3.3;mast.castShadow=true;radar.add(mast);
+ const head=new THREE.Group();head.position.y=6.4;radar.add(head);radar.userData.head=head;
+ const dish=new THREE.Mesh(new THREE.SphereGeometry(5,40,16,0,Math.PI*2,0,.62),new THREE.MeshStandardMaterial({color:0xf2f3ef,roughness:.45,metalness:.25,side:THREE.DoubleSide}));
+ dish.rotation.x=-Math.PI/2;dish.position.z=4.1;dish.castShadow=true;const dishG=new THREE.Group();dishG.add(dish);
+ const feed=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,4.4,6),mG);feed.rotation.x=Math.PI/2;feed.position.z=1.4;dishG.add(feed);
+ dishG.rotation.x=-.55;head.add(dishG);}
+// ===== avion normal (fuselaje redondo, cola alta, motores colgados: refleja mucho)
+const jet=new THREE.Group();
+{const m=new THREE.MeshStandardMaterial({color:0xd6d9dc,roughness:.38,metalness:.55}),m2=new THREE.MeshStandardMaterial({color:0x9aa0a6,roughness:.4,metalness:.6});
+ const fus=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,30,28),m);fus.rotation.z=Math.PI/2;jet.add(fus);
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(1.9,28,16,0,Math.PI*2,0,Math.PI/2),m);nose.scale.set(1,2.2,1);nose.rotation.z=-Math.PI/2;nose.position.x=15;jet.add(nose);
+ const tailc=new THREE.Mesh(new THREE.ConeGeometry(1.9,6,28),m);tailc.rotation.z=Math.PI/2;tailc.position.x=-18;jet.add(tailc);
+ const wingS=new THREE.Shape([new THREE.Vector2(4,0),new THREE.Vector2(-5,21),new THREE.Vector2(-8,21),new THREE.Vector2(-5,0)]);
+ [1,-1].forEach(s=>{const w=new THREE.Mesh(new THREE.ExtrudeGeometry(wingS,{depth:.5,bevelEnabled:true,bevelSize:.2,bevelThickness:.2,bevelSegments:2}),m);w.rotation.x=Math.PI/2;w.scale.set(1,s,1);w.position.y=-.6;jet.add(w);
+  [7,13].forEach(z=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.9,.75,5,18),m2);p.rotation.z=Math.PI/2;p.position.set(1.2-z*.32,-1.8,s*z);jet.add(p);});
+  const hs=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(-4,8),new THREE.Vector2(-6,8),new THREE.Vector2(-4,0)]),{depth:.3,bevelEnabled:false}),m);hs.rotation.x=Math.PI/2;hs.scale.set(1,s,1);hs.position.set(-14,.4,0);jet.add(hs);});
+ const fin=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(-6,9),new THREE.Vector2(-9,9),new THREE.Vector2(-8,0)]),{depth:.4,bevelEnabled:false}),m);fin.position.set(-12,1.4,-.2);jet.add(fin);
+ }
+// ===== B-2 Spirit (ala volante, borde de salida en doble W)
+const b2=new THREE.Group();
+{const half=[[10.5,0],[-6.5,26.2],[-9,26.2],[-3,16],[-8,9],[-4.5,4.5],[-10.5,0]];
+ const pts=half.map(([x,z])=>new THREE.Vector2(x,z)).concat(half.slice(1,-1).reverse().map(([x,z])=>new THREE.Vector2(x,-z)));
+ const skin=tex(1024,1024,(g,w,h)=>{g.fillStyle='#4a4f56';g.fillRect(0,0,w,h);noise(g,w,h,60000,.12,['#000','#7a8088','#34383e'],3);g.strokeStyle='rgba(20,22,26,.35)';g.lineWidth=2;for(let i=0;i<14;i++){g.beginPath();g.moveTo(0,i*80);g.lineTo(w,i*80+40);g.stroke();}},[.06,.06]);
+ const m=new THREE.MeshStandardMaterial({color:0xd2d8de,map:skin,roughness:.55,metalness:.2});
+ const wing=new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:.5,bevelEnabled:true,bevelSize:.35,bevelThickness:.45,bevelSegments:3,curveSegments:2}),m);wing.rotation.x=Math.PI/2;wing.position.y=.25;b2.add(wing);
+ const hump=new THREE.Mesh(new THREE.SphereGeometry(1,40,20),m);hump.scale.set(10.5,1.35,4.0);hump.position.set(1.5,.3,0);b2.add(hump);
+ const canopy=new THREE.MeshStandardMaterial({color:0x14181e,roughness:.15,metalness:.8});
+ [[-.9,1],[.9,1]].forEach(([z])=>{const wdw=new THREE.Mesh(new THREE.BoxGeometry(1.4,.25,1.1),canopy);wdw.position.set(7.4,1.62,z);wdw.rotation.z=-.35;b2.add(wdw);});
+ [1,-1].forEach(s=>{const eh=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),m);eh.scale.set(6.5,.85,2.6);eh.position.set(-.8,.45,s*7.2);b2.add(eh);
+  const inl=new THREE.Mesh(new THREE.BoxGeometry(.5,.45,2.8),new THREE.MeshStandardMaterial({color:0x0d0f12,roughness:.9}));inl.position.set(3.2,1.25,s*7.2);inl.rotation.z=-.25;b2.add(inl);
+  const exh=new THREE.Mesh(new THREE.BoxGeometry(3.2,.2,2.4),new THREE.MeshStandardMaterial({color:0x2a2420,roughness:.8,metalness:.4}));exh.position.set(-5.6,.85,s*6.6);b2.add(exh);});
+ }
+const P=new THREE.Vector3(8,2,-10);jet.position.copy(P);b2.position.copy(P);S.add(jet);S.add(b2);
+// ===== rayos del radar (tubos brillantes reutilizables)
+const pool=[];const cyl=new THREE.CylinderGeometry(.22,.22,1,6,1,true);cyl.translate(0,.5,0);
+for(let i=0;i<240;i++){const mt=new THREE.MeshBasicMaterial({color:0x3de0ff,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});const ms=new THREE.Mesh(cyl,mt);ms.visible=false;ms.renderOrder=5;S.add(ms);pool.push(ms);}
+const glowT=tex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const spPool=[];for(let i=0;i<80;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));sp.visible=false;S.add(sp);spPool.push(sp);}
+const UP=new THREE.Vector3(0,1,0);
+let pi=0,si=0;function seg(a,b,col,op,w=1){if(pi>=pool.length||op<=0)return;const d=new THREE.Vector3().subVectors(b,a);const L=d.length();if(L<.01)return;const m=pool[pi++];m.visible=true;m.position.copy(a);m.quaternion.setFromUnitVectors(UP,d.normalize());m.scale.set(w,L,w);m.material.color.set(col);m.material.opacity=op;}
+function glow(p,col,op,s){if(si>=spPool.length||op<=0)return;const sp=spPool[si++];sp.visible=true;sp.position.copy(p);sp.scale.set(s,s,1);sp.material.color.set(col);sp.material.opacity=op;}
+// puntos de impacto (locales) y rayos
+const RAD=new THREE.Vector3(-60,-42+6.4,28+2);const V=120,LEN=12;
+function rays(t,isB2,t0,t1){const out={ret:0};const r=rng(isB2?41:17);const N=Math.floor((t1-t0)/.3);
+ for(let k=0;k<N;k++){const te=t0+k*.3;for(let j=0;j<6;j++){const rr=[r(),r(),r(),r(),r()];const age=t-te;if(age<0)continue;
+  const A=isB2?new THREE.Vector3(P.x+lerp(-6,8,rr[0]),P.y+1.2,P.z+lerp(-18,18,rr[1])):new THREE.Vector3(P.x+lerp(-14,14,rr[0]),P.y+lerp(-1,4,rr[1]),P.z+lerp(-6,6,rr[2]));
+  const din=new THREE.Vector3().subVectors(A,RAD);const dist=din.length();din.normalize();const T1=dist/V;
+  if(age<T1+LEN/V){const hd=Math.min(age*V,dist),tl=Math.max(0,age*V-LEN);seg(RAD.clone().addScaledVector(din,tl),RAD.clone().addScaledVector(din,hd),0x3de0ff,.85);if(age<T1)glow(RAD.clone().addScaledVector(din,hd),0x9ff4ff,.7,2.2);}
+  if(age<T1)continue;const a2=age-T1;
+  // destello en el impacto
+  if(a2<.35)glow(A,isB2?0x8fb4ff:0xffd060,(1-a2/.35)*(isB2?.5:1),isB2?2.5:5);
+  let dout,col,op,maxD;
+  if(!isB2){dout=new THREE.Vector3().subVectors(RAD,A).normalize().add(new THREE.Vector3((rr[3]-.5)*.08,(rr[4]-.5)*.08,(rr[2]-.5)*.08)).normalize();col=0xff5a3c;op=.95;maxD=dist;}
+  else{if(rr[3]<.45)continue; // absorbida por la pintura
+   if(rr[4]<.12){dout=new THREE.Vector3().subVectors(RAD,A).normalize();col=0x3de0ff;op=.18;maxD=dist;}
+   else{dout=new THREE.Vector3(.7+rr[0]*.6,.45+rr[2]*.7,(rr[1]-.5)*1.6).normalize();col=0x3de0ff;op=.6;maxD=70;}}
+  const hd=Math.min(a2*V,maxD),tl=Math.max(0,a2*V-LEN);if(tl<maxD){const fade=isB2&&maxD===70?1-hd/maxD*.8:1;seg(A.clone().addScaledVector(dout,tl),A.clone().addScaledVector(dout,hd),col,op*fade);}
+  if(maxD===dist&&a2*V>=dist&&a2*V<dist+60)out.ret+=(isB2?.18:1)*(1-(a2*V-dist)/60);}}
+ return out;}
+const proj=v=>{const p=v.clone().project(C);return [(p.x+1)/2*W,(1-p.y)/2*H];};
+function render(t){
+ pi=0;si=0;pool.forEach(m=>m.visible=false);spPool.forEach(s=>s.visible=false);
+ const isB2=t>=SWAP;jet.visible=!isB2;b2.visible=isB2;
+ const bob=Math.sin(t*1.3)*.35;jet.position.set(P.x,P.y+bob,P.z);b2.position.set(P.x,P.y+bob,P.z);jet.rotation.set(Math.sin(t*.9)*.03,0,0);b2.rotation.set(Math.sin(t*.9)*.03,0,0);
+ groundT.offset.x=.3+t*.004;
+ radar.userData.head.rotation.y=Math.atan2(P.x-radar.position.x,P.z-radar.position.z)+Math.sin(t*2)*.05;
+ // camara
+ const cA=new THREE.Vector3(-16,44,124),lA=new THREE.Vector3(-14,-15,0);
+ const u=ease((t-11)/3.2);const cB=new THREE.Vector3(P.x-34,P.y+46,P.z+62),lB=new THREE.Vector3(P.x-1,P.y-2,P.z);
+ C.position.lerpVectors(cA,cB,u);const look=new THREE.Vector3().lerpVectors(lA,lB,u);C.position.x+=Math.sin(t*.25)*2;C.lookAt(look);C.updateProjectionMatrix();C.updateMatrixWorld();
+ let ret=0;
+ if(!isB2&&t>.6)ret=rays(t,false,.6,4.6).ret;
+ if(isB2&&t>6.3&&t<12.2)ret=rays(t,true,6.3,10.6).ret;
+ R.render(S,C);
+ // ---------- textos y pantalla de radar
+ let o='';
+ const tx=(x,y,s,fs,col='#fff',a=1,an='middle',w=800)=>a<=0?'':`<text x="${x}" y="${y}" font-family="Montserrat" font-weight="${w}" font-size="${fs}" fill="${col}" text-anchor="${an}" letter-spacing="2" stroke="#000" stroke-width="6" paint-order="stroke" opacity="${a}">${s}</text>`;
+ const ta=clamp((t-.3)/.5,0,1)*(1-clamp((t-16.2)/.5,0,1));
+ o+=`<g opacity="${ta}"><rect x="70" y="70" width="760" height="64" fill="#ffd60a"/><rect x="70" y="70" width="10" height="64" fill="#d52b1e"/><text x="100" y="118" font-family="Montserrat" font-weight="900" font-size="40" fill="#000">¿POR QUÉ EL RADAR NO LO VE?</text><rect x="70" y="134" width="600" height="40" fill="#000" fill-opacity=".8"/><text x="100" y="163" font-family="Montserrat" font-weight="800" font-size="22" letter-spacing="2" fill="#fff">AVIÓN NORMAL Y BOMBARDERO B-2 SPIRIT</text></g>`;
+ const cap=(s1,s2,t0,t1,bg='#ffd60a',fg='#111')=>{const a=clamp((t-t0)/.4,0,1)*(1-clamp((t-t1)/.4,0,1));return a<=0?'':`<g opacity="${a}"><rect x="${960-s1.length*17-40}" y="900" width="${s1.length*34+80}" height="78" fill="#000"/><rect x="${960-s1.length*17-34}" y="906" width="${s1.length*34+68}" height="66" fill="${bg}"/><text x="960" y="955" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="44" fill="${fg}">${s1}</text>${s2?tx(960,1030,s2,30,'#fff',1):''}</g>`;};
+ o+=cap('AVIÓN NORMAL','LAS ONDAS DEL RADAR REBOTAN Y VUELVEN',1.0,5.5);
+ o+=cap('B-2 SPIRIT','LAS ONDAS SE DESVÍAN O SE ABSORBEN',6.6,11.2);
+ o+=cap('EN EL RADAR PARECE UN PÁJARO','',14.4,16.6);
+ // radar en pantalla (arriba a la derecha)
+ const ra=clamp((t-.8)/.4,0,1)*(1-clamp((t-11.3)/.4,0,1));
+ if(ra>0){const cx=1730,cy=250,rr=130;const ang=t*3.2;
+  window._eJet=window._eJet||0;
+  const blip=clamp(ret/(isB2?1.2:3),0,1);
+  let sc=`<g opacity="${ra}"><circle cx="${cx}" cy="${cy}" r="${rr+10}" fill="#000" fill-opacity=".75" stroke="#7a8a7a" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="${rr}" fill="#06210f"/>`;
+  [.33,.66,1].forEach(k=>sc+=`<circle cx="${cx}" cy="${cy}" r="${rr*k}" fill="none" stroke="#2fd86a" stroke-opacity=".35" stroke-width="2"/>`);
+  sc+=`<line x1="${cx-rr}" y1="${cy}" x2="${cx+rr}" y2="${cy}" stroke="#2fd86a" stroke-opacity=".25"/><line x1="${cx}" y1="${cy-rr}" x2="${cx}" y2="${cy+rr}" stroke="#2fd86a" stroke-opacity=".25"/>`;
+  for(let k=0;k<14;k++){const a=ang-k*.05;sc+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*rr}" y2="${cy+Math.sin(a)*rr}" stroke="#46ff8a" stroke-width="${k?5:3}" stroke-opacity="${k?.32*(1-k/14):.95}"/>`;}
+  const bx=cx+70,by=cy-62;
+  if(!isB2){const s=6+blip*22;sc+=`<circle cx="${bx}" cy="${by}" r="${s*1.8}" fill="#ff3b3b" opacity="${.25*blip}"/><circle cx="${bx}" cy="${by}" r="${s}" fill="#ff4d4d" opacity="${.35+.65*blip}"/>`;}
+  else{sc+=`<circle cx="${bx}" cy="${by}" r="${2+blip*3}" fill="#9dffbf" opacity="${.15+.5*blip}"/>`;}
+  const lab=!isB2?(t>1.7?['DETECTADO','#ff4d4d']:null):(t>7.4?['CASI NADA','#9dffbf']:null);
+  if(lab)sc+=tx(cx,cy+rr+64,lab[0],36,lab[1],1,'middle',900);
+  sc+=tx(cx,cy-rr-26,'PANTALLA DEL RADAR',22,'#fff',1,'middle',800);
+  o+=sc+'</g>';}
+ // etiquetas de partes del B-2 (vista cercana)
+ const lb=(lp,txt,t0,t1,X,Y)=>{const a=clamp((t-t0)/.35,0,1)*(1-clamp((t-t1)/.3,0,1));if(a<=0)return '';const v=b2.localToWorld(new THREE.Vector3(...lp));const [x,y]=proj(v);const uu=ease((t-t0)/.35);const side=X<x?-1:1;const ex=lerp(x,X,uu),ey=lerp(y,Y,uu);
+  return `<g opacity="${a}"><circle cx="${x}" cy="${y}" r="8" fill="#ffd60a" stroke="#000" stroke-width="3"/><polyline points="${x},${y} ${ex},${ey} ${ex+side*24*uu},${ey}" fill="none" stroke="#000" stroke-width="8" stroke-opacity=".5"/><polyline points="${x},${y} ${ex},${ey} ${ex+side*24*uu},${ey}" fill="none" stroke="#ffd60a" stroke-width="4"/>${uu>.85?tx(ex+side*34,ey+11,txt,32,'#fff',1,side>0?'start':'end',900):''}</g>`;};
+ if(isB2){b2.updateMatrixWorld(true);
+  o+=lb([5,1.3,0],'SIN COLA NI ALETAS',11.8,16.4,1180,250);
+  o+=lb([-8,.5,9],'BORDES EN ZIGZAG',12.4,16.4,600,560);
+  o+=lb([1,.6,-17],'PINTURA QUE ABSORBE EL RADAR',13.0,16.4,780,300);
+  o+=lb([2.6,1.1,7.2],'MOTORES DENTRO DEL ALA',13.6,16.4,1240,700);}
+ const fl=clamp(1-Math.abs(t-SWAP)/.2,0,1);o+=`<rect width="${W}" height="${H}" fill="#fff" opacity="${fl*.85}"/>`;
+ o+=`<rect width="${W}" height="${H}" fill="#000" opacity="${clamp((t-16.5)/.5,0,1)+1-clamp(t/.4,0,1)}"/>`;
+ document.getElementById('ov').innerHTML=o;}
+window.READY=false;Promise.all([document.fonts.load('800 30px Montserrat'),document.fonts.load('900 30px Montserrat'),new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src='../assets/na_day.jpg';})]).then(()=>{setTimeout(()=>{render(0);window.READY=true;window.D=D;},300);});
+</script></body></html>
