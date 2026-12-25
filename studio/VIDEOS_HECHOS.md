@@ -34,5 +34,6 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 - Corea del Norte → EE. UU.: Hwasong-20, ruta por Alaska, daño y escudo GMD (Short 3D estilo dinámico, dic-2026; textos en `narracion/corea_eeuu_textos.md`)
 - Submarino Borei bajo el hielo: 16 misiles Bulava, ruta por el Polo, radares de Alaska (Short 3D + trozo del video IA del usuario, 23-dic-2026; textos en `narracion/submarino_hielo_textos.md`)
 - Video LARGO (6:36): «China, Rusia, Irán y Corea del Norte: el eje que desafía a Estados Unidos (CRINK)» — Facebook y YouTube, 25-dic-2026 (textos en `narracion/crink_youtube.txt`, portada `portadas/CRINK_portada.jpg`)
+- Cómo se defiende un portaaviones de EE. UU. (Short 3D, 1:23): 12 misiles, curva de la Tierra, Hawkeye, SM-6, Aegis frente a Irán, ESSM, señuelo Nulka, Phalanx, 96 tubos, China — Facebook, 26-dic-2026 (textos en `narracion/portaaviones_defensa_textos.md`, portada `portadas/CSG_portada.jpg`)
 ## EN ESPERA (ideas del usuario, 21-dic-2026; hacer cuando él diga)
 - Cómo Corea del Norte se salta las sanciones
