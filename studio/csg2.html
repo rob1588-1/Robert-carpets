@@ -250,6 +250,7 @@ function tag(x,y,txt,e,dx,dy,col){if(e<=0)return '';col=col||'#ffd21a';const o=c
  return `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="9" fill="${col}"/><circle cx="${x}" cy="${y}" r="${16+8*Math.sin(e*6)}" fill="none" stroke="${col}" stroke-width="3" opacity=".6"/><line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="4"/>`+
  `<rect x="${bx}" y="${y2-34}" width="${w}" height="62" rx="8" fill="rgba(0,0,0,.72)" stroke="${col}" stroke-width="3"/><text x="${bx+w/2}" y="${y2+10}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="40" fill="#fff">${txt}</text></g>`;}
 function chip(x,y,txt,e,col){if(e<=0)return '';const o=clamp(e/.25,0,1);const w=txt.length*24+36;return `<g opacity="${o}"><rect x="${x-w/2}" y="${y-30}" width="${w}" height="56" rx="10" fill="rgba(0,0,0,.75)" stroke="${col||'#ffd21a'}" stroke-width="3"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="38" fill="${col||'#fff'}">${txt}</text></g>`;}
+const TL=new THREE.TextureLoader(),TX={};let pend=0;function ld(k,f){pend++;TL.load('./assets/'+f,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;TX[k]=t;pend--;});}
 //CUTS=[0,3.4,6.6,10.6,14.0,18.4,21.4,25.0,29.4]
 // ===== PARTE 2: disparar a lo que no ves · Aegis reparte · ESSM · señuelo =====
 // ---------- SM-6 ----------
@@ -308,6 +309,29 @@ const CELL=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x05080d
  const E=[];for(let i=0;i<4;i++){const m=mkESSM();m.rotation.z=Math.PI/2;m.position.set([-.55,.55,-.55,.55][i],.4,[-.55,-.55,.55,.55][i]);m.userData.fl.visible=false;s.add(m);E.push(m);}
  const cam=new THREE.PerspectiveCamera(36,W/H,.1,200);
  return {s,cam,labels:[[V3(0,7.5,0),'TUBO DEL LANZADOR',-40,-200],[V3(.55,2.2,.55),'4 MISILES ESSM',60,160]],go(t){const a=lerp(.6,1.1,t/2);cam.position.set(Math.sin(a)*13,lerp(5,5.6,t/2),Math.cos(a)*13);cam.lookAt(0,3.6,0);cam.updateProjectionMatrix();}};})();
+
+// ---------- mapa del golfo de Omán (lon 38..68, lat 42..20, Mercator): la flota frente a Irán ----------
+ld('irD','crd_ir_day.jpg');ld('irB','crw_d_ir_bord.png');ld('irF','crw_d_ir_ir.png');
+const GM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);lights(s);
+ const L0=38,L1=68,A0=42,A1=20;const Wm=150,Hm=150*2940/3400;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
+ const xy=(lat,lon,h)=>V3((lon-L0)/(L1-L0)*Wm-Wm/2,h||0,-((my(lat)-m0)/(m1-m0)*Hm-Hm/2));
+ const mat=new THREE.ShaderMaterial({uniforms:{d:{value:null},b:{value:null},f:{value:null},k:{value:0}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D d,b,f;uniform float k;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb;float L=dot(a,vec3(.3,.59,.11));a=mix(vec3(.03,.13,.25)+a*.6,a,smoothstep(.05,.13,L));vec4 fl=texture2D(f,vU);a=mix(a,fl.rgb,fl.a*.30*k);vec4 bd=texture2D(b,vU);a=mix(a,vec3(1.),bd.a*.85);float e=smoothstep(0.,.04,vU.x)*smoothstep(1.,.96,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(a*e,1.);}'});
+ mat.toneMapped=false;const pl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mat);pl.rotation.x=-Math.PI/2;s.add(pl);
+ // la flota (barcos 3D a escala exagerada para que se vean sobre el mapa)
+ const G0=xy(23.1,60.9,0);const SC=.014;const hd=2.5;
+ const cv=mkCV();cv.scale.setScalar(SC);cv.position.copy(G0);cv.rotation.y=hd;s.add(cv);
+ const off=[[3.6,-2.2],[3.4,2.6],[-3.4,-1.4]];const D=['112','117','108'].map((n,k)=>{const d=mkDDG(n);d.scale.setScalar(SC*1.25);d.position.copy(G0).add(V3(off[k][0],0,off[k][1]));d.rotation.y=hd;s.add(d);return d;});
+ const wk=[cv,...D].map(o=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:glowT,color:0xdff4ff,transparent:true,opacity:.55,depthWrite:false,toneMapped:false}));w.rotation.x=-Math.PI/2;w.rotation.z=hd;s.add(w);return [o,w];});
+ // sitios de lanzamiento en la costa de Irán
+ const LS=[[25.7,57.8],[27.15,56.4],[25.45,58.7],[26.3,57.2],[25.3,59.6],[25.6,58.2],[25.35,60.4],[26.9,56.9],[25.25,61.0]].map(([a,b])=>xy(a,b,.05));
+ const cam=new THREE.PerspectiveCamera(40,W/H,.1,1000);
+ function thr(k,T){const p0=LS[k];const tg=[cv,...D][k%3+1].position;const f=clamp(.06+T*.075+(k%3)*.01,0,1);return p0.clone().lerp(tg,f).setY(.05);}
+ return {s,cam,xy,cv,D,LS,thr,go(t,T){if(!mat.uniforms.d.value&&TX.irD){mat.uniforms.d.value=TX.irD;mat.uniforms.b.value=TX.irB;mat.uniforms.f.value=TX.irF;}
+  mat.uniforms.k.value=clamp((T-.3)/1,0,1);
+  wk.forEach(([o,w],k)=>{const L=k?2.6:3.6;w.scale.set(L,.5,1);const bk=V3(-Math.cos(hd),0,Math.sin(hd));w.position.copy(o.position).addScaledVector(bk,L*.55).setY(.02);});
+  const u=T/7.4;cam.position.copy(xy(lerp(18.2,18.8,u),lerp(61.0,60.9,u),lerp(46,41,u)));cam.lookAt(xy(lerp(24.2,24.2,u),lerp(60.2,60.2,u),0));cam.fov=40;cam.updateProjectionMatrix();}};})();
+window.FASTS={1:1,3:1};
 const SHOTS=[
  // 0: se abre la tapa y sale el SM-6 del destructor
  t=>{SEA.place(t+140);SEA.hideM();SEA.e2.visible=false;hideP2();const d=SEA.D[0];d.updateMatrixWorld();const o=d.localToWorld(V3(44,8,2));
@@ -337,9 +361,9 @@ const SHOTS=[
   else{m.visible=false;m.userData.tr.forEach(x=>x.visible=false);tg.visible=false;tg.userData.trail.forEach(x=>x.visible=false);P2.B[0].set(pI,t-ti,1.2);}
   const ln=pI.clone().sub(from).normalize();const sd=ln.clone().cross(V3(0,1,0)).normalize();const cp=from.clone().lerp(pI,Math.min(k,.93));look(SEA.cam,cp.clone().addScaledVector(ln,-28).addScaledVector(sd,9).add(V3(0,5,0)),hit?pI:pT,40);return [[SEA.s,SEA.cam]];},
  // 4: vista táctica: el Aegis sigue cada amenaza y reparte los blancos
- t=>{SEA.place(t+190);SEA.hideM();SEA.e2.visible=false;hideP2();const g=SEA.grp(t+190);const u=t/4.4;look(SEA.cam,g.clone().add(V3(lerp(-1500,-1400,u),lerp(4600,4400,u),lerp(-1120,-1050,u))),g.clone().add(V3(1500,0,1120)),40);return [[SEA.s,SEA.cam]];},
+ t=>{GM.go(t,t);return [[GM.s,GM.cam]];},
  // 5: salen los interceptores, uno para cada blanco
- t=>{SEA.place(t+194.4);SEA.hideM();SEA.e2.visible=false;hideP2();const g=SEA.grp(t+194.4);look(SEA.cam,g.clone().add(V3(-1400,4400,-1050)),g.clone().add(V3(1500,0,1120)),40);return [[SEA.s,SEA.cam]];},
+ t=>{GM.go(t,t+4.4);return [[GM.s,GM.cam]];},
  // 6: segunda capa: tubo en corte con 4 ESSM, y luego salen del barco
  t=>{if(t<2.0){CELL.go(t);return [[CELL.s,CELL.cam]];}const tt=t-2.0;SEA.place(t+200);SEA.hideM();SEA.e2.visible=false;hideP2();const d=SEA.D[1];d.updateMatrixWorld();const o=d.localToWorld(V3(-47,12.6,0));
   P2.hatch.visible=true;P2.hatch.position.copy(d.localToWorld(V3(-47.8,12.7,0)));P2.hatch.quaternion.copy(d.quaternion);P2.hatch.rotateZ(1.9);
@@ -372,18 +396,19 @@ function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[
   const [sx,sy]=proj(C.at(0,12),C.cam);o+=tag(sx,sy,'SU RADAR AÚN NO LO VE',lt-.9,30,-230,'#58d8ff');
   const [mx,my]=proj(C.M[0].position,C.cam);o+=chip(Math.min(mx,880),my+110,'BLANCO',lt-1.4,'#ff4a3a');}
  if(i==3){const m=P2.sm[1];if(m.visible){const tg=SEA.MS[4];const [x,y,z]=proj(tg.position,SEA.cam);const e=lt-.8;if(e>0&&z<1)o+=`<g opacity="${clamp(e/.2,0,1)}"><rect x="${x-60}" y="${y-60}" width="120" height="120" fill="none" stroke="#ff4a3a" stroke-width="6"/><text x="${x}" y="${y-80}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="44" fill="#ff4a3a">BLANCO FIJADO</text></g>`;}}
- if(i==4||i==5){const g=SEA.grp(lt+(i==4?190:194.4));const c=SEA.cam;const T=i==4?lt:lt+4.4;
-  const sh=SEA.D.map(d=>proj(d.position,c));const names=['DDG 112','DDG 117','DDG 108'];
-  sh.forEach(([x,y],k)=>{o+=chip(x,y+70,names[k],i==4?lt-.3-k*.15:1,COL[k]);});const [cx,cy]=proj(g,c);o+=chip(cx,cy+70,'PORTAAVIONES',i==4?lt-.2:1,'#ffffff');
-  TH.forEach((h,k)=>{const p=thPos(g,k,T);const [x,y]=proj(p,c);const e=i==4?lt-.4-k*.08:1;if(e<=0)return;
+ if(i==4||i==5){const c=GM.cam;const T=i==4?lt:lt+4.4;const gt=(a,b,txt,sz,e,col)=>{if(e<=0)return '';const [x,y]=proj(GM.xy(a,b,0),c);return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz}" fill="${col||'#fff'}" opacity="${clamp(e/.3,0,1)}" filter="url(#sh)" letter-spacing="3">${txt}</text>`;};
+  o+=gt(25.95,61.6,'IRÁN',96,T-.2);o+=gt(22.1,59.0,'OMÁN',60,T-.4);o+=gt(24.0,58.9,'GOLFO DE OMÁN',36,T-.6,'#bfe6ff');o+=gt(26.75,56.0,'ORMUZ',32,T-.7,'#bfe6ff');o+=gt(24.4,54.6,'EMIRATOS',34,T-.6);
+  const sh=GM.D.map(d=>proj(d.position,c));const names=['DDG 112','DDG 117','DDG 108'];
+  sh.forEach(([x,y],k)=>{o+=chip(x,y+70,names[k],i==4?lt-.3-k*.15:1,COL[k]);});const [cx,cy]=proj(GM.cv.position,c);o+=chip(cx,cy+80,'PORTAAVIONES',i==4?lt-.2:1,'#ffffff');
+  TH.forEach((h,k)=>{const p=GM.thr(k,T);const [x,y]=proj(p,c);const e=i==4?lt-.4-k*.08:1;if(e<=0)return;
    // cada amenaza: rombo rojo con número y la estela de su ruta
-   const p0=thPos(g,k,T-1.2);const [x0,y0]=proj(p0,c);const dead=i==5&&lt>1.3+(k%3)*.25+k*.04;
+   const p0=GM.LS[k];const [x0,y0]=proj(p0,c);const dead=i==5&&lt>1.3+(k%3)*.25+k*.04;
    if(!dead)o+=`<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" stroke="#ff4a3a" stroke-width="3" opacity=".6"/><path d="M${x-20} ${y} L${x} ${y-20} L${x+20} ${y} L${x} ${y+20} Z" fill="rgba(255,60,40,.35)" stroke="#ff4a3a" stroke-width="4"/><text x="${x+26}" y="${y-14}" font-family="Oswald" font-weight="700" font-size="32" fill="#ff8a7a">${k+1}</text>`;
    // asignación
    const ea=i==4?clamp((lt-1.6-k*.18)/.4,0,1):1;const [sx,sy]=sh[h.ship];if(ea>0&&!dead){const xe=lerp(sx,x,ea),ye=lerp(sy,y,ea);o+=`<line x1="${sx}" y1="${sy}" x2="${xe}" y2="${ye}" stroke="${COL[h.ship]}" stroke-width="4" stroke-dasharray="12 9" opacity=".9"/>`;}
    if(i==5){const f=clamp((lt-.2-(k%3)*.25-k*.04)/1.1,0,1);if(f>0&&!dead)o+=`<circle cx="${lerp(sx,x,f)}" cy="${lerp(sy,y,f)}" r="9" fill="#fff"/><circle cx="${lerp(sx,x,f)}" cy="${lerp(sy,y,f)}" r="20" fill="${COL[h.ship]}" opacity=".35"/>`;
     const de=lt-1.3-(k%3)*.25-k*.04;if(de>0&&de<.8)o+=`<circle cx="${x}" cy="${y}" r="${20+de*90}" fill="rgba(255,190,80,${.6*(1-de/.8)})"/><circle cx="${x}" cy="${y}" r="${10+de*40}" fill="rgba(255,255,230,${1-de/.8})"/>`;}});
-  if(i==4){const e=lt-3.1;if(e>0)o+=`<g opacity="${clamp(e/.3,0,1)}"><rect x="140" y="1490" width="800" height="150" rx="16" fill="rgba(0,0,0,.75)" stroke="#ffd21a" stroke-width="4"/><text x="540" y="1555" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#fff">BLANCOS 1·4·7 → DDG 112</text><text x="540" y="1615" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#ffd21a">BLANCOS 2·5·8 → DDG 117</text></g>`;}}
+  if(i==4){const e=lt-3.1;if(e>0)o+=`<g opacity="${clamp(e/.3,0,1)}"><rect x="140" y="440" width="800" height="150" rx="16" fill="rgba(0,0,0,.75)" stroke="#ffd21a" stroke-width="4"/><text x="540" y="505" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#fff">BLANCOS 1·4·7 → DDG 112</text><text x="540" y="565" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#ffd21a">BLANCOS 2·5·8 → DDG 117</text></g>`;}}
  if(i==6&&lt<2){CELL.labels.forEach((L,k)=>{const [x,y]=proj(L[0],CELL.cam);o+=tag(x,y,L[1],lt-.3-k*.3,L[2],L[3],'#7fd8ff');});}
  if(i==7){const nk=P2.nk;if(nk.visible){const [x,y]=proj(nk.position,SEA.cam);o+=tag(x,y,'SEÑUELO NULKA',lt-.8,40,-170,'#ff7ae0');}const d=SEA.D[2];const [sx,sy]=proj(d.localToWorld(V3(0,20,0)),SEA.cam);o+=chip(sx,sy-120,'BARCO REAL',lt-1.6,'#7fd8ff');
   if(lt>2.4&&lt<3.6&&SEA.MS[0].visible){const [mx,my]=proj(SEA.MS[0].position,SEA.cam);o+=chip(mx,my-70,'¡ENGAÑADO!',lt-2.4,'#ff4a3a');}}
@@ -391,11 +416,11 @@ function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[
 
 const ov=document.getElementById('ov');
 function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=2;
- for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
+function render(t){const [i,lt]=shotAt(t);const FS=(window.FASTS||{})[i];const NS=FS?8:2,SPAN=FS?1/36:1/60;
+ for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*SPAN/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
  AX.globalAlpha=1;let o=DEFS+labels(i,lt);if(typeof extra=="function")o+=extra(i,lt);
  const d=t-CUTS[i];if(i>0&&d<.25)o+=`<rect width="1080" height="1920" fill="#000" opacity="${.5*(1-d/.25)}"/>`;
  ov.innerHTML=o;}
 window.render=render;
-(function wait(){if(!document.fonts){setTimeout(wait,50);return;}document.fonts.load('700 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();
+(function wait(){if(!document.fonts||pend>0){setTimeout(wait,50);return;}document.fonts.load('700 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();
 </script></body></html>

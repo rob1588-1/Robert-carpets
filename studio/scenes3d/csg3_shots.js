@@ -69,6 +69,7 @@ const MP=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
   else{const u=t/3.8;cam.position.copy(MP.xy(lerp(3,4,u),lerp(134,133,u),lerp(30,28,u)));cam.up.set(0,0,1);cam.lookAt(MP.xy(lerp(25,24,u),lerp(118,119,u),10));}
   cam.updateProjectionMatrix();}};})();
 
+window.FASTS={0:1};
 const SHOTS=[
  // 0: el misil sigue volando, quedan segundos
  t=>{SEA.place(t+260);SEA.hideM();SEA.e2.visible=false;hideP2();hideP3();const Tg=t;placeMissile(Tg);ciwsAim(Tg);const m=SEA.MS[0];const p=m.position.clone();const side=V3(-THR.z,0,THR.x);

@@ -245,6 +245,7 @@ function look(cam,pos,tgt,fov){cam.position.copy(pos);cam.up.set(0,1,0);cam.look
 
 // ================= TOMAS =================
 const SEA_=SEA;
+window.FASTS={0:1,4:1};
 const SHOTS=[
  // 0: enjambre de misiles rozando el mar, cámara baja que los sigue
  t=>{SEA.place(t);const dir=V3(-.8,0,-.6).normalize();const org=V3(5200,0,4600);const dist=t*260;SEA.swarm(org,dir,dist,t,260);SEA.e2.visible=false;
@@ -319,8 +320,8 @@ function links(lt){if(lt<.5)return '';const c=SEA.cam;const [ex,ey]=proj(SEA.e2.
 
 const ov=document.getElementById('ov');
 function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=2;
- for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
+function render(t){const [i,lt]=shotAt(t);const FS=(window.FASTS||{})[i];const NS=FS?8:2,SPAN=FS?1/36:1/60;
+ for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*SPAN/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
  AX.globalAlpha=1;let o=DEFS+labels(i,lt);if(i==7)o+=links(lt);
  const d=t-CUTS[i];if(i>0&&d<.25)o+=`<rect width="1080" height="1920" fill="#000" opacity="${.5*(1-d/.25)}"/>`;
  ov.innerHTML=o;}

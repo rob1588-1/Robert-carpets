@@ -310,6 +310,29 @@ const CELL=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x05080d
  const cam=new THREE.PerspectiveCamera(36,W/H,.1,200);
  return {s,cam,labels:[[V3(0,7.5,0),'TUBO DEL LANZADOR',-40,-200],[V3(.55,2.2,.55),'4 MISILES ESSM',60,160]],go(t){const a=lerp(.6,1.1,t/2);cam.position.set(Math.sin(a)*13,lerp(5,5.6,t/2),Math.cos(a)*13);cam.lookAt(0,3.6,0);cam.updateProjectionMatrix();}};})();
 
+// ---------- mapa del golfo de Omán (lon 38..68, lat 42..20, Mercator): la flota frente a Irán ----------
+ld('irD','crd_ir_day.jpg');ld('irB','crw_d_ir_bord.png');ld('irF','crw_d_ir_ir.png');
+const GM=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);lights(s);
+ const L0=38,L1=68,A0=42,A1=20;const Wm=150,Hm=150*2940/3400;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
+ const xy=(lat,lon,h)=>V3((lon-L0)/(L1-L0)*Wm-Wm/2,h||0,-((my(lat)-m0)/(m1-m0)*Hm-Hm/2));
+ const mat=new THREE.ShaderMaterial({uniforms:{d:{value:null},b:{value:null},f:{value:null},k:{value:0}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D d,b,f;uniform float k;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb;float L=dot(a,vec3(.3,.59,.11));a=mix(vec3(.03,.13,.25)+a*.6,a,smoothstep(.05,.13,L));vec4 fl=texture2D(f,vU);a=mix(a,fl.rgb,fl.a*.30*k);vec4 bd=texture2D(b,vU);a=mix(a,vec3(1.),bd.a*.85);float e=smoothstep(0.,.04,vU.x)*smoothstep(1.,.96,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(a*e,1.);}'});
+ mat.toneMapped=false;const pl=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mat);pl.rotation.x=-Math.PI/2;s.add(pl);
+ // la flota (barcos 3D a escala exagerada para que se vean sobre el mapa)
+ const G0=xy(23.1,60.9,0);const SC=.014;const hd=2.5;
+ const cv=mkCV();cv.scale.setScalar(SC);cv.position.copy(G0);cv.rotation.y=hd;s.add(cv);
+ const off=[[3.6,-2.2],[3.4,2.6],[-3.4,-1.4]];const D=['112','117','108'].map((n,k)=>{const d=mkDDG(n);d.scale.setScalar(SC*1.25);d.position.copy(G0).add(V3(off[k][0],0,off[k][1]));d.rotation.y=hd;s.add(d);return d;});
+ const wk=[cv,...D].map(o=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:glowT,color:0xdff4ff,transparent:true,opacity:.55,depthWrite:false,toneMapped:false}));w.rotation.x=-Math.PI/2;w.rotation.z=hd;s.add(w);return [o,w];});
+ // sitios de lanzamiento en la costa de Irán
+ const LS=[[25.7,57.8],[27.15,56.4],[25.45,58.7],[26.3,57.2],[25.3,59.6],[25.6,58.2],[25.35,60.4],[26.9,56.9],[25.25,61.0]].map(([a,b])=>xy(a,b,.05));
+ const cam=new THREE.PerspectiveCamera(40,W/H,.1,1000);
+ function thr(k,T){const p0=LS[k];const tg=[cv,...D][k%3+1].position;const f=clamp(.06+T*.075+(k%3)*.01,0,1);return p0.clone().lerp(tg,f).setY(.05);}
+ return {s,cam,xy,cv,D,LS,thr,go(t,T){if(!mat.uniforms.d.value&&TX.irD){mat.uniforms.d.value=TX.irD;mat.uniforms.b.value=TX.irB;mat.uniforms.f.value=TX.irF;}
+  mat.uniforms.k.value=clamp((T-.3)/1,0,1);
+  wk.forEach(([o,w],k)=>{const L=k?2.6:3.6;w.scale.set(L,.5,1);const bk=V3(-Math.cos(hd),0,Math.sin(hd));w.position.copy(o.position).addScaledVector(bk,L*.55).setY(.02);});
+  const u=T/7.4;cam.position.copy(xy(lerp(18.2,18.8,u),lerp(61.0,60.9,u),lerp(46,41,u)));cam.lookAt(xy(lerp(24.2,24.2,u),lerp(60.2,60.2,u),0));cam.fov=40;cam.updateProjectionMatrix();}};})();
+window.FASTS={1:1,3:1};
+
 //CUTS=[0,3.0,6.2,9.8,13.2,16.8,20.8,24.6,28.6]
 // ===== PARTE 3: Phalanx · 96 tubos · China: cientos de misiles a la vez =====
 // ---------- CIWS Phalanx ----------
@@ -381,6 +404,7 @@ const MP=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x000000);
   else{const u=t/3.8;cam.position.copy(MP.xy(lerp(3,4,u),lerp(134,133,u),lerp(30,28,u)));cam.up.set(0,0,1);cam.lookAt(MP.xy(lerp(25,24,u),lerp(118,119,u),10));}
   cam.updateProjectionMatrix();}};})();
 
+window.FASTS={0:1};
 const SHOTS=[
  // 0: el misil sigue volando, quedan segundos
  t=>{SEA.place(t+260);SEA.hideM();SEA.e2.visible=false;hideP2();hideP3();const Tg=t;placeMissile(Tg);ciwsAim(Tg);const m=SEA.MS[0];const p=m.position.clone();const side=V3(-THR.z,0,THR.x);
@@ -419,8 +443,8 @@ function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[
 
 const ov=document.getElementById('ov');
 function shotAt(t){const i=Math.min(SHOTS.length-1,CUTS.filter(c=>t>=c).length-1);return [i,t-CUTS[i]];}
-function render(t){const [i,lt]=shotAt(t);const NS=2;
- for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*(1/60)/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
+function render(t){const [i,lt]=shotAt(t);const FS=(window.FASTS||{})[i];const NS=FS?8:2,SPAN=FS?1/36:1/60;
+ for(let k=0;k<NS;k++){const tt=Math.max(0,lt-k*SPAN/NS);const passes=SHOTS[i](tt);R.setClearColor(0x000000,1);R.clear();passes.forEach((p,j)=>{if(j>0)R.clearDepth();R.render(p[0],p[1]);});AX.globalAlpha=1/(k+1);AX.drawImage(R.domElement,0,0);}
  AX.globalAlpha=1;let o=DEFS+labels(i,lt);if(typeof extra=="function")o+=extra(i,lt);
  const d=t-CUTS[i];if(i>0&&d<.25)o+=`<rect width="1080" height="1920" fill="#000" opacity="${.5*(1-d/.25)}"/>`;
  ov.innerHTML=o;}
