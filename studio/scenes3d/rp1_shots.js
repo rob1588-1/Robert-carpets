@@ -115,7 +115,7 @@ function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[
   P.forEach(([a,b,n,k])=>{o+=mt(a,b,n,44,lt-.3-k*.55,'#ffd21a');});const e=lt-2.2;if(e>0){const [x,y]=[930,1400];o+=chip(540,1560,'+ BIELORRUSIA Y COREA DEL NORTE',e,'#ffd21a');}}
  if(i>=3&&i<=5){o+=mt(48.5,68,'KAZAJISTÁN',i==3?70:50,lt-.2);o+=mt(55.5,70,'RUSIA',60,lt-.3);o+=mt(42.5,84,'CHINA',50,lt-.4);o+=mt(41.6,74.5,'KIRGUISTÁN',30,lt-.5);o+=mt(41.0,64,'UZBEKISTÁN',36,lt-.5);
   if(i!=4){o+=dot(43.25,76.92,lt-.4);o+=mt(43.25,76.92,'ALMATY',i==5?52:36,lt-.4,'#fff',i==5?-80:50);}
-  if(i==4){o+=arrowSVG('vdv',1,'#ff3a2a',5,c);o+=arrowSVG('vdv2',1,'#ff3a2a',5,c);const [x,y]=proj(MR.PL[0].position,c);o+=tag(x,y,'AVIÓN IL-76',lt-.5,-120,280,'#ffd21a');}
+  if(i==4){const [x,y]=proj(MR.PL[0].position,c);o+=tag(x,y,'AVIÓN IL-76',lt-.5,-120,280,'#ffd21a');}
   if(i==5){const e=lt-1.8;if(e>0)o+=chip(540,1520,'ENERO 2022 · ~2.000 SOLDADOS',e,'#46e0ff');}}
  if(i==6||i==7){o+=mt(42.0,43.9,'GEORGIA',i==6?64:52,lt-.2);o+=mt(44.6,44.0,'RUSIA',60,lt-.3);o+=mt(40.25,45.0,'ARMENIA',36,lt-.4);o+=mt(40.4,47.6,'AZERBAIYÁN',36,lt-.4);o+=mt(42.6,38.6,'MAR NEGRO',34,lt-.4,'#bfe6ff');
   o+=mt(43.12,41.0,'ABJASIA',40,lt-.7,'#ffd21a',-70);o+=mt(42.4,44.0,'OSETIA DEL SUR',40,lt-.8,'#ffd21a',-70);
