@@ -23,7 +23,7 @@ const SHOTS=[
 ];
 const SEG={hwasong:[0,6.4],ojivas:[6.4,13.0],radar:[13.0,19.6],desfile:[19.6,24.0]};
 function topL(a,b,e,y){if(e<=0)return '';y=y||150;const o=clamp(e/.2,0,1),k=1+.1*(1-eo(clamp(e/.3,0,1)));return `<g opacity="${o}" transform="translate(960,${y}) scale(${k})"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="96" fill="#ffd21a" stroke="#000" stroke-width="2" filter="url(#sh)" letter-spacing="2">${a}</text>`+(b?`<text y="66" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="48" fill="#fff" filter="url(#sh)" letter-spacing="3">${b}</text>`:'')+'</g>';}
-const TOPS={0:['HWASONG','EL MISIL MÁS GRANDE DE COREA DEL NORTE',.4],2:['+6.000 OJIVAS','MÁS QUE ESTADOS UNIDOS',.4],3:['VARIAS OJIVAS','EN UN SOLO MISIL',.5],4:['RADARES DE EE. UU.','VIGILAN EL CIELO DESDE ALASKA',.4],5:['INTERCEPTORES','ESTADOS UNIDOS RESPONDE',.4],6:['+5.000.000','SOLDADOS EN ACTIVO',.6]};
+const TOPS={0:['HWASONG','EL MISIL MÁS GRANDE DE COREA DEL NORTE',.4],2:['+6.000 OJIVAS','MÁS QUE ESTADOS UNIDOS',.4],3:['VARIAS OJIVAS','EN UN SOLO MISIL',.5],4:['RADARES DE EE. UU.','DETECTAN LOS MISILES QUE LLEGAN',.4],5:['INTERCEPTORES','PARA DERRIBARLOS EN EL AIRE',.4],6:['+5.000.000','SOLDADOS EN ACTIVO',.6]};
 function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[i][2]);return o;}
 const DEFS=`<defs><filter id="sh" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".9"/></filter></defs>`;
 const ov=document.getElementById('ov');
