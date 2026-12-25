@@ -17,6 +17,8 @@ const L={
  sat_alab:satH('55°50′N · 52°02′E','ALABUGA · TARTARISTÁN','AQUÍ RUSIA FABRICA SUS PROPIOS SHAHED: «GERAN»'),
  sat_khas:satH('42°25′N · 130°38′E','RÍO TUMEN','LA FRONTERA DE COREA DEL NORTE CON RUSIA: TRENES CARGADOS DE PROYECTILES'),
  st_armas:st('RUSIA NECESITABA ARMAS… Y RÁPIDO'),
+ st_ilegal:st('MOSCÚ Y PEKÍN: «ES ILEGAL»'),
+ lt_ruir:lt('RUSIA E IRÁN','TRATADO DE ENERO DE 2025 · SIN DEFENSA MUTUA'),
  sub_cta:`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,.8))"></div><div style="position:absolute;left:0;right:0;top:300px;text-align:center;font:900 64px M;color:#fff;text-shadow:0 4px 14px #000">¿TE ESTÁ GUSTANDO?</div><div style="position:absolute;left:50%;top:430px;transform:translateX(-50%);display:flex;align-items:center;gap:40px"><div style="background:#e62117;border-radius:22px;padding:28px 70px;font:900 92px M;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6)">SUSCRÍBETE</div><svg width="150" height="150" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#ffd21a"/><path d="M12 5a5 5 0 0 0-5 5v3.5L5.5 16h13L17 13.5V10a5 5 0 0 0-5-5zm-2 12a2 2 0 0 0 4 0z" fill="#000"/></svg></div><div style="position:absolute;left:0;right:0;top:680px;text-align:center;font:800 44px M;color:#ffd21a;text-shadow:0 3px 10px #000">Y ACTIVA LA CAMPANITA 🔔 PARA MÁS VIDEOS COMO ESTE</div>`,
  lt_tratado:lt('PUTIN Y KIM','FIRMAN EL TRATADO · JUNIO 2024'),
  lt_jamenei_m:`<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center;filter:drop-shadow(0 6px 12px #000)"><div style="font:900 84px M;color:#fff;letter-spacing:3px">ALÍ JAMENEI</div><div style="font:800 40px M;color:#ffd60a;margin-top:6px">LÍDER SUPREMO DE IRÁN · 1989 – 2026</div></div>`,
