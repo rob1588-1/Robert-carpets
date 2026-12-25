@@ -229,6 +229,25 @@ const BRL=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x06070a)
  const fl=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x1b1c1f,roughness:.9}));fl.rotation.x=-Math.PI/2;s.add(fl);
  const prof=[];for(let i=0;i<=40;i++){const y=i/40*3.4;let r=1.1;if(Math.abs(y-1.13)<.06||Math.abs(y-2.27)<.06)r=1.16;if(y<.06||y>3.34)r=1.14;prof.push(new THREE.Vector2(r,y));}prof.unshift(new THREE.Vector2(0,0));prof.push(new THREE.Vector2(0,3.4));
  const geo=new THREE.LatheGeometry(prof,40);const B=[];for(let i=0;i<10;i++){const m=new THREE.MeshStandardMaterial({color:0x1f2a33,metalness:.6,roughness:.35});const b=new THREE.Mesh(geo,m);b.position.set(-12.6+i*2.8,0,0);s.add(b);B.push(b);}return {s,B};})();
+
+// --- drones Shahed 3D para el mapa (ala delta, fuselaje, aletas, hélice) ---
+const DRN=(()=>{const DS=new THREE.Scene();const G=new THREE.Group();DS.add(G);G.visible=false;G.add(new THREE.HemisphereLight(0xe8eeff,0x2a2018,1.6));const dl=new THREE.DirectionalLight(0xfff2dd,2.4);dl.position.set(-30,-60,90);G.add(dl);
+ const mb=new THREE.MeshStandardMaterial({color:0xc9ccc4,roughness:.55,metalness:.2,emissive:0x1a1a18}),md=new THREE.MeshStandardMaterial({color:0x3a3c38,roughness:.6});
+ const sh=new THREE.Shape();sh.moveTo(.22,0);sh.lineTo(-.42,.5);sh.lineTo(-.5,.5);sh.lineTo(-.4,0);sh.lineTo(-.5,-.5);sh.lineTo(-.42,-.5);sh.lineTo(.22,0);
+ const wingG=new THREE.ExtrudeGeometry(sh,{depth:.025,bevelEnabled:false});wingG.translate(0,0,-.012);
+ const fusG=new THREE.CylinderGeometry(.055,.06,.9,12);fusG.rotateZ(Math.PI/2);const noseG=new THREE.SphereGeometry(.055,12,8);noseG.scale(2.2,1,1);
+ const finG=new THREE.BoxGeometry(.12,.012,.14);const propG=new THREE.CylinderGeometry(.13,.13,.008,20);propG.rotateZ(Math.PI/2);
+ const pm=new THREE.MeshBasicMaterial({color:0x222222,transparent:true,opacity:.45});
+ const D=[];for(let i=0;i<24;i++){const g=new THREE.Group();const w=new THREE.Mesh(wingG,mb);const f=new THREE.Mesh(fusG,mb);f.position.x=-.05;const n=new THREE.Mesh(noseG,mb);n.position.x=.4;
+  const f1=new THREE.Mesh(finG,md);f1.position.set(-.46,.5,.06);const f2=f1.clone();f2.position.y=-.5;const pr=new THREE.Mesh(propG,pm);pr.position.x=-.51;
+  [w,f,n,f1,f2,pr].forEach(m=>{m.renderOrder=70;g.add(m);});g.scale.setScalar(1.45);G.add(g);D.push(g);}
+ const glowT=cvT(128,128,(g,w,h)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,230,1)');r.addColorStop(.25,'rgba(255,200,80,.95)');r.addColorStop(.6,'rgba(255,90,20,.55)');r.addColorStop(1,'rgba(120,20,0,0)');g.fillStyle=r;g.fillRect(0,0,w,h);});
+ const smT=cvT(128,128,(g,w,h)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(60,55,50,.8)');r.addColorStop(1,'rgba(40,40,40,0)');g.fillStyle=r;g.fillRect(0,0,w,h);});
+ const EX=[...Array(10)].map(()=>{const f=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,toneMapped:false}));const sm=new THREE.Sprite(new THREE.SpriteMaterial({map:smT,transparent:true,depthWrite:false}));
+  const rg=new THREE.Mesh(new THREE.RingGeometry(.93,1,48),new THREE.MeshBasicMaterial({color:0xffa040,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));[sm,f,rg].forEach(o=>{o.visible=false;G.add(o);});return {f,sm,rg};});let ek=0;
+ const X=new THREE.Vector3(1,0,0);let k=0;
+ return {DS,boom(P,e,R){if(ek>=EX.length||e<0||e>1.6)return;const x=EX[ek++];const u=eo(clamp(e/.35,0,1));x.f.visible=x.sm.visible=x.rg.visible=true;x.f.position.copy(P).setZ(P.z+.4);x.f.scale.setScalar(R*(.8+2.2*u)*(e<.15?1.5:1));x.f.material.opacity=1-clamp((e-.25)/1.1,0,1);x.sm.position.copy(P).setZ(P.z+.6+e*.8);x.sm.scale.setScalar(R*(.8+1.6*eo(clamp(e/1.6,0,1))));x.sm.material.opacity=.7*clamp(e/.3,0,1)*(1-clamp((e-.8)/.8,0,1));x.rg.position.copy(P).setZ(.05);x.rg.scale.setScalar(R*(.2+1.3*eo(clamp(e/1.0,0,1))));x.rg.material.opacity=.9*(1-clamp(e/1.2,0,1));},begin(){G.visible=true;k=0;ek=0;D.forEach(d=>d.visible=false);EX.forEach(x=>{x.f.visible=x.sm.visible=x.rg.visible=false;});},put(P,T){if(k>=D.length)return;const d=D[k++];d.visible=true;d.position.copy(P);d.quaternion.setFromUnitVectors(X,T.clone().normalize());},hide(){G.visible=false;}};})();
+const _rsD=WM.reset;WM.reset=function(){_rsD();DRN.hide();};
 const SHOTS=[
  // 0 la guerra los juntó: mapa de DÍA, tres rayos hacia Moscú
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=1;WM.mat.uniforms.li.value=0;['ir','kp','cn','ru'].forEach(k=>LO(k).opacity=.4);LO('ua').opacity=.45;[['teh',0x2ecc71],['pyo',0xffd21a],['pek',0xff3b30]].forEach(([k,c],i)=>{const p=eo(clamp((t-.3-i*.35)/1.3,0,1));WM.beam('j'+i,WM.arc(CI[k],CI.mos,k=='teh'?12:24),p,.6,c);});WM.pulse(X('mos'),t,8,0xffffff);
@@ -256,9 +275,9 @@ const SHOTS=[
  t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=1;WM.mat.uniforms.li.value=0;LO('ru').opacity=.35;LO('kp').opacity=.6;const a=WM.arc(CI.mos,CI.pyo,30);const p=eo(clamp((t-.2)/1.4,0,1));WM.beam('rk',a,p,.7,0x4da3ff);for(let j=0;j<8;j++){const ph=((t*.25)+j/8)%1;if(ph<p)WM.dot(a.getPoint(ph),3.5,0xffffff);}if(p>=1)WM.pulse(X('pyo'),t-1.6,7,0xffd21a);
   const u=ease(clamp(t/4,0,1));const c=LL(50,lerp(95,110,u));WM.look(V3(c.x,c.y-lerp(150,135,u),lerp(135,120,u)),V3(c.x,c.y+10,0),44);return [[WM.s,WM.cam]];},
  // 10 contra las ciudades ucranianas (mapa nocturno, enjambre)
- t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ua').opacity=.55;LO('ru').opacity=.3;WM.O.occ25=.8;const cities=[[50.45,30.52],[49.99,36.23],[46.48,30.73],[49.84,24.03],[48.46,35.05],[47.84,35.14],[50.25,28.66]];let f=0;
-  cities.forEach((c,i)=>{for(let j=0;j<3;j++){const a=WM.arc([lerp(47,52,((i*3+j)*.37)%1),lerp(38.5,40.5,((i*3+j)*.61)%1)],c,1.2);const p=clamp((t-.1-(i*3+j)*.07)/1.3,0,1);if(p>0&&p<1)WM.dot(a.getPoint(p),.9,0xffb347);if(p>=1&&f<6&&j==0)WM.fire(f++,a.getPoint(1),t-1.4-(i*3)*.07,.7);}});
-  const u=ease(clamp(t/3,0,1));const c=LL(49,lerp(31,33,u));WM.look(V3(c.x,c.y-lerp(30,26,u),lerp(26,22,u)),V3(c.x,c.y+2,0),44);return [[WM.s,WM.cam]];},
+ t=>{WM.prep();WM.reset();WM.mat.uniforms.k.value=0;LO('ua').opacity=.55;LO('ru').opacity=.3;WM.O.occ25=.8;DRN.begin();const cities=[[50.45,30.52],[49.99,36.23],[46.48,30.73],[49.84,24.03],[48.46,35.05],[47.84,35.14],[50.25,28.66]];let f=0;
+  cities.forEach((c,i)=>{for(let j=0;j<3;j++){const a=WM.arc([lerp(47,52,((i*3+j)*.37)%1),lerp(38.5,40.5,((i*3+j)*.61)%1)],c,1.2);const p=clamp((t-.1-(i*3+j)*.07)/1.3,0,1);if(p>0&&p<1){DRN.put(a.getPoint(p),a.getTangent(p));WM.dot(a.getPoint(Math.max(0,p-.04)),.5,0xff8a30,.6);}const te=t-.1-(i*3+j)*.07-1.3;if(p>=1&&j<2)DRN.boom(a.getPoint(1),te,1.6);}});
+  const u=ease(clamp(t/3,0,1));const c=LL(49,lerp(31,33,u));WM.look(V3(c.x,c.y-lerp(30,26,u),lerp(26,22,u)),V3(c.x,c.y+2,0),44);return [[WM.s,WM.cam],[DRN.DS,WM.cam]];},
 ];
 function pctDonut(lt){const p=.9*eo(clamp((lt-.3)/1.4,0,1));const R2=170,cx=1460,cy=560;const a=-Math.PI/2+p*2*Math.PI;const x=cx+R2*Math.cos(a),y=cy+R2*Math.sin(a);
  return `<g opacity="${clamp(lt/.3,0,1)}"><circle cx="${cx}" cy="${cy}" r="${R2}" fill="none" stroke="#ffffff22" stroke-width="56"/><path d="M${cx},${cy-R2} A${R2},${R2} 0 ${p>.5?1:0} 1 ${x},${y}" fill="none" stroke="#ff3b30" stroke-width="56"/><text x="${cx}" y="${cy+40}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="120" fill="#fff" filter="url(#sh)">${Math.round(p*100)}%</text></g>`;}
