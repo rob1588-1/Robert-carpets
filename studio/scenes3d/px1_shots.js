@@ -1,17 +1,18 @@
 //CUTS=[0,3.4,7.0,10.4,13.8,17.4,20.8,24.2,27.6,31.4,34.8,38.6,42.6,46.2]
 // ===== Países que ya no existen · PARTE 1: Gran Colombia, Prusia, Vietnam del Sur, Yugoslavia, Checoslovaquia =====
 const LAYS={sa:['co','ve','ec','pa','ng','gc','bord'],ce:['pru','kal','yu','y_si','y_hr','y_ba','y_rs','y_me','y_mk','y_xk','cs','cz','sk','bord'],sea:['nvn','svn','vn','bord']};
-for(const r in LAYS){ld(r+'_day','px_'+r+'_day.jpg');LAYS[r].forEach(k=>ld(r+'_'+k,'px_'+r+'_'+k+'.png'));}
+for(const r in LAYS){ld(r+'_day','px_'+r+'_day.jpg');ld(r+'_night','px_'+r+'_night.jpg');LAYS[r].forEach(k=>ld(r+'_'+k,'px_'+r+'_'+k+'.png'));}
 function flatMap(key,L0,L1,A0,A1,Wm,imgW,imgH,keys){const s=new THREE.Scene();s.background=new THREE.Color(0x02040a);lights(s);
  const Hm=Wm*imgH/imgW;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
  const xy=(lat,lon,h)=>V3((lon-L0)/(L1-L0)*Wm-Wm/2,h||0,-((my(lat)-m0)/(m1-m0)*Hm-Hm/2));
  const mk=(k,y)=>{const mt=new THREE.MeshBasicMaterial({transparent:k!='day',opacity:k=='day'?1:0,depthWrite:false,toneMapped:false});const p=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mt);p.rotation.x=-Math.PI/2;p.position.y=y;p.userData.y0=y;p.renderOrder=Math.round(y*1000);s.add(p);return {k,mt,p};};
- const base=mk('day',0);base.mt.color=new THREE.Color(.82,.86,.92);const LY={};keys.forEach((k,i)=>LY[k]=mk(k,.01+i*.004));
+ const base=mk('day',0);base.mt=new THREE.ShaderMaterial({uniforms:{d:{value:null},n:{value:null},dm:{value:1}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D d,n;uniform float dm;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb;vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 c=a*.13+b*.45+vec3(1.,.72,.38)*smoothstep(.05,.4,L)*.85;float e=smoothstep(0.,.04,vU.x)*smoothstep(1.,.96,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(c*e*dm,1.);}'});base.p.material=base.mt;const LY={};keys.forEach((k,i)=>LY[k]=mk(k,.01+i*.004));
  const cam=new THREE.PerspectiveCamera(38,W/H,.1,4000);
- return {s,cam,xy,LY,base,lay(o,dim){base.mt.color.setScalar(dim??.86);Object.values(LY).forEach(l=>{l.mt.opacity=0;l.p.position.set(0,l.p.userData.y0,0);});for(const k in o)LY[k].mt.opacity=o[k]*(k=='bord'?1:.7);},
+ return {s,cam,xy,LY,base,lay(o,dim){base.mt.uniforms.dm.value=(dim??.86)/.86;Object.values(LY).forEach(l=>{l.mt.opacity=0;l.p.position.set(0,l.p.userData.y0,0);});for(const k in o)LY[k].mt.opacity=o[k]*(k=='bord'?1:.9);},
   move(k,dx,dy,dz){LY[k].p.position.set(dx,LY[k].p.userData.y0+dy,dz);},
   view(lat,lon,h,back){const T=xy(lat,lon,0);cam.position.copy(T).add(V3(0,h,h*back));cam.up.set(0,1,0);cam.lookAt(T);cam.updateProjectionMatrix();},
-  go(){if(!base.mt.map&&TX[key+'_day']){base.mt.map=TX[key+'_day'];base.mt.needsUpdate=true;for(const k in LY){LY[k].mt.map=TX[key+'_'+k];LY[k].mt.needsUpdate=true;}}}};}
+  go(){if(!base.mt.uniforms.d.value&&TX[key+'_day']&&TX[key+'_night']){base.mt.uniforms.d.value=TX[key+'_day'];base.mt.uniforms.n.value=TX[key+'_night'];for(const k in LY){LY[k].mt.map=TX[key+'_'+k];LY[k].mt.needsUpdate=true;}}}};}
 const SA=flatMap('sa',-86,-56,16,-8,120,4096,3309,LAYS.sa),CE=flatMap('ce',2,30,57,39,120,4096,3993,LAYS.ce),SE=flatMap('sea',98,116,24,6,120,4096,4261,LAYS.sea);
 const lr=(a,b,u)=>a+(b-a)*clamp(u,0,1);
 // pieza que se separa: mueve la capa en dirección (lat,lon) desde un centro
@@ -71,14 +72,14 @@ function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[
   if(i==1)L.forEach(([a,b,n,k])=>m(a,b,n,44,lt-.4-k*.45));if(i==2){m(5,-71,'GRAN COLOMBIA',64,lt-.8,'#fff');o+=chip(540,1560,'1819 – 1831',lt-1.2,'#ffd21a');}
   if(i==3){m(5,-75.5,'NUEVA GRANADA',38,lt-1.0);m(7.5,-65.5,'VENEZUELA',38,lt-1.0);m(-1.5,-78.5,'ECUADOR',38,lt-1.0);}
   m(-5,-62,'BRASIL',38,lt-.6,'#cfd8e0');m(-5.5,-76,'PERÚ',34,lt-.6,'#cfd8e0');}
- if(i>=4&&i<=6){if(i<6){m(52.3,13.2,'PRUSIA',i==4?70:56,lt-.6,'#ffd21a');m(52.52,13.4,'',1,0);o+=dot(S,52.52,13.4,lt-.4);m(52.52,13.4,'BERLÍN',32,lt-.4,'#fff',46);m(50.0,19.8,'POLONIA HOY',32,lt-1,'#cfd8e0');m(48.2,11.0,'BAVIERA',32,lt-1,'#cfd8e0');}
+ if(i>=4&&i<=6){if(i<6){m(53.4,16.5,'PRUSIA',i==4?70:56,lt-.6,'#ffd21a');m(52.52,13.4,'',1,0);o+=dot(S,52.52,13.4,lt-.4);m(52.52,13.4,'BERLÍN',32,lt-.4,'#fff',46);m(50.0,19.8,'POLONIA HOY',32,lt-1,'#cfd8e0');m(48.2,11.0,'BAVIERA',32,lt-1,'#cfd8e0');}
   if(i==5){o+=stamp('BORRADA · 1947',lt-1.0,'#ff3a2a',1450);o+=chip(540,1600,'LEY Nº 46 DEL CONSEJO DE CONTROL ALIADO',lt-1.8,'#ff8a7a');}
   if(i==6){o+=dot(S,54.71,20.51,lt-.2,'#ffd21a');const e=lt-1.2;m(54.71,20.51,e>0?'KALININGRADO':'KÖNIGSBERG',44,lt-.2,e>0?'#9fd0ff':'#ffd21a',-34);m(53.5,23.5,'LITUANIA · POLONIA',30,lt-.5,'#cfd8e0',300);o+=chip(540,1560,'TERRITORIO RUSO DESDE 1945',e-.3,'#9fd0ff');}}
  if(i==7||i==8){m(21.03,105.85,'HANOI',36,lt-.4,'#fff',-26);o+=dot(S,21.03,105.85,lt-.4);m(10.82,106.63,'SAIGÓN',40,lt-.4,'#fff',50);o+=dot(S,10.82,106.63,lt-.4,'#ffd21a');m(13.5,104.5,'CAMBOYA',36,lt-.6,'#cfd8e0');m(16.5,103.5,'LAOS',36,lt-.6,'#cfd8e0');
   if(i==7){o+=pathSVG(S,[[17.0,105.8],[17.0,107.3]],clamp((lt-.8)/.8,0,1),'#fff',6,'14 10');m(17.0,108.6,'PARALELO 17',30,lt-1.4,'#fff',10);m(19.5,105.4,'NORTE',44,lt-.8,'#ffd21a');m(12.5,108.2,'SUR',44,lt-.8,'#ffde00');}
   if(i==8){o+=pathSVG(S,[[17.2,106.9],[16.05,108.2],[13.8,109.1],[12.2,109.1],[10.82,106.63]],clamp((lt-.3)/2,0,1),'#ff3a2a',12);o+=pathSVG(S,[[16.8,106.3],[14.4,107.9],[12.67,108.04],[11.6,107.2],[10.82,106.63]],clamp((lt-.5)/2,0,1),'#ff3a2a',12);
    o+=stamp('CAE SAIGÓN',lt-2.6,'#ff3a2a',1520);}}
- if(i==9||i==10){const N=[[46.1,14.8,'ESLOVENIA'],[45.6,16.2,'CROACIA'],[44.1,17.8,'BOSNIA'],[44.3,20.8,'SERBIA'],[42.75,19.25,'MONTENEGRO'],[41.6,21.7,'MACEDONIA DEL N.'],[42.6,20.9,'KOSOVO']];
+ if(i==9||i==10){const N=[[46.1,14.8,'ESLOVENIA'],[45.6,16.2,'CROACIA'],[44.1,17.8,'BOSNIA'],[44.3,20.8,'SERBIA'],[42.75,19.25,'MONTENEGRO'],[41.6,21.7,'MACEDONIA'],[42.6,20.9,'KOSOVO']];
   if(i==9){m(44.2,18.6,'YUGOSLAVIA',64,lt-.6,'#fff');o+=chip(540,1560,'1945 – 1992',lt-1.4,'#ffd21a');}
   if(i==10){N.forEach(([a,b,n],k)=>{const c=[43.9,18.9];const s=eo(clamp((lt-.7)/1.8,0,1))*.5;m(a+(a-c[0])*s,b+(b-c[1])*s,n,30,lt-1.0-k*.15,'#fff');});o+=chip(540,1600,'6 REPÚBLICAS + KOSOVO',lt-2.4,'#ffd21a');}
   m(42.0,13.0,'ITALIA',36,lt-.5,'#cfd8e0');m(47.2,19.5,'HUNGRÍA',34,lt-.5,'#cfd8e0');}
