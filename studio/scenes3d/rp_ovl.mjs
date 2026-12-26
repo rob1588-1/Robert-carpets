@@ -38,7 +38,7 @@ const files={
  rp_bord:svg(`<path d="${path(bord)}" fill="none" stroke="#e8f6ff" stroke-width="${2.2*SW}" stroke-opacity=".85"/><path d="${path(coast)}" fill="none" stroke="#ffffff" stroke-width="${1.2*SW}" stroke-opacity=".3"/>`),
  rp_ru:svg(clip('Russia',ru,'#9fd0ff')),rp_sy:svg(clip('Syria',sy,'#ffffff')),rp_kz:svg(clip('Kazakhstan',kz,'#bff6ff')),rp_ge:svg(clip('Georgia',ge,'#ffffff')),
  rp_abso:svg(abso),rp_tj:svg(clip('Tajikistan',tj,'#ffffff')),rp_af:svg(clip('Afghanistan',af,'#ffffff')),rp_by:svg(clip('Belarus',byf,'#ffffff')),rp_ua:svg(clip('Ukraine',ua,'#ffffff')),
- rp_am:svg(clip('Armenia',am,'#ffffff')),rp_az:svg(clip('Azerbaijan',az,'#ffffff')),
+ rp_afr:svg(clip('Afghanistan',full('#a8261c'),'#ff8a7a')),rp_am:svg(clip('Armenia',am,'#ffffff')),rp_az:svg(clip('Azerbaijan',az,'#ffffff')),
 };
 const br=await chromium.launch();const p=await br.newPage({viewport:{width:W,height:H}});
 for(const [n,s] of Object.entries(files)){await p.setContent(`<html><body style="margin:0;background:transparent">${s}</body></html>`);await p.screenshot({path:`assets/${n}.png`,omitBackground:true});console.log(n);}
