@@ -5,10 +5,10 @@ for(const r in LAYS){ld(r+'_day','px_'+r+'_day.jpg');ld(r+'_night','px_'+r+'_nig
 function flatMap(key,L0,L1,A0,A1,Wm,imgW,imgH,keys){const s=new THREE.Scene();s.background=new THREE.Color(0x02040a);lights(s);
  const Hm=Wm*imgH/imgW;const my=l=>Math.log(Math.tan((90+l)*Math.PI/360));const m0=my(A1),m1=my(A0);
  const xy=(lat,lon,h)=>V3((lon-L0)/(L1-L0)*Wm-Wm/2,h||0,-((my(lat)-m0)/(m1-m0)*Hm-Hm/2));
- const mk=(k,y)=>{const mt=new THREE.MeshBasicMaterial({transparent:k!='day',opacity:k=='day'?1:0,depthWrite:false,toneMapped:false});const p=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mt);p.rotation.x=-Math.PI/2;p.position.y=y;p.userData.y0=y;p.renderOrder=Math.round(y*1000);s.add(p);return {k,mt,p};};
+ const mk=(k,y)=>{const mt=new THREE.MeshBasicMaterial({transparent:k!='day',opacity:k=='day'?1:0,depthWrite:false,depthTest:k=='day',toneMapped:false});const p=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),mt);p.rotation.x=-Math.PI/2;p.position.y=y;p.userData.y0=y;p.renderOrder=Math.round(y*1000);s.add(p);return {k,mt,p};};
  const base=mk('day',0);base.mt=new THREE.ShaderMaterial({uniforms:{d:{value:null},n:{value:null},dm:{value:1}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'uniform sampler2D d,n;uniform float dm;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb;vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 c=a*.13+b*.45+vec3(1.,.72,.38)*smoothstep(.05,.4,L)*.85;float e=smoothstep(0.,.04,vU.x)*smoothstep(1.,.96,vU.x)*smoothstep(0.,.04,vU.y)*smoothstep(1.,.96,vU.y);gl_FragColor=vec4(c*e*dm,1.);}'});base.p.material=base.mt;const LY={};keys.forEach((k,i)=>LY[k]=mk(k,.01+i*.004));
- const cam=new THREE.PerspectiveCamera(38,W/H,.1,4000);
+ const cam=new THREE.PerspectiveCamera(38,W/H,5,2000);
  return {s,cam,xy,LY,base,lay(o,dim){base.mt.uniforms.dm.value=(dim??.86)/.86;Object.values(LY).forEach(l=>{l.mt.opacity=0;l.p.position.set(0,l.p.userData.y0,0);});for(const k in o)LY[k].mt.opacity=o[k]*(k=='bord'?1:.9);},
   move(k,dx,dy,dz){LY[k].p.position.set(dx,LY[k].p.userData.y0+dy,dz);},
   view(lat,lon,h,back){const T=xy(lat,lon,0);cam.position.copy(T).add(V3(0,h,h*back));cam.up.set(0,1,0);cam.lookAt(T);cam.updateProjectionMatrix();},

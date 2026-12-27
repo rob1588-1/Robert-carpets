@@ -9,6 +9,8 @@ rp=open('scenes3d/rodea_parts.js').read();sold=rp[rp.index('const camoS='):rp.in
 shots=open(f'scenes3d/px{n}_shots.js').read()
 loader="const TL=new THREE.TextureLoader(),TX={};let pend=0;function ld(k,f){pend++;TL.load('../assets/'+f,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;TX[k]=t;pend--;});}\n"
 cuts=re.search(r'//CUTS=(\[[^\]]*\])',shots).group(1)
+head=head.replace('R.setPixelRatio(1);','R.setPixelRatio(2);')
 head=re.sub(r'const CUTS=\[[^\]]*\];',f'const CUTS={cuts};',head)
-open(f'scenes3d/px{n}.html','w').write(head+helpers+loader+'\n'+shots+'\n'+tail)
+out=(head+helpers+loader+'\n'+shots+'\n'+tail).replace('AX.drawImage(R.domElement,0,0);','AX.drawImage(R.domElement,0,0,W,H);')
+open(f'scenes3d/px{n}.html','w').write(out)
 print('ok',n)
