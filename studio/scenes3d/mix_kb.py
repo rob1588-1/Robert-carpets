@@ -63,8 +63,8 @@ json.dump(sync,open('sync/kb.json','w'))
 open(f'{T}/l.txt','w').write('\n'.join(lst)+'\n');tot=len(lst)/FPS
 open(f'{T}/v.txt','w').write(''.join(f"file '{os.path.abspath(f'{T}/voz{n}.wav')}'\n" for n in (1,2,3)))
 subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',f'{T}/v.txt',f'{T}/voz.wav'],check=True)
-subprocess.run(['python3','sfx.py','sync/kb.json','p1,p2,p3',f'{T}/sfx.wav'],check=True)
+subprocess.run(['python3','sfx_linea.py','sync/kb.json','p1,p2,p3',f'{T}/sfx.wav'],check=True)  # sonido de línea elegido por el usuario
 subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','0','-i',f'{T}/l.txt','-i',f'{T}/voz.wav','-i',f'{T}/sfx.wav',
-  '-filter_complex',f"[1:a]apad,atrim=0:{tot}[v];[2:a]volume=0.07,apad,atrim=0:{tot}[x];[v][x]amix=inputs=2:normalize=0,aformat=sample_rates=48000:channel_layouts=stereo[a]",
+  '-filter_complex',f"[1:a]apad,atrim=0:{tot}[v];[2:a]volume=0.06,apad,atrim=0:{tot}[x];[v][x]amix=inputs=2:normalize=0,aformat=sample_rates=48000:channel_layouts=stereo[a]",
   '-map','0:v','-map','[a]','-r',str(FPS),'-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',f'{tot}',f'out/{NAME}.mp4'],check=True)
 print('listo',f'out/{NAME}.mp4',round(tot,2),'s')
