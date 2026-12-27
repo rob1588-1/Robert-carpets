@@ -300,8 +300,8 @@ const SHOTS=[
  t=>{AM.go();AM.lay({co:.35,dar:.5,pa:clamp((t-1.8)/.8,0,1),bord:.9});const u=ease(clamp(t/4,0,1));AM.view(lr(7.9,8.0,u),lr(-77.8,-78.8,u),lr(34,44,u),.5);return [[AM.s,AM.cam]];},
 ];
 window.FASTS={};
-const TOPS={0:['1998','SALIÓ A PIE DESDE EL SUR DE CHILE',.2],1:['LA PROMESA','VOLVER A SU CASA EN INGLATERRA',.2],2:['KARL BUSHBY','EXSOLDADO BRITÁNICO · 29 AÑOS',.2],3:['PASO A PASO','HACIA EL NORTE',.2],
- 4:['TODA SUDAMÉRICA','CHILE · PERÚ · ECUADOR',.2],5:['COLOMBIA','LA PRUEBA MÁS PELIGROSA',.2],6:['TAPÓN DEL DARIÉN','SELVA SIN CARRETERAS · PANTANOS',.2],7:['HASTA PANAMÁ','A PIE, POR LA SELVA',.2]};
+const TOPS={0:['1998','SALIÓ A PIE DESDE EL SUR DE CHILE',.2],1:['LA PROMESA','VOLVER A SU CASA EN INGLATERRA',.2],2:['KARL BUSHBY','EXPARACAIDISTA BRITÁNICO · 29 AÑOS',.2],3:['PASO A PASO','HACIA EL NORTE',.2],
+ 4:['TODA SUDAMÉRICA','CHILE · PERÚ · ECUADOR',.2],5:['COLOMBIA','LA PRUEBA MÁS PELIGROSA',.2],6:['TAPÓN DEL DARIÉN','SELVA SIN CARRETERAS · PANTANOS',.2],7:['SALIÓ VIVO','Y EN PANAMÁ… A LA CÁRCEL',.2]};
 function mtx(S,lat,lon,txt,sz,e,col,dy){if(e<=0)return '';const [x,y,z]=proj(S.xy(lat,lon,0),S.cam);if(z>1||x<40||x>1040||y<560||y>1720)return '';return `<text x="${x}" y="${y+(dy||0)}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz}" fill="${col||'#fff'}" opacity="${clamp(e/.3,0,1)}" filter="url(#sh)" letter-spacing="2">${txt}</text>`;}
 function dot(S,lat,lon,e,col){if(e<=0)return '';const [x,y]=proj(S.xy(lat,lon,0),S.cam);return `<circle cx="${x}" cy="${y}" r="11" fill="${col||'#fff'}" stroke="#000" stroke-width="3" opacity="${clamp(e/.2,0,1)}"/>`;}
 function pathSVG(S,pts,prog,col,wd,dash){if(prog<=0)return '';const C=new THREE.CatmullRomCurve3(pts.map(([a,b])=>S.xy(a,b,.3)));const P=[];for(let i=0;i<=60*prog;i++)P.push(proj(C.getPoint(i/60),S.cam));if(P.length<2)return '';
@@ -314,6 +314,7 @@ function icon(k,x,y,e){if(e<=0)return '';const s=clamp(e/.3,0,1),k2=1+.3*(1-eo(s
  if(k=='plane')g=`<path d="M0,-62 Q8,-62 8,-46 L8,-14 L62,14 L62,26 L8,10 L8,40 L24,52 L24,60 L0,54 L-24,60 L-24,52 L-8,40 L-8,10 L-62,26 L-62,14 L-8,-14 L-8,-46 Q-8,-62 0,-62Z" fill="#fff"/>`;
  if(k=='ship')g=`<path d="M-66,6 L66,6 L48,38 L-52,38Z" fill="#fff"/><rect x="-36" y="-22" width="58" height="28" fill="#fff"/><rect x="-24" y="-16" width="10" height="10" fill="#1b2430"/><rect x="-6" y="-16" width="10" height="10" fill="#1b2430"/><rect x="6" y="-46" width="14" height="24" fill="#fff"/><path d="M-70,50 Q-52,40 -35,50 T0,50 T35,50 T70,50" fill="none" stroke="#7fd0ff" stroke-width="5"/>`;
  return `<g transform="translate(${x},${y}) scale(${k2})" opacity="${s}"><circle r="105" fill="rgba(8,12,20,.85)" stroke="#fff" stroke-width="5"/>${g}<line x1="-74" y1="-74" x2="74" y2="74" stroke="#ff2a1a" stroke-width="16" stroke-linecap="round" opacity="${clamp((e-.35)/.2,0,1)}"/></g>`;}
+function lock(x,y,e){if(e<=0)return '';const s=clamp(e/.3,0,1),k=1+.4*(1-eo(s));return `<g transform="translate(${x},${y}) scale(${k})" opacity="${s}"><circle r="70" fill="rgba(200,20,20,.9)" stroke="#fff" stroke-width="5"/><path d="M-20,-8 V-24 A20,20 0 0 1 20,-24 V-8" fill="none" stroke="#fff" stroke-width="9"/><rect x="-30" y="-10" width="60" height="44" rx="7" fill="#fff"/><circle cy="8" r="7" fill="#c81414"/></g>`;}
 function yearChip(y,e){return chip(540,1600,String(y),e,'#ffd21a');}
 function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[i][2]);const S=AM;const m=(a,b,t,sz,e,c,dy)=>o+=mtx(S,a,b,t,sz,e,c,dy);
  const cn=(e)=>{m(-35,-71.5,'CHILE',30,e,'#cfd8e0');m(-36,-65,'ARGENTINA',34,e,'#cfd8e0');m(-10,-55,'BRASIL',40,e,'#cfd8e0');m(-17,-64.5,'BOLIVIA',30,e,'#cfd8e0');m(-9.5,-75,'PERÚ',34,e,'#cfd8e0');m(-1.4,-78.2,'ECUADOR',28,e,'#cfd8e0');m(3.8,-73,'COLOMBIA',32,e,'#cfd8e0');m(7.0,-66,'VENEZUELA',30,e,'#cfd8e0');};
@@ -325,7 +326,7 @@ function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[
   if(i==3||i==4){cn(1);o+=yearChip(i==3?(lt<2?1998:1999):(lt<2?1999:2000),i==3?lt-.4:1);m(-33.45,-70.67,'SANTIAGO',28,P>.3?1:0,'#fff',-28);m(-12.05,-77.04,'LIMA',28,P>.58?1:0,'#fff',-28);m(-0.18,-78.47,'QUITO',28,P>.74?1:0,'#fff',-28);}
   if(i==5){m(4.6,-74.08,'BOGOTÁ',28,lt-.6,'#fff',-26);m(9.0,-79.5,'PANAMÁ',34,lt-.8,'#cfd8e0');m(4.0,-75.6,'COLOMBIA',46,lt-.4,'#fff',60);}
   if(i==6){o+=pulseLL(S,8.0,-77.6,lt,'#ff3a2a',70);m(7.9,-77.75,'DARIÉN',40,lt-.6,'#ffd0c8',90);o+=chip(540,1600,'GRUPOS ARMADOS Y CONTRABANDISTAS',lt-2.2,'#ff8a7a');m(8.4,-78.9,'PANAMÁ',36,lt-.4,'#fff');m(6.6,-76.6,'COLOMBIA',36,lt-.4,'#fff');o+=chip(540,1520,'LA CARRETERA PANAMERICANA SE CORTA AQUÍ',lt-1.4,'#ff8a7a');}
-  if(i==7){m(8.98,-79.52,'CIUDAD DE PANAMÁ',30,lt-1.6,'#fff',-30);m(6.6,-76.6,'COLOMBIA',34,1,'#fff');o+=stamp('CRUZADO A PIE',lt-2.4,'#ffd21a',1380);o+=chip(540,1600,'2000 – 2001',lt-2.8,'#ffd21a');}
+  if(i==7){m(8.98,-79.52,'CIUDAD DE PANAMÁ',30,lt-1.6,'#fff',-30);m(6.6,-76.6,'COLOMBIA',34,1,'#fff');{const [x,y]=proj(S.xy(8.98,-79.52,0),S.cam);o+=lock(x,y-150,lt-2.0);}o+=stamp('18 DÍAS PRESO',lt-2.3,'#ff3a2a',1380);o+=chip(540,1600,'POR ENTRAR SIN VISADO',lt-2.8,'#ff8a7a');}
   o+=head(S,P,lt);}
  return o;}
 
