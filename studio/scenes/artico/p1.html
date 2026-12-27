@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Oswald;font-weight:700;src:url(../../assets/Oswald-700.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}canvas,svg{position:absolute;left:0;top:0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><svg id="ov" width="1080" height="1920"></svg>
+<script src="geo_data.js"></script><script src="proj.js"></script><script src="hud.js"></script>
+<script>
+// Parte 1: el tesoro del Ártico ruso (Polo → 30 % del gas → Rusia → Yamal → planta de Sabetta → rutas → la frase).
+const K=[[0,2048,2048,.75],[4,2048,2060,.40],[9,2250,1900,.46],[12.8,2990,1540,1.15],[19.6,2960,1580,1.25],[22.4,2280,2000,.35],[28.6,2250,2000,.34],[33,2250,2000,.335]];
+const SAB=[72.05,71.27];
+const ARC=Array.from({length:181},(_,i)=>[-180+i*2,66.56]);
+const EU=smooth([[72.4,71.6],[69,73.4],[60,75.6],[48,75],[38,72.8],[25,71.9],[14,69.8],[6,64],[4,59],[4.5,55],[3.2,51.6]],8);
+const CN=smooth([[72.6,71.8],[75,73.6],[95,77.2],[115,76.6],[135,75.4],[155,72.6],[175,70.3],[188,66.9],[189,64.2],[182,61],[170,57.5],[162,53.5]],8);
+const FIELDS=[['BOVANENKOVO',68.4,70.4,-1],['YAMBURG',75.5,67.9,1],['URENGOY',76.7,66.0,1],['ÁRTICO LNG 2',74.9,70.6,1]];
+function render(t){const c=camAt(K,t);base(c,t);
+ // círculo polar ártico (se dibuja)
+ const ca=E(t,4.6,2.2);geoLine(c,ARC,ca,'rgba(150,220,255,.9)',3,[14,12]);
+ // Rusia entra barriendo
+ fillC(c,'ru',1-.55*clamp((c[2]-.5)/.5,0,1),E(t,7.0,1.4));
+ // otros países: borde y relleno muy suave
+ borders(c);
+ // rutas de gas licuado: a Europa (oeste) y a China (este)
+ let hE,hC;if(t>22.6){hE=geoLine(c,EU,E(t,22.6,2.6),'rgba(255,220,120,.95)',6);hC=geoLine(c,CN,E(t,23.4,3.0),'rgba(255,220,120,.95)',6);}
+ vignette();
+ let o='';
+ // Polo Norte
+ const [px,py]=toS(c,[2048,2048]);
+ if(t<9){o+=`<g opacity="${1-E(t,7.5,1)}">${reticle(px,py,t-.3,'#bfe6ff')}${lab(px,py+150,'POLO NORTE',t-.6,60,'#e6f6ff')}</g>`;}
+ if(t<5.3)o+=`<g opacity="${1-E(t,4.9,.4)}">${topBig('20 – 50 AÑOS','DE RIQUEZA BAJO EL HIELO',t-1.8)}</g>`;
+ if(t>4.6&&t<10){const [ax,ay]=S(c,-30,63.5);o+=`<g opacity="${1-E(t,9,1)}">${lab(ax,ay,'CÍRCULO POLAR ÁRTICO',t-5.6,34,'#bfe6ff')}</g>`;}
+ // 30 %
+ if(t>5.2&&t<10)o+=`<g opacity="${1-E(t,9.4,.4)}">${topBig('30 %','DEL GAS SIN DESCUBRIR DEL MUNDO',t-5.4,'#ffd34a')}</g>`;
+ // nombres de países (siempre)
+ const NM=[['RUSIA',95,72,'#ffe6f2',80],['ALASKA (EE. UU.)',-150,69.5,'#d8e8ff',40],['CANADÁ',-100,70,'#ffe8cc',44],['GROENLANDIA',-41,74,'#ffffff',44],['NORUEGA',14,65.5,'#d9fff6',34],['FINLANDIA',27,63,'#e8f2ff',28]];
+ for(const [n,lo,la,col,sz] of NM){const [x,y]=S(c,lo,la);if(x>200&&x<W-200&&y>560&&y<1600&&!(n=='RUSIA'&&c[2]>.6)){const t0=n=='RUSIA'?7.6:3.6;o+=lab(x,y,n,t-t0,sz*(n=='RUSIA'?1:1)*clamp(c[2]/.42,.8,1.3),col,.8);}}
+ // 80 % del gas de Rusia + yacimientos
+ if(t>10.4&&t<13.4){const a=1-E(t,12.9,.4);o+=`<g opacity="${a}">`;
+  FIELDS.forEach(([n,lo,la,s],i)=>{const [x,y]=S(c,lo,la),e=t-11.2-i*.45;if(e>0){o+=pulse(x,y,t+i*.3,'#ffcf4a',9);o+=lab(x+s*20,y-24,n,e,30,'#ffe9a8').replace('text-anchor="middle"',`text-anchor="${s<0?'end':'start'}"`);}});
+  o+=topBig('80 %','DEL GAS DE RUSIA SALE DEL ÁRTICO',t-10.6,'#ffd34a');o+='</g>';}
+ // Yamal: mira y ventana satelital de la planta
+ const [sx,sy]=S(c,...SAB);
+ if(t>13&&t<15.7){o+=reticle(sx,sy,t-13.1,'#ff6a6a');o+=lab(sx,sy-80,'SABETTA',t-13.3,46,'#ffd0a0');o+=lab(sx,sy+110,'PENÍNSULA DE YAMAL',t-13.8,36,'#ffffff');}
+ if(t>15.4&&t<21.6){const w=satWin(c,t,15.4,[sx,sy],IM.sab,800,600,'YAMAL LNG','#ff3a50');
+  const cl=E(t,21,.5);o+=`<g opacity="${1-cl}">`+w.o;
+  if(w.we>=1){const e=t-16.0;const ax=w.bx+w.bw/2+(375-400)*w.iw/800,ay=w.by+w.bh/2+(300-300)*w.ih/600,pl=.55+.45*Math.sin(t*6);
+   if(e>.5)o+=`<rect x="${ax-120*w.z}" y="${ay-95*w.z}" width="${240*w.z}" height="${190*w.z}" fill="rgba(255,60,80,${.25*pl})" stroke="#ff4a5a" stroke-width="3" opacity="${E(t,16.5,.3)}"/>`;
+   o+=chip(540,1330,'PLANTA SOBRE PILOTES',e-1.0,'#ff4a5a');o+=chip(540,1420,'SUELO CONGELADO',e-2.2,'#9fd8ff');}
+  o+='</g>';}
+ // rutas: etiquetas
+ if(t>22.6&&t<29){const a=1-E(t,28.4,.5);if(hE)o+=`<g opacity="${a}">${lab(hE[0]-110,hE[1]+20,'EUROPA',t-24.6,48,'#ffe9a8')}</g>`;if(hC&&t>25.8)o+=`<g opacity="${a}">${lab(250,640,'↖ CHINA',t-25.8,48,'#ffe9a8')}</g>`;
+  o+=`<g opacity="${a}">${topBig('GAS LICUADO','EN BARCOS QUE ROMPEN EL HIELO',t-23.0)}</g>`;}
+ // la frase del experto
+ if(t>28.4){const e=t-28.4,a=E(t,28.4,.4);X.fillStyle=`rgba(8,4,26,${.62*a})`;X.fillRect(0,0,W,H);
+  o+=`<g opacity="${a}"><path d="M150,760H930M150,1200H930" stroke="#ff4a8a" stroke-width="3"/>`;
+  o+=lab(540,870,'«SI PUTIN NO EXPLOTA',e,68,'#ffffff',.6)+lab(540,970,'EL ÁRTICO,',e-.4,68,'#ffffff',.4)+lab(540,1080,'NO SE MANTIENE EN EL PODER»',e-1.2,62,'#ff6aa8',.8)+'</g>';}
+ const fl=t<12?90:71.27,fo=t<12?0:72.05;o+=frame(t,c,fl,fo);ov.innerHTML=o;}
+boot([['sab','../../assets/arc_sabetta.jpg']]);
+</script></body></html>

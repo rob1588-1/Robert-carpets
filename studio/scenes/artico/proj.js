@@ -1,0 +1,2 @@
+// misma proyección para la página
+const PJ=(()=>{const a=6378137,e=0.0818191908426,lc=1.2217304763960306,l0=-0.7853981633974483,H=4194304,N=4096;const tf=p=>Math.tan(Math.PI/4-p/2)/Math.pow((1-e*Math.sin(p))/(1+e*Math.sin(p)),e/2);const mc=Math.cos(lc)/Math.sqrt(1-e*e*Math.sin(lc)**2),tc=tf(lc);return (lo,la)=>{const p=la*Math.PI/180,r=a*mc*tf(p)/tc,l=lo*Math.PI/180-l0;const x=r*Math.sin(l),y=-r*Math.cos(l);return [(x+H)/(2*H)*N,(H-y)/(2*H)*N];};})();
