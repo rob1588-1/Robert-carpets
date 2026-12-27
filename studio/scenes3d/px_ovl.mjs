@@ -1,6 +1,6 @@
 // Capas de "Países que ya no existen" (parte 1). Uso: node scenes3d/px_ovl.mjs sa|ce|sea -> assets/px_<reg>_*.png
 import {geoMercator,geoPath} from 'd3-geo';import * as topo from 'topojson-client';import fs from 'fs';import {createRequire} from 'module';const {chromium}=createRequire(import.meta.url)('playwright');
-const REG={sa:[-86,-56,16,-8],ce:[2,30,57,39],sea:[98,116,24,6]};const RK=process.argv[2];const [RL0,RL1,RA0,RA1]=REG[RK];const W=4096;
+const REG={am:[-95,-30,16,-57],sa:[-86,-56,16,-8],ce:[2,30,57,39],sea:[98,116,24,6]};const RK=process.argv[2];const [RL0,RL1,RA0,RA1]=REG[RK];const W=4096;
 const rad=Math.PI/180;const k=W/((RL1-RL0)*rad);const my=l=>Math.log(Math.tan(Math.PI/4+l*rad/2));const H=Math.round(k*(my(RA0)-my(RA1)));
 const SW=2.6;const pr=geoMercator().rotate([-(RL0+RL1)/2,0]).scale(k).translate([W/2,k*my(RA0)]);const path=geoPath(pr);
 const wa=JSON.parse(fs.readFileSync('node_modules/world-atlas/countries-50m.json'));const C=topo.feature(wa,wa.objects.countries).features;
@@ -14,6 +14,12 @@ const hb=(box,cols,ws)=>{const [[x0,y0],[x1,y1]]=box;const h=y1-y0;ws=ws||cols.m
 const star=(cx,cy,r,col)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.38:r;p+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1);}return `<path d="${p}Z" fill="${col}"/>`;};
 const F={};
 F.bord=`<path d="${path(bord)}" fill="none" stroke="#e8f6ff" stroke-width="${2*SW}" stroke-opacity=".85"/><path d="${path(coast)}" fill="none" stroke="#fff" stroke-width="${1.1*SW}" stroke-opacity=".3"/>`;
+if(RK=='am'){
+ F.cl=clipD(dOf('Chile'),(()=>{const [[x0,y0],[x1,y1]]=bb('Chile');const h=y1-y0;return full('#d52b1e')+`<rect width="${W}" height="${y0+h*.5}" fill="#fff"/><rect width="${W}" height="${y0+h*.2}" fill="#0039a6"/>`+star((x0+x1)/2,y0+h*.1,h*.035,'#fff');})());
+ F.co=clipD(dOf('Colombia'),hb(bb('Colombia'),['#fcd116','#003893','#ce1126'],[2,1,1]));
+ F.pa=clipD(dOf('Panama'),(()=>{const [[x0,y0],[x1,y1]]=bb('Panama');const xm=(x0+x1)/2,ym=(y0+y1)/2;return full('#fff')+`<rect x="${xm}" y="0" width="${W}" height="${ym}" fill="#d21034"/><rect x="0" y="${ym}" width="${xm}" height="${H}" fill="#005293"/>`+star(x0+(x1-x0)*.25,y0+(y1-y0)*.25,(y1-y0)*.12,'#005293')+star(x0+(x1-x0)*.75,y0+(y1-y0)*.75,(y1-y0)*.12,'#d21034');})());
+ const DZ=PL([[9.25,-79.0],[9.35,-78.2],[8.9,-77.3],[8.3,-76.75],[7.3,-76.6],[6.9,-77.2],[7.4,-77.95],[8.2,-78.5],[8.8,-79.0]]);
+ F.dar=`<clipPath id="dz"><path d="${dOf('Panama','Colombia')}"/></clipPath><g clip-path="url(#dz)"><path d="${DZ}" fill="#ff2a1a" fill-opacity=".75"/><path d="${DZ}" fill="none" stroke="#ff8a7a" stroke-width="${3*SW}"/></g>`;}
 if(RK=='sa'){const G=['Colombia','Venezuela','Ecuador','Panama'];const b=bb(...G);
  F.gc=clipD(dOf(...G),hb(b,['#fcd116','#003893','#ce1126'],[2,1,1]),'#fff8c0');
  F.co=clipD(dOf('Colombia'),hb(bb('Colombia'),['#fcd116','#003893','#ce1126'],[2,1,1]));
@@ -42,5 +48,5 @@ if(RK=='sea'){const yv=yl(17.0);const vd=dOf('Vietnam');
  F.vn=clipD(vd,full('#da251d')+star(P_(16,106.5)[0],P_(16,106.5)[1],260,'#ffde00'));}
 if(miss.length)console.log('FALTAN',miss);
 const br=await chromium.launch();const p=await br.newPage({viewport:{width:W,height:H}});
-for(const [n,s] of Object.entries(F)){await p.setContent(`<html><body style="margin:0;background:transparent">${svg(s)}</body></html>`);await p.screenshot({path:`assets/px_${RK}_${n}.png`,omitBackground:true});}
+for(const [n,s] of Object.entries(F)){await p.setContent(`<html><body style="margin:0;background:transparent">${svg(s)}</body></html>`);await p.screenshot({path:`assets/${RK=='am'?'kb':'px'}_${RK}_${n}.png`,omitBackground:true});}
 await br.close();console.log(RK,W,H,Object.keys(F).join(','));
