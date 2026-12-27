@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Oswald;font-weight:700;src:url(../../assets/Oswald-700.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}canvas,svg{position:absolute;left:0;top:0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><svg id="ov" width="1080" height="1920"></svg>
+<script src="geo_data.js"></script><script src="proj.js"></script><script src="hud.js"></script>
+<script>
+// Parte 2: los rivales. Alaska (1867, Prudhoe Bay, oleoducto, Willow) → Groenlandia (Dinamarca, Pituffik, acuerdo 2026) → Canadá y Noruega.
+const K=[[0,2048,2048,.36],[3.0,2048,2048,.38],[5.2,900,1640,.78],[9.0,880,1700,.82],[10.6,800,1770,.92],[15.0,820,1770,.95],[17.0,1980,2800,.62],[23.4,1980,2820,.66],[25.4,2048,2300,.35],[29,2048,2300,.34]];
+const PIPE=smooth([[-148.4,70.3],[-149.1,68.6],[-149.6,66.6],[-147.7,64.8],[-145.7,63.2],[-146.35,61.13]],8);
+const SALE=smooth([[186,65.6],[191,66.8],[195,66.2],[202,64.8]],8);
+function render(t){const c=camAt(K,t);base(c,t);
+ fillC(c,'ru',1-.5*E(t,3,1.5));
+ fillC(c,'us',E(t,5.0,.8),E(t,5.0,1.0));
+ fillC(c,'gl',E(t,16.8,.8),E(t,16.8,1.0));
+ fillC(c,'ca',E(t,25.0,.8),E(t,25.0,1.2));fillC(c,'no',E(t,25.6,.8));
+ borders(c);
+ // 1867: Rusia vende Alaska (flecha por el estrecho de Bering)
+ let hS;if(t>6&&t<10.4)hS=geoLine(c,SALE,E(t,6.2,1.4),'rgba(255,220,120,.95)',6,[16,12]);
+ // oleoducto Trans-Alaska
+ let hP;if(t>11.6&&t<16.6)hP=geoLine(c,PIPE,E(t,11.8,1.6),'rgba(255,200,90,.95)',6);
+ vignette();let o='';
+ if(t<3.4)o+=`<g opacity="${1-E(t,3,.4)}">${topBig('RUSIA NO ESTÁ SOLA','',t-.3)}</g>`;
+ // nombres de países
+ const NM=[['RUSIA',95,72,'#ffe6f2',70,0],['ALASKA',-152,66,'#d8e8ff',62,5.4],['GROENLANDIA',-41,74,'#ffffff',56,17.2],['CANADÁ',-100,70,'#ffe8cc',52,25.2],['NORUEGA',14,66,'#d9fff6',40,25.8]];
+ const SUB={ALASKA:['EE. UU.','#9fc4ff',5.8],GROENLANDIA:['(DINAMARCA)','#ffc0c8',17.6]};
+ for(const [n,lo,la,col,sz,t0] of NM){if(t>20&&t<25&&n!='RUSIA')continue;const [x,y]=S(c,lo,la);if(x>180&&x<W-180&&y>560&&y<1600){o+=lab(x,y,n,t-t0,sz,col,.8);if(SUB[n])o+=lab(x,y+54,SUB[n][0],t-SUB[n][2],38,SUB[n][1],.6);}}
+ if(t>5.6&&t<10.4){const a=1-E(t,10,.4);o+=`<g opacity="${a}">${topBig('1867','RUSIA LE VENDIÓ ALASKA A EE. UU.',t-5.8,'#ffd34a')}`;
+  if(hS)o+=chip(540,1450,'7,2 MILLONES DE DÓLARES',t-7.6,'#ffd34a');o+='</g>';}
+ // Prudhoe Bay y Willow
+ if(t>10.4&&t<16.6){const a=1-E(t,16.2,.4);o+=`<g opacity="${a}">`;
+  const [px,py]=S(c,-148.4,70.3),[wx,wy]=S(c,-152.2,70.2);
+  o+=pulse(px,py,t,'#ffcf4a',10);o+=lab(px+20,py+70,'PRUDHOE BAY',t-10.9,40,'#ffe9a8').replace('text-anchor="middle"','text-anchor="start"');
+  if(t<13.2)o+=topBig('EL MAYOR','CAMPO PETROLERO DE NORTEAMÉRICA',t-10.9,'#ffd34a');
+  if(hP)o+=lab(hP[0]+30,hP[1]+60,'OLEODUCTO',t-12.6,34,'#ffe9a8').replace('text-anchor="middle"','text-anchor="start"');
+  if(t>13.2){o+=pulse(wx,wy,t+.4,'#7dd8ff',10);o+=lab(wx-20,wy-30,'WILLOW',t-13.4,46,'#bfe6ff').replace('text-anchor="middle"','text-anchor="end"');o+=topBig('9.000 MILLONES $','PROYECTO NUEVO: WILLOW',t-13.4,'#ffd34a');}
+  o+='</g>';}
+ // Groenlandia: la isla más grande, Pituffik, acuerdo 2026
+ if(t>17.4&&t<19.6)o+=`<g opacity="${1-E(t,19.2,.4)}">${topBig('LA ISLA MÁS GRANDE','DEL MUNDO',t-17.6)}</g>`;
+ const [tx,ty]=S(c,-68.7,76.53);
+ if(t>18.6&&t<20.4){o+=reticle(tx,ty,t-18.7,'#ff6a6a');o+=lab(tx,ty-80,'PITUFFIK',t-18.9,46,'#ffd0a0');}
+ if(t>20.0&&t<25.0){const w=satWin(c,t,20.0,[tx,ty],IM.pit,800,600,'PITUFFIK','#ff3a50');const cl=E(t,24.4,.5);o+=`<g opacity="${1-cl}">`+w.o;
+  if(w.we>=1){const e=t-20.6;const ax=w.bx+w.bw/2+(395-400)*w.iw/800,ay=w.by+w.bh/2+(290-300)*w.ih/600,pl=.55+.45*Math.sin(t*6);
+   if(e>.4)o+=`<rect x="${ax-150*w.z}" y="${ay-26*w.z}" width="${300*w.z}" height="${52*w.z}" fill="rgba(255,60,80,${.3*pl})" stroke="#ff4a5a" stroke-width="3" opacity="${E(t,21,.3)}"/>`;
+   o+=topBig('BASE DE EE. UU.','VIGILA LOS MISILES QUE CRUZAN EL POLO',e-.3);
+   o+=chip(540,1340,'ACUERDO DE 2026',e-1.4,'#ffd34a');o+=chip(540,1430,'EE. UU. CONTROLA SU SEGURIDAD',e-2.2,'#9fd8ff');}
+  o+='</g>';}
+ if(t>25.4)o+=topBig('CANADÁ Y NORUEGA','TAMBIÉN RECLAMAN SU PARTE',t-25.6);
+ const fl=t<10?65:(t<17?70.3:76.53),fo=t<10?-160:(t<17?-148.4:-68.7);o+=frame(t,c,fl,fo);ov.innerHTML=o;}
+boot([['pit','../../assets/arc_pituffik.jpg']]);
+</script></body></html>

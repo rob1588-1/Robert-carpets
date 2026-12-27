@@ -31,7 +31,7 @@ function render(t){const c=camAt(K,t);base(c,t);
  if(t>5.2&&t<10)o+=`<g opacity="${1-E(t,9.4,.4)}">${topBig('30 %','DEL GAS SIN DESCUBRIR DEL MUNDO',t-5.4,'#ffd34a')}</g>`;
  // nombres de países (siempre)
  const NM=[['RUSIA',95,72,'#ffe6f2',80],['ALASKA (EE. UU.)',-150,69.5,'#d8e8ff',40],['CANADÁ',-100,70,'#ffe8cc',44],['GROENLANDIA',-41,74,'#ffffff',44],['NORUEGA',14,65.5,'#d9fff6',34],['FINLANDIA',27,63,'#e8f2ff',28]];
- for(const [n,lo,la,col,sz] of NM){const [x,y]=S(c,lo,la);if(x>200&&x<W-200&&y>560&&y<1600&&!(n=='RUSIA'&&c[2]>.6)){const t0=n=='RUSIA'?7.6:3.6;o+=lab(x,y,n,t-t0,sz*(n=='RUSIA'?1:1)*clamp(c[2]/.42,.8,1.3),col,.8);}}
+ if(t<28.4)for(const [n,lo,la,col,sz] of NM){const [x,y]=S(c,lo,la);if(x>200&&x<W-200&&y>560&&y<1600&&!(n=='RUSIA'&&c[2]>.6)){const t0=n=='RUSIA'?7.6:3.6;o+=lab(x,y,n,t-t0,sz*(n=='RUSIA'?1:1)*clamp(c[2]/.42,.8,1.3),col,.8);}}
  // 80 % del gas de Rusia + yacimientos
  if(t>10.4&&t<13.4){const a=1-E(t,12.9,.4);o+=`<g opacity="${a}">`;
   FIELDS.forEach(([n,lo,la,s],i)=>{const [x,y]=S(c,lo,la),e=t-11.2-i*.45;if(e>0){o+=pulse(x,y,t+i*.3,'#ffcf4a',9);o+=lab(x+s*20,y-24,n,e,30,'#ffe9a8').replace('text-anchor="middle"',`text-anchor="${s<0?'end':'start'}"`);}});
