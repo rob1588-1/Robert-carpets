@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Oswald;font-weight:700;src:url(../../assets/Oswald-700.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}canvas,svg{position:absolute;left:0;top:0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><svg id="ov" width="1080" height="1920"></svg>
+<script src="geo_data.js"></script>
+<script>
+// Prueba de estilo "pantalla de inteligencia" (referencia del usuario, dic-2026): marco HUD, columnas de datos,
+// satélite frío, país relleno magenta con cuadrícula, nombre que se descifra, mira que se cierra, ventana satelital de cerca.
+const W=1080,H=1920,X=document.getElementById('c').getContext('2d'),ov=document.getElementById('ov');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,lr=(a,b,u)=>a+(b-a)*clamp(u,0,1);
+const L0=-12,L1=62,A0=62,A1=34,MW=4096,MH=2402,my=l=>Math.log(Math.tan((90+l)*Math.PI/360)),m0=my(A0),m1=my(A1);
+const mp=(lo,la)=>[(lo-L0)/(L1-L0)*MW,(my(la)-m0)/(m1-m0)*MH];
+const KR=mp(38.975,45.035);
+let G,IM={};const load=(k,s)=>new Promise(r=>{const i=new Image();i.onload=()=>{IM[k]=i;r()};i.src=s;});
+function rnd(s){s=Math.sin(s*12.9898)*43758.5453;return s-Math.floor(s);}
+// texto que se "descifra": letras al azar que se van fijando
+function scramble(txt,e,dur){const n=txt.length,k=Math.floor(clamp(e/dur,0,1)*n);const A='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&';
+ let o='';for(let i=0;i<n;i++)o+=i<k||txt[i]==' '?txt[i]:A[Math.floor(rnd(i*7.1+Math.floor(e*24))*A.length)];return o;}
+// cámara: centro en píxeles del mapa y escala (px pantalla por px mapa)
+function camAt(t){const K=[[0,1900,1250,.82],[3.2,2550,1250,.9],[7.2,2830,1530,1.55],[11,2840,1535,1.65]];
+ let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ease(clamp((t-a[0])/(b[0]-a[0]),0,1));return [lr(a[1],b[1],u),lr(a[2],b[2],u),lr(a[3],b[3],u)];}
+function toS(c,p){return [(p[0]-c[0])*c[2]+W/2,(p[1]-c[1])*c[2]+H/2];}
+function path(c,rings){X.beginPath();for(const r of rings){r.forEach((p,i)=>{const [x,y]=toS(c,p);i?X.lineTo(x,y):X.moveTo(x,y);});X.closePath();}}
+function lines(c,ls){X.beginPath();for(const l of ls){l.forEach((p,i)=>{const [x,y]=toS(c,p);i?X.lineTo(x,y):X.moveTo(x,y);});}}
+let GRID;function mkGrid(){const g=document.createElement('canvas');g.width=g.height=36;const q=g.getContext('2d');q.strokeStyle='rgba(255,210,235,.35)';q.lineWidth=1;q.strokeRect(.5,.5,36,36);q.fillStyle='rgba(255,220,240,.5)';q.fillRect(17,17,2,2);GRID=X.createPattern(g,'repeat');}
+function render(t){
+ const c=camAt(t);X.setTransform(1,0,0,1,0,0);X.fillStyle='#06081a';X.fillRect(0,0,W,H);
+ X.drawImage(IM.eu,W/2-c[0]*c[2],H/2-c[1]*c[2],MW*c[2],MH*c[2]);
+ // Rusia magenta que entra barriendo de oeste a este
+ const fe=clamp((t-3.5)/1.4,0,1);
+ if(fe>0){X.save();const [sx]=toS(c,[lr(2200,4096,fe),0]);X.beginPath();X.rect(0,0,sx,H);X.clip();
+  path(c,G.ru);X.fillStyle='rgba(225,30,120,.72)';X.fill('evenodd');X.fillStyle=GRID;X.fill('evenodd');
+  X.lineWidth=4;X.strokeStyle='rgba(255,140,200,.95)';X.stroke();X.restore();}
+ lines(c,G.bord);X.lineWidth=1.6;X.strokeStyle='rgba(220,245,255,.55)';X.stroke();
+ // viñeta morada
+ let gr=X.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.72);gr.addColorStop(0,'rgba(20,10,60,0)');gr.addColorStop(1,'rgba(40,20,110,.85)');X.fillStyle=gr;X.fillRect(0,0,W,H);
+ X.fillStyle='rgba(60,40,160,.16)';X.fillRect(0,0,W,H);
+ let o='';
+ // ventana satelital de cerca (crece desde la mira)
+ const we=clamp((t-7.3)/.6,0,1);
+ if(we>0){const [px,py]=toS(c,KR);const bx=lr(px,80,ease(we)),by=lr(py,560,ease(we)),bw=lr(10,920,ease(we)),bh=lr(10,690,ease(we));
+  const z=1+.12*clamp((t-7.3)/3.7,0,1),iw=bw*z,ih=iw*600/800;X.save();X.beginPath();X.rect(bx,by,bw,bh);X.clip();X.drawImage(IM.kr,bx+bw/2-iw/2,by+bh/2-ih/2,iw,ih);X.restore();
+  o+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="none" stroke="#ff2a4a" stroke-width="4"/>`;
+  if(we>=1){const e=t-8.0;
+   // aeródromo (pista) resaltado en rojo que late
+   const ax=bx+bw/2+((420-400)*iw/800),ay=by+bh/2+((210-300)*ih/600),pl=.55+.45*Math.sin(t*6);
+   if(e>.6)o+=`<g transform="translate(${ax},${ay}) rotate(-4)" opacity="${clamp((e-.6)/.3,0,1)}"><rect x="${-130*z}" y="${-20*z}" width="${260*z}" height="${40*z}" fill="rgba(255,60,80,${.35*pl})" stroke="#ff4a5a" stroke-width="3"/></g>`;
+   o+=`<text x="${bx+20}" y="${by-18}" font-family="Oswald" font-weight="700" font-size="54" fill="#ff3a50" letter-spacing="3">${scramble('KRASNODAR',e,.8)}</text>`;
+   if(e>1.2)o+=`<g opacity="${clamp((e-1.2)/.3,0,1)}"><rect x="${540-230}" y="1300" width="460" height="64" fill="rgba(10,6,30,.8)" stroke="#ff4a5a" stroke-width="2"/><text x="540" y="1345" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="40" fill="#fff" letter-spacing="2">${scramble('AERÓDROMO MILITAR',e-1.2,.7)}</text></g>`;}}
+ // nombre del país que se descifra + mira sobre Krasnodar
+ if(t>4.0&&we<1){const [rx,ry]=toS(c,mp(42,51.8));o+=`<text x="${rx}" y="${ry}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${lr(70,110,(t-3.2)/4)}" fill="#ffe6f2" letter-spacing="6" opacity="${clamp((t-4)/.2,0,1)*(1-we)}">${scramble('RUSIA',t-4.0,1.0)}</text>`;}
+ if(t>5.4&&we<1){const [kx,ky]=toS(c,KR);const e=t-5.4,s=lr(120,46,ease(clamp((e-.5)/.5,0,1))),pl=(t*1.3)%1;
+  o+=`<g opacity="${1-we}"><circle cx="${kx}" cy="${ky}" r="${14+50*pl}" fill="none" stroke="#ffd0a0" stroke-width="3" opacity="${1-pl}"/><circle cx="${kx}" cy="${ky}" r="12" fill="none" stroke="#ffb070" stroke-width="4"/><circle cx="${kx}" cy="${ky}" r="4" fill="#ffb070"/>`;
+  if(e>.5)o+=`<rect x="${kx-s}" y="${ky-s}" width="${2*s}" height="${2*s}" fill="none" stroke="#ff6a6a" stroke-width="3"/>`;
+  o+=`<text x="${kx}" y="${ky-70}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="46" fill="#ffd0a0" letter-spacing="2">${scramble('KRASNODAR',e-.2,.8)}</text></g>`;}
+ // marco HUD
+ const fx=60,fy=300,fw=960,fh=1320;o+=`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="none" stroke="rgba(200,230,255,.7)" stroke-width="2"/>`;
+ [[fx,fy,1,1],[fx+fw,fy,-1,1],[fx,fy+fh,1,-1],[fx+fw,fy+fh,-1,-1]].forEach(([x,y,a,b])=>o+=`<path d="M${x},${y+b*50} V${y} H${x+a*50}" fill="none" stroke="#e6f4ff" stroke-width="6"/>`);
+ o+=`<text x="${fx+10}" y="${fy-16}" font-family="monospace" font-size="22" fill="rgba(210,235,255,.8)">SAT-7 // ${(45.035+Math.sin(t)*.0005).toFixed(4)}N ${(38.975).toFixed(4)}E // ZOOM ${(c[2]*10).toFixed(1)}x</text>`;
+ o+=`<text x="${fx+fw-10}" y="${fy-16}" text-anchor="end" font-family="monospace" font-size="22" fill="rgba(255,120,170,.9)">● REC ${String(Math.floor(t*30)).padStart(5,'0')}</text>`;
+ // columnas de datos que corren
+ for(let col=0;col<2;col++)for(let r=0;r<26;r++){const v=Math.floor(rnd(r*13+col*101+Math.floor(t*8))*99999);o+=`<text x="${fx+fw-150+col*75}" y="${fy+60+r*34}" font-family="monospace" font-size="18" fill="rgba(200,230,255,${.25+.35*rnd(r+col*7)})">${String(v).padStart(5,'0')}</text>`;}
+ for(let r=0;r<8;r++)o+=`<rect x="${fx+16}" y="${fy+fh-40-r*22}" width="${20+90*rnd(r+Math.floor(t*4))}" height="8" fill="rgba(200,230,255,.35)"/>`;
+ // línea de escaneo
+ const sy=fy+((t*260)%fh);o+=`<rect x="${fx}" y="${sy}" width="${fw}" height="2" fill="rgba(180,220,255,.25)"/>`;
+ ov.innerHTML=o;}
+(async()=>{G=window.GEO;await load('eu','../../assets/hud_eu.jpg');await load('kr','../../assets/hud_krasnodar.jpg');await document.fonts.load('700 40px Oswald');mkGrid();render(0);window.READY=1;})();
+</script></body></html>
