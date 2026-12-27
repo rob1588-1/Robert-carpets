@@ -38,7 +38,7 @@ if(RK=='am'){
  F.co=clipD(dOf('Colombia'),hb(bb('Colombia'),['#fcd116','#003893','#ce1126'],[2,1,1]));
  F.pa=clipD(dOf('Panama'),(()=>{const [[x0,y0],[x1,y1]]=bb('Panama');const xm=(x0+x1)/2,ym=(y0+y1)/2;return full('#fff')+`<rect x="${xm}" y="0" width="${W}" height="${ym}" fill="#d21034"/><rect x="0" y="${ym}" width="${xm}" height="${H}" fill="#005293"/>`+star(x0+(x1-x0)*.25,y0+(y1-y0)*.25,(y1-y0)*.12,'#005293')+star(x0+(x1-x0)*.75,y0+(y1-y0)*.75,(y1-y0)*.12,'#d21034');})());
  const DZ=PL([[9.25,-79.0],[9.35,-78.2],[8.9,-77.3],[8.3,-76.75],[7.3,-76.6],[6.9,-77.2],[7.4,-77.95],[8.2,-78.5],[8.8,-79.0]]);
- F.dar=`<clipPath id="dz"><path d="${dOf('Panama','Colombia')}"/></clipPath><g clip-path="url(#dz)"><path d="${DZ}" fill="#ff2a1a" fill-opacity=".75"/><path d="${DZ}" fill="none" stroke="#ff8a7a" stroke-width="${3*SW}"/></g>`;}
+ F.dar=`<clipPath id="dz"><path d="${dOf('Panama','Colombia')}"/></clipPath><g clip-path="url(#dz)"><path d="${DZ}" fill="#1f9a3a" fill-opacity=".55"/><path d="${DZ}" fill="none" stroke="#7dff8f" stroke-width="${3*SW}"/></g>`;}
 if(RK=='sa'){const G=['Colombia','Venezuela','Ecuador','Panama'];const b=bb(...G);
  F.gc=clipD(dOf(...G),hb(b,['#fcd116','#003893','#ce1126'],[2,1,1]),'#fff8c0');
  F.co=clipD(dOf('Colombia'),hb(bb('Colombia'),['#fcd116','#003893','#ce1126'],[2,1,1]));
