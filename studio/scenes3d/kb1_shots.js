@@ -48,7 +48,7 @@ const SHOTS=[
 window.FASTS={};
 const TOPS={0:['1998','SALIÓ A PIE DESDE EL SUR DE CHILE',.2],1:['LA PROMESA','VOLVER A SU CASA EN INGLATERRA',.2],2:['KARL BUSHBY','EXPARACAIDISTA BRITÁNICO · 29 AÑOS',.2],3:['PASO A PASO','HACIA EL NORTE',.2],
  4:['TODA SUDAMÉRICA','CHILE · PERÚ · ECUADOR',.2],5:['COLOMBIA','LA PRUEBA MÁS PELIGROSA',.2],6:['TAPÓN DEL DARIÉN','SELVA SIN CARRETERAS · PANTANOS',.2],7:['SALIÓ VIVO','Y EN PANAMÁ… A LA CÁRCEL',.2]};
-function mtx(S,lat,lon,txt,sz,e,col,dy){if(e<=0)return '';const [x,y,z]=proj(S.xy(lat,lon,0),S.cam);if(z>1||x<40||x>1040||y<560||y>1720)return '';return `<text x="${x}" y="${y+(dy||0)}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz}" fill="${col||'#fff'}" opacity="${clamp(e/.3,0,1)}" filter="url(#sh)" letter-spacing="2">${txt}</text>`;}
+function mtx(S,lat,lon,txt,sz,e,col,dy){if(e<=0)return '';const [x,y,z]=proj(S.xy(lat,lon,0),S.cam);if(z>1||x<40||x>1040||y<560||y>1720)return '';return `<text x="${x}" y="${y+(dy||0)}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="${sz}" fill="${YEL(col||'#fff')}" opacity="${clamp(e/.3,0,1)}" filter="url(#sh)" letter-spacing="2">${txt}</text>`;}
 function dot(S,lat,lon,e,col){if(e<=0)return '';const [x,y]=proj(S.xy(lat,lon,0),S.cam);return `<circle cx="${x}" cy="${y}" r="11" fill="${col||'#fff'}" stroke="#000" stroke-width="3" opacity="${clamp(e/.2,0,1)}"/>`;}
 function pathSVG(S,pts,prog,col,wd,dash){if(prog<=0)return '';const C=new THREE.CatmullRomCurve3(pts.map(([a,b])=>S.xy(a,b,.3)));const P=[];for(let i=0;i<=60*prog;i++)P.push(proj(C.getPoint(i/60),S.cam));if(P.length<2)return '';
  const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');const a=P[P.length-1],b=P[Math.max(0,P.length-4)];const g=Math.atan2(a[1]-b[1],a[0]-b[0]),hs=wd*2.6;
@@ -75,3 +75,8 @@ function labels(i,lt){let o='';if(TOPS[i])o+=topL(TOPS[i][0],TOPS[i][1],lt-TOPS[
   if(i==7){m(8.98,-79.52,'CIUDAD DE PANAMÁ',30,lt-1.6,'#fff',-30);m(6.6,-76.6,'COLOMBIA',34,1,'#fff');{const [x,y]=proj(S.xy(8.98,-79.52,0),S.cam);o+=lock(x,y-150,lt-2.0);}o+=stamp('18 DÍAS PRESO',lt-2.3,'#ff3a2a',1380);o+=chip(540,1600,'POR ENTRAR SIN VISADO',lt-2.8,'#ff8a7a');}
   o+=head(S,P,lt);}
  return o;}
+
+// ---- menos amarillo (pedido del usuario): títulos y textos en blanco
+function YEL(c){return (c=='#ffd21a'||c=='#ffc21a')?'#ffffff':c;}
+function topL(a,b,e,y){if(e<=0)return '';const o=clamp(e/.2,0,1),k=1+.1*(1-eo(clamp(e/.3,0,1)));return `<g opacity="${o}" transform="translate(540,${y||330}) scale(${k})"><text text-anchor="middle" font-family="Oswald" font-weight="700" font-size="96" fill="#fff" stroke="#000" stroke-width="2" filter="url(#sh)">${a}</text>`+(b?`<text y="70" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="54" fill="#e6ebf0" filter="url(#sh)">${b}</text>`:'')+'</g>';}
+function chip(x,y,txt,e,col){if(e<=0)return '';col=YEL(col||'#fff');const o=clamp(e/.25,0,1);const w=txt.length*24+36;return `<g opacity="${o}"><rect x="${x-w/2}" y="${y-30}" width="${w}" height="56" rx="10" fill="rgba(0,0,0,.75)" stroke="${col=='#ffffff'?'rgba(255,255,255,.7)':col}" stroke-width="3"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="38" fill="${col}">${txt}</text></g>`;}
