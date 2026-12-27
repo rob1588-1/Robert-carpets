@@ -32,7 +32,7 @@ function render(t){const c=camAt(K,t);base(c,t);
   o+=pulse(px,py,t,'#ffcf4a',10);o+=lab(px+20,py+70,'PRUDHOE BAY',t-10.9,40,'#ffe9a8').replace('text-anchor="middle"','text-anchor="start"');
   if(t<13.2)o+=topBig('EL MAYOR','CAMPO PETROLERO DE NORTEAMÉRICA',t-10.9,'#ffd34a');
   if(hP)o+=lab(hP[0]+30,hP[1]+60,'OLEODUCTO',t-12.6,34,'#ffe9a8').replace('text-anchor="middle"','text-anchor="start"');
-  if(t>13.2){o+=pulse(wx,wy,t+.4,'#7dd8ff',10);o+=lab(wx-20,wy-30,'WILLOW',t-13.4,46,'#bfe6ff').replace('text-anchor="middle"','text-anchor="end"');o+=topBig('9.000 MILLONES $','PROYECTO NUEVO: WILLOW',t-13.4,'#ffd34a');}
+  if(t>13.2){o+=pulse(wx,wy,t+.4,'#7dd8ff',10);o+=lab(wx+24,wy-34,'WILLOW',t-13.4,42,'#bfe6ff').replace('text-anchor="middle"','text-anchor="start"');o+=topBig('9.000 MILLONES $','PROYECTO NUEVO: WILLOW',t-13.4,'#ffd34a');}
   o+='</g>';}
  // Groenlandia: la isla más grande, Pituffik, acuerdo 2026
  if(t>17.4&&t<19.6)o+=`<g opacity="${1-E(t,19.2,.4)}">${topBig('LA ISLA MÁS GRANDE','DEL MUNDO',t-17.6)}</g>`;
@@ -46,5 +46,5 @@ function render(t){const c=camAt(K,t);base(c,t);
   o+='</g>';}
  if(t>25.4)o+=topBig('CANADÁ Y NORUEGA','TAMBIÉN RECLAMAN SU PARTE',t-25.6);
  const fl=t<10?65:(t<17?70.3:76.53),fo=t<10?-160:(t<17?-148.4:-68.7);o+=frame(t,c,fl,fo);ov.innerHTML=o;}
-boot([['pit','../../assets/arc_pituffik.jpg']]);
+boot([['pit','../../assets/arc_pituffik_nat.jpg']]);
 </script></body></html>

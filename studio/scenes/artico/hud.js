@@ -19,7 +19,7 @@ const COL={ru:['rgba(225,30,120,.70)','rgba(255,140,200,.95)','m'],us:['rgba(40,
 function fillC(c,k,f,sw){if(f<=0)return;X.save();if(sw!==undefined&&sw<1){X.beginPath();X.rect(0,0,W*sw,H);X.clip();}X.globalAlpha=f;
  path(c,G[k]);X.fillStyle=COL[k][0];X.fill('evenodd');X.fillStyle=PAT[COL[k][2]];X.fill('evenodd');X.lineWidth=4;X.strokeStyle=COL[k][1];X.stroke();X.restore();}
 function base(c,t){X.setTransform(1,0,0,1,0,0);X.fillStyle='#05071a';X.fillRect(0,0,W,H);
- X.drawImage(IM.map,W/2-c[0]*c[2],H/2-c[1]*c[2],4096*c[2],4096*c[2]);}
+ X.drawImage(IM.map,W/2-(c[0]+1024)*c[2],H/2-(c[1]+1024)*c[2],6144*c[2],6144*c[2]);}
 function borders(c){lines(c,G.bord);X.lineWidth=1.8;X.strokeStyle='rgba(220,245,255,.6)';X.stroke();}
 function vignette(){let gr=X.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.72);gr.addColorStop(0,'rgba(20,10,60,0)');gr.addColorStop(1,'rgba(40,20,110,.85)');X.fillStyle=gr;X.fillRect(0,0,W,H);X.fillStyle='rgba(60,40,160,.14)';X.fillRect(0,0,W,H);}
 // línea punteada geográfica (lista lon/lat), dibujada hasta la fracción f
@@ -50,5 +50,40 @@ function frame(t,c,lat,lon){const fx=60,fy=300,fw=960,fh=1320;let o=`<rect x="${
  for(let col=0;col<2;col++)for(let r=0;r<26;r++){const v=Math.floor(rnd(r*13+col*101+Math.floor(t*8))*99999);o+=`<text x="${fx+fw-150+col*75}" y="${fy+60+r*34}" font-family="monospace" font-size="18" fill="rgba(200,230,255,${.18+.3*rnd(r+col*7)})">${String(v).padStart(5,'0')}</text>`;}
  for(let r=0;r<8;r++)o+=`<rect x="${fx+16}" y="${fy+fh-40-r*22}" width="${20+90*rnd(r+Math.floor(t*4))}" height="8" fill="rgba(200,230,255,.35)"/>`;
  const sy=fy+((t*260)%fh);o+=`<rect x="${fx}" y="${sy}" width="${fw}" height="2" fill="rgba(180,220,255,.25)"/>`;return o;}
-async function boot(extra){G=window.GEO;await load('map','../../assets/arc_pol_hud.jpg');for(const [k,s] of extra||[])await load(k,s);await document.fonts.load('700 40px Oswald');
+async function boot(extra){G=window.GEO;await load('map','../../assets/arc_pol_nat_ext.jpg');for(const [k,s] of extra||[])await load(k,s);await document.fonts.load('700 40px Oswald');
  mkGrid('m','rgba(255,210,235,.35)');mkGrid('b','rgba(200,225,255,.35)');mkGrid('r','rgba(255,215,220,.35)');mkGrid('o','rgba(255,230,200,.35)');mkGrid('g','rgba(210,255,245,.35)');render(0);window.READY=1;}
+// ===== Estilo de siempre (pedido del usuario): satélite natural, bandera transparente sobre el país, borde neón que se dibuja,
+// banderas en círculo, textos blancos limpios. De la "pantalla de inteligencia" solo quedan la mira y la ventana de cerca.
+scramble=(txt,e)=>e<0?'':txt;
+const FLC={};
+function mkFlag(k,draw){const g=document.createElement('canvas');g.width=300;g.height=200;draw(g.getContext('2d'));FLC[k]=g;FLC[k+'_u']=g.toDataURL();}
+function nordic(q,bg,cr,inner){q.fillStyle=bg;q.fillRect(0,0,300,200);q.fillStyle=cr;q.fillRect(80,0,50,200);q.fillRect(0,75,300,50);if(inner){q.fillStyle=inner;q.fillRect(92,0,26,200);q.fillRect(0,87,300,26);}}
+function mkFlags(){
+ mkFlag('ru',q=>{[['#fff',0],['#0039a6',1],['#d52b1e',2]].forEach(([c,i])=>{q.fillStyle=c;q.fillRect(0,i*66.7,300,67.5);});});
+ mkFlag('us',q=>{for(let i=0;i<13;i++){q.fillStyle=i%2?'#fff':'#b22234';q.fillRect(0,i*200/13,300,200/13+.5);}q.fillStyle='#3c3b6e';q.fillRect(0,0,120,107.7);q.fillStyle='#fff';for(let r=0;r<9;r++)for(let k=0;k<(r%2?5:6);k++){q.beginPath();q.arc(10+k*20+(r%2?10:0),7+r*11.2,3.2,0,7);q.fill();}});
+ mkFlag('dk',q=>nordic(q,'#c8102e','#fff'));
+ mkFlag('no',q=>nordic(q,'#ba0c2f','#fff','#00205b'));
+ mkFlag('fi',q=>nordic(q,'#fff','#002f6c'));
+ mkFlag('ca',q=>{q.fillStyle='#d52b1e';q.fillRect(0,0,300,200);q.fillStyle='#fff';q.fillRect(75,0,150,200);q.fillStyle='#d52b1e';q.save();q.translate(150,104);q.scale(1.9,1.9);q.beginPath();
+  const L=[[0,-38],[7,-25],[14,-28],[11,-6],[25,-20],[28,-13],[40,-15],[35,-3],[40,0],[20,15],[23,23],[3,20],[3,38],[-3,38],[-3,20],[-23,23],[-20,15],[-40,0],[-35,-3],[-40,-15],[-28,-13],[-25,-20],[-11,-6],[-14,-28],[-7,-25]];
+  L.forEach(([x,y],i)=>i?q.lineTo(x,y*.95):q.moveTo(x,y*.95));q.closePath();q.fill();q.restore();});
+}
+const FCODE={ru:'ru',us:'us',gl:'dk',ca:'ca',no:'no'};
+const NEON={ru:'#ff5a7a',us:'#5ab4ff',gl:'#ff6a78',ca:'#ffa24a',no:'#5affd8'};
+const _bb={};function bbox(c,k){const b=_bb[k]||(_bb[k]=(()=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of G[k])for(const [x,y] of r){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}return [x0,y0,x1,y1];})());
+ const [a,b2]=toS(c,[b[0],b[1]]),[d,e]=toS(c,[b[2],b[3]]);return [a,b2,d-a,e-b2];}
+// relleno = bandera transparente; el borde neón se dibuja con 'dr' (0..1)
+fillC=function(c,k,f,dr){if(f<=0)return;const d=dr===undefined?1:dr;X.save();X.globalAlpha=f*.5*clamp(d*1.4-.2,0,1);path(c,G[k]);X.clip('evenodd');
+ const [x,y,w,h]=bbox(c,k),s=Math.max(w/300,h/200);X.drawImage(FLC[FCODE[k]],x+w/2-150*s,y+h/2-100*s,300*s,200*s);X.restore();
+ X.save();X.globalAlpha=f;X.strokeStyle=NEON[k];X.shadowColor=NEON[k];X.shadowBlur=16;X.lineWidth=3.5;X.lineJoin='round';
+ for(const r of G[k]){if(r.length<4)continue;const s=r.map(p=>toS(c,p));let L=0;for(let i=1;i<s.length;i++)L+=Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]);if(L<3)continue;
+  X.setLineDash([L*d,L+10]);X.beginPath();s.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.closePath();X.stroke();}X.restore();}
+borders=function(c){lines(c,G.bord);X.lineWidth=1.6;X.strokeStyle='rgba(255,255,255,.55)';X.stroke();};
+vignette=function(){let gr=X.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.55)');X.fillStyle=gr;X.fillRect(0,0,W,H);};
+frame=()=>'';
+// nombre de país con bandera en círculo encima
+const NAMEFL={'RUSIA':'ru','ALASKA':'us','ALASKA (EE. UU.)':'us','CANADÁ':'ca','GROENLANDIA':'dk','NORUEGA':'no','FINLANDIA':'fi'};
+function flagCircle(x,y,r,code,e){if(e<=0)return '';const s=clamp(e/.3,0,1),k=1+.25*Math.sin(Math.PI*s)*(1-s),id='fc'+code+Math.round(x)+Math.round(y);const rr=r*k;
+ return `<defs><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${rr}"/></clipPath></defs><g opacity="${s}"><image href="${FLC[code+'_u']}" x="${x-rr*1.55}" y="${y-rr*1.05}" width="${rr*3.1}" height="${rr*2.1}" preserveAspectRatio="none" clip-path="url(#${id})"/><circle cx="${x}" cy="${y}" r="${rr}" fill="none" stroke="#fff" stroke-width="4"/></g>`;}
+const _lab0=lab;lab=function(x,y,txt,e,size,col,dur){let o=_lab0(x,y,txt,e,size,'#ffffff',dur);const fc=NAMEFL[txt];if(fc&&e>0&&size>=34)o=flagCircle(x,y-size*.8-Math.max(26,size*.5)-10,Math.max(26,size*.5),fc,e)+o;return o;};
+const _boot0=boot;boot=async function(extra){mkFlags();IM.dummy=1;await _boot0(extra);};

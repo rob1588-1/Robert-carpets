@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Oswald;font-weight:700;src:url(../../assets/Oswald-700.ttf)}
+html,body{margin:0;background:#000;overflow:hidden}canvas,svg{position:absolute;left:0;top:0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><svg id="ov" width="1080" height="1920"></svg>
+<script src="geo_data.js"></script><script src="proj.js"></script><script src="hud.js"></script>
+<script>
+// Parte 3: la pelea por el Polo Norte (dorsal de Lomonósov, reclamos de Rusia, Dinamarca y Canadá ante la ONU) y 57 rompehielos contra 3.
+const K=[[0,2048,2048,.42],[3.2,2048,2060,.80],[15.6,2048,2060,.84],[19.4,2048,2060,.84],[21.2,2000,1680,.42],[25.6,2000,1680,.42],[27.0,1200,1720,.62],[29.4,1250,1740,.58],[31,1950,1900,.38],[34,1950,1900,.37]];
+const RIDGE=smooth([[140,80.6],[145,83],[158,86.2],[180,88.3],[260,89.2],[290,87.6],[296,85.5],[298,84.2]],10);
+const CL={ru:[[30,83],[60,83.5],[90,82],[120,80.6],[150,80.6],[180,81],[210,82],[240,86],[270,87.6],[300,87],[330,86.8],[360,85.5]],
+ gl:[[-60,84.4],[-20,84.4],[0,85.6],[40,84.6],[80,83.2],[120,82.6],[150,83.2],[170,85.6],[200,88.4],[260,88],[290,86.4]],
+ ca:[[-130,80],[-100,82],[-70,83.4],[-60,85.6],[-20,88],[60,89.4],[150,88.6],[210,85],[230,80]]};
+const CLC={ru:['ru','#ff5a7a'],gl:['dk','#ff6a78'],ca:['ca','#ffa24a']};
+const T0={ru:7.0,gl:10.0,ca:13.0};
+function claim(c,k,f,t){if(f<=0)return;const pts=smooth(CL[k].concat([[CL[k][0][0]+360,CL[k][0][1]]]),6).map(([lo,la])=>S(c,lo,la));
+ X.save();X.beginPath();pts.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.closePath();X.save();X.clip();
+ let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,s=Math.max(w/300,h/200);
+ const bl=t>15.6&&t<19.4?.25+.2*Math.sin(t*9+(k=='gl'?2:k=='ca'?4:0)):.42;X.globalAlpha=f*bl;X.drawImage(FLC[CLC[k][0]],x0+w/2-150*s,y0+h/2-100*s,300*s,200*s);X.restore();
+ X.globalAlpha=f;X.strokeStyle=CLC[k][1];X.shadowColor=CLC[k][1];X.shadowBlur=18;X.lineWidth=5;X.setLineDash([18,10]);X.stroke();X.restore();}
+// rompehielos visto desde arriba (casco rojo, cubierta oscura, superestructura blanca, estela)
+function iceb(x,y,a,L,flag,e){if(e<=0)return;const s=clamp(e/.25,0,1);X.save();X.translate(x,y);X.rotate(a);X.globalAlpha=s;const w=L*.24;
+ X.fillStyle='rgba(255,255,255,.3)';X.beginPath();X.moveTo(-L*.5,-w*.45);X.lineTo(-L*1.0,-w*.9);X.lineTo(-L*1.0,w*.9);X.lineTo(-L*.5,w*.45);X.fill();
+ X.fillStyle='#b01e28';X.beginPath();X.moveTo(L*.5,0);X.quadraticCurveTo(L*.42,-w*.5,L*.2,-w*.5);X.lineTo(-L*.46,-w*.5);X.quadraticCurveTo(-L*.52,0,-L*.46,w*.5);X.lineTo(L*.2,w*.5);X.quadraticCurveTo(L*.42,w*.5,L*.5,0);X.fill();
+ X.fillStyle='#2e3238';X.fillRect(-L*.42,-w*.36,L*.7,w*.72);X.fillStyle='#f2f2f2';X.fillRect(-L*.05,-w*.38,L*.24,w*.76);X.fillStyle='#ffb000';X.fillRect(-L*.2,-w*.12,L*.1,w*.24);
+ if(flag&&L>30){X.drawImage(FLC[flag],-L*.46,-w*.3,L*.16,L*.107);}X.restore();}
+const NSR=smooth([[33,70.2],[45,71.4],[55,72.6],[63,74],[72,75],[82,76.4],[100,78],[115,76.8],[130,75.3],[145,74.2],[160,72.6],[175,71],[186,68.6]],10);
+function along(pts,u){const i=Math.min(pts.length-2,Math.floor(u*(pts.length-1))),f=u*(pts.length-1)-i;return [lr(pts[i][0],pts[i+1][0],f),lr(pts[i][1],pts[i+1][1],f),Math.atan2(0,1)];}
+const RU=Array.from({length:57},(_,i)=>{const u=(i+.5)/57,p=along(NSR,u),q=along(NSR,Math.min(1,u+.01));return {lo:p[0],la:p[1]+(i%3)*.8+.4,p0:p,q,t:20.0+i*.065};});
+const US=[[-158,72.2,26.2],[-150,72.4,26.6],[-169,64.5,27.0]];
+function render(t){const c=camAt(K,t);base(c,t);
+ fillC(c,'ru',.6,1);fillC(c,'gl',.45,1);fillC(c,'ca',.5,1);fillC(c,'us',.6,1);borders(c);
+ // reclamos
+ const cf=1-E(t,19.4,.8);for(const k of ['ru','gl','ca'])claim(c,k,E(t,T0[k],.7)*cf,t);
+ // dorsal de Lomonósov
+ if(t>3.4&&t<20.2){const a=1-E(t,19.4,.8);X.save();X.globalAlpha=a;geoLine(c,RIDGE,E(t,3.6,1.8),'rgba(170,240,255,1)',9);geoLine(c,RIDGE,E(t,3.6,1.8),'rgba(255,255,255,1)',3);X.restore();}
+ // rompehielos
+ for(const r of RU){const [x,y]=S(c,r.lo,r.la),[x1,y1]=S(c,r.p0[0],r.p0[1]),[x2,y2]=S(c,r.q[0],r.q[1]);iceb(x,y,Math.atan2(y2-y1,x2-x1),34*c[2]/.4,'ru',t-r.t);}
+ for(const [lo,la,t0] of US){const [x,y]=S(c,lo,la);iceb(x,y,-.6,54*c[2]/.4,'us',t-t0);}
+ vignette();let o='';
+ const [px,py]=S(c,0,90);
+ if(t<7){o+=`<g opacity="${1-E(t,6.4,.5)}">${reticle(px,py,t-.4,'#ffe14a')}${lab(px,py+140,'POLO NORTE',t-.8,58,'#fff')}</g>`;o+=`<g opacity="${1-E(t,3.2,.3)}">${topBig('EL POLO NORTE','¿DE QUIÉN ES?',t-.6)}</g>`;}
+ if(t>3.4&&t<7)o+=`<g opacity="${1-E(t,6.6,.4)}">${topBig('DORSAL DE LOMONÓSOV','UNA CORDILLERA BAJO EL HIELO',t-3.6)}</g>`;
+ if(t>4.6&&t<7){const [rx,ry]=S(c,152,85);o+=`<g opacity="${1-E(t,6.6,.4)}">${lab(rx+40,ry,'1.800 KM',t-5,40,'#fff')}</g>`;}
+ // reclamos: rótulos
+ const CH=[['ru',7.2,'RUSIA: «ES MI TERRITORIO»',[130,82.5]],['gl',10.2,'DINAMARCA: «SALE DE GROENLANDIA»',[-40,85.6]],['ca',13.2,'CANADÁ: «TAMBIÉN ES MÍO»',[-100,84.5]]];
+ if(t>7&&t<15.8){const k=t<10?0:t<13?1:2,[cc,t0,txt]=CH[k];o+=`<g opacity="${1-E(t,[9.8,12.8,15.4][k],.3)}">${topBig(txt.split(':')[0],txt.split(': ')[1],t-t0)}</g>`;}
+ for(const [cc,t0,txt,ll] of CH){if(t>t0+.3&&t<19.6){const [x,y]=S(c,...ll);o+=`<g opacity="${1-E(t,19.2,.4)}">${flagCircle(x,y,40,CLC[cc][0],t-t0-.3)}</g>`;}}
+ if(t>15.6&&t<19.6)o+=`<g opacity="${1-E(t,19.2,.4)}">${topBig('NACIONES UNIDAS','NADIE HA GANADO TODAVÍA',t-15.8)}${chip(540,1500,'TRES RECLAMOS QUE SE PISAN',t-16.8,'#ffe14a')}</g>`;
+ // conteo de barcos
+ const nR=RU.filter(r=>t>r.t).length,nU=US.filter(u=>t>u[2]).length;
+ if(t>20&&t<26)o+=`<g opacity="${1-E(t,25.8,.3)}">${topBig(String(nR),'BARCOS RUSOS QUE ROMPEN EL HIELO',t-20.0,'#ffe14a')}</g>`;
+ if(t>26&&t<29.4)o+=`<g opacity="${1-E(t,29.1,.3)}">${topBig(String(Math.max(1,nU)),'ESTADOS UNIDOS: SOLO TRES',t-26.0,'#ffe14a')}${chip(540,1500,'EL MÁS FUERTE ES DE 1976',t-27.2,'#9fd8ff')}</g>`;
+ if(t>26.2){const [ux,uy]=S(c,-153,66);o+=`<g opacity="${1-E(t,29.1,.3)}">${lab(ux,uy,'ALASKA',t-26.4,44,'#fff')}</g>`;}
+ if(t<29.4){const [rx,ry]=S(c,95,70);o+=lab(rx,ry,'RUSIA',t-20,60,'#fff');}
+ // comparación y pregunta final
+ if(t>29.4){const e=t-29.4,a=E(t,29.4,.4);X.fillStyle=`rgba(0,0,0,${.5*a})`;X.fillRect(0,0,W,H);
+  o+=`<g opacity="${a}">${flagCircle(330,820,110,'ru',e)}${flagCircle(750,820,110,'us',e-.2)}`;
+  o+=`<text x="330" y="1060" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="120" fill="#ffe14a" stroke="#000" stroke-width="8" paint-order="stroke">57</text><text x="750" y="1060" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="120" fill="#ffe14a" stroke="#000" stroke-width="8" paint-order="stroke">3</text>`;
+  o+=`<text x="540" y="1060" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="60" fill="#fff">VS</text>`;
+  if(e>1.2)o+=`<g opacity="${E(t,30.6,.4)}"><text x="540" y="1260" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="70" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">¿QUIÉN SE QUEDARÁ</text><text x="540" y="1350" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="70" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">CON EL ÁRTICO?</text></g>`;
+  o+='</g>';}
+ ov.innerHTML=o;}
+boot([]);
+</script></body></html>
