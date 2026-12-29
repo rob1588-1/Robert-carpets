@@ -28,3 +28,6 @@ const pulseV=(x,y,t,col='#ffd60a',R=60,o=1)=>{let g='';for(let i=0;i<3;i++){cons
 const nameV=(x,y,txt,e,fs=40,col='#fff')=>{const w=txt.length*fs*.36+20;return tagV(clamp(x,w,Wd-w),y,[txt],e,fs,col);};
 // barra oscura detras del texto superior
 const topBand=(o,h=420,y=0)=>o<=0?'':`<defs><linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".75" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect y="${y}" width="${Wd}" height="${h}" fill="url(#tbg)" opacity="${o}"/>`;
+// bandera estirada a la caja del pais (se ve la bandera completa)
+const _fbS={};function flagFillS(name,code,o=1){if(o<=0)return '';const b=_fbS[name]||(_fbS[name]=path.bounds(byName[name]));const id=uid('fs');const x=b[0][0],y=b[0][1],w=b[1][0]-x,h=b[1][1]-y;
+ return `<defs><clipPath id="${id}"><path d="${CP(name)}"/></clipPath></defs><g clip-path="url(#${id})" opacity="${o}"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 300 200" preserveAspectRatio="none">${FL[code](300,200)}</svg></g>`;}
