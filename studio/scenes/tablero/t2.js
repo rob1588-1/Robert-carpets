@@ -1,5 +1,8 @@
 // TABLERO PARTE 2 - Venezuela (Maduro capturado, China pierde el petroleo barato) y Panama (puertos de Hong Kong anulados)
-const D=34;
+const D=41.4;
+// captura en 3D (helicopteros desde el USS Iwo Jima): 5.4-16.4; el resto del 2D se corre 7.4 s
+clip3d('ven1.html',5.4,16.4,e=>e);
+const tm=t=>t<5.4?t:t<16.4?5.4+(t-5.4)*3.6/11:t-7.4;
 const E=(t,a,b)=>clamp((t-a)/(b-a),0,1);
 regMap('pan','assets/pan_hls.jpg',[-80.10,9.45],[-79.45,8.80]);regMap('caribN','assets/carib_night.jpg',[-100,45],[-55,0]);
 const CCS=[-66.9,10.6],JOSE=[-64.75,10.1],BAL=[-79.567,8.955],CRI=[-79.915,9.35];
@@ -10,7 +13,7 @@ const K=[[0,-73,15,1.0,0],[4.2,-66.5,8.6,1.55,0],[5.4,-66.6,11.4,2.6,0],[11.0,-6
 function camX(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=ease(clamp((t-a[0])/((b[0]-a[0])||1),0,1));
  const pa=P([a[1],a[2]]),pb=P([b[1],b[2]]);return {f:[lerp(pa[0]+a[4],pb[0]+b[4],u),lerp(pa[1],pb[1],u)],z:Math.exp(lerp(Math.log(a[3]),Math.log(b[3]),u))};}
 const pieceHead=(n,name,col,e)=>topBand(1,470)+tagV(540,240,['PIEZA '+n],e,60,'#ffd60a')+bigT(540,350,[name],e-.3,[96],[col]);
-setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0]+dx-c.f[0])*c.z,Hd/2+(p[1]-c.f[1])*c.z];};
+const S2=t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0]+dx-c.f[0])*c.z,Hd/2+(p[1]-c.f[1])*c.z];};
  let M='',OV='';
  M+=natMap('world',1,0);
  const caribO=(1-E(t,11.4,12.4))+E(t,17.8,18.8);if(caribO>0)M+=natMap('carib',clamp(caribO,0,1));
@@ -26,16 +29,7 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
  }
  // ===== 1. 3 DE ENERO DE 2026: MADURO CAPTURADO (4.6-11.4) =====
  if(t>4.6&&t<11.6){const e=t-4.6,o=E(t,4.6,5.0)*(1-E(t,11.1,11.6));const cc=S(CCS);
-  // buques de EE. UU. que llegan desde mar abierto
-  const SH=[[-66.85,12.25,'iw'],[-67.5,12.0,'dd'],[-66.2,12.0,'dd']];
-  SH.forEach(([lo,la,k],i)=>{const q=ease(E(e,.2+i*.2,3.4+i*.2));const p=S([lo,la+1.6*(1-q)]);OV+=`<g opacity="${o}">`+(k=='iw'?carrierTop(p[0],p[1],250,90,{flag:'us'}):destroyerTop(p[0],p[1],160,90,{flag:'us',wake:.4+.6*(1-q)}))+`</g>`;});
-  // ruta del operativo: del barco a Caracas y vuelta
-  const iw=S([-66.85,12.25]);const go=bez(iw,[(iw[0]+cc[0])/2-90,(iw[1]+cc[1])/2],cc,50),back=bez(cc,[(iw[0]+cc[0])/2+90,(iw[1]+cc[1])/2],iw,50);
-  const u1=ease(E(e,2.0,3.2)),u2=ease(E(e,3.6,4.8));
-  OV+=`<g opacity="${o}">`+trailV(go,u1,'#ffd60a',4,'12 9')+(u2>0?trailV(back,u2,'#ffd60a',4,'12 9'):'');
-  if(u1>0&&u1<1){const [h]=headOf(go,u1);OV+=`<circle cx="${h[0]}" cy="${h[1]}" r="10" fill="#ffd60a" stroke="#000" stroke-width="3"/>`;}
-  if(u2>0&&u2<1){const [h]=headOf(back,u2);OV+=`<circle cx="${h[0]}" cy="${h[1]}" r="10" fill="#ffd60a" stroke="#000" stroke-width="3"/>`;}
-  if(e>3.2&&e<4.6)OV+=pulseV(cc[0],cc[1],t,'#ff3b4a',70);
+  OV+=`<g opacity="${o}">`;if(e>3.2&&e<4.6)OV+=pulseV(cc[0],cc[1],t,'#ff3b4a',70);
   OV+=pinV(cc[0],cc[1],'CARACAS',e-.6,-120,70,34)+flagCirc(900,1250,58,'ve',e-.8);
   OV+=topBand(1,470)+bigT(540,250,['3 DE ENERO DE 2026'],e-.1,[80],['#fff'])+tagV(540,345,['DE NOCHE'],e-.6,50,'#9fc4ff');
   OV+=photoCard(540,1180,430,526,'assets/photos/maduro_iwojima.jpg',e-4.6,0,'A BORDO DEL USS IWO JIMA','');
@@ -79,5 +73,8 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   else{const ee=t-28.4;OV+=topBand(1,470)+bigT(540,250,['29 DE ENERO DE 2026'],ee,[76],['#fff'])+tagV(540,350,['CORTE SUPREMA DE PANAMÁ'],ee-.4,50,'#ffd60a')+flagCirc(540,470,40,'pa',ee-.7);
    OV+=stampV(540,1720,'CONCESIÓN ANULADA',ee-1.4,'#ff3b4a',0,66);}
   OV+=`</g>`;}
- return ocean()+`<g transform="${camT(c)}">${M}</g>`+vignette()+OV;});
+ return ocean()+`<g transform="${camT(c)}">${M}</g>`+vignette()+OV;};
+setScene(t=>{const a=t<5.4?1:t<16.4?Math.max(1-E(t,5.4,6.0),E(t,15.8,16.4)):1;let o=a>0?`<g opacity="${a}">${S2(tm(t))}</g>`:'';
+ if(t>5.4&&t<7.4){const e=t-5.4,k=1-E(t,6.9,7.4);o+=`<g opacity="${k}">`+topBand(1,470)+bigT(540,250,['3 DE ENERO DE 2026'],3,[80],['#fff'])+tagV(540,345,['DE NOCHE'],3,50,'#9fc4ff')+`</g>`;}
+ return o;});
 whenReady(['assets/world2_day.jpg','assets/carib_day.jpg','assets/pan_hls.jpg','assets/photos/maduro_iwojima.jpg']);
