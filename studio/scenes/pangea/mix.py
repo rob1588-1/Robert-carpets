@@ -11,7 +11,7 @@ for i,p in enumerate(['p1','p2','p3'],1):
   for a in ANC[p]:
     while not (W[k][0]==a and W[k][1]>vc[-1]+1):k+=1
     vc.append(W[k][1]-.1)
-  dur=round(W[-1][2]+.15,3);vc.append(dur);CFG[p]={'map':[[0,0],[dur,dur]],'trace':TR[p],'dur':dur,'vc':vc}
+  dur=round(W[-1][2]+.15+(1.0 if p=='p3' else 0),3);vc.append(dur);CFG[p]={'map':[[0,0],[dur,dur]],'trace':TR[p],'dur':dur,'vc':vc}
   h=open(f'scenes/pangea/{p}.html').read().replace(f'<script src="{p}.js">',f'<script>window.VC={json.dumps(vc)};</script><script src="{p}.js">')
   open(f'scenes/pangea/{p}v.html','w').write(h)
 json.dump(CFG,open('sync/pangea.json','w'))
