@@ -91,18 +91,19 @@ function borders(a){if(a<=0)return;X.save();X.globalAlpha=a;X.strokeStyle='#fff'
 // ---------- SVG ----------
 const OSW=`font-family="Oswald" font-weight="700"`;
 function topL(big,sub,e,col,y0){if(e<=0)return '';const a=clamp(e/.25,0,1),y=lr((y0||440)+40,(y0||440),eo(a));const fs=Math.min(124,1750/big.length);return `<g opacity="${a}"><text x="540" y="${y}" text-anchor="middle" ${OSW} font-size="${fs}" fill="${col||'#fff'}" stroke="rgba(0,0,0,.8)" stroke-width="10" paint-order="stroke">${big}</text>${sub?`<text x="540" y="${y+66}" text-anchor="middle" ${OSW} font-size="44" fill="#fff" letter-spacing="2" stroke="rgba(0,0,0,.8)" stroke-width="7" paint-order="stroke" opacity="${clamp((e-.2)/.25,0,1)}">${sub}</text>`:''}</g>`;}
-function lab(x,y,txt,e,sz,col){if(e<=0||!(x>-80&&x<W+80&&y>280&&y<1760))return '';return `<text x="${x}" y="${y}" text-anchor="middle" ${OSW} font-size="${sz||40}" fill="${col||'#fff'}" letter-spacing="2" opacity="${clamp(e/.2,0,1)}" stroke="rgba(0,0,0,.8)" stroke-width="7" paint-order="stroke">${txt}</text>`;}
+function lab(x,y,txt,e,sz,col){if(e<=0||!(x>-80&&x<W+80&&y>280&&y<1760))return '';{const hw=txt.length*(sz||40)*.27+10;x=clamp(x,hw+8,W-hw-8);}return `<text x="${x}" y="${y}" text-anchor="middle" ${OSW} font-size="${sz||40}" fill="${col||'#fff'}" letter-spacing="2" opacity="${clamp(e/.2,0,1)}" stroke="rgba(0,0,0,.8)" stroke-width="7" paint-order="stroke">${txt}</text>`;}
 function chip(y,txt,e,col){if(e<=0)return '';const w=txt.length*23+70,k=1+.25*(1-eo(clamp(e/.3,0,1)));return `<g transform="translate(540,${y}) scale(${k})" opacity="${clamp(e/.2,0,1)}"><rect x="${-w/2}" y="-46" width="${w}" height="70" rx="10" fill="rgba(6,16,32,.82)" stroke="${col||'#fff'}" stroke-width="3"/><text x="0" y="2" text-anchor="middle" ${OSW} font-size="42" fill="#fff" letter-spacing="2">${txt}</text></g>`;}
 function flagC(x,y,r,c,e){if(e<=0)return '';const s=clamp(e/.3,0,1),rr=r*(1+.25*Math.sin(Math.PI*s)*(1-s));const id='f'+c+Math.round(x)+'_'+Math.round(y);return `<defs><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${rr}"/></clipPath></defs><g opacity="${s}"><image href="${FLU[c]}" x="${x-rr*1.55}" y="${y-rr*1.05}" width="${rr*3.1}" height="${rr*2.1}" preserveAspectRatio="none" clip-path="url(#${id})"/><circle cx="${x}" cy="${y}" r="${rr}" fill="none" stroke="#fff" stroke-width="5"/></g>`;}
 function yearBadge(ma,e){if(e<=0)return '';const t=ma<0.5?'HOY':(ma<0?'':'HACE '+Math.round(ma)+' MILLONES DE AÑOS');return chip(1640,t,e,'#ffd21a');}
 // ---------- cuadro ----------
 const ov=()=>document.getElementById('ov');
-function prep(o){if(o._p)return;o._p=1;CAMS=o.cam.slice();CAMS[2]=Math.min(CAMS[2],190);{const hl=CAMS[2]*H/W/2;CAMS[3]=clamp(merc(CAMS[1]),-178+hl,178-hl);}frameQ(o.t,o);}
+function prep(o){if(o._p)return;o._p=1;CAMS=o.cam.slice();CAMS[2]=Math.min(CAMS[2]*(o.zf||1.3),196);{const hl=CAMS[2]*H/W/2;CAMS[3]=clamp(merc(CAMS[1]),-178+hl,178-hl);}frameQ(o.t,o);}
 function draw(o){prep(o);placeLand();
  const k=W/CAMS[2];CAM.left=CAMS[0]-CAMS[2]/2;CAM.right=CAMS[0]+CAMS[2]/2;CAM.top=CAMS[3]+H/k/2;CAM.bottom=CAMS[3]-H/k/2;CAM.updateProjectionMatrix();
  const iceF=o.ice||((g)=>g=='AQ'?1-E(o.t,30,8):g=='GL'?1-E(o.t,2,3):1-E(o.t,1,2));
  X.drawImage(SEA,0,0);
  // borde de color (neón) de los continentes elegidos
+ if(!o.neon)o.neon=[Object.keys(NEONC),.32];
  if(o.neon&&o.neon[1]>0){for(const M of MESH){const on=o.neon[0].includes(M.gr);const col=new THREE.Color(o.neon[2]||NEONC[M.gr]||'#fff');M.m.uniforms.uTint.value.set(col.r,col.g,col.b,1);M.m.uniforms.uDim.value=1;M.m.uniforms.uA.value=on?1:0;}
   R.render(S,CAM);OX.clearRect(0,0,W/2,H/2);OX.filter='blur(5px)';OX.drawImage(R.domElement,0,0,W/2,H/2);OX.drawImage(R.domElement,0,0,W/2,H/2);OX.filter='none';}
  for(const M of MESH){M.m.uniforms.uIce.value=iceF(M.gr,M.pid);const tn=o.tint?o.tint(M.gr,M.pid):null;M.m.uniforms.uTint.value.set(...(tn||[0,0,0,0]));M.m.uniforms.uDim.value=o.dim?o.dim(M.gr,M.pid):1;M.m.uniforms.uA.value=1;}
@@ -120,7 +121,7 @@ function draw(o){prep(o);placeLand();
  ov().innerHTML=o.svg||'';}
 // cada país se mueve con una sola placa (la mayoría de sus puntos), para que su silueta no se estire
 function fixCt(){for(const k in PG.ct){const cnt={};for(const r of PG.ct[k])for(const p of r)cnt[p[2]]=(cnt[p[2]]||0)+1;let best=null,bn=-1;for(const q in cnt)if(cnt[q]>bn){bn=cnt[q];best=+q;}for(const r of PG.ct[k])for(const p of r)p[2]=best;}}
-function boot(fn){(function w(){if(pend>0||!document.fonts){setTimeout(w,60);return;}document.fonts.load('700 64px Oswald').then(()=>document.fonts.ready).then(()=>{fixCt();buildMeshes();fn();window.READY=true;});})();}
+function boot(fn){(function w(){if(pend>0||!document.fonts){setTimeout(w,60);return;}document.fonts.load('700 64px Oswald').then(()=>document.fonts.ready).then(()=>{fixCt();buildMeshes();Promise.resolve(fn()).then(()=>{window.READY=true;});});})();}
 
 // grieta de lava sobre tramos de costa actuales: crack(grupo,[lo0,lo1,la0,la1],alfa,ancho)
 function crack(grs,box,a,wd,t){if(a<=0)return;X.save();X.lineJoin=X.lineCap='round';

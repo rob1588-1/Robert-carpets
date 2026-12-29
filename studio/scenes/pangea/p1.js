@@ -17,7 +17,8 @@ function labels(i,lt,o){let s='';const L=(n,e,sz,col,dy)=>{const p=LL(n);s+=lab(
  if(i==0){s+=topL(lt<2.4?'HACE 200 MILLONES':'DE BRASIL A ÁFRICA',lt<2.4?'DE AÑOS':'',lt<2.4?lt-.1:lt-2.4,lt<2.4?'#ffd21a':'#fff');s+=maChip(o.t,lt-.3);
   const b=LL('BRASIL'),a=LL('ANGOLA');s+=lab(b[0]-60,b[1]+40,'BRASIL',lt-.4,44);s+=lab(a[0]+70,a[1]+40,'ÁFRICA',lt-.4,44);s+=flagC(b[0]-60,b[1]-40,40,'br',lt-.5)+flagC(a[0]+70,a[1]-40,40,'ao',lt-.5);
   s+=steps([b[0]-60,b[1]],[a[0]+70,a[1]],E(lt,3.3,1.2),lt-3.3);if(lt>3.6)s+=chip(1500,'SIN MOJARSE LOS PIES',lt-3.6,'#fff');}
- if(i==1){s+=topL('PANGEA','TODOS LOS CONTINENTES EN UNO',lt-.2,'#ffd21a');s+=maChip(200,1);}
+ if(i==1){s+=topL('PANGEA','TODOS LOS CONTINENTES EN UNO',lt-.2,'#ffd21a');s+=maChip(200,1);s+=oceans(lt-1);}
+ if(i==2||i==3)s+=maChip(200,1)+oceans(1);
  if(i==2){s+=topL('LAURASIA','EL NORTE',lt-.1,'#7fd0ff');L('NORTEAMÉRICA',lt-.6,40);L('EUROPA',lt-1.1,40);L('ASIA',lt-1.6,46);L('GROENLANDIA',lt-1.1,30);}
  if(i==3){s+=topL('GONDWANA','EL SUR',lt-.1,'#7dff8f');L('SUDAMÉRICA',lt-.5,38);L('ÁFRICA',lt-.9,44);L('INDIA',lt-1.3,34);L('ANTÁRTIDA',lt-1.8,40,'#fff',-120);L('AUSTRALIA',lt-2.3,34);}
  if(i==4){s+=topL(lt<2?'NO EXPLOTÓ':'SE ESTIRÓ',lt<2?'':'HASTA ROMPERSE',lt<2?lt-.1:lt-2,lt<2?'#fff':'#ff8a3a');

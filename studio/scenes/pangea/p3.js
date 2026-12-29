@@ -19,9 +19,9 @@ const SH=[
 function labels(i,lt,o){let s='';const L=(n,e,sz,col,dx,dy)=>{const p=LL(n);s+=lab(p[0]+(dx||0),p[1]+(dy||0),n,e,sz,col);};
  if(i==0){s+=topL(lt<2.6?'AUSTRALIA SE SUELTA':'EL POLO SUR SE CONGELA','',lt<2.6?lt-.1:lt-2.6,lt<2.6?'#ffb03a':'#e8f6ff');s+=maChip(o.t,1);
   const a=LL('AUSTRALIA');s+=flagC(a[0]+170,a[1]-40,44,'au',lt-.3)+lab(a[0],a[1]+10,'AUSTRALIA',lt-.3,42);s+=arrow([a[0],a[1]+70],[a[0],a[1]-60],E(lt,.6,.8),'#ffb03a',9);
-  const q=LL('ANTÁRTIDA');s+=lab(540,1340,'ANTÁRTIDA',lt-.4,46,'#fff');
+  const q=LL('ANTÁRTIDA');s+=lab(540,Math.min(1445,toS(0,-74)[1]),'ANTÁRTIDA',lt-.4,46,'#fff');
   if(lt>2.8){const y=toS(0,-60)[1];const sh=(lt*120)%160;let d='';for(let x=-160+sh;x<W+160;x+=160)d+=`<path d="M${x},${y} l90,0 m0,0 l-22,-14 m22,14 l-22,14" stroke="#bfe9ff" stroke-width="6" fill="none" stroke-linecap="round" opacity="${clamp((lt-2.8)/.4,0,1)*.9}"/>`;s+=d+lab(540,y-30,'CORRIENTE HELADA ALREDEDOR DEL POLO',lt-3,30,'#bfe9ff');}
-  if(lt>3.4)s+=chip(1500,'SE CUBRIÓ DE HIELO',lt-3.4,'#e8f6ff');}
+  if(lt>3.4)s+=chip(1535,'SE CUBRIÓ DE HIELO',lt-3.4,'#e8f6ff');}
  if(i==1){s+=topL('PERO ESTO','NO HA TERMINADO',lt-.1,'#fff');const r=toS(-30,30);s+=pulse(r[0],r[1],lt,'#ff5a1a',200);s+=maChip(0,1);}
  if(i==2){s+=topL('2 A 3 CM','CADA AÑO',lt-.2,'#ffd21a');let d='';const e=E(lt,.3,1.4);RIDGE.forEach(([lo,la],k)=>{if(k/(RIDGE.length-1)>e)return;const q=toS(lo,la);d+=(d?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);});
   s+=`<path d="${d}" stroke="#ff5a1a" stroke-width="16" stroke-linejoin="round" fill="none" opacity=".35"/><path d="${d}" stroke="#ffb03a" stroke-width="5" stroke-linejoin="round" fill="none"/>`;

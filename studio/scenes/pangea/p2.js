@@ -5,7 +5,7 @@ const fl=x=>.85+.15*Math.sin(x*9);
 const ZIP=[[[-57,-38.5,201],[19,-34.5,701]],[[-48,-26,201],[13,-13,701]],[[-39,-14,201],[9.5,-1,701]],[[-35,-6,201],[8,4.5,701]]];
 function zipPts(){return ZIP.map(([a,b])=>{const p=PT(...a),q=PT(...b);return [(p[0]+q[0])/2,(p[1]+q[1])/2];});}
 function along(pts,u){const n=pts.length-1,f=clamp(u,0,1)*n,i=Math.min(n-1,Math.floor(f)),r=f-i;return [lr(pts[i][0],pts[i+1][0],r),lr(pts[i][1],pts[i+1][1],r)];}
-const HIM=[[71,36],[74,35],[77,33],[80,30.5],[83,29],[86,28],[89,27.8],[92,27.8],[95,28.6]];
+
 const SH=[
  // 0: la primera grieta: nace el Atlántico (195 → 150 Ma)
  lt=>{const tt=lr(195,150,ease(E(lt,.2,4.2)));const r=GP(-60,30,101,tt),q=GP(-9,30,714,tt);return {t:tt,cam:[(r[0]+q[0])/2,(r[1]+q[1])/2-6,lr(80,96,ease(lt/4.6))],
@@ -37,13 +37,19 @@ function labels(i,lt,o){let s='';const L=(n,e,sz,col,dx,dy)=>{const p=LL(n);s+=l
  if(i==3){s+=topL('LA INDIA','SALIÓ DISPARADA AL NORTE',lt-.1,'#ff9933');s+=maChip(o.t,1);
   let d='';for(let m=100;m>=o.t;m-=3){const g=GP(78,21,501,m);const q=toS(g[0],g[1]);d+=(d?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}const h=LL('INDIA');d+='L'+h[0]+','+h[1];
   s+=`<path d="${d}" stroke="#fff" stroke-width="7" stroke-dasharray="3 16" stroke-linecap="round" fill="none" opacity=".85"/>`;s+=flagC(h[0]+150,h[1],46,'in',lt-.3);
-  L('ASIA',lt-.4,52,'#fff',0,-80);L('ÁFRICA',lt-.4,44);L('AUSTRALIA',lt-.4,36);
+  L('ASIA',lt-.4,52,'#fff',0,60);L('ÁFRICA',lt-.4,44);L('AUSTRALIA',lt-.4,36);
   if(lt>3.4){const c=PT(80,32,501);s+=pulse(c[0],c[1],lt,'#ff5a1a',240)+chip(1500,'¡CHOQUE CON ASIA!',lt-3.4,'#ff5a1a');}}
- if(i==4){s+=topL('EL HIMALAYA','SIGUE CRECIENDO',lt-.1,'#fff');
-  let d='';const e=E(lt,1.2,1.2);HIM.forEach(([lo,la],k)=>{if(k/(HIM.length-1)>e)return;const q=PT(lo,la,501);d+=(d?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);});
-  s+=`<path d="${d}" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".35"/><path d="${d}" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-  if(lt>2.0)HIM.forEach(([lo,la],k)=>{if(k%2)return;const q=PT(lo,la,501);const b=((lt*1.2+k*.17)%1);s+=arrow([q[0],q[1]-20-b*30],[q[0],q[1]-90-b*30],1,`rgba(255,210,26,${1-b})`,7);});
-  const ev=PT(86.9,27.99,501);if(lt>1.6)s+=pulse(ev[0],ev[1],lt,'#fff',90)+lab(ev[0],ev[1]+80,'EVEREST',lt-1.6,40);
-  if(lt>2.4)s+=chip(1500,'+1 CM CADA AÑO',lt-2.4,'#ffd21a');L('INDIA',lt-.2,46,'#fff',0,40);L('CHINA',lt-.8,46,'#fff',0,-60);s+=maChip(0,1);}
  return s;}
-function render(t){const [i,lt]=shotAt(t);const o=SH[i](lt);prep(o);o.svg=labels(i,lt,o);draw(o);}
+// toma del Himalaya en 3D: el mapa plano se convierte en relieve real y las montañas se levantan
+function himCam(lt){const u=ease(E(lt,.6,2.4));const v=ease(E(lt,2.2,2.4));return [lr(lr(85,86.4,u),86.9,v),lr(lr(28.5,29.4,u),28.9,v),lr(15,9,u)-2.2*v,lr(89.9,24,u)-8*v,lr(0,-12,ease(E(lt,1,3.6)))];}
+function himSvg(lt){let s='';const pr=HIM.pr,ok=p=>p[2]<1&&p[0]>-50&&p[0]<W+50&&p[1]>250&&p[1]<1780;
+ s+=topL('EL HIMALAYA',lt<2.4?'NACIÓ DEL CHOQUE':'SIGUE CRECIENDO',lt-.2,'#fff');
+ // la India empuja hacia el norte
+ if(lt>1.0)[[76,21,77.5,26],[81,20.5,82,25.4],[86,21,86.6,25.4]].forEach(([a,b,c,d],k)=>{const p=pr(a,b),q=pr(c,d);if(ok(p)&&ok(q)){const f=(lt*.7+k*.25)%1;const pp=[lr(p[0],q[0],f*.5),lr(p[1],q[1],f*.5)],qq=[lr(p[0],q[0],.5+f*.5),lr(p[1],q[1],.5+f*.5)];s+=arrow(pp,qq,1,'rgba(255,153,51,.95)',12);}});
+ const lb=(lon,lat,t,e,sz,col,dy)=>{const p=pr(lon,lat);if(ok(p))s+=lab(p[0],p[1]+(dy||0),t,e,sz,col);};
+ lb(79,23.5,'INDIA',lt-.8,56,'#fff');lb(94,31.5,'CHINA',lt-1.2,50,'#fff');lb(83,32.6,'MESETA DEL TÍBET',lt-2.0,32,'#fff');lb(84.1,28.2,'NEPAL',lt-1.8,32,'#fff',30);
+ const ev=pr(86.925,27.988);if(ok(ev)&&lt>2.0){const e=E(lt,2.0,.4),top=ev[1]-150;s+=`<g opacity="${e}"><line x1="${ev[0]}" y1="${ev[1]}" x2="${ev[0]}" y2="${top+30}" stroke="#fff" stroke-width="4"/><circle cx="${ev[0]}" cy="${ev[1]}" r="9" fill="#ffd21a" stroke="#000" stroke-width="3"/></g>`+pulse(ev[0],ev[1],lt,'#fff',70)+lab(ev[0],top-20,'EVEREST',lt-2.0,46,'#ffd21a')+lab(ev[0],top+24,'8.849 M',lt-2.2,36,'#fff');}
+ if(lt>2.7)s+=chip(1520,'+1 CM CADA AÑO',lt-2.7,'#ffd21a');s+=maChip(0,1);return s;}
+function render(t){const [i,lt]=shotAt(t);const o=SH[i](lt);prep(o);
+ if(i==4){const a=E(lt,.45,.5);if(a<1){o.svg='';draw(o);}else{CAMS=o.cam.slice();}HIM.draw(himCam(lt),lr(.04,1,ease(E(lt,.9,1.6))),a);document.getElementById('ov').innerHTML=himSvg(lt);return;}
+ o.svg=labels(i,lt,o);draw(o);}
