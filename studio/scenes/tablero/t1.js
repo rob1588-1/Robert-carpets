@@ -77,7 +77,7 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   [['RUSIA',[100,56]],['INDIA',[79,22]],['JAPÓN',[138.5,37]],['TAIWÁN',[121,23.7]],['MONGOLIA',[103,46.5]]].forEach(([l,ll],i)=>{const p=S(ll);OV+=nameV(p[0],p[1],l,t-15.8-i*.1,30,'#e8eef6');});
   OV+=bigT(cc[0],cc[1]+30,['CHINA'],t-15.6,[96],['#fff'])+flagCirc(cc[0],cc[1]+150,58,'cn',t-15.9);
   OV+=topBand(1,470);
-  if(t<17.4)OV+=`<g opacity="${1-E(t,17.0,17.4)}">`+tagV(540,250,['EL RIVAL'],t-14.9,70,'#fff')+tagV(540,345,['DE FONDO'],t-15.2,70,'#ff5a5a')+`</g>`;
+  if(t<17.4)OV+=`<g opacity="${1-E(t,17.0,17.4)}">`+tagV(540,250,['EL VERDADERO'],t-14.9,70,'#fff')+tagV(540,345,['RIVAL'],t-15.2,80,'#ff5a5a')+`</g>`;
   else{const e=t-17.4;const n=34.9*ease(E(e,0,1.6));OV+=bigT(540,250,[n.toFixed(1).replace('.',',')+' MILLONES'],e,[90],['#ffd60a'])+tagV(540,350,['MÁS HOMBRES QUE MUJERES'],e-.5,50,'#fff');
    const ee=e-1.0;if(ee>0){const u=ease(E(ee,0,1.2));const W0=620;OV+=`<g opacity="${E(ee,0,.3)}"><rect x="90" y="1380" width="900" height="300" rx="26" fill="#000" opacity=".55"/>`
     +`<text x="130" y="1460" ${FF} font-size="40" fill="#8fc0ff">HOMBRES</text><rect x="130" y="1478" width="${W0*u}" height="46" rx="10" fill="#4d8dff"/><text x="${150+W0*u}" y="1515" ${FF} font-size="38" fill="#fff">723 M</text>`
@@ -86,8 +86,8 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
  // ===== 4. ECONOMIA QUE COMPITE (20.4-23.2) =====
  if(t>20.4&&t<23.6){const e=t-20.4,o=E(t,20.4,20.8)*(1-E(t,23.1,23.6));const u=ease(E(e,.5,1.8));const H0=470;
   OV+=`<g opacity="${o}"><rect x="140" y="560" width="800" height="900" rx="30" fill="#000" opacity=".6"/>`
-   +tagV(540,660,['ECONOMÍA'],e,62,'#fff')+tagV(540,725,['BILLONES DE DÓLARES · 2025'],e-.1,32,'#c8d6ea');
-  [[340,30.5,'us','EE. UU.','#4d8dff'],[740,19.2,'cn','CHINA','#ff3b4a']].forEach(([x,v,f,l,col],i)=>{const h=H0*v/30.5*u;
+   +tagV(540,660,['ECONOMÍA N.º 1 Y N.º 2'],e,52,'#fff')+tagV(540,725,['BILLONES DE DÓLARES · 2026'],e-.1,32,'#c8d6ea');
+  [[340,32.6,'us','EE. UU.','#4d8dff'],[740,21.5,'cn','CHINA','#ff3b4a']].forEach(([x,v,f,l,col],i)=>{const h=H0*v/32.6*u;
    OV+=`<rect x="${x-90}" y="${1380-h}" width="180" height="${h}" rx="12" fill="${col}"/><rect x="${x-90}" y="${1380-h}" width="180" height="${Math.min(h,40)}" rx="12" fill="#fff" opacity=".18"/>`
     +`<text x="${x}" y="${1360-h}" text-anchor="middle" ${FF} font-size="54" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke" opacity="${u}">${(v*u).toFixed(1).replace('.',',')}</text>`
     +flagCirc(x,1380-h-120,46,f,e-.3-i*.1)+tagV(x,1430,[l],e-.2,40,'#fff');});
