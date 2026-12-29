@@ -1,5 +1,6 @@
 // Ayudas de escena del Short de Pangea
-function shotAt(t){let i=0;while(i<CUTS.length-2&&t>=CUTS[i+1])i++;return [i,t-CUTS[i]];}
+// Con window.VC (cortes según la voz) cada toma se estira o encoge para caer en su palabra
+function shotAt(t){const C=window.VC||CUTS;let i=0;while(i<C.length-2&&t>=C[i+1])i++;const k=window.VC?(CUTS[i+1]-CUTS[i])/(C[i+1]-C[i]):1;return [i,(t-C[i])*k];}
 function camL(a,b,u){return [lr(a[0],b[0],u),lr(a[1],b[1],u),lr(a[2],b[2],u)];}
 const fmtMa=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 function maChip(ma,e,fut){if(e<=0)return '';return chip(1650,ma<.5?'HOY':(fut?'DENTRO DE ':'HACE ')+fmtMa(ma)+' MILLONES DE AÑOS',e,'#ffd21a');}

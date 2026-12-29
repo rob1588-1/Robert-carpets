@@ -14,7 +14,7 @@ const SH=[
  // 4: no explotó: el calor la estira y se abren grietas con lava
  lt=>{const tt=lr(200,191,E(lt,.6,5));return {t:tt,cam:camL([18,-28,120],RIFT(tt).concat(72),ease(lt/2.4)),cracks:[[['NA'],[-82,-52,24,50],E(lt,1.4,1.2)*(.85+.15*Math.sin(lt*9)),5],[['AF'],[-18,-4,8,37],E(lt,1.4,1.2)*(.85+.15*Math.sin(lt*9)),5],[['SA'],[-52,-34,-40,2],E(lt,2.6,1.2)*.8,4],[['AF'],[5,16,-35,5],E(lt,2.6,1.2)*.8,4]],borders:.15}}];
 function labels(i,lt,o){let s='';const L=(n,e,sz,col,dy)=>{const p=LL(n);s+=lab(p[0],p[1]+(dy||0),n,e,sz,col);};
- if(i==0){s+=topL(lt<3.3?'¿SABÍAS QUE…?':'200 MILLONES DE AÑOS','',lt-.1,lt<3.3?'#fff':'#ffd21a');s+=maChip(o.t,lt-.3);
+ if(i==0){s+=topL(lt<2.4?'HACE 200 MILLONES':'DE BRASIL A ÁFRICA',lt<2.4?'DE AÑOS':'',lt<2.4?lt-.1:lt-2.4,lt<2.4?'#ffd21a':'#fff');s+=maChip(o.t,lt-.3);
   const b=LL('BRASIL'),a=LL('ANGOLA');s+=lab(b[0]-60,b[1]+40,'BRASIL',lt-.4,44);s+=lab(a[0]+70,a[1]+40,'ÁFRICA',lt-.4,44);s+=flagC(b[0]-60,b[1]-40,40,'br',lt-.5)+flagC(a[0]+70,a[1]-40,40,'ao',lt-.5);
   s+=steps([b[0]-60,b[1]],[a[0]+70,a[1]],E(lt,3.3,1.2),lt-3.3);if(lt>3.6)s+=chip(1500,'SIN MOJARSE LOS PIES',lt-3.6,'#fff');}
  if(i==1){s+=topL('PANGEA','TODOS LOS CONTINENTES EN UNO',lt-.2,'#ffd21a');s+=maChip(200,1);}
