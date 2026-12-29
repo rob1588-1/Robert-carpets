@@ -15,7 +15,7 @@ function rng(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(2);
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
 document.body.insertBefore(R.domElement,document.getElementById('ov'));R.domElement.style.visibility='hidden';
-const ACC=document.createElement('canvas');ACC.width=W;ACC.height=H;document.body.insertBefore(ACC,document.getElementById('ov'));const AX=ACC.getContext('2d');ACC.style.filter='contrast(1.06) saturate(1.1)';
+const ACC=document.createElement('canvas');ACC.width=W;ACC.height=H;document.body.insertBefore(ACC,document.getElementById('ov'));const AX=ACC.getContext('2d');ACC.style.filter='contrast(1.04) saturate(.96) brightness(1.02)';
 const add=THREE.AdditiveBlending;
 function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.cv=c;return t;}
 const glowT=tex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.2,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
@@ -26,8 +26,9 @@ function drawFlag(g,c,w,h){
  if(c=='ru'){['#fff','#0039a6','#d52b1e'].forEach((k,i)=>{g.fillStyle=k;g.fillRect(0,i*h/3,w,h/3+1);});}
  if(c=='cn'){g.fillStyle='#de2910';g.fillRect(0,0,w,h);g.fillStyle='#ffde00';star(g,w*.17,h*.25,h*.15);[[.33,.1],[.4,.2],[.4,.35],[.33,.45]].forEach(([a,b])=>star(g,w*a,h*b,h*.05));}
  if(c=='us'){for(let i=0;i<13;i++){g.fillStyle=i%2?'#fff':'#b22234';g.fillRect(0,i*h/13,w,h/13+1);}g.fillStyle='#3c3b6e';g.fillRect(0,0,w*.4,h*7/13);g.fillStyle='#fff';for(let r=0;r<5;r++)for(let k=0;k<6;k++){g.beginPath();g.arc(w*(.035+k*.065),h*(.06+r*.1),h*.018,0,7);g.fill();}}
+ if(c=='su'){g.fillStyle='#cc0000';g.fillRect(0,0,w,h);g.fillStyle='#ffd700';star(g,w*.5,h*.2,h*.1);g.strokeStyle='#ffd700';g.lineWidth=h*.06;g.beginPath();g.arc(w*.5,h*.55,h*.2,Math.PI*.15,Math.PI*1.1);g.stroke();g.save();g.translate(w*.5,h*.55);g.scale(1.5,1.5);g.rotate(-Math.PI/4);g.fillRect(-h*.025,-h*.16,h*.05,h*.3);g.fillRect(-h*.08,-h*.18,h*.16,h*.06);g.restore();}
  if(c=='cu'){for(let i=0;i<5;i++){g.fillStyle=i%2?'#fff':'#002a8f';g.fillRect(0,i*h/5,w,h/5+1);}g.fillStyle='#cf142b';g.beginPath();g.moveTo(0,0);g.lineTo(w*.43,h/2);g.lineTo(0,h);g.fill();g.fillStyle='#fff';star(g,w*.15,h/2,h*.16);}}
-const FLT={},FLU={};['ru','cn','us','cu'].forEach(c=>{FLT[c]=tex(300,200,(g,w,h)=>drawFlag(g,c,w,h));FLU[c]=FLT[c].cv.toDataURL();});
+const FLT={},FLU={};['ru','cn','us','cu','su'].forEach(c=>{FLT[c]=tex(300,200,(g,w,h)=>drawFlag(g,c,w,h));FLU[c]=FLT[c].cv.toDataURL();});
 // ---------- escena ----------
 const S=new THREE.Scene();S.background=new THREE.Color(0x141c30);S.fog=new THREE.FogExp2(0x8a7f8c,.0035);
 S.add(new THREE.HemisphereLight(0xb8c8ec,0x5a4a40,1.6));const moon=new THREE.DirectionalLight(0xffb27a,3.4);moon.position.set(70,22,10);S.add(moon);
@@ -39,7 +40,7 @@ const xy=(lat,lon,h)=>V3((lon-L0)/(L1-L0)*Wm-Wm/2,h||0,(M0-myf(lat))/(M0-M1)*Hm-
 const TL=new THREE.TextureLoader(),TX={};let pend=0;function ld(k,f){pend++;TL.load('../assets/'+f,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;TX[k]=t;pend--;});}
 ld('day','cu_day.jpg');ld('night','cu_night.jpg');ld('bord','cu_bord.png');ld('cu','cu_cu.png');ld('us','cu_us.png');ld('hab','cu_hab_dawn.jpg');
 const baseM=new THREE.ShaderMaterial({uniforms:{d:{value:null},n:{value:null},dm:{value:1}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'uniform sampler2D d,n;uniform float dm;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb;vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 tint=mix(vec3(.62,.68,.88),vec3(1.15,.9,.72),vU.x);vec3 c=pow(a*1.3,vec3(.95))*tint+vec3(1.,.75,.45)*smoothstep(.08,.45,L)*.28;float wat=1.-smoothstep(.05,.12,dot(a,vec3(.3,.59,.11)));c+=(vec3(.04,.08,.16)+vec3(.12,.07,.03)*vU.x)*wat;gl_FragColor=vec4(c*dm,1.);}'});
+ fragmentShader:'uniform sampler2D d,n;uniform float dm;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb;vec3 b=texture2D(n,vU).rgb;float L=dot(b,vec3(.3,.59,.11));vec3 tint=mix(vec3(.62,.68,.88),vec3(1.15,.9,.72),vU.x);vec3 c=pow(a*1.3,vec3(.95))*tint+vec3(1.,.75,.45)*smoothstep(.08,.45,L)*.28;float wat=1.-smoothstep(.05,.12,dot(a,vec3(.3,.59,.11)));c+=(vec3(.04,.08,.16)+vec3(.12,.07,.03)*vU.x)*wat;gl_FragColor=vec4(c*dm*1.12,1.);}'});
 const base=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),baseM);base.rotation.x=-Math.PI/2;S.add(base);
 const sea=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshBasicMaterial({color:0x141c30}));sea.rotation.x=-Math.PI/2;sea.position.y=-.5;S.add(sea);
 const LY={};['bord','cu','us'].forEach((k,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(Wm,Hm),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.position.y=.004+i*.002;S.add(m);LY[k]=m;});
@@ -162,8 +163,8 @@ const SHOTS=[
  t=>{setLay(.85,.3,.2,0);fog(t,.7);const lead=lerpLL([24.24,-81.42],[24.20,-81.75],t/3);placeHelis(t,lead,.42,1.5,Math.PI+.12);
   const e=ease(clamp(t/3,0,1));look(lr(24.05,23.85,e),lr(-81.6,-81.95,e),lr(14,34,e),lr(26,42,e),lr(-10,0,e),lr(1,0,e));},
  // 3: las señales llegan a Bejucal: se levantan las 32 antenas
- t=>{setLay(.4,0,0,1);ARR.visible=true;ARR.position.copy(xy(P.bej[0],P.bej[1],.014));ARR.scale.setScalar(.045);const rs=eo(E(t,.8,1.6));ARR.userData.masts.scale.y=Math.max(.001,rs);ARR.userData.tips.forEach((s,i)=>s.material.opacity=(Math.sin(t*5+i)>0?1:.3)*rs);ARR.rotation.y=t*.05;
-  const u=ease(clamp(t/5,0,1));look(lr(23.02,22.948,u),lr(-82.37,-82.372,u),lr(3.2,.34,u),lr(72,30,u),lr(0,25,u));},
+ t=>{setLay(.4,0,0,1);ARR.visible=true;ARR.position.copy(xy(P.bej[0],P.bej[1],.014));ARR.scale.setScalar(.07);const rs=eo(E(t,.8,1.6));ARR.userData.masts.scale.y=Math.max(.001,rs);ARR.userData.tips.forEach((s,i)=>s.material.opacity=(Math.sin(t*5+i)>0?1:.3)*rs);ARR.rotation.y=t*.05;
+  const u=ease(clamp(t/5,0,1));look(lr(23.02,22.948,u),lr(-82.37,-82.372,u),lr(3.2,.62,u),lr(72,34,u),lr(0,25,u));},
  // 4: las cuatro bases de la isla
  t=>{setLay(.9,.3,.2,0);const u=ease(clamp(t/6,0,1));look(lr(22.4,22.1,u),lr(-79.1,-78.9,u),lr(245,262,u),lr(66,70,u),lr(-10,-14,u));},
  // 5: el alcance de las antenas llega a Florida; China niega, EE. UU. acusa
