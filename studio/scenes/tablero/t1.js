@@ -18,14 +18,6 @@ const CU=CP('Cuba'),CN=CP('China');
 // ruta de los cazas (lon/lat): bajan por Florida, sueltan misiles frente a La Habana y viran al este
 const JR=[[-81.3,29.4],[-81.5,27.6],[-81.9,25.9],[-82.25,24.55],[-82.2,23.95],[-81.4,23.75],[-80.4,24.3],[-79.6,25.4]];
 const T0J=.4,T1J=7.0,REL=.52;            // tiempo de vuelo y punto de suelta (fraccion de la ruta)
-// ficha de pieza fuera del pais: punto en el pais, linea guia, bandera en circulo, numero y nombre
-function pieceTag(p,q,fl,num,name,e,fs=34,r=34){if(e<=0)return '';const k=ease(E(e,0,.6));const x=lerp(p[0],q[0],k),y=lerp(p[1],q[1],k);
- const w=name?name.length*fs*.72+30:0;const bx=clamp(q[0],r+w/2+40,Wd-w/2-20);
- let g=`<g opacity="${E(e,0,.25)}"><circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#fff" stroke="#000" stroke-width="2"/><line x1="${p[0]}" y1="${p[1]}" x2="${x}" y2="${y}" stroke="#fff" stroke-width="3" opacity=".85"/></g>`;
- if(k>=.99){g+=`<g transform="translate(${bx},${q[1]})">`;if(name)g+=`<rect x="${-w/2+r*.4}" y="${-fs*.75}" width="${w+r*.6}" height="${fs*1.5}" rx="${fs*.4}" fill="#000" fill-opacity=".72" stroke="#ffd60a" stroke-width="2.5"/><text x="${r*.7}" y="${fs*.36}" text-anchor="middle" ${FF} font-size="${fs}" fill="#fff">${name}</text>`;g+=`</g>`;
-  g+=flagCirc(name?bx-w/2-r*.2:bx,q[1],r,fl,e-.55);
-  if(num)g+=`<g transform="translate(${(name?bx-w/2-r*.2:bx)+r*.75},${q[1]-r*.8})" opacity="${E(e,.7,.9)}"><circle r="15" fill="#ffd60a" stroke="#000" stroke-width="2.5"/><text y="7" text-anchor="middle" ${FF} font-size="20" fill="#000">${num}</text></g>`;}
- return g;}
 setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0]+dx-c.f[0])*c.z,Hd/2+(p[1]-c.f[1])*c.z];};
  let M='',OV='';
  // ---------- MAPA ----------
@@ -37,7 +29,7 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
  // ===== 0. 28 DE DICIEMBRE: EE. UU. BOMBARDEA CUBA (0-7.6) =====
  if(t<8.2){const o=1-E(t,7.4,8.2);
   M+=flagFillS('Cuba','cu',.6*o*E(t,.6,1.6))+traceV(CU,'#4d8dff',ease(E(t,.4,1.8)),o,.0);
-  const h=S(HAV);const R=routeS(S,JR,16);
+  const h=S(HAV);const R=routeS(ll=>S(ll),JR,16);
   // destructor de EE. UU. que avanza despacio por el estrecho
   {const p=S([-81.0-t*.06,24.25]);OV+=`<g opacity="${o}">`+destroyerTop(p[0],p[1],120,185,{flag:'us',wake:.7})+`</g>`;}
   // tres cazas en formacion
