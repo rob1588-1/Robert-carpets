@@ -37,7 +37,7 @@ function labels(i,lt,o){let s='';const L=(n,e,sz,col,dx,dy)=>{const p=LL(n);s+=l
  if(i==3){s+=topL('LA INDIA','SALIÓ DISPARADA AL NORTE',lt-.1,'#ff9933');s+=maChip(o.t,1);
   let d='';for(let m=100;m>=o.t;m-=3){const g=GP(78,21,501,m);const q=toS(g[0],g[1]);d+=(d?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}const h=LL('INDIA');d+='L'+h[0]+','+h[1];
   s+=`<path d="${d}" stroke="#fff" stroke-width="7" stroke-dasharray="3 16" stroke-linecap="round" fill="none" opacity=".85"/>`;s+=flagC(h[0]+150,h[1],46,'in',lt-.3);
-  L('ASIA',lt-.4,52,'#fff',0,60);L('ÁFRICA',lt-.4,44);L('AUSTRALIA',lt-.4,36);
+  L('ASIA',lt-.4,52,'#fff',0,190);L('ÁFRICA',lt-.4,44);L('AUSTRALIA',lt-.4,36);
   if(lt>3.4){const c=PT(80,32,501);s+=pulse(c[0],c[1],lt,'#ff5a1a',240)+chip(1500,'¡CHOQUE CON ASIA!',lt-3.4,'#ff5a1a');}}
  return s;}
 // toma del Himalaya en 3D: el mapa plano se convierte en relieve real y las montañas se levantan

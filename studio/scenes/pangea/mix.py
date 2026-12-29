@@ -17,10 +17,12 @@ for i,p in enumerate(['p1','p2','p3'],1):
 json.dump(CFG,open('sync/pangea.json','w'))
 L=open(f'out/{name}_list.txt','w')
 for i,p in enumerate(['p1','p2','p3'],1):
+  L.write(f"file '{name}_{p}.mp4'\n")
+  if p in os.environ.get('KEEP','').split(',') and os.path.exists(f'out/{name}_{p}.mp4'):continue
   d=CFG[p]['dur'];n=round(d*30);h=n//2;out=f'out/fr_{name}_{p}';subprocess.run(['rm','-rf',out])
   pr=[subprocess.Popen(['node','rendv.js',f'scenes/pangea/{p}v.html',out,str(a),str(b)]) for a,b in [(0,h),(h,n)]];[x.wait() for x in pr]
   subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{out}/%04d.jpg','-i',f'voces/pangea/v{i}.mp3','-filter_complex','[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[a]','-map','0:v','-map','[a]','-t',str(d),'-c:v','libx264','-pix_fmt','yuv420p','-crf','17','-c:a','aac','-b:a','192k','-ar','48000',f'out/{name}_{p}.mp4'],check=True)
-  subprocess.run(['rm','-rf',out]);L.write(f"file '{name}_{p}.mp4'\n")
+  subprocess.run(['rm','-rf',out])
 L.close()
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'out/{name}_list.txt','-c','copy',f'out/{name}_voz.mp4'],check=True)
 subprocess.run(['python3','sfx_linea.py','sync/pangea.json','p1,p2,p3',f'out/{name}_sfx.wav'],check=True)
