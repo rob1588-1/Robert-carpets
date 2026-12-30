@@ -1,0 +1,63 @@
+# Competidores comparados con nosotros · 30-dic-2026
+
+**Cómo se midió:** pestañas públicas y listas «más populares» de cada canal, leídas hoy sin esquivar controles. Mediana = la mitad de los videos tiene menos vistas. Se usan hasta los 30 más recientes, incluidos los fracasos y los subidos hace horas, que aún crecerán. YouTube redondea las cifras y no da fecha ni duración de los Shorts en esa pestaña. No se vieron los videos: lo que se dice de ellos sale de títulos y números.
+
+| Canal | Suscriptores | Largos: mediana (n) | Duración mediana | Ritmo de largos | Shorts: mediana (n) |
+|---|---|---|---|---|---|
+| **Nosotros** | 1.230 | **72** (5) | 6:40 | 5 en ~4 semanas | **4.050** (30) |
+| [El Mapa de Francesco](https://www.youtube.com/@ElMapadeFrancesco) (es) | 2.670 | 109 (solo 1) | 2:50 | casi no hace | 6.500 (30) |
+| [La Pizarra Explica Geopolítica](https://www.youtube.com/@LaPizarraExplicaGeopolitica) (es) | 5.040 | 357 (5) | 20:21 | 5 en ~2 meses | 919 (30) |
+| [Zoom Globo](https://www.youtube.com/@zoomglobo) (es) | 9.330 | 3.950 (18) | 22:36 | 18 en 1–2 meses | 41.000 (30) |
+| [VeritasX / AetherisX](https://www.youtube.com/@VeritasX) (en) | 47.200 | 5.800 (11) | 10:00 | 11 en ~9 meses | 13.000 (30) |
+| [El Mapa de Sebas](https://www.youtube.com/@ElMapadeSebas) (es) | 1,27 M | 16.000 (25) | 15:54 | 25 en 1–2 meses | 25.000 (30) |
+| [Memorias de Pez](https://www.youtube.com/@MemoriasDePez) (es) | 2,97 M | 164.500 (30) | 18:48 | 30 en 1–2 meses | 94.500 (30) |
+| [Not What You Think](https://www.youtube.com/@NotWhatYouThink) (en) | 3,49 M | 305.000 (30) | 17:14 | 30 en ~10 meses | 280.500 (30) |
+| [Mustard](https://www.youtube.com/@MustardChannel) (en, 3D) | 2,4 M | 6.950.000 (30) | 13:29 | 30 en ~6 años | solo 2 recientes |
+
+Los videos de Mustard llevan años sumando: su mediana no es comparable. Los tres primeros competidores son los más útiles por tamaño.
+
+## Qué nos dice
+- **Nuestros Shorts no van mal para el tamaño.** Mediana de 4.050 con 1.230 suscriptores, por encima de La Pizarra (919 con 5.040) y cerca de Francesco (6.500 con 2.670).
+- **Los largos flojos son normales en canales pequeños.** La Pizarra: mediana 357. Incluso Zoom Globo va de 214 a 234.000 vistas.
+- **Nuestros largos son los más cortos** entre quienes los hacen con regularidad (6:40 frente a 10–22 min). Eso no prueba que alargar dé vistas; sí más horas posibles si la gente se queda.
+- **El tema manda más que el formato.** En VeritasX, el largo «El arma más poderosa de Putin» tiene 358.000 vistas y su mediana es 5.800. También tiene un Short de 617.000 sobre el misil nuclear más poderoso.
+- **La noticia de Cuba está muy disputada.** Memorias de Pez tiene 976.000 y 905.000 con dos largos de hace 1–2 días. La Pizarra, 1.200 con su Short; nosotros, 935.
+
+## Ficha de cada uno
+**Zoom Globo — el más útil para aprender**
+- Más vistos (largos): Costa Rica vs Nicaragua, 234 mil · vuelos por Panamá, Dubái y Estambul, 201 mil · Costa Rica superó a Panamá, 52 mil · Panamá y El Salvador con dólar, 48 mil · Guatemala el gigante, 28 mil.
+- Short más visto: «¿Cuántos colores necesitas para pintar el mapa de Chile?», 5,1 M; repite la serie con otros países.
+- Hace y nosotros no: comparar dos vecinos latinoamericanos y repetir en serie lo que funciona. Aviso: también falla con países grandes (Venezuela–Colombia, 1.100).
+
+**El Mapa de Francesco**
+- Más vistos (Shorts): Perú, país único, 443 mil · le robaron el mar a Bolivia, 163 mil · el mundo de noche, 36 mil · Mónaco y Montecarlo, 30 mil · EE. UU. más rico que Europa, 25 mil.
+- Hace y nosotros no: el mismo título por país. No garantiza nada: Perú 443 mil, Chile 7.700, Japón 2.800.
+
+**La Pizarra Explica Geopolítica**
+- Más vistos (largos): ¿por qué EE. UU. atacó Irán?, 104 mil · TSMC y Taiwán, 15 mil · Ormuz, 13 mil · quién va ganando la guerra, 4,4 mil · petróleo de Venezuela, 3,5 mil.
+- Hace y nosotros no: un largo de historia completa durante una gran noticia. Sus Shorts están casi todos por debajo de 1.600.
+
+**VeritasX / AetherisX** (YouTube traduce los títulos)
+- Más vistos (largos): arma de Putin, 358 mil · One World Trade Center, 172 mil · sonar, 15 mil · Torres Gemelas, 12 mil · megaproyecto, 5,8 mil. Short: física del 11-S, 6,1 M.
+- Hace y nosotros no: explicar cómo funciona una sola máquina («lanzamiento en frío», 370 mil).
+
+**El Mapa de Sebas**
+- Más vistos (largos): Inglaterra, Reino Unido y Gran Bretaña, 3,9 M · Austria, Prusia, Alemania, 3,1 M · semita, hebreo, israelí, 3 M · historia de EE. UU., 2,9 M · Holanda y Países Bajos, 2,7 M.
+- Hace y nosotros no: aclarar confusiones y poner «en 5 mapas» como promesa.
+
+**Memorias de Pez**
+- Más vistos (largos): Israel y Palestina en 13 minutos, 11 M · grandes países, 9,9 M · crisis de Venezuela, 7,7 M · Israel y Palestina en 8 minutos, 7,5 M · Primera Guerra Mundial, 7,3 M.
+- Hace y nosotros no: prometer comprensión y tiempo («explicado en 13 minutos»). No podemos competir con su rapidez.
+
+**Not What You Think**
+- Más vistos (largos): aterrizaje de emergencia en portaaviones, 48 M · 3 noches en un barco furtivo, 23 M · proteger tanques, 18 M · la bomba que terminó una guerra, 16 M · marineros y cubiertas de vuelo, 12 M.
+- Hace y nosotros no: partir de un detalle raro («por qué los B-2 no pueden estacionarse afuera», 539 mil en ~2 semanas).
+
+**Mustard**
+- Más vistos: Nautilus, 21 M · crucero de nieve antártico, 14 M · MiG-25, 14 M · «We Should Be Flying Like This», 13 M · Concorde americano, 13 M.
+- Hace y nosotros no: un solo aparato por video, en 3D y como misterio. Publica muy poco.
+
+## Nuestros Shorts más vistos (lista completa de populares)
+EE. UU. rodea a China 179 mil · 5 misiles 141 mil · Bóxers 117 mil · Hwasong-20 71 mil · China–Pakistán 50 mil · 5 escudos 43 mil · nadie conquista Rusia 31 mil · expansión de EE. UU. 29 mil · desintegración de la URSS 25 mil · 5 países que Rusia protege 25 mil.
+
+Descartados: Punto en el Mapa, Mar de Guerra, GeoNivel 3D e Historia Militar Global (muestras o vistas muy pequeñas); Fribes (sin largos en 3 años).
