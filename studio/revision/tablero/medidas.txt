@@ -1,0 +1,5 @@
+video: tablero  1080x1920
+Duration: 00:01:42.80, start: 0.000000, bitrate: 5217 kb/s
+silence_end: 102.805 | silence_duration: 0.721604
+I:         -17.3 LUFS
+LRA:         1.1 LU

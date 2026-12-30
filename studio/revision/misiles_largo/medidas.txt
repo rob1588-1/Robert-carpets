@@ -1,0 +1,50 @@
+video: misiles_largo  1920x1080
+Duration: 00:06:39.63, start: 0.000000, bitrate: 5713 kb/s
+black_start:0 black_end:0.133333 black_duration:0.133333
+silence_end: 0.47175 | silence_duration: 0.47175
+silence_end: 4.41192 | silence_duration: 0.314854
+silence_end: 12.3162 | silence_duration: 0.525542
+black_start:20.8667 black_end:20.9333 black_duration:0.0666667
+silence_end: 27.1029 | silence_duration: 0.32525
+silence_end: 30.4416 | silence_duration: 0.312792
+silence_end: 56.3713 | silence_duration: 0.332542
+silence_end: 67.4124 | silence_duration: 0.326021
+silence_end: 68.9886 | silence_duration: 0.352292
+silence_end: 85.847 | silence_duration: 0.398146
+silence_end: 87.9635 | silence_duration: 0.3085
+black_start:120.7 black_end:121.633 black_duration:0.933333
+silence_end: 121.936 | silence_duration: 0.593854
+black_start:138.7 black_end:138.9 black_duration:0.2
+silence_end: 174.95 | silence_duration: 0.430562
+silence_end: 180.867 | silence_duration: 0.364208
+silence_end: 183.545 | silence_duration: 0.598708
+black_start:183.433 black_end:183.5 black_duration:0.0666667
+black_start:219.3 black_end:219.5 black_duration:0.2
+silence_end: 220.086 | silence_duration: 0.35275
+silence_end: 232.406 | silence_duration: 0.358896
+black_start:233.567 black_end:233.667 black_duration:0.1
+silence_end: 243.471 | silence_duration: 0.401917
+silence_end: 254.9 | silence_duration: 0.371479
+silence_end: 265.425 | silence_duration: 0.448729
+silence_end: 278.599 | silence_duration: 0.354021
+silence_end: 282.523 | silence_duration: 0.301187
+black_start:289.233 black_end:289.467 black_duration:0.233333
+silence_end: 290.044 | silence_duration: 0.380437
+black_start:293.4 black_end:293.533 black_duration:0.133333
+silence_end: 296.432 | silence_duration: 0.362292
+silence_end: 297.507 | silence_duration: 0.452833
+silence_end: 300.981 | silence_duration: 0.303521
+silence_end: 302.913 | silence_duration: 0.352979
+silence_end: 307.898 | silence_duration: 0.3295
+silence_end: 311.898 | silence_duration: 0.402958
+silence_end: 318.982 | silence_duration: 0.338375
+silence_end: 330.048 | silence_duration: 0.326437
+silence_end: 334.145 | silence_duration: 0.318625
+silence_end: 339.524 | silence_duration: 0.701729
+silence_end: 343.214 | silence_duration: 0.332062
+silence_end: 353.524 | silence_duration: 0.303208
+black_start:360.8 black_end:361.033 black_duration:0.233333
+black_start:379.633 black_end:379.8 black_duration:0.166667
+silence_end: 399.616 | silence_duration: 23.0188
+I:         -16.4 LUFS
+LRA:         1.5 LU
