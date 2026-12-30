@@ -68,3 +68,10 @@ Video de Facebook de «La Verdad Es 2.0»: «¿Por qué este país es la mayor a
 - Imagen: mapa satelital oscuro con países en color, bandera en círculo, flechas y arcos luminosos; mapa largo (hasta ~50 s) pero con la cámara siempre en movimiento; se alterna con clips de misiles, tanques y explosiones justo cuando se nombran. Rótulo de 2–4 palabras solo en el dato clave. Sin pausas largas.
 - En Facebook va en vertical: título grande amarillo FIJO arriba todo el tiempo y el video horizontal debajo.
 - NO imitar: rótulos en inglés, textos girados, clips de televisión y KCNA, datos falsos o exagerados («ningún otro país tiene misiles con ese alcance»; el Pacífico «al oriente» de EE. UU.).
+
+### La cadena, eslabón por eslabón (análisis a fondo pedido por el usuario)
+Todos miran a otro lado → un país esconde un arma nunca vista → se revela quién → la prueba (fecha, misil subiendo) → susto del rival → POR QUÉ el rival era intocable (dos océanos) → solo Japón lo logró y solo llegó a Pearl Harbor → el escudo ya no sirve → «y esta es solo una pequeña razón» → partida de ajedrez: si hace A, lo destruyen; si hace B, pierde en semanas; por eso inventó C → «otro problema…».
+- Clave: cada bloque dura 5–25 s y su última frase OBLIGA a la siguiente. No hay capítulos que se cierren: es un solo argumento.
+- La historia (Pearl Harbor) entra 6 s como PRUEBA del argumento, no como lección.
+- El mapa vuelve siempre al mismo tablero con una pieza nueva.
+- Aplicado a China (datos comprobados con buscador): arma = DF-27, primer misil intercontinental convencional en servicio según el Pentágono (dic-2025), 5.000–8.000 km, alcanza Alaska, Hawái y parte del noroeste de EE. UU.; prueba = ICBM del 25-sep-2024, ~11.700 km, primera al Pacífico desde 1980 (es OTRO misil, probablemente DF-31AG: no mezclarlos); escudo = dos océanos; Japón 1941 = 6 portaaviones, no encontró los 3 de EE. UU.; giro propio = al rodear a China, EE. UU. sacó a sus soldados de detrás del escudo.
