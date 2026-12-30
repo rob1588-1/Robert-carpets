@@ -47,7 +47,7 @@ const S2=t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   const v=S([-66,6]),cn=S([104,34]);OV+=flagCirc(v[0]+20,v[1]+110,46,'ve',e-.4)+flagCirc(cn[0],cn[1]+100,46,'cn',e-.6)+nameV(v[0]+40,v[1]+190,'VENEZUELA',e-.5,30)+nameV(Math.min(cn[0],980),cn[1]+180,'CHINA',e-.7,30);
   OV+=topBand(1,520)+tagV(540,235,['PETRÓLEO BARATO'],e-.2,72,'#ff8a3d')+tagV(540,330,['PARA PAGAR SU DEUDA'],e-.6,52,'#fff');
   OV+=stickerV(540,1520,'DEUDA CON CHINA: +10.000 MILLONES $',e-2.4,36,0);
-  if(e>4.6){const k=Math.round(688000*(1-ease(E(e,4.8,6.0))));OV+=`<g opacity="${E(e,4.6,4.9)}"><rect x="190" y="1600" width="700" height="130" rx="24" fill="#000" opacity=".7"/>`+tagV(540,1652,['BARRILES DIARIOS A CHINA · '+(e<5.0?'FIN DE 2025':'2026')],1,28,'#c8d6ea')+tagV(540,1712,[k.toLocaleString('es-ES').replace(/\s/g,'.')],1,58,k>0?'#ff8a3d':'#ff3b4a')+`</g>`;}
+  if(e>4.6){const k=Math.round(688000*(1-ease(E(e,4.8,6.0))));OV+=`<g opacity="${E(e,4.6,4.9)}"><rect x="190" y="1600" width="700" height="130" rx="24" fill="#000" opacity=".7"/>`+tagV(540,1652,['BARRILES DIARIOS A CHINA · FIN DE 2025 → 2026'],1,24,'#c8d6ea')+tagV(540,1712,[k.toLocaleString('es-ES').replace(/\s/g,'.')],1,58,k>0?'#ff8a3d':'#ff3b4a')+`</g>`;}
   OV+=`</g>`;}
  // ===== 3. PIEZA 2: PANAMA (18-22.4) =====
  if(t>18.0&&t<22.4){const e=t-18.0,o=E(t,18.2,18.6)*(1-E(t,21.6,22.2));
