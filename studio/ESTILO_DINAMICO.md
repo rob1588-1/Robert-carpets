@@ -55,3 +55,16 @@ Al usuario le gustaron estos efectos de mapa; usarlos SIEMPRE que se pueda:
 4. Arcos punteados animados entre bases que se van dibujando.
 5. Mapa nocturno con luces de ciudades, hielo ártico iluminado, cámara inclinada en perspectiva (no vista plana).
 6. Un dato grande arriba que dura toda la toma ("≈8.000 KM", "ALASKA · CALIFORNIA").
+
+## Estructura de un largo que funciona (referencia que mandó el usuario, 30-dic-2026)
+Video de Facebook de «La Verdad Es 2.0»: «¿Por qué este país es la mayor amenaza para los Estados Unidos?» (~11 min; 37.900 me gusta, 839 comentarios, 2.475 compartidos). El usuario grabó los primeros 4:55. Tomar la ESTRUCTURA, no copiar clips ni frases.
+- 0:00–0:19 misterio: la pregunta está en el texto y en el título fijo («Es imposible derrotar a este país»); la voz NO pregunta: habla de «un país» y «un arma que nadie había fabricado» y no dice Corea del Norte hasta 0:17.
+- 0:19–0:56 la prueba: fecha exacta, números, trayectoria del misil que sube con contador.
+- 0:56–1:54 por qué le importa al rival: EE. UU. estaba protegido por dos océanos y ya no.
+- 1:54–2:10 la promesa: «esta es solo una pequeña razón…», «en el video de hoy…». Llega cuando ya hay interés, no al principio.
+- 2:10–3:17 explicación en tres puntos hablados (primero, segundo, tercero).
+- 3:17–4:36 dilema: si usa armas nucleares lo destruyen; si no, pierde en semanas; entonces ¿qué hace?
+- 4:36 «Otro problema…»: abre la razón siguiente. Una pregunta grande + razones encadenadas.
+- Imagen: mapa satelital oscuro con países en color, bandera en círculo, flechas y arcos luminosos; mapa largo (hasta ~50 s) pero con la cámara siempre en movimiento; se alterna con clips de misiles, tanques y explosiones justo cuando se nombran. Rótulo de 2–4 palabras solo en el dato clave. Sin pausas largas.
+- En Facebook va en vertical: título grande amarillo FIJO arriba todo el tiempo y el video horizontal debajo.
+- NO imitar: rótulos en inglés, textos girados, clips de televisión y KCNA, datos falsos o exagerados («ningún otro país tiene misiles con ese alcance»; el Pacífico «al oriente» de EE. UU.).
