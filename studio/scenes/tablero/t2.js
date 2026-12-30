@@ -61,7 +61,7 @@ const S2=t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   OV+=`<path d="M0 0H${Wd}V${Hd}H0Z M60 600V1550H1020V600Z" fill-rule="evenodd" fill="#120a24" opacity="${.88*o}"/>`+hudFrame(t,o,9.13-.002*Math.sin(t*.3),-79.73,c.z/3,600,950);
   OV+=`<g opacity="${o}">`+`<path d="M${R.slice(0,Math.max(2,Math.round(u*(R.length-1)))).map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L')}" fill="none" stroke="#3de0ff" stroke-width="14" opacity=".35" filter="url(#bl6)"/>`+trailV(R,u,'#3de0ff',5,'',0);
   // buques que cruzan el canal
-  for(let i=0;i<3;i++){const q=E(e,1.4+i*1.1,11+i*1.1);if(q<=0)continue;const [h,an]=headOf(i==1?R.slice().reverse():R,q);OV+=containerTop(h[0],h[1],150,an,{seed:4+i});}
+  for(let i=0;i<3;i++){const q=.06+(2-i)*.31+.2*E(e,1.4,11.6);const [h,an]=headOf(R,q);OV+=`<g opacity="${E(e,1.6+i*.2,2.3+i*.2)}">`+containerTop(h[0],h[1],140,an,{seed:4+i})+`</g>`;}
   const b=S(BAL),cr=S(CRI);const an=E(t,29.6,30.4);
   [[cr,'CRISTÓBAL','LADO ATLÁNTICO',-330,-40,1.6],[b,'BALBOA','LADO PACÍFICO',-200,150,2.0]].forEach(([p,nm,sd,dx,dy,d0])=>{const ee=e-d0;if(ee<=0)return;
    OV+=reticle(p[0],p[1],ee-.1)+pulseV(p[0],p[1],t,an>0?'#7b8190':'#ff3b4a',70)+pieceTag(p,[p[0]+dx+160,p[1]+dy],an>0?'pa':'hk',0,scramble(nm,ee-.6,.8),ee,34,36)+tagV(clamp(p[0]+dx+160,200,880),p[1]+dy+62,[sd],ee-.6,26,'#bfe3ff');

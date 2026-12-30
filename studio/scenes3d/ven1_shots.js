@@ -23,7 +23,7 @@ const moon2=new THREE.DirectionalLight(0x9fb4ff,1.6);moon2.position.set(-30,40,-
 const P={ccs:[10.49,-66.90],lhd:[11.65,-66.95],cv:[11.97,-67.14],d1:[11.6,-66.84],d2:[11.84,-67.26]};
 const SHP=[[CV,'cv',0],[LHD,'lhd',1],[DD[0],'d1',2],[DD[1],'d2',3]];
 function placeShips(t){SHP.forEach(([o,k,i])=>{o.visible=true;const [la,lo]=P[k];const p=xy(la-.003*t*(i==1?0:1),lo,0);o.position.copy(p);o.rotation.set(0,-Math.PI/2+.35,0);// proa al sur
- if(o.userData.flag)waveFlag(o.userData.flag,t);const w=WK[i];w.visible=true;w.position.copy(xy(la-.003*t*(i==1?0:1),lo,.006));w.rotation.set(0,-Math.PI/2+.35,0);w.material.opacity=.6;});}
+ if(o.userData.flag)waveFlag(o.userData.flag,t);const w=WK[i];w.visible=i!=1;w.position.copy(xy(la-.003*t*(i==1?0:1),lo,.006));w.rotation.set(0,-Math.PI/2+.35,0);w.material.opacity=.6;});}
 // los helicopteros: escala pequena junto a los barcos
 const HS=.11,DECK=xy(0,0,19*SC).y+.02;
 function heliAt(h,i,p,head,t,bank){h.visible=true;h.position.copy(p);h.scale.setScalar(HS);h.rotation.set(0,head,0);h.rotateX(bank||0);h.rotateZ(-.1);heliTick(h,t,i*1.7);}
