@@ -9,8 +9,8 @@ for f in glob.glob(D+'/hoja_*.jpg'):os.remove(f)
 w,h=map(int,sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',V],text=True).strip().split(',')[:2])
 vert=h>w;cols,rows,sw=(6,3,300) if vert else (4,4,460)
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-vf=f"fps=1/{P},scale={sw}:-2,drawtext=fontfile={F}:text='%{{eif\\:n*{P}\\:d}}s':x=6:y=6:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.7,tile={cols}x{rows}:padding=4"
-hojas=sp.Popen(['ffmpeg','-v','error','-y','-i',V,'-vf',vf,'-q:v','5',D+'/hoja_%02d.jpg'])
+vf=f"select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,{P}-0.001)',scale={sw}:-2,drawtext=fontfile={F}:text='%{{eif\\:round(t)\\:d}}s':x=6:y=6:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.7,tile={cols}x{rows}:padding=4"
+hojas=sp.Popen(['ffmpeg','-v','error','-y','-i',V,'-vf',vf,'-fps_mode','vfr','-q:v','5',D+'/hoja_%02d.jpg'])
 m=sp.run(['ffmpeg','-hide_banner','-nostats','-i',V,'-vf','scale=240:-2,blackdetect=d=0.05:pix_th=0.1,freezedetect=n=0.0008:d=1.5','-af','silencedetect=n=-38dB:d=0.3,ebur128=framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr
 o=[f'video: {N}  {w}x{h}']
 o+=[re.sub(r'^\[.*?\]\s*','',l).strip() for l in m.splitlines() if re.search(r'black_start|silence_end|freeze_(start|duration)|^\s+(I|LRA):|Duration',l)]
