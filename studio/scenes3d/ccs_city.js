@@ -27,7 +27,7 @@ const CC=(()=>{const b64=(s,T)=>{const q=atob(s),u=new Uint8Array(q.length);for(
  const HL=[0,1,2].map(()=>{const h=mkHeli();sc.add(h);return h;});
  return {sc,hAt,HL,spot,spI,fk,tt,RL,sky};})();
 const CHS=.2;
-function cHeli(i,x,y,z,t,o={}){const h=CC.HL[i];h.scale.setScalar(CHS);h.position.set(x,y+Math.sin(t*1.5+i*2)*.03,z);h.rotation.set(0,(o.head??-Math.PI/2)+Math.sin(t*.9+i)*.03,0);h.rotateX((o.bank||0)+Math.sin(t*1.1+i*2)*.03);h.rotateZ(-.12);heliTick(h,t,i*1.7);}
+function cHeli(i,x,y,z,t,o={}){const h=CC.HL[i];h.visible=true;h.scale.setScalar(CHS);h.position.set(x,y+Math.sin(t*1.5+i*2)*.03,z);h.rotation.set(0,(o.head??-Math.PI/2)+Math.sin(t*.9+i)*.03,0);h.rotateX((o.bank||0)+Math.sin(t*1.1+i*2)*.03);h.rotateZ(-.12);heliTick(h,t,i*1.7);}
 function rCity(t){CC.tt.value=t;CC.sky.position.copy(cam.position);CC.RL.forEach((s,i)=>s.material.opacity=.25+.75*Math.pow(.5+.5*Math.sin(t*3+i),2));cam.near=.05;cam.far=1500;cam.updateProjectionMatrix();R.render(CC.sc,cam);}
 // toma A: cruzan el Avila y aparece Caracas
 function cityA(t,d){const u=t/d;const z=lr(-54,-46.5,u);const x=6;const y=27.2-u*1.2;CC.fk.value=.000045;[[0,.05,1.5],[.72,.1,-.1],[-.70,-.12,.3]].forEach((o,i)=>cHeli(i,x+o[0],y+o[1],z+o[2],t));CC.spI.value=0;
