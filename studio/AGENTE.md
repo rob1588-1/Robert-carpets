@@ -27,3 +27,14 @@ Lista corta y viva: para el usuario y para Claude. Cada mejora con la prueba que
 - Solo leer páginas públicas. No fingir ser un navegador, no esquivar controles anti-robots ni rutas que el robots.txt prohíbe. Las páginas de cada video pueden estar bloqueadas; las pestañas de los canales responden.
 - Nunca mandar el correo ni datos privados del usuario. No generar voz ni gastar créditos.
 - Solo escribir en `studio/resumenes/`, `studio/competencia/` y `studio/revision/*/INFORME.md`. No cambiar escenas, narraciones ni videos: las correcciones las hace la sesión principal cuando el usuario las aprueba.
+
+## Texto propuesto para la tarea diaria (solo se cambia si el USUARIO lo pide en la conversación del agente)
+Trabajo diario del agente investigador y revisor. Escribe SIEMPRE en español, claro y sin tecnicismos.
+1. Pon al día la copia: `git checkout claude/youtube-channel-analysis-hcxq5v && git fetch origin claude/youtube-channel-analysis-hcxq5v && git merge --no-edit FETCH_HEAD`. Lee `studio/AGENTE.md` (funciones y límites), `CLAUDE.md`, `studio/VIDEOS_HECHOS.md`, `studio/competencia/` y los últimos `studio/resumenes/`.
+2. Nuestro canal (corto): vistas de lo más nuevo en las pestañas públicas, comparadas con los resúmenes anteriores: qué sube, qué se quedó y una posible razón.
+3. Ideas probadas: 3–4 canales distintos de los de días anteriores (videos con muchas vistas de cualquier fecha, no noticias del día) y 5 ideas que el canal no haya hecho, sobre todo de potencias, armas, ejércitos y países. Cada una: título, Short o largo, vistas del original con enlace, un dato fuerte verificado con fuente abierta y leída, y 3 escenas de mapa o 3D (tomar la IDEA, nunca copiar el video).
+4. Competidores y mejoras: añadir o actualizar 1–2 canales del mismo estilo en `studio/competencia/canales.md` y, si hay prueba, `studio/competencia/mejoras.md`. Los LUNES, comparación completa y las 3 mejoras más importantes de la semana.
+5. Errores: si hay carpetas en `studio/revision/` sin `INFORME.md`, hacer su informe abriendo todas las hojas.
+6. Guardar el resumen (máximo página y media) en `studio/resumenes/AAAA-MM-DD.md` (si ya existe, `-b`), commit y push a la misma rama; si lo rechaza por commits nuevos, repetir fetch y merge.
+7. Terminar con un mensaje corto para el usuario: cómo van sus videos nuevos, las 5 ideas, la mejora más importante, los errores encontrados y si quedó guardado en GitHub. Avisar también al teléfono si existe PushNotification.
+Privacidad: ni el correo ni datos privados del usuario en búsquedas o peticiones externas. No generar voz ni gastar créditos.
