@@ -60,7 +60,7 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   OV+=`<g opacity="${o}">`+g;
   PZ.forEach(([n,lab,fl,ll,q],i)=>{const e=t-TP[i];const p=S(ll);if(e>0&&n=='Panama')OV+=pulseV(p[0],p[1],t,'#ff4d5e',55,.9);OV+=pieceTag(p,[p[0]+q[0],p[1]+q[1]],fl,i+1,lab,e,32,32);});
   OV+=topBand(1,520)+tagV(540,230,['NO ES UN','ATAQUE SUELTO'],t-8.2,74,'#fff');
-  if(t>8.9)OV+=`<g opacity="${E(t,8.9,9.3)}">`+bigT(540,420,['5 PIEZAS · 1 TABLERO'],t-9.0,[66],['#ffd60a'])+`</g>`;
+  if(t>8.72)OV+=`<g opacity="${E(t,8.72,8.85)}">`+bigT(540,420,['5 PIEZAS · 1 TABLERO'],t-8.72,[66],['#ffd60a'])+`</g>`;
   OV+=`</g>`;}
  // ===== 2. EL RIVAL DE FONDO: CHINA (14.4-17) / 3. 35 MILLONES (17-20.4) =====
  if(t>14.4&&t<21.2){const o=E(t,14.6,15.0)*(1-E(t,20.6,21.2));
