@@ -4,6 +4,8 @@ cue=open('scenes3d/cue1.html').read().split('\n');csg=open('scenes3d/csg1.html')
 head=cue[:58]   # hasta materiales del helicoptero (linea 58 incluida = blk)
 out=[]
 for l in head:
+  l=l.replace('rgba(255,150,80,.10)','rgba(60,90,160,.10)')
+  if 'three.min.js' in l:l+='\n<script src="ccs_data.js"></script>'
   if l.startswith('const L0=-90'):l="const L0=-69.5,L1=-64.0,A0=13.0,A1=9.8,Wm=200,Hm=200*2431/4096,myf=l=>Math.log(Math.tan((90+l)*Math.PI/360)),M0=myf(A0),M1=myf(A1);"
   if l.startswith("ld('day'"):l="ld('day','ve_day.jpg');ld('night','ve_night.jpg');ld('bord','ve_bord.png');ld('cu','ve_ve.png');ld('us','ve_ve.png');ld('hab','ve_night.jpg');"
   if l.startswith(' fragmentShader:\'uniform sampler2D d,n;'):l=" fragmentShader:'uniform sampler2D d,n;uniform float dm;varying vec2 vU;void main(){vec3 a=texture2D(d,vU).rgb;vec3 b=vec3(0.);for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)b+=texture2D(n,vU+vec2(float(i),float(j))*vec2(1./4096.,1./2431.)*1.2).rgb;b/=25.;b=mix(b,texture2D(n,vU).rgb,.35);float wat=1.-smoothstep(.05,.12,dot(a,vec3(.3,.59,.11)));vec3 c=a*vec3(.30,.36,.52)*.95+pow(b,vec3(1.15))*vec3(1.7,1.3,.85)*1.5;vec2 q=vU*vec2(4096.,2431.);float gl=pow(max(sin(q.x*.9+sin(q.y*.37)*3.)*sin(q.y*1.3),0.),8.)*.08;c=mix(c,vec3(.035,.07,.13)+vec3(.05,.07,.1)*gl+c*.4,wat);gl_FragColor=vec4(c*dm,1.);}'});"
@@ -20,6 +22,6 @@ out.append('\n'.join(l for l in cue[98:144] if not l.startswith('const P=')))
 def grab(a,b):return '\n'.join(csg[a-1:b-1])
 out.append(grab(26,29))
 out.append(grab(59,197))
-out.append(open('scenes3d/ven1_shots.js').read())
+out.append(open('scenes3d/ven1_shots.js').read().replace('//@CITY',open('scenes3d/ccs_city.js').read()))
 open('scenes3d/ven1.html','w').write('\n'.join(out)+'\n</script></body></html>')
 print('ok')
