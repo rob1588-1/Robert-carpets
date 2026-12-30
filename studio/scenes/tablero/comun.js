@@ -17,7 +17,10 @@ const bordAll=(o=1)=>o<=0?'':`<path d="${MESH}" fill="none" stroke="#fff" stroke
 // mapa natural, un poco mas luminoso
 const brt=`<filter id="brt" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.25" intercept=".02"/><feFuncG type="linear" slope="1.25" intercept=".02"/><feFuncB type="linear" slope="1.2" intercept=".03"/></feComponentTransfer><feColorMatrix type="saturate" values="1.15"/></filter>`;
 const ocean=()=>`<defs><linearGradient id="ocg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a52"/><stop offset=".5" stop-color="#0f2f5a"/><stop offset="1" stop-color="#0a1f40"/></linearGradient>${brt}</defs><rect width="${Wd}" height="${Hd}" fill="url(#ocg)"/>`;
-const natMap=(k,o=1,dx=0)=>{if(o<=0)return '';const m=MAPS[k];return `<image href="${m.img}" x="${m.x+dx}" y="${m.y}" width="${m.w}" height="${m.h}" preserveAspectRatio="none" opacity="${o}" filter="url(#brt)"/>`;};
+const natMap=(k,o=1,dx=0)=>{if(o<=0)return '';const m=MAPS[k];
+ // el mapamundi se funde con el oceano arriba y abajo (sin bordes duros)
+ if(k=='world'){const id=uid('wf');return `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".10" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="${m.x+dx}" y="${m.y}" width="${m.w}" height="${m.h}"><rect x="${m.x+dx}" y="${m.y}" width="${m.w}" height="${m.h}" fill="url(#${id}g)"/></mask></defs><g mask="url(#${id})"><image href="${m.img}" x="${m.x+dx}" y="${m.y}" width="${m.w}" height="${m.h}" preserveAspectRatio="none" opacity="${o}" filter="url(#brt)"/></g>`;}
+ return `<image href="${m.img}" x="${m.x+dx}" y="${m.y}" width="${m.w}" height="${m.h}" preserveAspectRatio="none" opacity="${o}" filter="url(#brt)"/>`;};
 // pieza de ajedrez (peon) dorada con numero; col = color del borde
 function pawnV(x,y,s,e,num,col='#ffd60a',blue=0){if(e<=0)return '';const k=back(clamp(e/.35,0,1));const id=uid('pw');const f1=blue?'#cfe3ff':'#fff2a8',f2=blue?'#2d6bd8':'#d79b00',f3=blue?'#123a7a':'#7a5200';
  return `<g transform="translate(${x},${y+(1-k)*-40}) scale(${s*k})"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${f3}"/><stop offset=".35" stop-color="${f1}"/><stop offset=".7" stop-color="${f2}"/><stop offset="1" stop-color="${f3}"/></linearGradient></defs>
@@ -26,7 +29,7 @@ function pawnV(x,y,s,e,num,col='#ffd60a',blue=0){if(e<=0)return '';const k=back(
  <ellipse cx="-4" cy="-66" rx="4" ry="6" fill="#fff" opacity=".55"/>
  ${num?`<g transform="translate(24,-60)"><circle r="15" fill="#000" stroke="${col}" stroke-width="3"/><text y="7" text-anchor="middle" ${FF} font-size="21" fill="${col}">${num}</text></g>`:''}</g>`;}
 // pulso que late
-const pulseV=(x,y,t,col='#ffd60a',R=60,o=1)=>{let g='';for(let i=0;i<3;i++){const q=((t*.8+i/3)%1);g+=`<circle cx="${x}" cy="${y}" r="${R*q}" fill="none" stroke="${col}" stroke-width="${5*(1-q)}" opacity="${o*(1-q)}"/>`;}return g;};
+const pulseV=(x,y,t,col='#ffd60a',R=60,o=1)=>{if(window.RAW!=null)t=window.RAW;let g='';for(let i=0;i<3;i++){const q=((t*.8+i/3)%1);g+=`<circle cx="${x}" cy="${y}" r="${R*q}" fill="none" stroke="${col}" stroke-width="${5*(1-q)}" opacity="${o*(1-q)}"/>`;}return g;};
 // rotulo de pais (blanco con sombra)
 const nameV=(x,y,txt,e,fs=40,col='#fff')=>{const w=txt.length*fs*.36+20;return tagV(clamp(x,w,Wd-w),y,[txt],e,fs,col);};
 // barra oscura detras del texto superior
@@ -70,3 +73,10 @@ function pieceTag(p,q,fl,num,name,e,fs=34,r=34){if(e<=0)return '';const k=ease(E
   g+=flagCirc(name?bx-w/2-r*.2:bx,q[1],r,fl,e-.55);
   if(num)g+=`<g transform="translate(${(name?bx-w/2-r*.2:bx)+r*.75},${q[1]-r*.8})" opacity="${E(e,.7,.9)}"><circle r="15" fill="#ffd60a" stroke="#000" stroke-width="2.5"/><text y="7" text-anchor="middle" ${FF} font-size="20" fill="#000">${num}</text></g>`;}
  return g;}
+
+// F-35 visto desde arriba (imagen sacada del modelo 3D de hav_shots.js; morro a la derecha, len = largo en px)
+function f35Top(x,y,len,ang=0,t=0){const w=len*1.12,h=w*.68,f=.8+.2*Math.sin((window.RAW??t)*47+x);return `<g transform="translate(${x},${y}) rotate(${ang})"><image href="assets/f35_top.png" x="${-w/2+len*.10}" y="${-h/2+len*.16}" width="${w}" height="${h}" opacity=".35" style="filter:brightness(0) blur(4px)"/><ellipse cx="${-len*.52}" cy="0" rx="${len*.13*f}" ry="${len*.035}" fill="#ffb35a" filter="url(#bl6)"/><ellipse cx="${-len*.48}" cy="0" rx="${len*.06*f}" ry="${len*.02}" fill="#fff1c8" filter="url(#bl2)"/><image href="assets/f35_top.png" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" style="filter:brightness(1.12)"/></g>`;}
+// bandera de un pais recortada a una caja lon/lat (EE. UU. sin Alaska)
+function flagBox(name,code,o,a,b){if(o<=0)return '';const id=uid('fb'),p=P(a),q=P(b);return `<defs><clipPath id="${id}"><path d="${CP(name)}"/></clipPath></defs><g clip-path="url(#${id})" opacity="${o}"><svg x="${p[0]}" y="${p[1]}" width="${q[0]-p[0]}" height="${q[1]-p[1]}" viewBox="0 0 300 200" preserveAspectRatio="none">${FL[code](300,200)}</svg></g>`;}
+// etiqueta en pastilla oscura (se lee sobre hielo o nubes)
+function pillV(x,y,l1,l2,e,col='#ffd60a',fs=32){if(e<=0)return '';const k=clamp(e/.25,0,1),w=Math.max(l1.length*fs*.74,(l2||'').length*fs*.6)+44,h=l2?fs*2.35:fs*1.6;return `<g opacity="${k}" transform="translate(${clamp(x,w/2+24,Wd-w/2-24)},${y+(1-k)*12})"><rect x="${-w/2}" y="${-fs*.95}" width="${w}" height="${h}" rx="${fs*.4}" fill="#08101c" fill-opacity=".82" stroke="${col}" stroke-width="2.5"/><text y="${fs*.12}" text-anchor="middle" ${FF} font-size="${fs}" fill="#fff">${l1}</text>${l2?`<text y="${fs*1.02}" text-anchor="middle" ${FF} font-size="${fs*.76}" fill="${col}">${l2}</text>`:''}</g>`;}

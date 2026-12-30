@@ -82,7 +82,7 @@ let _render=null;function setScene(fn){_render=fn;}
 function tmap(t){const M=window.TMAP;if(!M)return t;if(t<=M[0][0])return M[0][1]+(t-M[0][0]);for(let i=1;i<M.length;i++)if(t<=M[i][0]){const a=M[i-1],b=M[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}const z=M[M.length-1];return z[1]+(t-z[0]);}
 // ---- clips 3D (iframe con escena three.js): visibles entre t0 y t1, tiempo propio f(t-t0)
 const CLIPS=[];function clip3d(src,t0,t1,f=x=>x){const fr=document.createElement('iframe');fr.src=src;fr.style.cssText='position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;visibility:hidden';document.body.insertBefore(fr,document.body.firstChild);CLIPS.push({fr,t0,t1,f});}
-function render(t){_uid=0;t=tmap(t);const cdiv=document.getElementById('c');cdiv.style.cssText='position:absolute;left:0;top:0;z-index:1';
+function render(t){_uid=0;window.RAW=t;t=tmap(t);const cdiv=document.getElementById('c');cdiv.style.cssText='position:absolute;left:0;top:0;z-index:1';
  CLIPS.forEach(k=>{const on=t>=k.t0&&t<k.t1;k.fr.style.visibility=on?'visible':'hidden';if(on&&k.fr.contentWindow.render)k.fr.contentWindow.render(k.f(t-k.t0));});
  const body=_render(t);document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${baseDefs()}${body}</svg>`;}
 window.READY=false;

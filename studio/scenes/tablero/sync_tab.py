@@ -7,10 +7,10 @@ SR=48000
 # La voz va SEGUIDA: no se meten pausas; al reves, toda pausa natural de mas de PM s se recorta a PM s (al usuario no le gustan los silencios).
 PM=.20
 P={
- 't1':dict(vis=34,tail=0,anc=[(6.3,7.4,8.6),(8.36,8.7),(8.78,9.12),(10.3,9.16),(13.4,12.5),(14.3,14.6),(16.4,17.0),(19.9,20.4),(22.7,23.1),(25.6,26.0),(27.8,28.4),(31.6,32.3)]),
+ 't1':dict(vis=34,tail=0,quita=[(17.46,17.8583,('y','cinco'))],anc=[(6.3,7.4,8.6),(14.04,14.15),(14.3,14.6),(16.4,17.0),(19.9,20.4),(22.7,23.1),(25.6,26.0),(27.8,28.4),(31.6,32.3)]),
  't2':dict(vis=41.3,tail=0,anc=[(1.86,3.4,5.45),(5.38,'3d',16.55),(6.58,18.2,19.8),(10.66,24.9,26.2),(12.62,28.9,30.4),(16.42,35.7)]),
  't3':dict(vis=36.8,tail=0,anc=[(2.05,3.0,5.8),(5.85,9.0),(6.95,11.0,13.5),(8.9,16.35),(11.35,18.0),(14.35,20.0,21.8),(16.45,24.8,27.1),(20.9,29.8),(21.8,31.0,32.6)]),
- 't4':dict(vis=39.8,tail=.55,anc=[(1.1,1.6),(4.0,5.0,6.4),(6.25,10.0,13.2),(8.0,16.3,19.2),(10.8,21.6),(13.8,22.7),(16.05,23.75,25.9),(18.3,27.0),(20.5,28.7),(24.0,31.0,32.4),(26.58,36.5,37.2),(28.4,38.15)]),
+ 't4':dict(vis=39.9,tail=.55,anc=[(1.1,1.6),(4.0,5.0,6.4),(6.25,10.0,13.2),(8.0,16.3,17.0),(16.05,'3d',26.0),(18.3,27.1),(20.5,28.8),(24.0,31.1,32.5),(26.58,36.6,37.3),(28.4,38.25)]),
 }
 TR=json.load(open('sync/tablero_sin.json'))
 def load(mp3):
@@ -31,6 +31,9 @@ for n,(k,c) in enumerate(P.items(),1):
             L=(z-st)*.01
             if L>PM and st>0 and z<len(q):cut.append((st*.01+PM*.55,z*.01-PM*.45))
             st=None
+    # palabras quitadas sin volver a gastar creditos: censo de 2020 (35 M) -> dato actual (~29 M): «treinta y cinco» pasa a «treinta»
+    for x,y,pal in c.get('quita',[]):cut.append((x,y));W=[z for z in W if not (x-.1<z[1]<y and z[0] in pal)]
+    cut.sort()
     fin=lambda t:t-sum(max(0,min(t,y)-x) for x,y in cut)
     v=a;F=int(.008*SR);r=np.linspace(0,1,F)[:,None].astype('f4')
     for x,y in cut[::-1]:

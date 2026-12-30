@@ -32,7 +32,7 @@ const S2=t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   OV+=`<g opacity="${o}">`;if(e>3.2&&e<4.6)OV+=pulseV(cc[0],cc[1],t,'#ff3b4a',70);
   OV+=pinV(cc[0],cc[1],'CARACAS',e-.6,-120,70,34)+flagCirc(900,1250,58,'ve',e-.8);
   OV+=topBand(1,470)+bigT(540,250,['3 DE ENERO DE 2026'],e-.1,[80],['#fff'])+tagV(540,345,['DE NOCHE'],e-.6,50,'#9fc4ff');
-  OV+=photoCard(540,1180,430,526,'assets/photos/maduro_iwojima.jpg',e-4.6,0,'A BORDO DEL USS IWO JIMA','');
+  OV+=photoCard(540,1090,600,734,'assets/photos/maduro_iwojima.jpg',e-4.6,0,'A BORDO DEL USS IWO JIMA','');
   OV+=stampV(540,1600,'MADURO CAPTURADO',e-5.0,'#ff3b4a',0,58)+`</g>`;}
  // ===== 2. CHINA PIERDE EL PETROLEO BARATO (11.4-18) =====
  if(t>11.4&&t<18.4){const e=t-11.4,o=E(t,11.6,12.1)*(1-E(t,17.9,18.4));
@@ -46,8 +46,8 @@ const S2=t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   if(cut>0){const m=R[12];OV+=`<g transform="translate(${m[0]},${m[1]})" opacity="${cut}"><circle r="34" fill="#000" opacity=".6"/><path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#ff3b4a" stroke-width="8" stroke-linecap="round"/></g>`;}
   const v=S([-66,6]),cn=S([104,34]);OV+=flagCirc(v[0]+20,v[1]+110,46,'ve',e-.4)+flagCirc(cn[0],cn[1]+100,46,'cn',e-.6)+nameV(v[0]+40,v[1]+190,'VENEZUELA',e-.5,30)+nameV(Math.min(cn[0],980),cn[1]+180,'CHINA',e-.7,30);
   OV+=topBand(1,520)+tagV(540,235,['PETRÓLEO BARATO'],e-.2,72,'#ff8a3d')+tagV(540,330,['PARA PAGAR SU DEUDA'],e-.6,52,'#fff');
-  OV+=stickerV(540,1520,'DEUDA CON CHINA: +10.000 MILLONES $',e-2.4,40,0);
-  if(e>4.6){const k=Math.round(688000*(1-ease(E(e,4.8,6.0))));OV+=`<g opacity="${E(e,4.6,4.9)}"><rect x="190" y="1600" width="700" height="130" rx="24" fill="#000" opacity=".7"/>`+tagV(540,1652,['BARRILES DIARIOS A CHINA'],1,32,'#c8d6ea')+tagV(540,1712,[k.toLocaleString('es-ES').replace(/\s/g,'.')],1,58,k>0?'#ff8a3d':'#ff3b4a')+`</g>`;}
+  OV+=stickerV(540,1520,'DEUDA CON CHINA: +10.000 MILLONES $',e-2.4,36,0);
+  if(e>4.6){const k=Math.round(688000*(1-ease(E(e,4.8,6.0))));OV+=`<g opacity="${E(e,4.6,4.9)}"><rect x="190" y="1600" width="700" height="130" rx="24" fill="#000" opacity=".7"/>`+tagV(540,1652,['BARRILES DIARIOS A CHINA · '+(e<5.0?'FIN DE 2025':'2026')],1,28,'#c8d6ea')+tagV(540,1712,[k.toLocaleString('es-ES').replace(/\s/g,'.')],1,58,k>0?'#ff8a3d':'#ff3b4a')+`</g>`;}
   OV+=`</g>`;}
  // ===== 3. PIEZA 2: PANAMA (18-22.4) =====
  if(t>18.0&&t<22.4){const e=t-18.0,o=E(t,18.2,18.6)*(1-E(t,21.6,22.2));
@@ -63,7 +63,7 @@ const S2=t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   // buques que cruzan el canal
   for(let i=0;i<3;i++){const q=.06+(2-i)*.31+.2*E(e,1.4,11.6);const [h,an]=headOf(R,q);OV+=`<g opacity="${E(e,1.6+i*.2,2.3+i*.2)}">`+containerTop(h[0],h[1],140,an,{seed:4+i})+`</g>`;}
   const b=S(BAL),cr=S(CRI);const an=E(t,29.6,30.4);
-  [[cr,'CRISTÓBAL','LADO ATLÁNTICO',-330,-40,1.6],[b,'BALBOA','LADO PACÍFICO',-200,150,2.0]].forEach(([p,nm,sd,dx,dy,d0])=>{const ee=e-d0;if(ee<=0)return;
+  [[cr,'CRISTÓBAL','LADO ATLÁNTICO',130,-10,1.6],[b,'BALBOA','LADO PACÍFICO',-270,130,2.0]].forEach(([p,nm,sd,dx,dy,d0])=>{const ee=e-d0;if(ee<=0)return;
    OV+=reticle(p[0],p[1],ee-.1)+pulseV(p[0],p[1],t,an>0?'#7b8190':'#ff3b4a',70)+pieceTag(p,[p[0]+dx+160,p[1]+dy],an>0?'pa':'hk',0,scramble(nm,ee-.6,.8),ee,34,36)+tagV(clamp(p[0]+dx+160,200,880),p[1]+dy+62,[sd],ee-.6,26,'#bfe3ff');
    if(an>0)OV+=`<g transform="translate(${p[0]},${p[1]})" opacity="${an}"><circle r="30" fill="#000" opacity=".55"/><path d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#ff3b4a" stroke-width="7" stroke-linecap="round"/></g>`;});
   const mid=S([-79.8,9.17]);OV+=nameV(mid[0]-170,mid[1]+20,'LAGO GATÚN',e-1.8,30,'#bfe3ff');
