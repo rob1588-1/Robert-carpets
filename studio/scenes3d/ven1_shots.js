@@ -19,15 +19,13 @@ const WK=[mkWake(260,40),mkWake(200,34),mkWake(120,22),mkWake(120,22)];WK.forEac
 [CV,LHD,...DD].forEach(o=>o.traverse(m=>{if(m.isMesh&&m.material&&m.material.fog!==undefined)m.material.fog=false;}));
 HELI.forEach(h=>h.visible=false);SUB.visible=ARR.visible=false;
 //@CITY
-const CUTS=[0,1.5,2.8,4.4,6.15];
-const SHOTS=[t=>fleetA(t,1.5),t=>deckB(t,1.3),t=>cityA(t,1.6),t=>cityB(t,1.75)]; // flota, despegue, cruce del Avila, sobre los edificios
+const CUTS=[0,1.1,2.1,3.6];
+const SHOTS=[t=>deckB(t,1.5),t=>cityA(t+.2,1.7),t=>cityB(t,1.8)]; // despegue (con la flota), cruce del Avila, sobre los edificios
 function shotAt(t){let i=0;while(i<CUTS.length-2&&t>=CUTS[i+1])i++;return [i,t-CUTS[i]];}
 const ov=document.getElementById('ov');
 function labels(i,lt,t){let o='';
- if(i==0){const a=proj(CV.position.clone().add(V3(0,.5,0))),b=proj(LHD.position.clone().add(V3(0,.4,0)));
-  o+=flagC(a[0],a[1]-85,38,'us',lt-.2)+lab(a[0],a[1]-145,'PORTAAVIONES',lt-.25,34)+flagC(b[0],b[1]-85,38,'us',lt-.4)+lab(b[0],b[1]-145,'USS IWO JIMA',lt-.45,34);}
- if(i==1)o+=lab(540,1560,'HELICÓPTEROS MH-60',lt-.2,56,'#ffd21a');
- if(i==2){const q=proj(V3(6,10,-12));o+=lab(clamp(q[0],250,830),clamp(q[1],700,1500),'CARACAS',lt-.35,76);}
+ if(i==0){const a=proj(CV.position.clone().add(V3(0,.5,0)));o+=flagC(a[0],a[1]-80,36,'us',lt-.05)+lab(a[0],a[1]-135,'PORTAAVIONES',lt-.1,34)+lab(540,1560,'HELICÓPTEROS MH-60',lt-.1,56,'#ffd21a');}
+ if(i==1){const q=proj(V3(6,10,-12));o+=lab(clamp(q[0],250,830),clamp(q[1],700,1500),'CARACAS',lt-.1,76);}
  return o;}
 function render(t){const [i,lt]=shotAt(t);SHOTS[i](lt);AX.clearRect(0,0,W,H);AX.drawImage(R.domElement,0,0,W,H);ov.innerHTML=labels(i,lt,t);}
 (function wait(){if(pend>0||!document.fonts){setTimeout(wait,60);return;}document.fonts.load('700 64px Oswald').then(()=>document.fonts.ready).then(()=>{render(0);window.READY=true;});})();

@@ -75,6 +75,6 @@ const S2=t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   OV+=`</g>`;}
  return ocean()+`<g transform="${camT(c)}">${M}</g>`+vignette()+OV;};
 setScene(t=>{const a=t<5.4?1:t<16.4?Math.max(1-E(t,5.4,5.45),E(t,16.3,16.4)):1;let o=a>0?`<g opacity="${a}">${S2(tm(t))}</g>`:'';
- if(t>5.4&&t<11.6){const e=t-5.4,k=1;o+=`<g opacity="${k}">`+topBand(1,470)+bigT(540,250,['3 DE ENERO DE 2026'],e+.1,[80],['#fff'])+tagV(540,345,['DE NOCHE'],e-.2,50,'#9fc4ff')+`</g>`;}
+ if(t>5.4&&t<11.6){const e=t-5.4,k=1;o+=`<g opacity="${k}">`+topBand(1,470)+bigT(540,250,['3 DE ENERO DE 2026'],e+.2,[80],['#fff'])+tagV(540,345,['DE NOCHE'],e-.05,50,'#9fc4ff')+`</g>`;}
  return o;});
 whenReady(['assets/world2_day.jpg','assets/carib_day.jpg','assets/pan_hls.jpg','assets/photos/maduro_iwojima.jpg']);
