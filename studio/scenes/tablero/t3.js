@@ -76,10 +76,10 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
  if(t>32.4){const e=t-32.4,o=E(t,32.5,33.0);
   // escudo alrededor de la isla
   const c0=S([-41,72.5]);const rr=520*c.z/.33*.92;const us=ease(E(e,.4,1.8));
-  OV+=`<g opacity="${o}"><ellipse cx="${c0[0]}" cy="${c0[1]}" rx="${rr*.78}" ry="${rr}" fill="#3da5ff" fill-opacity="${.05*us}" stroke="#3da5ff" stroke-width="6" stroke-dasharray="${us*4000} 4000" opacity=".9"/>`;
+  OV+=`<g opacity="${o}"><ellipse cx="${c0[0]}" cy="${c0[1]}" rx="${rr*.95}" ry="${rr}" fill="#3da5ff" fill-opacity="${.05*us}" stroke="#3da5ff" stroke-width="6" stroke-dasharray="${us*4000} 4000" opacity=".9"/>`;
   // buque chino que llega desde el norte y se frena en el escudo
-  const a=S([-14,81.0]),b=[c0[0]+rr*.78*Math.cos(-.9),c0[1]+rr*Math.sin(-.9)];const q=ease(E(e,1.0,3.4));const pp=[lerp(a[0],b[0],q)+30*(1-q),lerp(a[1],b[1],q)];const an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
-  OV+=`<path d="M${a[0]} ${a[1]} L${pp[0]} ${pp[1]}" stroke="#ff3b4a" stroke-width="4" stroke-dasharray="12 9" opacity=".8"/>`+destroyerTop(pp[0],pp[1],150,an,{flag:'cn',wake:q<1?.6:0})+(e>1.2?tagV(pp[0]-20,pp[1]+90,['BUQUE CHINO'],e-1.2,26,'#ff8a8a'):'');
+  const a=S([8,77.5]),b=[c0[0]+rr*.95*Math.cos(-.35)+40,c0[1]+rr*Math.sin(-.35)];const q=ease(E(e,1.0,3.4));const pp=[lerp(a[0],b[0],q)+30*(1-q),lerp(a[1],b[1],q)];const an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+  OV+=`<path d="M${a[0]} ${a[1]} L${pp[0]} ${pp[1]}" stroke="#ff3b4a" stroke-width="4" stroke-dasharray="12 9" opacity=".8"/>`+destroyerTop(pp[0],pp[1],150,an,{flag:'cn',wake:q<1?.6:0})+(e>1.2?tagV(Math.min(pp[0],950),pp[1]+90,['BUQUE CHINO'],e-1.2,26,'#ff8a8a'):'');
   if(e>3.4)OV+=burstV(b[0],b[1],E(e,3.4,4.0),'#3da5ff',90)+Xmark(pp[0],pp[1]-60,E(e,3.5,3.8),28);
   OV+=flagCirc(c0[0],c0[1]+40,54,'nato',e-1.6)+tagV(c0[0],c0[1]+130,['OTAN'],e-1.8,40,'#fff');
   OV+=topBand(1,500)+tagV(540,225,['NINGÚN EJÉRCITO'],e-.1,62,'#fff')+bigT(540,340,['DE FUERA DE LA OTAN'],e-.4,[66],['#3da5ff']);

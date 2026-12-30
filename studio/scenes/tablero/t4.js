@@ -20,7 +20,7 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
  M+=natMap('world',1,0);
  const cb=(1-E(t,24.6,25.6));if(cb>0)M+=natMap('carib',cb);
  if(t>5.4&&t<12.4)M+=hudMap('carib',E(t,5.6,6.4)*(1-E(t,11.6,12.4)));
- const nO=E(t,12.2,13.2)*(1-E(t,17.4,18.6));if(nO>0)M+=mapImg('caribN',nO*(1-.75*E(t,15.0,16.4)));
+ const nO=E(t,12.2,13.2)*(1-E(t,17.4,18.6));if(nO>0){M+=mapImg('caribN',nO)+`<rect x="${P([-120,0])[0]}" y="${P([-80,0])[1]-1}" width="4000" height="3000" fill="#05060d" opacity="${nO}"/>`;const ap=E(t,14.9,15.5)*nO;if(ap>0)M+=`<path d="${CU}" fill="#04060c" opacity="${.93*ap}"/>`;} // se apagan solo las luces de Cuba
  if(t>31.2)M+=natMap('asia',E(t,31.4,32.4));
  // ===== 0. PIEZA 5: CUBA A 150 KM DE FLORIDA (0-5.6) =====
  const cF=E(t,.5,1.4)*(1-E(t,5.0,5.8))+0;if(cF>0)M+=flagFill('Cuba','cu',.6*cF);
@@ -50,7 +50,7 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
   if(cut>0){const m=R[Math.round(R.length*.55)];OV+=burstV(m[0],m[1],cut,'#ff3b4a',80)+Xmark(m[0],m[1],cut,34);}
   const v=S([-66.5,8.6]);OV+=flagCirc(v[0],v[1],42,'ve',e-.3)+nameV(v[0],v[1]+70,'VENEZUELA',e-.4,30);
   OV+=topBand(1,470)+tagV(540,235,['WASHINGTON'],e-.2,56,'#fff')+bigT(540,345,['LE CORTÓ EL PETRÓLEO'],e-.5,[70],['#ffb020']);
-  if(e>3.4)OV+=stampV(540,1600,'CUBA SE APAGA',e-4.0,'#ff3b4a',0,60);
+  OV+=stampV(540,1700,'CUBA SE APAGA',e-3.0,'#ff3b4a',0,56);
   OV+=`</g>`;}
  // ===== 3. EL ATAQUE A LA HABANA: PRIMERA VEZ DESDE 1961 (18.4-25) =====
  if(t>18.6&&t<25.4){const e=t-18.6,o=E(t,18.8,19.3)*(1-E(t,23.8,24.3));const h=S(HAV);
@@ -61,8 +61,8 @@ setScene(t=>{const c=camX(t);const S=(ll,dx=0)=>{const p=P(ll);return [Wd/2+(p[0
    if(q>=1)OV+=fireballV(b[0],b[1],Math.min(E(e,2.2+i*.35,6.0+i*.35),.75),130,i+2);}
   OV+=pulseV(h[0]+10,h[1],t,'#ff3b4a',120)+nameV(h[0]-200,h[1]+160,'LA HABANA',e-.4,40);
   OV+=nameV(h[0]+190,h[1]-60,'ASTILLERO MILITAR',e-2.6,30,'#ffd60a');
-  OV+=topBand(1,470)+bigT(540,250,['28 DE DICIEMBRE'],e-.1,[80],['#fff'])+tagV(540,350,['BOMBARDEA LA HABANA'],e-.5,52,'#ff5a5a');
-  OV+=stampV(540,1380,'PRIMERA VEZ DESDE 1961',e-3.0,'#ff3b4a',0,54);
+  OV+=topBand(1,470)+bigT(540,250,['28 DE DICIEMBRE'],e-.1,[80],['#fff'])+tagV(540,350,['EE. UU. BOMBARDEA LA HABANA'],e-.5,48,'#ff5a5a');
+  OV+=stampV(540,1380,'PRIMERA VEZ DESDE 1961',e-3.0,'#ff3b4a',0,47);
   if(e>4.2){const k=back(E(e,4.2,4.6));OV+=`<g transform="translate(540 1640) scale(${k})"><rect x="-400" y="-90" width="800" height="180" rx="24" fill="#000" opacity=".78" stroke="#ffd60a" stroke-width="3"/>`+tagV(0,-12,['«NO HEMOS TERMINADO»'],1,54,'#fff')+tagV(0,50,['— TRUMP'],1,32,'#ffd60a')+`</g>`;}
   OV+=`</g>`;}
  // ===== 4. JUNTA TODO: EL PLAN (25.2-31.4) =====
