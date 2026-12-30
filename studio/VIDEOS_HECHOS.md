@@ -35,5 +35,16 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 - Submarino Borei bajo el hielo: 16 misiles Bulava, ruta por el Polo, radares de Alaska (Short 3D + trozo del video IA del usuario, 23-dic-2026; textos en `narracion/submarino_hielo_textos.md`)
 - Video LARGO (6:36): «China, Rusia, Irán y Corea del Norte: el eje que desafía a Estados Unidos (CRINK)» — Facebook y YouTube, 25-dic-2026 (textos en `narracion/crink_youtube.txt`, portada `portadas/CRINK_portada.jpg`)
 - Cómo se defiende un portaaviones de EE. UU. (Short 3D, 1:23): 12 misiles, curva de la Tierra, Hawkeye, SM-6, Aegis frente a Irán, ESSM, señuelo Nulka, Phalanx, 96 tubos, China — Facebook, 26-dic-2026 (textos en `narracion/portaaviones_defensa_textos.md`, portada `portadas/CSG_portada.jpg`)
+## Hechos del 23 al 30-dic-2026 (tienen narración o escenas aquí; no repetir el tema aunque falte confirmar si se subieron)
+- EE. UU. rodea a China: cerco de bases e islas (`narracion/eeuu_rodea_china.txt`)
+- China e India (`narracion/china_india.txt`)
+- Los 5 países que Rusia protege más (subido a Facebook y YouTube)
+- Países que ya no existen, parte 1
+- Karl Bushby: a pie desde Chile hasta Inglaterra
+- La batalla por el Ártico: Yamal, Alaska, Groenlandia, rompehielos
+- Espías chinos y rusos en Cuba: Bejucal, Lourdes
+- Pangea: cómo se separaron los continentes
+- El tablero contra China: Venezuela, Panamá, Irán, Groenlandia, Cuba, Taiwán
+
 ## EN ESPERA (ideas del usuario, 21-dic-2026; hacer cuando él diga)
 - Cómo Corea del Norte se salta las sanciones
