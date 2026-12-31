@@ -1,4 +1,6 @@
-//CUTS=[0,2.9,9.9,13.6,16.9,20.2,22.8,24.5]
+//CUTS=[0,.5,11.4,19.1,19.2,23.1,26.4,29.6]
+//WARP={1:[[0,0],[6.2,3.1],[9.9,6.35],[10.9,7]],4:[[0,0],[3.9,3.3]],5:[[0,0],[3.3,2.6]],6:[[0,0],[3.2,2.4]]}
+// (tomas 0 y 3 ya no se usan: el barco llega en la 1 y la escolta entra en la 2)
 //PARTS=cerco_comun,cerco_modelos,cerco_modelos2
 // ===== 2. ASFIXIAR A TAIWÁN · mar y puerto: 0 llega el barco de gas · 1 once tanques, once días · 2 el barco de gas va hacia Taiwán · 3 a su lado EE. UU. · 4 el dedo en el botón · 5 si lo deja pasar · 6 si dispara =====
 // ---- terminal de gas con once tanques cortados
@@ -62,10 +64,11 @@ const SHOTS=[
  // 0 · compra afuera casi toda su energía: llega un barco de gas
  t=>{TM.go(t+5);for(let i=0;i<11;i++)TM.lev(i,1);TM.lng.visible=true;TM.lng.position.set(lerp(20,95,t/2.9),0,-20);const u=ease(t/3.1);TM.at(V3(lerp(410,350,u),lerp(34,62,u),lerp(250,285,u)),V3(lerp(80,60,u),lerp(36,34,u),lerp(-60,-90,u)),46);return [[TM.s,TM.cam]];},
  // 1 · once tanques, once días
- t=>{TM.go(t+12);TM.lng.visible=false;for(let i=0;i<11;i++){const e=t-3.15-i*.29;TM.lev(i,1-ease(clamp(e/.55,0,1)));}
+ t=>{TM.go(t+12);TM.lng.visible=true;TM.lng.position.set(720,0,-88);for(let i=0;i<11;i++){const e=t-3.15-i*.29;TM.lev(i,1-ease(clamp(e/.55,0,1)));}
   const u=ease(clamp(t/3.0,0,1)),v=ease(clamp((t-3.0)/3.4,0,1));TM.at(mix(mix(V3(-560,95,70),V3(-330,120,130),u),V3(0,215,545),v),mix(mix(V3(-420,30,-200),V3(-150,34,-205),u),V3(0,6,-190),v),lerp(46,53,v));return [[TM.s,TM.cam]];},
- // 2 · un barco cargado de gas va hacia Taiwán
- t=>{SE.go(t+8);SE.L.position.set(t*13,SE.L.position.y,0);SE.TWN.visible=true;SE.TWN.position.set(11500,-60,0);const u=ease(t/3.9);SE.at(V3(lerp(-330,-250,u)+t*13,lerp(64,96,u),lerp(190,150,u)),V3(lerp(150,420,u)+t*13,lerp(34,44,u),lerp(0,-20,u)),42);return [[SE.s,SE.cam]];},
+ // 2 · un barco cargado de gas va hacia Taiwán y a su lado aparece un barco de guerra de Estados Unidos (una sola toma)
+ t=>{SE.go(t+8);const X=t*13;SE.L.position.set(X,SE.L.position.y,0);SE.TWN.visible=true;SE.TWN.position.set(11500,-60,0);SE.U.visible=true;SE.U.position.set(lerp(-60,45,ease(t/7.7))+X,SE.U.position.y,140);const u=ease(clamp((t-1.2)/6.0,0,1)),q=(a,b,c)=>a.clone().multiplyScalar((1-u)*(1-u)).addScaledVector(b,2*u*(1-u)).addScaledVector(c,u*u);
+  SE.at(q(V3(-340+t*8,74,96),V3(-150,150,430),V3(238,24,266)).add(V3(X,0,0)),q(V3(330,40,-10),V3(190,30,30),V3(44,22,104)).add(V3(X,0,0)),43);return [[SE.s,SE.cam]];},
  // 3 · a su lado, un barco de guerra de Estados Unidos
  t=>{SE.go(t+16);SE.L.position.set(t*13,SE.L.position.y,0);SE.TWN.visible=true;SE.TWN.position.set(11500,-60,0);SE.U.visible=true;SE.U.position.set(lerp(-70,40,t/3.3)+t*13,SE.U.position.y,140);const u=ease(t/3.4);SE.at(V3(lerp(195,235,u)+t*13,lerp(15,24,u),lerp(238,262,u)),V3(lerp(20,45,u)+t*13,lerp(24,22,u),lerp(110,100,u)),44);return [[SE.s,SE.cam]];},
  // 4 · enfrente, un capitán chino con el dedo en el botón
@@ -82,8 +85,8 @@ const SHOTS=[
 ];
 function labels(i,t){let o='';
  if(i==0)o+=big('COMPRA AFUERA CASI TODA SU ENERGÍA',960,985,t-.5,84);
- if(i==1){const L=TM.TK.map(k=>k.G.position.clone().add(V3(0,TM.HT+34,0)));L.forEach((p,k)=>{const e=t-3.15-k*.29;const [x,y,z]=proj(p,TM.cam);if(z<1&&t>2.9){const c=e>.3?'#ff4a34':'#fff';o+=txt(String(k+1),x,y,58,c,fade(t-2.9-k*.03));}});o+=big('GAS: CASI LA MITAD DE SU ELECTRICIDAD',960,985,t<3.0?t-.8:0,80);const n=clamp(Math.floor((t-3.15)/.29)+1,0,11);if(t>3.1)o+=big(n<11?'DÍA '+Math.max(1,n):'ONCE DÍAS',960,985,n<11?1:t-6.05+.01,n<11?112:140);}
- if(i==2)o+=big('UN BARCO CARGADO DE GAS',960,985,t-.9,92)+name(V3(SE.L.position.x+9000,900,-600),'TAIWÁN',t-.5,58,'#fff',SE.cam,-40);
+ if(i==1){o+=big('COMPRA AFUERA CASI TODA SU ENERGÍA',960,985,RT<3.2?RT-.4:0,84);const L=TM.TK.map(k=>k.G.position.clone().add(V3(0,TM.HT+34,0)));L.forEach((p,k)=>{const e=t-3.15-k*.29;const [x,y,z]=proj(p,TM.cam);if(z<1&&t>2.9){const c=e>.3?'#ff4a34':'#fff';o+=txt(String(k+1),x,y,58,c,fade(t-2.9-k*.03));}});o+=big('GAS: CASI LA MITAD DE SU ELECTRICIDAD',960,985,RT<6.1?RT-3.3:0,80);const n=clamp(Math.floor((t-3.15)/.29)+1,0,11);if(t>3.1)o+=big(n<11?'DÍA '+Math.max(1,n):'ONCE DÍAS',960,985,n<11?1:t-6.05+.01,n<11?112:140);}
+ if(i==2){o+=big('UN BARCO CARGADO DE GAS',960,985,t<3.6?t-.6:0,92);if(t<3.4)o+=name(V3(SE.L.position.x+9000,900,-600),'TAIWÁN',t-.4,58,'#fff',SE.cam,-40);o+=flag('us',150,140,t-3.9,1.35)+big('ESCOLTADO POR ESTADOS UNIDOS',960,985,t-4.0,88);}
  if(i==3){o+=flag('us',150,140,t-.4,1.35);o+=big('ESCOLTADO POR ESTADOS UNIDOS',960,985,t-.6,88);}
  if(i==4){o+=flag('cn',150,140,t-.2,1.35);o+=big('EL DEDO EN EL BOTÓN',960,985,t-1.7,104);}
  if(i==5)o+=big('SI LO DEJA PASAR',960,862,t-.15,84)+big('SE ACABÓ EL CERCO',960,1000,t-1.2,112);

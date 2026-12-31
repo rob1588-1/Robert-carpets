@@ -1,0 +1,2 @@
+// ===== ritmo pausado: se pone al final de cada archivo de tomas (//END=cerco_ritmo) =====
+let RT=0;const _lb=labels;function setWarp(W0){const w=(i,t)=>{const p=W0[i];if(!p)return t;for(let k=1;k<p.length;k++)if(t<=p[k][0]||k==p.length-1){const a=p[k-1],b=p[k];return a[1]+(t-a[0])/(b[0]-a[0])*(b[1]-a[1]);}return t;};SHOTS.forEach((f,i)=>{SHOTS[i]=t=>{RT=t;return f(w(i,t));};});labels=(i,t)=>{RT=t;return _lb(i,w(i,t));};}
