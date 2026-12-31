@@ -2,7 +2,7 @@
 # uso: python3 scenes3d/mk_vert.py p3a p3b foto …  ->  vert_p3a.html …   (Wc por página en WC)
 import sys,re
 # ancho visible y desplazamiento por toma: página -> {toma:(Wc,dx)}
-WC={'p3a':{1:(1720,60)},'p3b':{4:(1640,-60)},'p5a':{0:(1660,0),2:(1800,0),3:(1780,0),4:(1780,0)},'p5b':{4:(1840,20)},'p2b':{2:(1800,0),4:(1500,0)},'p2c':{4:(1800,0)}}
+WC={'p3a':{1:(1760,150)},'p3b':{4:(1640,-60)},'p5a':{0:(1660,0),2:(1800,0),3:(1780,0),4:(1780,0)},'p5b':{4:(1840,20)},'p2b':{2:(1800,0),4:(1500,0)},'p2c':{4:(1800,0)}}
 for n in sys.argv[1:]:
     s=open(f'cerco_{n}.html').read();Wc=1400;TW='const VT_=%s;let vW=1400,vH=2489,vX=260,vY=-704;function vset(i){const q=VT_[i]||[1400,0];vW=q[0];vH=vW*1920/1080;vX=(1920-vW)/2+q[1];vY=(1080-vH)/2;const e=document.getElementById("ov");e.setAttribute("viewBox",[vX,vY,vW,vH].join(" "));}\n'%str({k:list(v) for k,v in WC.get(n,{}).items()});Hc=round(Wc*1920/1080);ox=(1920-Wc)//2;oy=(1080-Hc)//2
     def r(a,b,c=1):
@@ -11,8 +11,8 @@ for n in sys.argv[1:]:
     BIG='''
 {const c0=document.createElement('canvas').getContext('2d'),K=()=>vW/1400,LIM=()=>vW-110;const _b=big;
 big=function(s,x,y,e,sz,col,a){if(e<=0)return '';if(a&&a!='middle')return _b(s,x,y,e,sz,col,a);const Z=Math.abs(x-960)>20&&vW>1500?sz*1.05:sz*1.12*K();c0.font='700 '+Z+'px Oswald';const w=q=>c0.measureText(q).width+q.length*Z*.05;
- if(w(s)<=LIM())return _b(s,960+(x-960)*(vW<1500?.75:1),y,e,Z,col);const P=s.split(' ');let m=1e9,k=1;for(let i=1;i<P.length;i++){const q=Math.max(w(P.slice(0,i).join(' ')),w(P.slice(i).join(' ')));if(q<m){m=q;k=i;}}
- const f=Math.min(1,LIM()/m);if(y==840)y=875;else if(y>400&&y<900)y-=Z*f*1.2;return _b(P.slice(0,k).join(' '),960,y,e,Z*f,col)+_b(P.slice(k).join(' '),960,y+Z*f*1.2,e,Z*f,col);};
+ if(y==870)y=840;if(w(s)<=LIM())return _b(s,960+(x-960)*(vW<1500?.75:1),y,e,Z,col);const P=s.split(' ');let m=1e9,k=1;for(let i=1;i<P.length;i++){const q=Math.max(w(P.slice(0,i).join(' ')),w(P.slice(i).join(' ')));if(q<m){m=q;k=i;}}
+ const f=Math.min(1,LIM()/m);if(y==840&&s[0]!="D"&&s[0]!="E"||s=="ESCRÍBELO EN LOS COMENTARIOS")y=875;else if(y>400&&y<900)y-=Z*f*1.2+34;return _b(P.slice(0,k).join(' '),960,y,e,Z*f,col)+_b(P.slice(k).join(' '),960,y+Z*f*1.2,e,Z*f,col);};
 num=function(){return '';};if(typeof icon!='undefined'){const _i=icon;icon=function(k,x,y,e,st,z){return x<300&&y<300?%s:_i(k,x,y,e,st,z);};}}
 '''%("''" if n=='foto' else '_i(k,vX+vW/2,vY+vH*.262,e,st,(z||1)*1.15*vW/1400)')
     if n=='foto':
