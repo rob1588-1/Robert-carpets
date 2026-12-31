@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageFilter
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'MapResearchBot/1.0'}
-CF={'ryukyu':(121.5,131.5,29.5,22.5,4500,8,.5),'ancho':(96,156,50,-3,6000,7,1.0),'taiwan':(117,125,27,20.6,4000,9,.55),'hawai':(-158.9,-157.1,22.0,20.9,4000,11,.25),'pacifico':(104,246,60,-6,6000,6,1.6)}  # pacifico cruza el meridiano 180
+CF={'ryukyu':(121.5,131.5,29.5,22.5,4500,8,.5),'ancho':(96,156,50,-3,6000,7,1.0),'taiwan':(117,125,27,20.6,4000,9,.55),'hawai':(-158.9,-157.1,22.0,20.9,4000,11,.25),'pacam':(104,262,60,-6,6400,6,1.6),'pacifico':(104,246,60,-6,6000,6,1.6)}  # pacifico cruza el meridiano 180
 n=sys.argv[1];L0,L1,A0,A1,Wp,Z,ZF=CF[n]
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(a)/2)))
 Hp=round(Wp*(my(A0)-my(A1))/(L1-L0));print(Wp,Hp)
@@ -16,7 +16,7 @@ def get(u):
     raise err
 M=20037508.342789/180
 def gibs(layer,fmt='image/jpeg'):
-    out=Image.new('RGB',(Wp,Hp));nx=ny=3;XS=[Wp*i//3 for i in range(4)] if L1<=180 else [0,round(Wp*38/142),round(Wp*76/142),round(Wp*109/142),Wp]
+    out=Image.new('RGB',(Wp,Hp));nx=ny=3;XS=[Wp*i//3 for i in range(4)] if L1<=180 else [0]+[round(Wp*k/(L1-L0)) for k in (38,76,76+(L1-180)/2)]+[Wp]
     def one(q):
         i,j=q;x0,x1=XS[i],XS[i+1];wr=360 if L0+(L1-L0)*(x0+1)/Wp>180 else 0;y0,y1=Hp*j//ny,Hp*(j+1)//ny
         f=lambda x:max(-180,min(180,L0+(L1-L0)*x/Wp-wr))*M;g=lambda y:(my(A0)-(my(A0)-my(A1))*y/Hp)*M

@@ -3,7 +3,7 @@ import json,math,sys
 import numpy as np
 from PIL import Image,ImageDraw
 n_=sys.argv[1] if len(sys.argv)>1 else 'ancho'
-L0,L1,A0,A1,W,H=(96,156,50,-3,6000,6091) if n_=='ancho' else (104,246,60,-6,6000,0)
+L0,L1,A0,A1,W,H=(96,156,50,-3,6000,6091) if n_=='ancho' else (104,262,60,-6,6400,0) if n_=='pacam' else (104,246,60,-6,6000,0)
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(max(-85,min(85,a)))/2)))
 m0,m1=my(A0),my(A1);H=H or round(W*(m0-m1)/(L1-L0));px=lambda q:((q[0]-L0)/(L1-L0)*W,(m0-my(q[1]))/(m0-m1)*H)
 T=json.load(open('node_modules/world-atlas/countries-10m.json'));s,t=T['transform']['scale'],T['transform']['translate'];A=[]
@@ -17,7 +17,7 @@ def ring(r):
         a=A[i] if i>=0 else A[~i][::-1];o+=a if not o else a[1:]
     return o
 IM=[Image.new('L',(W,H)) for _ in range(3)];D=[ImageDraw.Draw(i) for i in IM]
-AL={'Japan','South Korea','Taiwan','Philippines'} if n_=='ancho' else {'United States of America'}
+AL={'Japan','South Korea','Taiwan','Philippines'} if n_=='ancho' else {'United States of America','Taiwan'} if n_=='pacam' else {'United States of America'}
 for g in T['objects']['countries']['geometries']:
     if g['type'] is None or 'arcs' not in g:continue
     P=[g['arcs']] if g['type']=='Polygon' else g['arcs'];n=g['properties']['name'];k=0 if n in('China','Hong Kong','Macao') else 1 if n in AL else None
