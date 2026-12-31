@@ -1,0 +1,9 @@
+// título fijo de arriba y tarjeta final (portada del largo) de cada Short -> out/short_X_top.png, out/short_X_fin.png
+const {chromium}=require('playwright');const fs=require('fs');const J=JSON.parse(fs.readFileSync('out/short_textos.json'));
+const FF='@font-face{font-family:Oswald;font-weight:700;src:url(data:font/ttf;base64,'+fs.readFileSync('assets/Oswald-700.ttf').toString('base64')+')}';
+const T=(s,y,z,c)=>`<text class="t" x="540" y="${y}" font-size="${z}" fill="${c}" text-anchor="middle" style="paint-order:stroke;stroke:#000;stroke-linejoin:round;stroke-width:${z*.12}px" filter="url(#s)">${s}</text>`;
+const pg=b=>`<style>${FF}body{margin:0;background:transparent}text{font-family:Oswald;font-weight:700}</style><svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"><defs><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity=".8"/></filter></defs>${b}</svg>`;
+(async()=>{const b=await chromium.launch();for(const n in J){const [[a,c],[d,e]]=J[n];for(const [k,h] of [['top',T(a,235,74,'#fff')+T(c,362,112,'#ffd21a')],['fin',T(d,235,74,'#fff')+T(e,362,86,'#ffd21a')+`<g filter="url(#s)"><rect x="52" y="516" width="976" height="556" rx="22" fill="#fff"/></g><clipPath id="c"><rect x="62" y="526" width="956" height="536" rx="14"/></clipPath><image clip-path="url(#c)" x="62" y="526" width="956" height="538" href="data:image/jpeg;base64,${fs.readFileSync('portadas/CERCO_portada.jpg').toString('base64')}"/>`]]){
+ const p=await b.newPage({viewport:{width:1080,height:1920}});await p.setContent(pg(h));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+ await p.evaluate(()=>document.querySelectorAll('.t').forEach(e=>{const w=e.getBoundingClientRect().width;if(w>980)e.setAttribute('font-size',e.getAttribute('font-size')*980/w);}));
+ await p.screenshot({path:`out/short_${n}_${k}.png`,omitBackground:true});await p.close();}}await b.close();})();
