@@ -66,7 +66,7 @@ const MD=(()=>{const s=new THREE.Scene();lights(s);const sky=mkSky();s.add(sky);
 const HM=[[0,-30,2.0],[1,20,2.35],[2,-40,2.6],[3,0,2.85],[0,45,2.55],[1,-60,2.9],[2,40,3.1]];
 const SHOTS=[
  // 0 · segunda: romper las pistas (foto real de Kadena)
- t=>{KD.go();KH.forEach(o=>{const e=t-o.t;o.b(clamp((e+.7)/.7,0,1),.30,16);o.h(o.p,e,8);o.c.visible=e>0;const z=eo(clamp(e/.25,0,1));o.c.scale.setScalar(z+.001);});const u=ease(t/5.8);KD.at(mix(V3(-40,330,350),V3(-150,150,215),u),mix(V3(-20,0,0),V3(5,0,10),u),lerp(46,44,u));return [[KD.s,KD.cam]];},
+ t=>{KD.go();KH.forEach(o=>{const e=t-o.t;o.b(clamp((e+.7)/.7,0,1),.30,16);o.h(o.p,e,8);o.c.visible=e>0;const z=eo(clamp(e/.25,0,1));o.c.scale.setScalar(z+.001);});const u=ease(t/5.8);KD.at(mix(V3(-62,300,330),V3(-104,232,285),lerp(t/5.8,u,.35)),mix(V3(-14,0,2),V3(0,0,8),lerp(t/5.8,u,.35)),45);return [[KD.s,KD.cam]];},
  // 1 · si la pista tiene un cráter, el avión más caro del mundo es un adorno
  t=>{RW.CR.visible=true;RW.HF.forEach(f=>f(V3(0,0,0),-1,1));RW.SMK(V3(9,.3,-2),t+2.4,1.5);RW.F.forEach((f,i)=>{f.visible=i<3;f.position.set([34,54,74][i],0,[4,-9,8][i]);f.rotation.y=Math.PI+[.16,-.1,.08][i];f.rotation.z=0;});const u=ease(t/8.6);RW.at(mix(V3(-19,3.0,13),V3(17,4.4,19),u),mix(V3(12,1.6,0),V3(36,2.2,-1),u),lerp(50,40,u));return [[RW.s,RW.cam]];},
  // 2 · el asesino de Guam
