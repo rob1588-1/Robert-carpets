@@ -57,7 +57,7 @@ La voz aún no está grabada: falta el permiso del usuario. Al grabarla, cada to
 1:57.3  Y de gas natural, el que mueve casi la mitad de su electricidad, guarda para unos once días.
 2:04.0  Piénsalo.
 2:04.4  Once días.
-2:05.1  Después, ciudades a oscuras.
+2:05.1  Después, empiezan los apagones.
 2:06.6  Y ahí el problema deja de ser de ellos y pasa a ser tuyo.
 2:11.8  Porque en esa isla se fabrican casi todos los chips más avanzados del planeta.
 2:17.0  Sin ellos no hay teléfonos nuevos, ni carros, ni computadoras.
@@ -211,4 +211,4 @@ La voz aún no está grabada: falta el permiso del usuario. Al grabarla, cada to
 8:05.8  ¿vas, o te quedas mirando?
 8:07.5  Escríbeme una sola palabra: voy, o me quedo.
 
-final 490.1 s
+final 495.5 s (la pregunta final se mantiene unos 5 s más)

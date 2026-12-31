@@ -1,6 +1,6 @@
 # «5 maneras de romper el cerco»: video de prueba SIN VOZ (31-dic-2026)
 
-8:10, 16:9. Hojas con un cuadro cada 3 s. `voz.txt` = narración PREVISTA con su segundo aproximado (la voz no está grabada). Narración y HOJA DE DATOS con fuentes: `studio/narracion/china_5maneras.txt`.
+8:15, 16:9 (hojas de la versión 2, ya corregida). Hojas con un cuadro cada 3 s. `voz.txt` = narración PREVISTA con su segundo aproximado (la voz no está grabada). Narración y HOJA DE DATOS con fuentes: `studio/narracion/china_5maneras.txt`.
 
 Empieza cada parte: entrada 0:00 · parte 1 0:29 · parte 2 1:36 · parte 3 3:13 · parte 4 5:39 · parte 5 6:41.
 
