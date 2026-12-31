@@ -1,7 +1,7 @@
 //CUTS=[0,2.4,4.6,7.7]
 // ===== ENTRADA (tercera y cuarta manera): Pearl Harbor 1941 · Hiroshima y Nagasaki · la última guerra =====
-['day','land','h'].forEach(q=>{ld('H'+q,`crc_hawai_${q}.${q=='day'?'jpg':'png'}`,1);ld('P'+q,`crc_pacifico_${q}.${q=='day'?'jpg':'png'}`,1);});ld('Pmask','crc_pacifico_mask.png',1);
-const HW=mkMap('H',22.0,20.9,-158.9,-157.1,40,6.4,560),PC=mkMap('P',60,-6,104,246,1.25,1.5,700);
+['day','land','h'].forEach(q=>{ld('H'+q,`crc_hawai_${q}.${q=='day'?'jpg':'png'}`,1);ld('P'+q,`crc_pacg_${q}.${q=='day'?'jpg':'png'}`,1);});['mask','pais','paisa'].forEach(q=>ld('P'+q,`crc_pacg_${q}.png`,1));
+const HW=mkMap('H',22.0,20.9,-158.9,-157.1,40,6.4,560),PC=mkMap('P',72,-40,70,300,1.25,1.5,800,[60,-6,104,246]);
 // ---- caza Mitsubishi A6M Zero
 const hinoT=tex(256,64,(g,w,h)=>{g.fillStyle='#b9bca6';g.fillRect(0,0,w,h);g.strokeStyle='rgba(60,62,52,.35)';for(let i=1;i<14;i++){g.beginPath();g.moveTo(i*w/14,0);g.lineTo(i*w/14,h);g.stroke();}});
 const ZM={b:new THREE.MeshStandardMaterial({color:0xb4b8a2,map:hinoT,roughness:.5,metalness:.25,envMap:ENV,envMapIntensity:.5,side:THREE.DoubleSide}),k:new THREE.MeshStandardMaterial({color:0x16181a,roughness:.45,metalness:.4}),g:new THREE.MeshStandardMaterial({color:0x10161a,roughness:.18,metalness:.5,envMap:ENV,envMapIntensity:.5}),r:new THREE.MeshBasicMaterial({color:0xb5121b,toneMapped:false,side:THREE.DoubleSide}),p:new THREE.MeshBasicMaterial({color:0xdddddd,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false})};
@@ -30,12 +30,12 @@ const SHOTS=[
  // 1 · agosto de 1945: Hiroshima y Nagasaki
  t=>{MW.reset(t+10);MW.U0.bd.value=.7;MW.U0.f0.value=48;MW.U0.f1.value=98;M1(HI,t-.12,4.2);M2(NA,t-.85,4.2);const u=t/2.2;const c=MW.xy(33.3,131.4);MW.at(c.clone().add(V3(lerp(3.5,2.4,u),lerp(6.4,5.6,u),lerp(16.5,14.8,u))),c.clone().add(V3(0,2.0,0)),42);return [[MW.s,MW.cam]];},
  // 2 · la última guerra: misiles que cruzan el Pacífico en los dos sentidos
- t=>{PC.go(t);PC.u.cn.value=1;PC.u.al.value=1;PC.u.bd.value=.5;PC.u.f0.value=112;PC.u.f1.value=166;PC.out.material.color.set(0x0a1e38);PC.u.fog.value.setRGB(.07,.12,.22);PC.s.fog.color.setRGB(.085,.13,.23,THREE.SRGBColorSpace);PC.sky.visible=false;PC.s.background=PC.bg;PC.u.night.value=.22*ease(clamp(t/1.2,0,1));
+ t=>{PC.go(t);PC.u.cn.value=1;PC.u.pa.value=1;PC.u.bd.value=.5;PC.u.f0.value=112;PC.u.f1.value=166;PC.out.material.color.set(0x0a1e38);PC.u.fog.value.setRGB(.07,.12,.22);PC.s.fog.color.setRGB(.085,.13,.23,THREE.SRGBColorSpace);PC.sky.visible=false;PC.s.background=PC.bg;PC.u.night.value=.22*ease(clamp(t/1.2,0,1));
   ARC.forEach(o=>{const p=clamp((t-.12-o.d)/1.75,0,1),q=ease(p)*.35+p*.65;const N=o.A.geometry.index.count,s0=Math.max(0,q-.55);[o.A,o.B].forEach(m=>{m.visible=p>0;m.geometry.setDrawRange(Math.floor(N*s0/36)*36,Math.max(0,Math.floor(N*(q-s0)/36)*36));});o.h.visible=p>0&&p<1;o.h.position.copy(o.c.getPoint(q));o.h.scale.set(3.4,3.4,1);o.h.material.color.set(o.col);const e=t-1.87-o.d;o.f.visible=e>0;if(e>0){o.f.position.copy(o.b).setY(.5);const z=34*Math.min(1,e*2.6);o.f.scale.set(z,z,1);o.f.material.color.set(0xffe2b0);o.f.material.opacity=1;}});
   const u=t/3.1;const c=PC.xy(30,176);PC.at(c.clone().add(V3(lerp(-5,3,u),lerp(84,90,u),lerp(66,70,u))),c.clone().add(V3(0,4,-3)),50);return [[PC.s,PC.cam]];},
 ];
 function labels(i,t){let o='';
  if(i==0){o+=num(3,t-.05);o+=big('PEARL HARBOR · 1941',960,985,t-.35,96);}
  if(i==1){o+=num(3,9);o+=name(HI,'HIROSHIMA',t-.45,60,MW.cam,62);o+=name(NA,'NAGASAKI',t-1.15,60,MW.cam,70);}
- if(i==2){o+=num(4,t-.05);o+=name(PC.xy(35,115.5,1),'CHINA',t-.15,70,PC.cam);o+=name(PC.xy(41,239,1),'EE. UU.',t-.15,70,PC.cam);const w=clamp((t-2.55)/.5,0,1);if(w>0)o+=`<rect width="1920" height="1080" fill="#fff" opacity="${w*w}"/>`;}
+ if(i==2){o+=num(4,t-.05);o+=name(PC.xy(31,115.5,1),'CHINA',t-.15,76,PC.cam);o+=name(PC.xy(36.5,143,1),'JAPÓN',t-.25,42,PC.cam);o+=name(PC.xy(59,125,1),'RUSIA',t-.25,48,PC.cam);o+=name(PC.xy(56,250,1),'CANADÁ',t-.25,46,PC.cam);o+=name(PC.xy(39.5,243,1),'EE. UU.',t-.15,64,PC.cam);const w=clamp((t-2.55)/.5,0,1);if(w>0)o+=`<rect width="1920" height="1080" fill="#fff" opacity="${w*w}"/>`;}
  return o;}
