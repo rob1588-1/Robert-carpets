@@ -47,5 +47,7 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 - El tablero contra China: Venezuela, Panamá, Irán, Groenlandia, Cuba, Taiwán
 - También en YouTube: Afganistán, Pearl Harbor, Pancho Villa, 3 Californias, India contra EE. UU., Gran Muralla, Imperio británico, Imperio otomano, Brasil en la 2.ª GM, 9 países nucleares, salidas al mar de Rusia, expansión de EE. UU., Alemania en la isla sueca, Rusia y EE. UU. a 4 km; largos: nacimiento de la URSS (parte 1) y China de la humillación a potencia
 
+- LARGO «China está encerrada: 5 maneras de romper el cerco de EE. UU.» (31-dic-2026): español horizontal para YouTube (7:57), español vertical con título fijo para Facebook, e inglés (8:20) para el canal nuevo. Narración `narracion/china_5maneras.txt` y `china_5ways_EN.txt`. Entregado; falta que el usuario confirme que lo subió.
+
 ## EN ESPERA (ideas del usuario, 21-dic-2026; hacer cuando él diga)
 - Cómo Corea del Norte se salta las sanciones
