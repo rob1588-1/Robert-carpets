@@ -1,0 +1,9 @@
+// busca rótulos que se salen de la pantalla o se pisan: node scenes3d/mide_rotulos.js plan.json [en]
+const {chromium}=require('playwright');const fs=require('fs');const [pl,lang]=process.argv.slice(2);const P=JSON.parse(fs.readFileSync(pl)).plan;
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});const W=[...new Set(P.map(x=>x[1]))],out={};
+const one=async pg=>{const p=await b.newPage({viewport:{width:1920,height:1080}});if(lang)await p.addInitScript({path:process.cwd()+'/scenes3d/cerco_'+lang+'.js'});await p.goto('file://'+process.cwd()+'/'+pg);await p.waitForFunction(()=>window.READY,null,{timeout:120000});
+const T=P.filter(x=>x[1]==pg).filter((x,i)=>i%10==0).map(x=>[x[0]/30,x[2]]);const r=await p.evaluate(([T,f])=>{const o=[];for(const [v,t] of T){if(f)render(t);else{const [i,l]=shotAt(t);SHOTS[i](l);document.getElementById('ov').innerHTML=DEFS+labels(i,l);}
+ const B=[...document.querySelectorAll('#ov text')].filter(e=>{let a=1,q=e;while(q&&q.id!='ov'){a*=+(q.getAttribute('opacity')||1);q=q.parentElement;}return a>.5&&e.textContent.trim().length>1;}).map(e=>{const r=e.getBoundingClientRect(),h=r.height;return [e.textContent,r.left,r.right,r.top+h*.22,r.bottom-h*.2];});
+ B.forEach((a,i)=>{if(a[1]<30||a[2]>1890)o.push([v,'FUERA',a[0],Math.round(a[1]),Math.round(a[2])]);B.slice(i+1).forEach(c=>{const x=Math.min(a[2],c[2])-Math.max(a[1],c[1]),y=Math.min(a[4],c[4])-Math.max(a[3],c[3]);if(x>12&&y>8)o.push([v,'PISA',a[0]+' / '+c[0],Math.round(x),Math.round(y)]);});});}return o;},[T,pg.includes('foto')]);
+for(const q of r){const k=q[1]+' '+q[2];(out[k]=out[k]||[]).push([+q[0].toFixed(1),q[3],q[4]]);}await p.close();};
+const Q=[...W];await Promise.all([0,1,2].map(async()=>{while(Q.length)await one(Q.shift());}));for(const k in out){const a=out[k];console.log(k,'×'+a.length,JSON.stringify(a[0]),a[a.length-1][0]);}await b.close();})();
