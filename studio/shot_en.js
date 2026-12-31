@@ -1,0 +1,4 @@
+// muestra en inglés: node shot_en.js pagina.html carpeta t1 t2…   (y lista los textos sin traducir)
+const {chromium}=require('playwright');(async()=>{const [pg,o,...T]=process.argv.slice(2);const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript({path:__dirname+'/scenes3d/cerco_en.js'});await p.goto('file://'+__dirname+'/'+pg);await p.waitForFunction(()=>window.READY,null,{timeout:120000});
+if(!T.length){const r=await p.evaluate(f=>{const n=f?33:CUTS[CUTS.length-1]+20;for(let t=0;t<n;t+=.1){if(f)render(t);else{const [i,l]=shotAt(t);SHOTS[i](l);document.getElementById('ov').innerHTML=labels(i,l);}}return [...__falta];},pg.includes('foto'));console.log(pg,r);}
+for(const t of T){await p.evaluate(t=>render(+t),t);await p.screenshot({path:`${o}/${pg.slice(6,-5)}_${t}.jpg`,type:'jpeg',quality:85});}await b.close();})();

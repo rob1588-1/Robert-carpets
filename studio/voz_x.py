@@ -2,7 +2,8 @@
 # Uso: python3 voz_x.py voces/misiles/x_NOMBRE "texto"
 import sys,json,base64,subprocess,urllib.request
 out,txt=sys.argv[1],sys.argv[2]
-req=urllib.request.Request('https://api.elevenlabs.io/v1/text-to-speech/dlGxemPxFMTY7iXagmOj/with-timestamps?output_format=mp3_44100_128',
+VOZ=sys.argv[3] if len(sys.argv)>3 else 'dlGxemPxFMTY7iXagmOj'  # por defecto Fernando
+req=urllib.request.Request('https://api.elevenlabs.io/v1/text-to-speech/'+VOZ+'/with-timestamps?output_format=mp3_44100_128',
  data=json.dumps({'text':txt,'model_id':'eleven_v4'}).encode(),headers={'xi-api-key':'proxy-injected','Content-Type':'application/json'})
 r=json.load(urllib.request.urlopen(req,timeout=180))
 d,n=out.rsplit('/',1);raw=f'{d}/raw_{n}.mp3'
