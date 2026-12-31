@@ -30,7 +30,7 @@ const SHOTS=[
  t=>{QM.go(t+10);const u0=QM.u;u0.cn.value=1;u0.pa.value=1;u0.bd.value=.6;u0.f0.value=130;u0.f1.value=330;QM.out.material.color.set(0x1d4470);AR.forEach(o=>{const p=clamp((t-o.t)/1.15,0,1),e=t-o.t-1.15;o.f(Math.max(0,p-.6),p,p>0&&e<.5?1-clamp(e/.5,0,1):0);const [h,b]=o.g;h.visible=p>0&&p<1;if(h.visible){h.position.copy(o.c.getPoint(p));h.scale.set(3.4,3.4,1);h.material.color.set(o.col);}b.visible=e>0;if(e>0){b.position.copy(o.e);const z=16*Math.exp(-e*1.3)+3.2;b.scale.set(z,z,1);b.material.color.set(0xffc27a);b.material.opacity=.95;}});
   const u=ease(t/6.8);const c=QM.xy(28,182);QM.at(c.clone().add(V3(0,lerp(80,94,u),lerp(64,74,u))),c.clone().add(V3(0,0,-5)),48);return [[QM.s,QM.cam]];},
  // 1 · lo jugaron quince veces; daban más ganas cuando China iba perdiendo
- t=>{board(t,5.0,99);const u=ease(clamp((t-1.8)/3.4,0,1));G15.at(mix(V3(0,17.5,15.5),V3(-1.6,4.6,6.4),u),mix(V3(0,0,.6),V3(.1,-.2,.5),u),lerp(44,40,u));return [[G15.s,G15.cam]];},
+ t=>{board(t,5.0,99);const u0=clamp(t/8.9,0,1),u=lerp(u0,ease(u0),.6);G15.at(mix(V3(0,17.5,15.5),V3(-1.6,4.6,6.4),u),mix(V3(0,0,.6),V3(.1,-.2,.5),u),lerp(44,40,u));return [[G15.s,G15.cam]];},
  // 2 · tres partidas no tuvieron ganador
  t=>{board(t+9,5.0,9.5);const u=ease(t/5.8);G15.at(mix(V3(3.5,12.5,14.5),V3(-2.5,13.5,14.5),u),V3(0,.2,.9),44);return [[G15.s,G15.cam]];},
  // 3 · China juró no ser la primera
