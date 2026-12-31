@@ -1,0 +1,2 @@
+video: cerco_5maneras  1920x1080
+Duration: 00:08:10.10, start: 0.000000, bitrate: 6273 kb/s
