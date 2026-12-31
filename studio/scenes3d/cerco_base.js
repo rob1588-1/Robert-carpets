@@ -43,16 +43,18 @@ const MW=(()=>{const s=new THREE.Scene();const sky=mkSky();s.add(sky);
  const rg=new THREE.CylinderGeometry(.085,.085,1,8);rg.rotateZ(Math.PI/2);const rails=[.9,HB-.75].map(()=>{const m=new THREE.InstancedMesh(rg,stl,NB);m.frustumCulled=false;s.add(m);return m;});const RY=[.9,HB-.75];
  // anillos de espuma al clavarse cada barrote
  const FO=BP.map(p=>{const m=new THREE.Mesh(new THREE.RingGeometry(.55,1,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.position.copy(p).setY(.06);m.visible=false;s.add(m);return m;});
- const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler();
+ const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),CO=new THREE.Color();{CO.set(0xffffff);for(let i=0;i<=NB;i++){bars.setColorAt(i,CO);tips.setColorAt(i,CO);if(i<NB)rails.forEach(m=>m.setColorAt(i,CO));}}
  const ST=[];// puerta: open=[i0,i1,angulo] gira los barrotes i0..i1 alrededor de i0
  function PP(i,o){const P=BP[i];if(!o||!o.open||i<=o.open[0]||i>o.open[1])return P;const H=BP[o.open[0]],a=o.open[2],x=P.x-H.x,z=P.z-H.z;return V3(H.x+x*Math.cos(a)-z*Math.sin(a),0,H.z+x*Math.sin(a)+z*Math.cos(a));}
  // jaula(p): p=0..1 avance de norte a sur · gap={i0,i1,y,op} tramo que sube/baja o se abre
- function cage(tt,o){o=o||{};const sp=o.sp||.011;let done=0;for(let i=0;i<=NB;i++){const e=tt-i*sp;let y=0,k=0;if(e>0){const f=clamp(e/.26,0,1);y=(1-f*f)*13;k=1;if(e>=.26)done=i;}
+ function cage(tt,o){o=o||{};const sp=o.sp||.011;let done=0;for(let i=0;i<=NB;i++){const e=tt-i*sp;let y=0,k=0;if(e>0){const f=clamp(e/.26,0,1);y=o.rise?-(1-eo(clamp(e/.5,0,1)))*7.6:(1-f*f)*13;k=1;if(e>=.26)done=i;}
+   if(o.gaps&&o.gaps.some(g=>i>=g[0]&&i<=g[1]))k=0;if(o.sink&&i>=o.sink[0]&&i<=o.sink[1]){y-=8*Math.pow(clamp(o.sink[2]-Math.abs(i-(o.sink[0]+o.sink[1])/2)*.05,0,1),2);}
+   {const hv=o.hot&&i>=o.hot[0]&&i<=o.hot[1]?clamp(o.hot[2]*(o.hot[1]-o.hot[0]+1)-(i-o.hot[0]),0,1):0;CO.setRGB(1+hv*2.2,1-hv*.93,1-hv*.95);bars.setColorAt(i,CO);tips.setColorAt(i,CO);if(i<NB)rails.forEach(m=>m.setColorAt(i,CO));}
    if(o.skip&&i>=o.skip[0]&&i<=o.skip[1]){const g=o.gapT;if(g==null||g<=0)k=0;else{const f=clamp((g-Math.abs(i-(o.skip[0]+o.skip[1])/2)*.03)/.24,0,1);k=f>0?1:0;y=(1-f*f)*13;}}
    const P=PP(i,o);ST[i]=[k,y];M4.compose(V3(P.x,y,P.z),Q.identity(),k?V3(1,1,1):V3(.00001,.00001,.00001));bars.setMatrixAt(i,M4);tips.setMatrixAt(i,M4);
-   const fe=(o.skip&&i>=o.skip[0]&&i<=o.skip[1])?(o.gapT||-1)-.24:e-.26;const F=FO[i];F.visible=fe>0&&fe<.7;if(F.visible){const z=.3+fe*3.2;F.scale.setScalar(z);F.material.opacity=.75*(1-fe/.7);}}
-  for(let i=0;i<NB;i++){const on=ST[i][0]&&ST[i+1][0]&&!(o.open&&i==o.open[1]);const a=PP(i,o),b=PP(i+1,o),L=a.distanceTo(b);RY.forEach((h,j)=>{const y=h+Math.max(ST[i][1],ST[i+1][1]);Q.setFromUnitVectors(V3(1,0,0),b.clone().sub(a).normalize());M4.compose(V3((a.x+b.x)/2,y,(a.z+b.z)/2),Q,on?V3(L,1,1):V3(.0001,.0001,.0001));rails[j].setMatrixAt(i,M4);});}
-  rails.forEach(m=>{m.visible=true;m.instanceMatrix.needsUpdate=true;});
+   const fe=(o.skip&&i>=o.skip[0]&&i<=o.skip[1])?(o.gapT||-1)-.24:e-.26;const F=FO[i];F.visible=k>0&&fe>0&&fe<.7;if(F.visible){const z=.3+fe*3.2;F.scale.setScalar(z);F.material.opacity=.75*(1-fe/.7);}}
+  for(let i=0;i<NB;i++){const on=ST[i][0]&&ST[i+1][0]&&!(o.open&&i==o.open[1])&&!(o.sink&&Math.abs(ST[i][1]-ST[i+1][1])>1.6);const a=PP(i,o),b=PP(i+1,o),L=a.distanceTo(b);RY.forEach((h,j)=>{const y=h+Math.max(ST[i][1],ST[i+1][1]);Q.setFromUnitVectors(V3(1,0,0),b.clone().sub(a).normalize());M4.compose(V3((a.x+b.x)/2,y,(a.z+b.z)/2),Q,on?V3(L,1,1):V3(.0001,.0001,.0001));rails[j].setMatrixAt(i,M4);});}
+  rails.forEach(m=>{m.visible=true;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;});bars.instanceColor.needsUpdate=tips.instanceColor.needsUpdate=true;
   bars.instanceMatrix.needsUpdate=tips.instanceMatrix.needsUpdate=true;bars.visible=tips.visible=true;}
  function noCage(){bars.visible=tips.visible=false;rails.forEach(m=>m.visible=false);FO.forEach(f=>f.visible=false);}
  // índice de barrote más cercano a un punto

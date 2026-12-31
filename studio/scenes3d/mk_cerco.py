@@ -8,6 +8,7 @@ tail=src[src.index('const ov=document'):].replace('if(i==7)o+=links(lt);','').re
 tail=re.sub(r" const d=t-CUTS\[i\];if\(i>0&&d<\.25\).*?\n",'',tail)
 shots=open(f'scenes3d/cerco_{n}_shots.js').read();cuts=re.search(r'//CUTS=(\[[^\]]*\])',shots).group(1)
 head=re.sub(r'const CUTS=\[[^\]]*\];',f'const CUTS={cuts};',head)
-h=head+proj+open('scenes3d/cerco_base.js').read()+shots+'\n'+tail
+pt=re.search(r'//PARTS=(\S+)',shots);parts=''.join(open(f'scenes3d/{q}.js').read()+'\n' for q in pt.group(1).split(',')) if pt else ''
+h=head+proj+open('scenes3d/cerco_base.js').read()+parts+shots+'\n'+tail
 h=h.replace('const W=1080,H=1920;','const W=1920,H=1080;').replace('width:1080px;height:1920px','width:1920px;height:1080px').replace('<svg id="ov" width="1080" height="1920">','<svg id="ov" width="1920" height="1080">')
 open(f'scenes3d/cerco_{n}.html','w').write(h);open(f'cerco_{n}.html','w').write(h.replace('../','./'));print('ok',n,cuts)

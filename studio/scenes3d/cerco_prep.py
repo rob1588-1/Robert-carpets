@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageFilter
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'MapResearchBot/1.0'}
-CF={'ancho':(96,156,50,-3,6000,7,1.0),'taiwan':(117,125,27,20.6,4000,9,.55),'hawai':(-158.9,-157.1,22.0,20.9,4000,11,.25),'pacifico':(104,246,60,-6,6000,6,1.6)}  # pacifico cruza el meridiano 180
+CF={'ryukyu':(121.5,131.5,29.5,22.5,4500,8,.5),'ancho':(96,156,50,-3,6000,7,1.0),'taiwan':(117,125,27,20.6,4000,9,.55),'hawai':(-158.9,-157.1,22.0,20.9,4000,11,.25),'pacifico':(104,246,60,-6,6000,6,1.6)}  # pacifico cruza el meridiano 180
 n=sys.argv[1];L0,L1,A0,A1,Wp,Z,ZF=CF[n]
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(a)/2)))
 Hp=round(Wp*(my(A0)-my(A1))/(L1-L0));print(Wp,Hp)
@@ -57,4 +57,11 @@ Image.fromarray((np.clip(col,0,1)*255).astype(np.uint8)).save(f'assets/crc_{n}_d
 night.save(f'assets/crc_{n}_night.jpg',quality=90)
 hh=np.sqrt(np.clip(hs,0,6400)/6400);Image.fromarray((hh*255).astype(np.uint8)).resize((Wp//4,Hp//4),Image.LANCZOS).filter(ImageFilter.GaussianBlur(1)).save(f'assets/crc_{n}_h.png')
 Image.fromarray(((1-sm)*255).astype(np.uint8)).resize((Wp//2,Hp//2),Image.LANCZOS).save(f'assets/crc_{n}_land.png')
+if n=='ryukyu':  # fondo del mar al descubierto: relieve submarino completo (0 = -7600 m, 1 = +1600 m) y color de roca/arena
+    b=np.clip((hs+7600)/9200,0,1);Image.fromarray((b*65535).astype(np.uint16)).resize((Wp//4,Hp//4),Image.BICUBIC).save(f'assets/crc_{n}_b16.png')
+    q=np.asarray(Image.fromarray(b.astype(np.float32)).resize((Wp//4,Hp//4),Image.BICUBIC));q=np.clip(q*65535,0,65535).astype(np.uint16);Image.fromarray(np.stack([q>>8,q&255,q*0],-1).astype(np.uint8)).save(f'assets/crc_{n}_b.png')
+    import os;os.remove(f'assets/crc_{n}_b16.png')
+    sd=shade(9);t=np.clip(-hs/7000,0,1);cs=np.array([[.80,.74,.58],[.50,.55,.50],[.24,.38,.44],[.12,.24,.36],[.05,.12,.24]]);x=np.array([0,.08,.28,.55,1.])
+    fl=np.stack([np.interp(t,x,cs[:,k]) for k in range(3)],-1)*np.clip(.30+1.15*sd,.18,1.6)[...,None];fl=land*(1-sm[...,None])+fl*sm[...,None]
+    Image.fromarray((np.clip(fl,0,1)*255).astype(np.uint8)).save(f'assets/crc_{n}_fondo.jpg',quality=92)
 print('ok')
