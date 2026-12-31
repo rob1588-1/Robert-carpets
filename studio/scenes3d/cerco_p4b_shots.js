@@ -24,7 +24,7 @@ const JU=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x2a1210);
  const cam=new THREE.PerspectiveCamera(36,W/H,.1,200);return {s,cam};})();
 // ---- las cuatro maneras, en cuatro ventanas
 const VE=(()=>{const s=new THREE.Scene();s.background=tex(8,512,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#1d3a56');q.addColorStop(1,'#0b1826');g.fillStyle=q;g.fillRect(0,0,w,h);});const P=[0,1,2,3].map(i=>{const G=new THREE.Group();const f=new THREE.Mesh(new THREE.PlaneGeometry(16.5,9.45),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}));f.position.z=-.02;G.add(f);const m=new THREE.Mesh(new THREE.PlaneGeometry(16,9),new THREE.MeshBasicMaterial({toneMapped:false}));G.add(m);G.userData={f,m};G.position.set(i%2?8.8:-8.8,i<2?5.2:-5.2,0);s.add(G);return G;});const cam=new THREE.PerspectiveCamera(40,W/H,.1,300);return {s,cam,P};})();
-const VT=[.4,2.4,4.1,5.9];
+const VT=[3.6,5.2,6.7,8.2];
 const SHOTS=[
  // 0 · nadie sabe qué pasa después de la primera
  t=>{QM.go(t+10);const u0=QM.u;u0.cn.value=1;u0.pa.value=1;u0.bd.value=.6;u0.f0.value=130;u0.f1.value=330;QM.out.material.color.set(0x1d4470);AR.forEach(o=>{const p=clamp((t-o.t)/1.15,0,1),e=t-o.t-1.15;o.f(Math.max(0,p-.6),p,p>0&&e<.5?1-clamp(e/.5,0,1):0);const [h,b]=o.g;h.visible=p>0&&p<1;if(h.visible){h.position.copy(o.c.getPoint(p));h.scale.set(3.4,3.4,1);h.material.color.set(o.col);}b.visible=e>0;if(e>0){b.position.copy(o.e);const z=16*Math.exp(-e*1.3)+3.2;b.scale.set(z,z,1);b.material.color.set(0xffc27a);b.material.opacity=.95;}});
@@ -42,10 +42,10 @@ const SHOTS=[
 ];
 const VN=['LA FRENA LA CERCA','TERMINA EN GUERRA','CASI FUNCIONA','PUEDE ACABAR CON TODOS'];
 function labels(i,t){let o='';
- if(i==0){const cm={cam:QM.cam,xy:QM.xy,y1:870};o+=num(4,9);o+=paises(['CHINA','ESTADOS UNIDOS','JAPÓN','RUSIA','CANADÁ','MÉXICO','FILIPINAS'],t-.1,{...cm,num:1,pos:{CHINA:[33,113],'ESTADOS UNIDOS':[40,246],JAPÓN:[33,146],RUSIA:[56,140],FILIPINAS:[9,127]}});o+=big('¿Y DESPUÉS DE LA PRIMERA?',960,985,t<3.6?t-.3:0,104)+big('¿QUIÉN PARA?',960,985,t-4.0,130);}
- if(i==1){o+=num(4,9);o+=big('LO JUGARON 15 VECES',960,985,t<3.3?t-.3:0,112)+big('CUANDO CHINA IBA PERDIENDO…',960,985,t<7.0?t-4.8:0,92)+big('MÁS GANAS DE USARLA',960,985,t-7.1,108);}
+ if(i==0){const cm={cam:QM.cam,xy:QM.xy,y1:870};o+=num(4,9);o+=paises(['CHINA','ESTADOS UNIDOS','JAPÓN','RUSIA','CANADÁ','MÉXICO','FILIPINAS'],t-.1,{...cm,num:1,pos:{CHINA:[33,113],'ESTADOS UNIDOS':[40,246],JAPÓN:[33,146],RUSIA:[56,140],FILIPINAS:[9,127]}});o+=big('¿Y DESPUÉS DE LA PRIMERA?',960,985,t<4.9?t-.3:0,104)+big('¿QUIÉN PARA?',960,985,t-5.1,130);}
+ if(i==1){o+=num(4,9);o+=big('LO JUGARON 15 VECES',960,985,t<4.4?t-1.3:0,112)+big('¿CUÁNDO DAN MÁS GANAS DE USARLA?',960,985,t<7.0?t-4.8:0,92)+big('CUANDO CHINA IBA PERDIENDO',960,985,t-7.1,100);}
  if(i==2){o+=num(4,9);o+=big('3 PARTIDAS SIN GANADOR',960,985,t<3.2?t-.4:0,108)+big('LOS DOS SE DESTRUYERON',960,985,t-3.3,108);}
  if(i==3){o+=big('EL JURAMENTO DE CHINA',960,985,t<3.3?t-.3:0,104)+big('OJALÁ',960,985,t-3.4,130);}
- if(i==4){VE.P.forEach((G,k)=>{const e=t-VT[k];if(e<=0)return;const [x,y]=proj(G.position,VE.cam);o+=`<g opacity="${fade(e-.3)}"><rect x="${x-418}" y="${y+136}" width="836" height="92" fill="#0b1420" fill-opacity=".82"/></g>`+txt(VN[k],x,y+202,58,'#fff',fade(e-.35))+num(k+1,e-.2,x-350,y-150);});}
- if(i==5){o+=big('HAY UNA PUERTA…',960,985,t<2.3?t-.3:0,108)+big('…QUE NADIE VIGILA',960,985,t-2.4,108);}
+ if(i==4){o+=big('CUATRO MANERAS',960,580,t<3.5?t-2.0:0,150);VE.P.forEach((G,k)=>{const e=t-VT[k];if(e<=0)return;const [x,y]=proj(G.position,VE.cam);o+=`<g opacity="${fade(e-.3)}"><rect x="${x-418}" y="${y+136}" width="836" height="92" fill="#0b1420" fill-opacity=".82"/></g>`+txt(VN[k],x,y+202,58,'#fff',fade(e-.35))+num(k+1,e-.2,x-350,y-150);});}
+ if(i==5){o+=big('¿ATRAPADA PARA SIEMPRE?',960,985,t<2.4?t-.3:0,100)+big('HAY UNA PUERTA…',960,985,t<3.6?t-2.6:0,108)+big('…QUE NADIE VIGILA',960,985,t-3.7,108);}
  return o;}

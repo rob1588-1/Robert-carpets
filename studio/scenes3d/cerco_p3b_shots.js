@@ -88,9 +88,9 @@ const SHOTS=[
 function labels(i,t){let o='';
  if(i==0){o+=icon('pistas',170,150,t-.1,t>4.2?1:0,1.15);o+=big('KADENA, JAPÓN',960,985,t<2.2?t-.2:0,104);if(t<2.2)o+=txt('FOTO REAL DESDE EL ESPACIO',960,1042,42,'#fff',fade(t-.4));o+=big('ROMPER LAS PISTAS',960,985,t-2.35,108);}
  if(i==1){o+=icon('pistas',170,150,1,1,1.15);o+=big('EL AVIÓN MÁS CARO… UN ADORNO',960,985,t<3.5?t-.5:0,92);const n=clamp(Math.floor((t-4.0)/.24)+1,1,12);if(t>3.7)o+=big('SIN VOLAR: '+n+(n>1?' DÍAS':' DÍA'),960,985,n<12?t-3.7:1,112);}
- if(i==2){o+=icon('guam',170,150,1,1,1.15);o+=big('EL «ASESINO DE GUAM»',960,985,t-.9,112);}
+ if(i==2){o+=icon('guam',170,150,1,1,1.15);o+=big('EL «ASESINO DE GUAM»',960,985,t-2.9,112);}
  if(i==3){o+=icon('porta',170,150,t-.1,0,1.15);const k=clamp(1-(t-.4)/4.1,0,1);const w=760;if(t>.3)o+=`<g opacity="${fade(t-.3)}" filter="url(#sh)"><rect x="${960-w/2-8}" y="930" width="${w+16}" height="66" rx="12" fill="#0b1420" fill-opacity=".85" stroke="#fff" stroke-width="5"/><rect x="${960-w/2}" y="938" width="${w*k}" height="50" rx="6" fill="${k>.45?'#35c06b':k>.2?'#f0b020':'#e02a20'}"/></g>`+txt(k>0?'MISILES PARA DEFENDERSE':'SIN CON QUÉ DEFENDERSE',960,900,62,'#fff',fade(t-.3));}
- if(i==4){o+=big('EN EL ESCENARIO PRINCIPAL',960,870,t-.1,72)+big('DOS PORTAAVIONES HUNDIDOS',960,985,t-.9,100);}
+ if(i==4){o+=big('EN EL ESCENARIO PRINCIPAL',960,870,t-.9,72)+big('DOS PORTAAVIONES HUNDIDOS',960,985,t-2.5,100);}
  if(i==5){o+=big('DE CADA 10 AVIONES PERDIDOS…',960,870,t<3.4?t-.3:0,84)+big('9 NI SIQUIERA DESPEGARON',960,985,t<3.4?t-1.0:0,104)+big('¿GANÓ CHINA?',960,985,t-4.0,128);}
  if(i==6){o+=big('MIDWAY · 1942',960,870,t-.2,84)+big('JAPÓN PIERDE CUATRO PORTAAVIONES',960,985,t-2.2,88);}
  return o;}

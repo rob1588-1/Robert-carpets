@@ -17,7 +17,7 @@ const SM=(()=>{const s=new THREE.Scene();lights(s);const sky=mkSky();s.add(sky);
 function waveB4(G,t){const f=G.userData.big;if(!f)return;const a=f.geometry.attributes.position,b=f.userData.base,w=f.userData.w;for(let i=0;i<a.count;i++){const x=b[i*3];a.array[i*3+2]=Math.sin(x*7/w+t*7)*-x*.08;}a.needsUpdate=true;}
 const SHOTS=[
  // 0 · una grande lo borra todo; una pequeña, solo la base
- t=>{GG.go();const a=eo(clamp((t-.5)/1.7,0,1)),x=clamp((t-3.0)/.6,0,1);RB.forEach((m,i)=>{m.visible=a>0&&x<1;m.position.x=GC.x;m.position.z=GC.z;m.scale.setScalar(700*a+.01);m.material.opacity=(i?.22:1)*(1-x);});const b=eo(clamp((t-3.3)/.7,0,1));RI.forEach((m,i)=>{m.visible=b>0;m.position.x=GC.x;m.position.z=GC.z;m.scale.setScalar(([1,1.02,1][i])*lerp(260,150,b));m.material.opacity=[1,.8,.26][i]*b*(i==2?1-.75*clamp(t-5.9,0,1):1);});MG(GC,t-5.9,120);
+ t=>{GG.go();const a=eo(clamp((t-2.4)/1.2,0,1)),x=clamp((t-4.2)/.5,0,1);RB.forEach((m,i)=>{m.visible=a>0&&x<1;m.position.x=GC.x;m.position.z=GC.z;m.scale.setScalar(700*a+.01);m.material.opacity=(i?.22:1)*(1-x);});const b=t<2.4?eo(clamp((t-.3)/.7,0,1)):eo(clamp((t-4.5)/.6,0,1));RI.forEach((m,i)=>{m.visible=b>0;m.position.x=GC.x;m.position.z=GC.z;m.scale.setScalar(([1,1.02,1][i])*lerp(260,150,b));m.material.opacity=[1,.8,.26][i]*b*(i==2?1-.75*clamp(t-5.9,0,1):1);});MG(GC,t-5.9,120);
   const u=ease(t/8);GG.at(mix(V3(-60,620,620),V3(120,330,520),u),mix(V3(0,0,20),V3(10,20,0),u),lerp(46,44,u));return [[GG.s,GG.cam]];},
  // 1 · el Pentágono cree que China ya trabaja en ellas
  t=>{waveB4(PT.F,t);const u=ease(t/5.2);PT.at(mix(V3(-34,40,62),V3(16,31,58),u),mix(V3(0,0,2),V3(0,0,4),u),42);return [[PT.s,PT.cam]];},
@@ -27,7 +27,7 @@ const SHOTS=[
   const u=ease(t/8.8);S.at(mix(V3(-240,120,560),V3(-110,190,640),u),mix(V3(150,60,-900),V3(150,40,-900),u),lerp(44,48,u));return [[S.s,S.cam]];},
 ];
 function labels(i,t){let o='';
- if(i==0){o+=num(4,t-.1);o+=big('UNA BOMBA GRANDE',960,985,t<3.1?t-.7:0,100)+big('UNA PEQUEÑA: «TÁCTICA»',960,985,t<5.8?t-3.4:0,100)+big('PARA BORRAR UNA BASE',960,985,t-5.9,108);o+=name(GC.clone().add(V3(0,10,0)),'BASE DE GUAM',t<5.7?t-.3:0,50,'#fff',GG.cam,150);}
+ if(i==0){o+=num(4,t-.1);o+=big('UNA BOMBA PEQUEÑA: «TÁCTICA»',960,985,t<2.4?t-.3:0,96)+big('NO ES PARA BORRAR UNA CIUDAD',960,985,t<4.6?t-2.6:0,96)+big('ES PARA BORRAR UNA BASE',960,985,t-4.8,104);o+=name(GC.clone().add(V3(0,10,0)),'BASE DE GUAM',t<5.7?t-.3:0,50,'#fff',GG.cam,150);}
  if(i==1){o+=num(4,9);o+=big('EL PENTÁGONO LO SOSPECHA',960,985,t<3.4?t-.3:0,104)+big('¿Y SI USA UNA SOLA?',960,985,t-3.5,116);}
  if(i==2){o+=num(4,9);o+=big('LEJOS DE LAS CIUDADES',960,985,t<3.9?t-.5:0,104)+big('PARA QUE SE ASUSTE Y SE VAYA',960,985,t<6.2?t-4.0:0,96)+big('SUENA RAZONABLE… ESE ES EL PELIGRO',960,985,t-6.3,80);if(t>1.1&&t<1.7)o+=`<rect width="1920" height="1080" fill="#fff" opacity="${.85*(1-(t-1.1)/.6)}"/>`;}
  return o;}
