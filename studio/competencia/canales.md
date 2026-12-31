@@ -61,3 +61,13 @@ Los videos de Mustard llevan años sumando: su mediana no es comparable. Los tre
 EE. UU. rodea a China 179 mil · 5 misiles 141 mil · Bóxers 117 mil · Hwasong-20 71 mil · China–Pakistán 50 mil · 5 escudos 43 mil · nadie conquista Rusia 31 mil · expansión de EE. UU. 29 mil · desintegración de la URSS 25 mil · 5 países que Rusia protege 25 mil.
 
 Descartados: Punto en el Mapa, Mar de Guerra, GeoNivel 3D e Historia Militar Global (muestras o vistas muy pequeñas); Fribes (sin largos en 3 años).
+
+## Añadidos el 31-dic-2026
+| Canal | Suscriptores | Largos: mediana (n) | Duración mediana | Shorts: mediana (n) |
+|---|---|---|---|---|
+| [Academia Play](https://www.youtube.com/@academiaplay) (es) | 3,79 M | 163.000 (28) | 24:44 | 52.000 (30) |
+| [Archivo Militar](https://www.youtube.com/@ArchivoMilitar) (es) | 318 | 279 (13) | 21:34 | 2.900 (7) |
+
+- **Academia Play.** Más vistos (largos): Segunda Guerra Mundial en 17 minutos, 33 M · cristianismo, 26 M · Revolución francesa, 13 M · Guerra Fría en 7 minutos, 12 M · siglo XX, 10 M. Hace y nosotros no: un tema enorme con el tiempo prometido en el título, que se sigue viendo años después.
+- **Archivo Militar.** Más vistos: misterios de la Segunda Guerra Mundial, 36 mil · la guerra en 20 minutos, 10 mil. El resto baja de 1.300 y no publica largos desde hace ~10 meses. Enseña que con pocos suscriptores un largo puede despegar por el tema.
+- **Corrección a la comparación de ayer:** nuestro Short de Cuba ya va por 5.100 (ayer 935), por encima del de La Pizarra (1.200).
