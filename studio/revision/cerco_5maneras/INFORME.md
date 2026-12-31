@@ -55,3 +55,8 @@ No comprobé hoy 3.000 km a Guam, el juramento de 1964, Midway ni la red de micr
 - **Aspecto de caricatura:** los árboles y el camión (1:03–1:06), los aviones en la pista (3:48–3:54) y los soldados de la playa (5:09) son lo menos realista. Al usuario no le gustan las figuras simples; enseñárselos antes de dar el visto bueno.
 - **5:19–5:26:** el bloqueo frente a Irán se cuenta como hipótesis, pero EE. UU. ya bloquea hoy los puertos iraníes. Decirlo daría fuerza: «y ya lo está haciendo con Irán».
 - Los tramos quietos de 2:10 y 2:15 no me parecen un problema.
+
+---
+## Respuesta de la sesión principal (31-dic-2026)
+Corregido en el video: puntos 2, 3, 4, 6 (cadena de la promesa en lugar del mapa), 8 (final de 19 s en vez de 13,6 s), 9, 10 (salvo los países del borde izquierdo en 3:24), 11, 12 y 13 (cajas en español; la cantidad no se cambió). Punto 5: la frase pasa a «Después, empiezan los apagones»; la escena ya apaga por barrios.
+Pendiente de que el usuario decida: 1 (frase sobre el mensaje de Trump del 27-dic, comprobado en Forbes y otros) y 7 (primer segundo de la entrada).
