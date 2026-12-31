@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageFilter
 from concurrent.futures import ThreadPoolExecutor
 UA={'User-Agent':'MapResearchBot/1.0'}
-CF={'ryukyu':(121.5,131.5,29.5,22.5,4500,8,.5),'ancho':(96,156,50,-3,6000,7,1.0),'taiwan':(117,125,27,20.6,4000,9,.55),'hawai':(-158.9,-157.1,22.0,20.9,4000,11,.25),'pacam':(104,262,60,-6,6400,6,1.6),'pacifico':(104,246,60,-6,6000,6,1.6)}  # pacifico cruza el meridiano 180
+CF={'ryukyu':(121.5,131.5,29.5,22.5,4500,8,.5),'ancho':(96,156,50,-3,6000,7,1.0),'taiwan':(117,125,27,20.6,4000,9,.55),'hawai':(-158.9,-157.1,22.0,20.9,4000,11,.25),'petro':(34,142,46,-12,6400,6,1.3),'pacam':(104,262,60,-6,6400,6,1.6),'pacifico':(104,246,60,-6,6000,6,1.6)}  # pacifico cruza el meridiano 180
 n=sys.argv[1];L0,L1,A0,A1,Wp,Z,ZF=CF[n]
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(a)/2)))
 Hp=round(Wp*(my(A0)-my(A1))/(L1-L0));print(Wp,Hp)

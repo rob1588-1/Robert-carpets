@@ -2,7 +2,7 @@
 import json,math,sys
 import numpy as np
 from PIL import Image,ImageDraw
-n_=sys.argv[1];L0,L1,A0,A1,W={'ancho':(96,156,50,-3,6000),'pacam':(104,262,60,-6,6400)}[n_]
+n_=sys.argv[1];L0,L1,A0,A1,W={'ancho':(96,156,50,-3,6000),'pacam':(104,262,60,-6,6400),'petro':(34,142,46,-12,6400)}[n_]
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(max(-85,min(85,a)))/2)));m0,m1=my(A0),my(A1);H=round(W*(m0-m1)/(L1-L0));px=lambda q:((q[0]-L0)/(L1-L0)*W,(m0-my(q[1]))/(m0-m1)*H)
 T=json.load(open('node_modules/world-atlas/countries-10m.json'));s,t=T['transform']['scale'],T['transform']['translate'];A=[]
 for a in T['arcs']:
@@ -37,10 +37,13 @@ def flag(n):  # lienzo completo con la bandera colocada sobre el país
             for j in range(4):x,y=px((233+i*3.1,47.6-j*2.9));star(d,x,y,.85*deg,(255,)*3)
     return im
 SO={'Vietnam':(236,170,40),'Laos':(150,110,190),'Cambodia':(80,170,160),'Thailand':(110,140,215),'Myanmar':(170,190,70),'Malaysia':(235,130,60),'Indonesia':(190,150,110),'Brunei':(240,215,70),'Mongolia':(95,165,215),'Russia':(130,150,185),'India':(240,150,80),'Bangladesh':(60,150,100),'Bhutan':(200,120,60),'Canada':(200,150,140),'Mexico':(90,165,110),'Papua New Guinea':(150,120,90)}
+PAL=[(200,160,90),(120,170,120),(170,130,180),(210,130,100),(110,160,190),(190,185,110),(150,140,120)]
+SO.update({'Iran':(70,165,95),'Saudi Arabia':(35,120,70),'Iraq':(205,175,95),'Kuwait':(120,160,205),'Qatar':(140,40,75),'United Arab Emirates':(225,95,70),'Oman':(200,120,60),'Pakistan':(60,130,90),'Yemen':(180,150,120)}) if n_=='petro' else 0
 col=Image.new('RGB',(W,H));al=Image.new('L',(W,H));ln=Image.new('L',(W,H));da,dl=ImageDraw.Draw(al),ImageDraw.Draw(ln)
 for g in T['objects']['countries']['geometries']:
     if g['type'] is None or 'arcs' not in g:continue
     n=g['properties']['name'];F=flag(n);C=SO.get(n)
+    if n_=='petro' and C is None and F is None:C=PAL[sum(map(ord,n))%len(PAL)]
     if n in('China','Hong Kong','Macao') or (F is None and C is None):continue
     m=Image.new('L',(W,H));d=ImageDraw.Draw(m)
     for p in([g['arcs']] if g['type']=='Polygon' else g['arcs']):

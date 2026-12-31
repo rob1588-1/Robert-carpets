@@ -3,7 +3,7 @@ import json,math,sys
 import numpy as np
 from PIL import Image,ImageDraw
 n_=sys.argv[1] if len(sys.argv)>1 else 'ancho'
-L0,L1,A0,A1,W,H=(96,156,50,-3,6000,6091) if n_=='ancho' else (104,262,60,-6,6400,0) if n_=='pacam' else (104,246,60,-6,6000,0)
+L0,L1,A0,A1,W,H=(96,156,50,-3,6000,6091) if n_=='ancho' else (104,262,60,-6,6400,0) if n_=='pacam' else (34,142,46,-12,6400,0) if n_=='petro' else (104,246,60,-6,6000,0)
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(max(-85,min(85,a)))/2)))
 m0,m1=my(A0),my(A1);H=H or round(W*(m0-m1)/(L1-L0));px=lambda q:((q[0]-L0)/(L1-L0)*W,(m0-my(q[1]))/(m0-m1)*H)
 T=json.load(open('node_modules/world-atlas/countries-10m.json'));s,t=T['transform']['scale'],T['transform']['translate'];A=[]
