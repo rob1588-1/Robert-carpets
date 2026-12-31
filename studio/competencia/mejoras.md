@@ -1,6 +1,6 @@
 # Mejoras propuestas · 30-dic-2026
 
-Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice cómo comprobarla. Quitar las aplicadas o las que no sirvan.
+Actualizado el 31-dic. Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice cómo comprobarla. Quitar las aplicadas o las que no sirvan.
 
 ## Para el usuario
 1. **Hacer el próximo largo sobre un Short que ya explotó.** Primera opción: el cerco de EE. UU. a China (179 mil).
@@ -13,7 +13,7 @@ Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice c�
    - Prueba: Zoom Globo repite «¿Cuántos colores…?»: 5,1 M, 2,5 M y 2,3 M en tres mapas. Contraejemplo: Francesco, 443 mil con Perú y 2.800 con Japón.
    - Funcionó si: 3 entregas superan juntas nuestra mediana de 4.050 cada una.
 4. **En noticias del día, buscar el ángulo que los grandes no cubren.**
-   - Prueba: Cuba dio 976 mil a Memorias de Pez, 1.200 a La Pizarra y 935 a nosotros (el nuestro es reciente).
+   - Prueba: Cuba dio 976 mil a Memorias de Pez y 1.200 a La Pizarra. El nuestro, con el ángulo «plan contra China», pasó de 935 a 5.100 en un día (31-dic): **ya supera la meta de 4.050**. Mantener esta idea.
    - Funcionó si: el Short supera 4.050 en una semana.
 5. **Corregir el Sarmat en el largo publicado:** una línea en la descripción y un comentario fijado con la pregunta «¿Qué país tiene el misil más peligroso?».
    - Prueba: el dato de Plesetsk y «el más pesado jamás construido» no se sostiene (ver informe).
@@ -35,3 +35,6 @@ Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice c�
 5. **Control final automático:** no entregar con negros de más de 0,2 s ni más de 10 s sin voz al final; corregir también el tiempo de las hojas (+ medio intervalo).
    - Prueba: 0,93 s en negro a 2:00 y 23 s finales sin voz en el largo.
    - Funcionó si: `medidas.txt` sale limpio.
+6. **Contar batallas y ataques con mapas, no con objetos 3D** (añadida el 31-dic).
+   - Prueba: The Operations Room llega a 14 M (Tormenta del Desierto) y 7,4 M (Midway) con mapas animados. En nuestro largo del cerco, unas diez escenas en 3D parecen de juguete y al usuario le pareció que tenía demasiados errores.
+   - Funcionó si: la próxima revisión no encuentra objetos de gravedad alta.
