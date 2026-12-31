@@ -2,9 +2,9 @@
 //PARTS=cerco_comun,cerco_comun3,cerco_modelos,cerco_modelos2,cerco_zero,cerco_soldado,cerco_puerto
 // ===== 3. GOLPEAR PRIMERO · lo que falta: 0 el petróleo de Japón en 1941 · 1 Pearl Harbor · 2 los submarinos · 3 la flota de desembarco y la playa · 4 la ruta del petróleo · 5 Estados Unidos solo espera · 6 una carta =====
 ['day','land','h'].forEach(q=>ld('H'+q,`crc_hawai_${q}.${q=='day'?'jpg':'png'}`,1));
-for(const [K,k] of [['Q','pacam'],['R','petro']])['day','land','h','mask','pais','paisa'].forEach(q=>ld(K+q,`crc_${k}_${q}.${q=='day'?'jpg':'png'}`,1));
+for(const [K,k] of [['Q','pacg'],['R','petg']])['day','land','h','mask','pais','paisa'].forEach(q=>ld(K+q,`crc_${k}_${q}.${q=='day'?'jpg':'png'}`,1));
 Object.assign(PAISES,{INDIA:[21.5,78.6,54],IRÁN:[32.6,54.2,46],'ARABIA SAUDITA':[23.2,45.2,38],IRAK:[33.4,43.4,32],AFGANISTÁN:[33.6,65.6,32],TURKMENISTÁN:[39.4,59.4,28],PAKISTÁN:[29.0,66.4,36],'EMIRATOS':[22.2,54.2,28],OMÁN:[20.2,57.4,28],YEMEN:[15.6,47.6,30],SOMALIA:[5.5,46.6,32],KENIA:[.4,38.2,30],'SRI LANKA':[8.6,80.8,26],AUSTRALIA:[-14,133,40]});
-const HW=mkMap('H',22.0,20.9,-158.9,-157.1,40,6.4,560),Q3=mkMap('Q',60,-6,104,262,1.15,1.5,760),RM=mkMap('R',46,-12,34,142,1.25,1.5,760);
+const HW=mkMap('H',22.0,20.9,-158.9,-157.1,40,6.4,560),Q3=mkMap('Q',72,-40,70,300,1.15,1.5,900,[60,-6,104,262]),RM=mkMap('R',62,-32,10,165,1.25,1.5,900,[46,-12,34,142]);
 // ---- 0
 const TK=Q3.xy(34.2,138.6,.3),LA=Q3.xy(33.9,241.4,.3),HA3=Q3.xy(21.3,202.1,.3);const c0=new THREE.CubicBezierCurve3(LA,Q3.xy(40,222,1.2),Q3.xy(40,170,1.2),TK),bO=mkBeam(Q3.s,c0,.22,0xffb040,300,0xffe2a8);
 const c1=arcC(TK,HA3,11),bA=mkBeam(Q3.s,c1,.20,0xff3a20,240);const vl=new THREE.MeshStandardMaterial({color:0x23282d,map:grayT,roughness:.6,side:THREE.DoubleSide}),vr=new THREE.MeshStandardMaterial({color:0x8e2a20,roughness:.7,side:THREE.DoubleSide}),vd=new THREE.MeshStandardMaterial({color:0x8a3b2c,map:grayT,roughness:.85});

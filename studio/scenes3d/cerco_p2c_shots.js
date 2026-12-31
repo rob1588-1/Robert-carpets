@@ -3,7 +3,7 @@
 // (tomas 1, 2 y 6 ya no se usan: el teléfono está en la 4 y la foto real de Arizona se abre dentro del mapa en la 5)
 //PARTS=cerco_comun,cerco_modelos,cerco_modelos2
 // ===== 2. ASFIXIAR A TAIWÁN · 0 ciudades a oscuras · 1 y pasa a ser tuyo · 2 Tainan real desde el espacio · 3 la oblea de chips · 4 teléfono, carro, computadora · 5 que se los lleven a EE. UU. · 6 Arizona real 2020/2026 · 7-8 el tablero de Washington =====
-['az20','az26','tainan'].forEach(k=>ld(k,`crc_${k}.jpg`));['day','land','h','mask','pais','paisa'].forEach(q=>ld('Q'+q,`crc_pacam_${q}.${q=='day'?'jpg':'png'}`,1));
+['az20','az26','tainan'].forEach(k=>ld(k,`crc_${k}.jpg`));['day','land','h','mask','pais','paisa'].forEach(q=>ld('Q'+q,`crc_pacg_${q}.${q=='day'?'jpg':'png'}`,1));
 // ---------- Taipéi de noche: miles de edificios con ventanas que se apagan por barrios
 const CT=(()=>{const s=new THREE.Scene();s.background=tex(8,512,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#0c1a38');q.addColorStop(.40,'#2a4a78');q.addColorStop(.52,'#7d8fae');q.addColorStop(1,'#7d8fae');g.fillStyle=q;g.fillRect(0,0,w,h);});s.fog=new THREE.Fog(0x3d5578,900,5200);
  const U={t:{value:0},w:{value:-1},fc:{value:new THREE.Color(0x3d5578)}};const N=5200,g=new THREE.BoxGeometry(1,1,1);g.translate(0,.5,0);
@@ -78,7 +78,7 @@ const WF=(()=>{const s=new THREE.Scene();s.background=tex(16,512,(g,w,h)=>{const
 // ---------- fotos reales desde el espacio
 const SA=(()=>{const s=new THREE.Scene();const cam=new THREE.OrthographicCamera(-8,8,4.5,-4.5,.1,10);cam.position.z=5;const u={a:{value:null},b:{value:null},k:{value:0},c:{value:new THREE.Vector2(.5,.5)},z:{value:1}};const m=new THREE.Mesh(new THREE.PlaneGeometry(16,9),new THREE.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 v;uniform sampler2D a,b;uniform float k,z;uniform vec2 c;vec3 g(vec3 x){return mix(x*12.92,1.055*pow(x,vec3(1./2.4))-.055,step(.0031308,x));}void main(){vec2 q=c+(v-.5)*z;vec3 x=mix(texture2D(a,q).rgb,texture2D(b,q).rgb,step(v.x,k));x=g(x);x+=vec3(1.)*smoothstep(.0035,.0,abs(v.x-k))*step(.001,k)*step(k,.999);gl_FragColor=vec4(x,1.);}`}));s.add(m);const bd=new THREE.Mesh(new THREE.PlaneGeometry(16.36,9.36),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}));bd.position.z=-.1;s.add(bd);return {s,cam,fit(q,x,y){if(!q){m.scale.set(1,1,1);m.position.set(0,0,0);bd.visible=false;return;}bd.visible=true;const z=lerp(.02,.70,q),X=lerp(x,-.4,q),Y=lerp(y,.72,q);m.scale.set(z,z,1);m.position.set(X,Y,0);bd.scale.set(z,z,1);bd.position.set(X,Y,-.1);},go(A,B,k,cx,cy,z){u.a.value=TX[A];u.b.value=TX[B||A];u.k.value=k;u.c.value.set(cx,cy);u.z.value=z;}};})();
 // ---------- el Pacífico entero hasta Arizona
-const QM=mkMap('Q',60,-6,104,262,1.15,1.5,760);const QA=QM.xy(23.1,120.4,.3),QB=QM.xy(33.77,247.84,.3);const qC=new THREE.CubicBezierCurve3(QA,QA.clone().lerp(QB,.25).setY(30),QA.clone().lerp(QB,.75).setY(30),QB);qC.v1.z-=16;qC.v2.z-=16;const QBm=mkBeam(QM.s,qC,.20,0x3fc4ff,260);const QG=puffs(QM.s,10,1);
+const QM=mkMap('Q',72,-40,70,300,1.15,1.5,900,[60,-6,104,262]);const QA=QM.xy(23.1,120.4,.3),QB=QM.xy(33.77,247.84,.3);const qC=new THREE.CubicBezierCurve3(QA,QA.clone().lerp(QB,.25).setY(30),QA.clone().lerp(QB,.75).setY(30),QB);qC.v1.z-=16;qC.v2.z-=16;const QBm=mkBeam(QM.s,qC,.20,0x3fc4ff,260);const QG=puffs(QM.s,10,1);
 // ---------- el tablero de guerra
 ['day'].forEach(()=>{});
 const BD2=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x241a14);s.add(new THREE.HemisphereLight(0xffe8cc,0x3a2a20,1.0));const sp=new THREE.SpotLight(0xffe2b4,900,60,.62,.6,1.6);sp.position.set(-2,16,3);sp.target.position.set(0,0,0);s.add(sp,sp.target);const rl=new THREE.DirectionalLight(0xbfd4ff,.9);rl.position.set(6,5,-8);s.add(rl);
@@ -127,7 +127,7 @@ const SHOTS=[
   const u=ease(t/4.4);B.at(V3(lerp(9.5,7.8,u),lerp(3.6,4.5,u),lerp(9.2,8.2,u)),V3(lerp(3.4,1.6,u),.3,lerp(.4,.5,u)),40);return [[B.s,B.cam]];},
 ];
 function labels(i,t){let o='';
- if(i==0)o+=big('CIUDADES A OSCURAS',960,985,RT<3.3?RT-.6:0,112)+big('AHORA ES TU PROBLEMA',960,985,RT-3.5,112);
+ if(i==0)o+=big('EMPIEZAN LOS APAGONES',960,985,RT<3.4?RT-1.3:0,112)+big('AHORA ES TU PROBLEMA',960,985,RT-3.5,112);
  if(i==1)o+=big('Y PASA A SER TU PROBLEMA',960,985,t-.7,96);
  if(i==2)o+=big('TAINAN, TAIWÁN',960,900,t-.15,104)+big('FOTO REAL DESDE EL ESPACIO',960,1000,t-.4,58);
  if(i==3)o+=big('CASI TODOS LOS CHIPS MÁS AVANZADOS',960,985,t-.35,84);

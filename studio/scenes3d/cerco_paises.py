@@ -2,7 +2,7 @@
 import json,math,sys
 import numpy as np
 from PIL import Image,ImageDraw
-n_=sys.argv[1];L0,L1,A0,A1,W={'ancho':(96,156,50,-3,6000),'pacam':(104,262,60,-6,6400),'petro':(34,142,46,-12,6400)}[n_]
+n_=sys.argv[1];L0,L1,A0,A1,W={'ancho':(96,156,50,-3,6000),'pacam':(104,262,60,-6,6400),'petro':(34,142,46,-12,6400),'pacg':(70,300,72,-40,8192),'petg':(10,165,62,-32,8192)}[n_]
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(max(-85,min(85,a)))/2)));m0,m1=my(A0),my(A1);H=round(W*(m0-m1)/(L1-L0));px=lambda q:((q[0]-L0)/(L1-L0)*W,(m0-my(q[1]))/(m0-m1)*H)
 T=json.load(open('node_modules/world-atlas/countries-10m.json'));s,t=T['transform']['scale'],T['transform']['translate'];A=[]
 for a in T['arcs']:
@@ -31,25 +31,27 @@ def flag(n):  # lienzo completo con la bandera colocada sobre el país
     if n=='Philippines':
         R(115,22,128,12.4,(0,70,190));R(115,12.4,128,3,(215,25,45));d.polygon([px((116.4,19.5)),px((123.4,12.4)),px((116.4,5))],fill=(245,)*3);x,y=px((120.9,14.6));star(d,x,y,.95*deg,(255,200,20),8,.5)
     if n.startswith('United'):
-        for i in range(13):R(230,50-i*2,265,48-i*2,(190,30,50) if i%2==0 else (245,)*3)
+        for i in range(13):R(230,50-i*2,297,48-i*2,(190,30,50) if i%2==0 else (245,)*3)
+        for i in range(7):R(168,72-i*3,230,70.5-i*3,(190,30,50))  # Alaska a rayas
         R(230,50,247,37,(45,55,120))
         for i in range(5):
             for j in range(4):x,y=px((233+i*3.1,47.6-j*2.9));star(d,x,y,.85*deg,(255,)*3)
     return im
 SO={'Vietnam':(236,170,40),'Laos':(150,110,190),'Cambodia':(80,170,160),'Thailand':(110,140,215),'Myanmar':(170,190,70),'Malaysia':(235,130,60),'Indonesia':(190,150,110),'Brunei':(240,215,70),'Mongolia':(95,165,215),'Russia':(130,150,185),'India':(240,150,80),'Bangladesh':(60,150,100),'Bhutan':(200,120,60),'Canada':(200,150,140),'Mexico':(90,165,110),'Papua New Guinea':(150,120,90)}
 PAL=[(200,160,90),(120,170,120),(170,130,180),(210,130,100),(110,160,190),(190,185,110),(150,140,120)]
-SO.update({'Iran':(70,165,95),'Saudi Arabia':(35,120,70),'Iraq':(205,175,95),'Kuwait':(120,160,205),'Qatar':(140,40,75),'United Arab Emirates':(225,95,70),'Oman':(200,120,60),'Pakistan':(60,130,90),'Yemen':(180,150,120)}) if n_=='petro' else 0
+SO.update({'Iran':(70,165,95),'Saudi Arabia':(35,120,70),'Iraq':(205,175,95),'Kuwait':(120,160,205),'Qatar':(140,40,75),'United Arab Emirates':(225,95,70),'Oman':(200,120,60),'Pakistan':(60,130,90),'Yemen':(180,150,120)}) if n_ in('petro','petg') else 0
 col=Image.new('RGB',(W,H));al=Image.new('L',(W,H));ln=Image.new('L',(W,H));da,dl=ImageDraw.Draw(al),ImageDraw.Draw(ln)
 for g in T['objects']['countries']['geometries']:
     if g['type'] is None or 'arcs' not in g:continue
     n=g['properties']['name'];F=flag(n);C=SO.get(n)
-    if n_=='petro' and C is None and F is None:C=PAL[sum(map(ord,n))%len(PAL)]
+    if n_ in('petro','petg','pacg') and C is None and F is None:C=PAL[sum(map(ord,n))%len(PAL)]
     if n in('China','Hong Kong','Macao') or (F is None and C is None):continue
     m=Image.new('L',(W,H));d=ImageDraw.Draw(m)
     for p in([g['arcs']] if g['type']=='Polygon' else g['arcs']):
         for j,r in enumerate(p):
             c=ring(r)
-            if L1>180 and sum(q[0] for q in c)/len(c)<L0-20:c=[(q[0]+360,q[1]) for q in c]
+            if L1>180 and max(q[0] for q in c)-min(q[0] for q in c)>300:c=[(q[0]+360 if q[0]<0 else q[0],q[1]) for q in c]
+            elif L1>180 and sum(q[0] for q in c)/len(c)<L0-20:c=[(q[0]+360,q[1]) for q in c]
             xs=[q[0] for q in c];ys=[q[1] for q in c]
             if max(xs)<L0-1 or min(xs)>L1+1 or max(ys)<A1-1 or min(ys)>A0+1:continue
             c=[px(q) for q in c];d.polygon(c,fill=(255 if F else 190) if j==0 else 0);dl.line(c+[c[0]],fill=255,width=6 if F else 4,joint='curve')

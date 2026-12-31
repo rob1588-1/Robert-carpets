@@ -1,8 +1,8 @@
 //CUTS=[0,11.9,16.9,23.1,33.0,52.0]
 //PARTS=cerco_comun,cerco_puerta
 // ===== 5. LA QUE NO DISPARA · 0 la mesa de mayo de 2026 · 1 las armas sin firma · 2 los aviones alrededor · 3 empujar la puerta · 4 ¿voy o me quedo? =====
-for(const q of ['day','land','h','mask','pais','paisa'])ld('Q'+q,`crc_pacam_${q}.${q=='day'?'jpg':'png'}`,1);
-const QM=mkMap('Q',60,-6,104,262,1.15,1.5,760);
+for(const q of ['day','land','h','mask','pais','paisa'])ld('Q'+q,`crc_pacg_${q}.${q=='day'?'jpg':'png'}`,1);
+const QM=mkMap('Q',72,-40,70,300,1.15,1.5,900,[60,-6,104,262]);
 // ---- la mesa: dos banderas, dos sillas vacías
 const ME=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x3a2a1e);s.add(new THREE.HemisphereLight(0xfff0dc,0x5a4030,1.25));const sp=new THREE.SpotLight(0xffe6c0,1500,80,.7,.7,1.6);sp.position.set(0,15,9);sp.target.position.set(0,1,0);s.add(sp,sp.target);const k=new THREE.DirectionalLight(0xffeedd,1.1);k.position.set(-8,9,12);s.add(k);
  const wd=(c,a,b)=>{const t=tex(1024,1024,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);const r=rng(6);for(let i=0;i<1500;i++){g.strokeStyle=`rgba(${r()<.5?20:150},${r()<.5?10:96},${r()<.5?6:56},${r()*.15})`;g.lineWidth=1+r()*3;const y=r()*h;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w*.3,y+r()*16-8,w*.6,y+r()*16-8,w,y+r()*10-5);g.stroke();}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(a,b);return t;};

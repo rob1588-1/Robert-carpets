@@ -1,8 +1,8 @@
 //CUTS=[0,6.6,15.5,21.1,25.9,36.3,41.0]
 //PARTS=cerco_comun,cerco_puerta
 // ===== 4. LA BOMBA PEQUEÑA · 0 ¿y después de la primera? · 1 quince partidas, China perdiendo · 2 tres sin ganador · 3 el juramento · 4 las cuatro maneras · 5 la puerta =====
-for(const q of ['day','land','h','mask','pais','paisa'])ld('Q'+q,`crc_pacam_${q}.${q=='day'?'jpg':'png'}`,1);[1,2,3,4].forEach(i=>ld('rec'+i,`crc_rec${i}.jpg`));ld('Tday','crc_taiwan_day.jpg',1);
-const QM=mkMap('Q',60,-6,104,262,1.15,1.5,760);
+for(const q of ['day','land','h','mask','pais','paisa'])ld('Q'+q,`crc_pacg_${q}.${q=='day'?'jpg':'png'}`,1);[1,2,3,4].forEach(i=>ld('rec'+i,`crc_rec${i}.jpg`));ld('Tday','crc_taiwan_day.jpg',1);
+const QM=mkMap('Q',72,-40,70,300,1.15,1.5,900,[60,-6,104,262]);
 const arcQ=(a,b,h,z)=>{const c=new THREE.CubicBezierCurve3(a,a.clone().lerp(b,.25).setY(h),a.clone().lerp(b,.75).setY(h),b);c.v1.z-=z||0;c.v2.z-=z||0;return c;};
 const PC4=[[31,112],[37,109],[35,117],[28,114],[40,112],[33,105],[43,121]],PU4=[[47.5,238],[37,238.5],[33.5,243],[43,243],[40,246],[21.3,202.1],[45,250]];
 const AR=PC4.map((p,i)=>[0,1].map(k=>{const a=QM.xy(p[0],p[1],.4),q=PU4[(i*3+k*2)%7],b=QM.xy(q[0],q[1],.4);const c=k?arcQ(b,a,26+(i*7%11),6+i%3*5):arcQ(a,b,26+(i*5%11),10+i%3*5);return {f:mkBeam(QM.s,c,.15,k?0x4fa8ff:0xff4a2a,220),g:puffs(QM.s,2,1),e:k?a:b,c,t:.5+[0,2.0,3.3,3.45,3.9,4.05,4.5][i]+(k?[1.05,.7,.2,.3,.15,.25,.1][i]:0),col:k?0x8fd0ff:0xff9a5a};})).flat();

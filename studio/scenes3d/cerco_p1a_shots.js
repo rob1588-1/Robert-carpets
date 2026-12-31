@@ -1,10 +1,10 @@
 //CUTS=[0,7.1,10.6,15.2,18.4,23.8,29.8]
-//PARTS=cerco_comun,cerco_modelos
+//PARTS=cerco_comun,cerco_modelos,cerco_f35,cerco_cazajp
 // ===== 1. SALIR POR LA FUERZA · tomas de mapa: 0 la fila de islas · 1 amigas de EE. UU. · 2 los huecos · 3 en paz pasa · 4 le falta una puerta · 5 la del medio =====
 const I=(a,b)=>MW.idx(xy(a,b));const gM=I(25.45,126.4),gB=I(20.1,121.2),gO=I(29.8,130.2),gT=I(23.6,121.3);
 const GAPS=[[gO-1,gO+1],[gM-2,gM+3],[gB-1,gB+3]];const gc=k=>MW.BP[Math.round((GAPS[k][0]+GAPS[k][1])/2)].clone();
 const lineC=new THREE.CatmullRomCurve3(MW.BP.map(p=>p.clone().setY(.35)));const LN=mkBeam(MW.s,lineC,.13,0x3fb4ff,320);
-const P3=mkP3();P3.scale.setScalar(.085);P3.visible=false;MW.s.add(P3);
+const P3=mkJP();P3.scale.setScalar(.085);P3.visible=false;MW.s.add(P3);
 // lazos de luz EE. UU. -> aliados
 const USP=xy(25,146,1);const AL=[xy(35.6,138.5,.6),xy(23.8,121,.6),xy(14.5,121.3,.6)];const LK=AL.map(p=>{const m=p.clone().lerp(USP,.5).setY(13);return mkBeam(MW.s,new THREE.QuadraticBezierCurve3(USP,m,p),.10,0x3fa0ff,90);});
 // flechas de paso por los huecos
@@ -29,8 +29,8 @@ const SHOTS=[
  // 3 · en paz China pasa por Miyako y un avión japonés la mira desde arriba
  t=>{res(t+160);O.al.value=1;O.bd.value=.6;MW.cage(99,{gaps:GAPS});const c=gc(1),d=PASS[1].n;const sd=V3(-d.z,0,d.x);
   [[0,0],[-3.0,.9],[-3.2,-.9]].forEach(([a,b],i)=>MW.put(MW.CN[i],c.clone().addScaledVector(d,a-3.2+t*1.9).addScaledVector(sd,b),d,t));
-  const u=t/3.2;P3.visible=true;animP3(P3,t);const dir=sd.clone().multiplyScalar(-1).addScaledVector(d,.35).normalize();P3.position.copy(c).addScaledVector(d,-1.2+t*1.9).addScaledVector(sd,lerp(3.0,-2.0,u)).setY(3.0);P3.rotation.set(0,Math.atan2(-dir.z,dir.x),0);P3.rotateX(.16);
-  MW.at(c.clone().addScaledVector(d,lerp(7.6,9.6,u)).addScaledVector(sd,lerp(-3.4,-2.2,u)).setY(lerp(4.4,3.9,u)),c.clone().addScaledVector(d,lerp(-2.2,2.4,u)).setY(1.75),44);return [[MW.s,MW.cam]];},
+  const u=t/3.2;P3.visible=true;MW.CN.forEach(g=>g.userData.d.userData.big&&g.userData.d.userData.big.scale.setScalar(.6));const dir=sd.clone().multiplyScalar(-1).addScaledVector(d,.35).normalize();P3.position.copy(c).addScaledVector(d,-1.2+t*1.9).addScaledVector(sd,lerp(3.0,-2.0,u)).setY(5.2);P3.rotation.set(0,Math.atan2(-dir.z,dir.x),0);P3.rotateX(.22);
+  MW.at(c.clone().addScaledVector(d,lerp(7.6,9.6,u)).addScaledVector(sd,lerp(-3.4,-2.2,u)).setY(lerp(7.2,6.7,u)),c.clone().addScaledVector(d,lerp(-2.2,2.4,u)).setY(3.0),48);return [[MW.s,MW.cam]];},
  // 4 · no le faltan barcos, le falta una puerta: la flota parada detrás de la cerca al atardecer
  t=>{res(t*.6+180);MW.sunrise();O.cn.value=1;O.al.value=.8;O.bd.value=.5;O.f0.value=60;O.f1.value=135;MW.cage(99);const c=gc(1),d=PASS[1].n,sd=V3(-d.z,0,d.x);
   for(let i=0;i<9;i++){const r=Math.floor(i/3),k=i%3-1;MW.put(MW.CN[i],c.clone().addScaledVector(d,-2.6-r*2.9+Math.min(.5,t*.25)).addScaledVector(sd,k*2.7+(r%2)*.9),d,t*.6+i);}
@@ -43,7 +43,7 @@ function labels(i,t){let o='';
  if(i==0){o+=name(xy(33,109,.5),'CHINA',t-2.7,84);o+=big('UNA FILA DE ISLAS',1400,960,t<5.0?t-3.5:0,84);o+=big('COMO UNA CERCA',1400,960,t-5.0,96);}
  if(i==1){[['jp','JAPÓN',xy(36.4,137.5,.6),0],['tw','TAIWÁN',xy(23.6,121,.6),.85],['ph','FILIPINAS',xy(14.5,121.3,.6),1.55]].forEach(([f,n,p,a],k)=>{const [x,y]=proj(p,MW.cam);o+=flag(f,x+(k?-96:0),y,t-a-.05,1.05);if(t>a+.1)o+=txt(n,x+(k?-170:0),y+(k?16:112),52,'#fff',fade(t-a-.1),k?'end':'middle');});const [x,y]=proj(USP,MW.cam);o+=flag('us',x,y,t-2.0,1.5);if(t>2.1)o+=txt('ESTADOS UNIDOS',x,y+150,56,'#fff',fade(t-2.1));}
  if(i==2){[['OSUMI',.35],['MIYAKO',.95],['BASHI',2.0]].forEach(([n,a],k)=>{const p=gc(k);o+=name(p.setY(8.2),n,t-a,54);});o+=big('POR AHÍ TIENE QUE PASAR TODO',960,985,t-2.7,84);}
- if(i==3){o+=name(P3.position.clone().add(V3(0,1.0,0)),'AVIÓN JAPONÉS',t-.7,52);}
+ if(i==3){o+=name(P3.position.clone().add(V3(0,.62,0)),'CAZA JAPONÉS',t-.7,56);}
  if(i==4){o+=big('NO LE FALTAN BARCOS',960,970,t<3.7?t-1.9:0,92);o+=big('LE FALTA UNA PUERTA',960,970,t-3.7,108);}
  if(i==5){o+=name(xy(21.9,122.6,.3),'TAIWÁN',t-2.9,72);if(t>3.2&&t<4.6){const [x,y]=proj(xy(23.6,121,1.6),MW.cam);o+=target(x,y,190,t-3.2);}o+=big('¿Y SI LE QUITA UNA?',960,970,t<4.4?t-1.6:0,96);o+=big('LA DEL MEDIO',960,970,t-4.4,120);}
  return o;}

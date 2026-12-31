@@ -1,8 +1,8 @@
 //CUTS=[0,10.6,15.4,22.1,33.3,42.2]
 //PARTS=cerco_comun,cerco_comun3,cerco_modelos2,cerco_tablero,cerco_cadena
 // ===== 5. LA QUE NO DISPARA · 0 veinticuatro partidas, una la ganó China · 1 el palacio · 2 Estados Unidos no fue · 3 la promesa · 4 las dudas =====
-for(const q of ['day','land','h','mask','pais','paisa'])ld('Q'+q,`crc_pacam_${q}.${q=='day'?'jpg':'png'}`,1);ld('Tday','crc_taiwan_day.jpg',1);
-const QM=mkMap('Q',60,-6,104,262,1.15,1.5,760);const resQ=t=>{QM.go(t+10);const u=QM.u;u.cn.value=1;u.pa.value=1;u.isT.value=1;u.bd.value=.6;u.f0.value=130;u.f1.value=330;QM.out.material.color.set(0x1d4470);};
+for(const q of ['day','land','h','mask','pais','paisa'])ld('Q'+q,`crc_pacg_${q}.${q=='day'?'jpg':'png'}`,1);ld('Tday','crc_taiwan_day.jpg',1);
+const QM=mkMap('Q',72,-40,70,300,1.15,1.5,900,[60,-6,104,262]);const resQ=t=>{QM.go(t+10);const u=QM.u;u.cn.value=1;u.pa.value=1;u.isT.value=1;u.bd.value=.6;u.f0.value=130;u.f1.value=330;QM.out.material.color.set(0x1d4470);};
 // ---- palacio presidencial de Taiwán
 const PA=(()=>{const s=new THREE.Scene();const sky=mkSky();sky.rotation.y=2.4;s.add(sky);s.add(new THREE.HemisphereLight(0xe4ecfa,0x6a6258,1.2));const k=new THREE.DirectionalLight(0xffeccf,3.1);k.position.set(-70,80,90);s.add(k);s.fog=new THREE.Fog(0xbcc8d4,220,1500);
  const at=tex(1024,1024,(g,w,h)=>{g.fillStyle='#74777a';g.fillRect(0,0,w,h);const r=rng(4);for(let i=0;i<40000;i++){g.fillStyle=r()<.5?`rgba(0,0,0,${r()*.12})`:`rgba(255,255,255,${r()*.08})`;g.fillRect(r()*w,r()*h,1+r()*3,1+r()*3);}});at.wrapS=at.wrapT=THREE.RepeatWrapping;at.repeat.set(60,60);const gr=new THREE.Mesh(new THREE.PlaneGeometry(1600,1600),new THREE.MeshStandardMaterial({map:at,roughness:.95}));gr.rotation.x=-Math.PI/2;s.add(gr);
@@ -35,7 +35,7 @@ const SHOTS=[
  t=>{PA.T.forEach((g,i)=>{const row=Math.floor(i/2),x=(i%2?6.5:-6.5)+(i==6?6.5:0),z=30+row*17-t*7.4;g.position.set(x,Math.sin(t*9+i)*.02,z);g.rotation.y=Math.PI/2;g.userData.U.rotation.y=Math.sin(t*.4+i)*.10;waveB5(g.userData.f,t+i);});PA.DU.forEach((p,i)=>{const [a,b,c]=PA.D[i],g=PA.T[i%7],q=(t*.7+a)%1;p.visible=true;p.position.copy(g.position).add(V3((i%2?1.5:-1.5)+(b-.5)*1.4,.3+q*1.1,3.4+q*5+c));const z=.8+q*3.2;p.scale.set(z,z,1);p.material.rotation=a*6;p.material.color.setRGB(.86,.82,.76);p.material.opacity=.42*(1-q);});
   const u=ease(t/5.2);PA.at(mix(V3(-30,13,70),V3(-16,17,60),u),mix(V3(2,12,-50),V3(0,14,-60),u),lerp(44,46,u));return [[PA.s,PA.cam]];},
  // 2 · ¿qué cambió? Estados Unidos no fue
- t=>{resQ(t);clr();SHU.forEach((d,i)=>{d.visible=true;waveB5(d,t);d.position.y=.12+.03*Math.sin(t*2+i);});for(let k=0;k<3;k++)ring5(k,TWQ,t,9,0xff4a30,1);bC(Math.max(0,((t*.38)%1)-.35),(t*.38)%1,1);const k=clamp((t-.6)/1.4,0,1),o=1-clamp((t-3.7)/1.0,0,1);DA.forEach((m,i)=>{const a=clamp(k*26-i,0,1)*o;m.visible=a>0;m.material.opacity=a*.95;});
+ t=>{resQ(t);clr();SHU.forEach((d,i)=>{d.visible=true;waveB5(d,t);d.position.y=.12+.03*Math.sin(t*2+i);});for(let k=0;k<3;k++)ring5(k,TWQ,t,9,0xff4a30,1);bC(0,0,0);const k=clamp((t-.6)/1.4,0,1),o=1-clamp((t-3.7)/1.0,0,1);DA.forEach((m,i)=>{const a=clamp(k*26-i,0,1)*o;m.visible=a>0;m.material.opacity=a*.95;});
   const u=ease(t/6.9);const c=QM.xy(25,lerp(174,177,u));QM.at(c.clone().add(V3(0,lerp(80,70,u),lerp(66,56,u))),c.clone().add(V3(0,0,-3)),48);return [[QM.s,QM.cam]];},
  // 3 · la jaula está hecha de una promesa (cadena de acero: cada eslabón, un aliado)
  t=>{CHN.go(t,{hit:8.9});const u=clamp(t/11.4,0,1),v=lerp(u,ease(u),.6);CHN.at(mix(V3(-150,30,150),V3(24,66,232),v),mix(V3(-50,50,0),V3(0,40,0),v),42);return [[CHN.s,CHN.cam]];},
@@ -45,7 +45,7 @@ const SHOTS=[
 function labels(i,t){let o='';const cm={cam:QM.cam,xy:QM.xy,y1:870,num:1,tw:1},PO={CHINA:[33,113],'ESTADOS UNIDOS':[31,230],JAPÓN:[32.5,146.5],RUSIA:[56,140],FILIPINAS:[9.5,128],TAIWÁN:[20.6,131],'COREA DEL SUR':[43.8,127.6]},N1=['CHINA','ESTADOS UNIDOS','JAPÓN','TAIWÁN','FILIPINAS','RUSIA','CANADÁ','MÉXICO'];
  if(i==0){o+=num(5,t-.1);const n=clamp(Math.floor(t/2.7*24)+1,1,24);o+=big('24 PARTIDAS',960,870,t<6.8?t-.3:0,112);for(let k=0;k<n;k++){const x=960+(k-11.5)*58,red=k==16&&t>6.9;o+=`<circle cx="${x}" cy="955" r="${red?25+4*Math.sin(t*5):19}" fill="${red?'#e0231a':'#c9d3dc'}" stroke="#fff" stroke-width="5" opacity="${fade(t-.2)}" filter="url(#sh)"/>`;}if(t>6.9)o+=big('EN ESTA GANÓ CHINA',960,870,t-6.95,112);}
  if(i==1){o+=num(5,9);o+=big('EL PALACIO PRESIDENCIAL',960,985,t<2.5?t-.2:0,96)+big('A LAS 10 SEMANAS',960,985,t-2.6,120)+txt('ASÍ TERMINÓ ESA PARTIDA',960,1046,42,'#fff',fade(t-2.8));}
- if(i==2){o+=num(5,9);o+=paises(N1,t-.1,{...cm,pos:PO});o+=big('¿QUÉ CAMBIÓ?',960,985,t<3.6?t-.3:0,120)+big('ESTADOS UNIDOS NO FUE',960,985,t-3.75,120);}
+ if(i==2){o+=num(5,9);o+=paises(N1.filter(n=>n!='ESTADOS UNIDOS'),t-.1,{...cm,pos:PO});o+=name(QM.xy(37.5,lerp(214,221,ease(t/6.7)),.4),'ESTADOS UNIDOS',t-.1,62,'#fff',QM.cam);o+=big('¿QUÉ CAMBIÓ?',960,985,t<3.6?t-.3:0,120)+big('ESTADOS UNIDOS NO FUE',960,985,t-3.75,120);}
  const FG=(t0,sc)=>CHN.F.forEach(([n,id],k)=>{const p=CHN.P[n];if(!p||p.y<2)return;const [x,y]=proj(p.clone().add(V3(0,0,4)),CHN.cam);const c=i==3&&t>9.0?1+.28*Math.max(0,Math.sin((t-9.0-Math.abs(n-10)*.05)*7))*Math.exp(-(t-9.0)*.8):1;if(x>-80&&x<W+80&&y<H+80)o+=flag(id,x,y,t-t0-k*.22,sc*c);});
  if(i==3){FG(2.2,1.25);o+=num(5,9);o+=big('LA QUINTA MANERA',960,985,t<2.6?t-.2:0,112)+big('LA JAULA ES UNA PROMESA',960,985,t<8.5?t-3.4:0,108)+big('SI TOCAN A UNO, VIENEN LOS DEMÁS',960,985,t-8.6,88);}
  if(i==4){if(t<4.2)FG(-9,1.25);else{const [x,y]=proj(CHN.P[13].clone().add(V3(-1,0,4)),CHN.cam);o+=flag('us',x,y,9,lerp(1.5,1.9,(t-4.2)/4.9));}o+=num(5,9);o+=big('SIN UN SOLO DISPARO',960,985,t<4.0?t-1.3:0,116)+big('¿CÓMO SE ROMPE UNA PROMESA?',960,985,t<6.2?t-4.2:0,96)+big('CON DUDAS',960,985,t-6.3,140);}

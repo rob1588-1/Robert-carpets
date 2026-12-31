@@ -1,5 +1,5 @@
 //CUTS=[0,11.2,22.4,29.0,33.8,38.4]
-//PARTS=cerco_comun,cerco_comun3
+//PARTS=cerco_comun,cerco_comun3,cerco_fondo
 // ===== 3. GOLPEAR PRIMERO · mapa: 0 el portaaviones falso del desierto · 1 las cuatro cosas · 2 dejar ciego al rival · 3 llegar a Guam · 4 ojos, pistas, Guam y portaaviones =====
 const DS=(()=>{const s=new THREE.Scene();const sky=mkSky();sky.rotation.y=1.2;s.add(sky);s.add(new THREE.HemisphereLight(0xfdf0dc,0x8a6a48,1.5));const k=new THREE.DirectionalLight(0xffe6bf,3.4);k.position.set(-500,330,-420);s.add(k);s.fog=new THREE.Fog(0xdcc9a8,900,5200);
  const r=rng(12),G=64,V=Array.from({length:G*G},()=>r());const n=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3-2*a),v=b*b*(3-2*b),q=(p,o)=>V[((p%G+G)%G)+((o%G+G)%G)*G];return (q(i,j)*(1-u)+q(i+1,j)*u)*(1-v)+(q(i,j+1)*(1-u)+q(i+1,j+1)*u)*v;};
@@ -35,28 +35,28 @@ const WV=RAD.map(()=>[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.RingGeome
 const SRC=[[26.2,117.6],[24.6,116.6],[28.6,119.6],[33.8,118.6],[37.0,119.6]].map(p=>xy(p[0],p[1],.4)),SH3=T1.map((p,i)=>mkShot(MW.s,arcC(SRC[i],p.clone().setY(.9),5+i*1.6),.055,0xff6a3a)),HT3=T1.map((p,i)=>mkHit(MW.s,i+21));const HA=[2.3,2.75,3.3,3.8,4.4];
 const GA_=mkShot(MW.s,arcC(xy(29.6,121.0,.4),GU,13),.10,0xff5a30),GL_=mkBeam(MW.s,arcC(xy(29.6,121.0,.4),GU,13),.05,0xff8a5a,240),HG_=mkHit(MW.s,41);
 const off3=()=>{CV.visible=false;ESC.forEach(e=>e.visible=false);PU.forEach(m=>m.visible=false);RAD.forEach(r=>r.visible=false);WV.flat().forEach(m=>m.visible=false);SH3.forEach(f=>f(0));HT3.forEach((f,i)=>f(T1[i],-1,1));GA_(0);GL_(0,0);HG_(GU,-1,1);};
-const all='CHINA,JAPÓN,TAIWÁN,FILIPINAS,COREA DEL SUR,COREA DEL NORTE,VIETNAM,RUSIA,MONGOLIA'.split(',');
+const all='CHINA,JAPÓN,TAIWÁN,FILIPINAS,COREA DEL SUR,COREA DEL NORTE,VIETNAM,RUSIA,MONGOLIA,LAOS,CAMBOYA,TAILANDIA,MYANMAR,MALASIA,INDONESIA'.split(',');
 const SHOTS=[
  // 0 · el portaaviones que no es de verdad (recreación): de la arena al cielo, y el misil que practica
  t=>{DS.go(t,t-6.6);const u=ease(clamp((t-1.2)/7.6,0,1)),v=ease(clamp((t-8.6)/2.4,0,1));const p=mix(V3(lerp(232,214,t/3),13,lerp(64,58,t/3)),V3(120,230,330),u).lerp(V3(4,600,34),v),q=mix(V3(40,8,-6),V3(4,0,-4),u);DS.at(p,q,lerp(50,40,u));return [[DS.s,DS.cam]];},
  // 1 · ¿qué tendría que lograr China? cuatro cosas y casi todas a la vez
- t=>{resM(t+400);off3();O.f0.value=105;O.f1.value=175;usFleet(true,t);if(t>5.2)pulse(0,OKI,t,4,0x7fe8ff,1);if(t>6.0)pulse(1,GU,t,4.5,0x7fe8ff,1);if(t>4.3){pulse(2,T1[0],t,4,0x7fe8ff,1);pulse(3,T1[4],t,4,0x7fe8ff,1);}if(t>6.8)pulse(4,CV.position,t,5,0x7fe8ff,1);MW.glow(GU.clone().setY(.3),1.6,0x7fc8ff,.9);
+ t=>{FONDO();resM(t+400);off3();O.f0.value=105;O.f1.value=175;usFleet(true,t);if(t>5.2)pulse(0,OKI,t,4,0x7fe8ff,1);if(t>6.0)pulse(1,GU,t,4.5,0x7fe8ff,1);if(t>4.3){pulse(2,T1[0],t,4,0x7fe8ff,1);pulse(3,T1[4],t,4,0x7fe8ff,1);}if(t>6.8)pulse(4,CV.position,t,5,0x7fe8ff,1);MW.glow(GU.clone().setY(.3),1.6,0x7fc8ff,.9);
   const u=ease(t/11.4);MW.at(mix(xy(-2,129,66),xy(-1,133,62),u),mix(xy(21.5,127,0),xy(20.4,130.5,0),u),lerp(46,44,u));return [[MW.s,MW.cam]];},
  // 2 · primera: dejar ciego al rival
- t=>{resM(t+440);off3();RAD.forEach((r,i)=>{const e=t-HA[i],dead=e>0;r.visible=e<.5;r.userData.H.rotation.y=dead?i:t*1.5+i;r.rotation.z=dead?clamp(e/.5,0,1)*.5:0;WV[i].forEach((m,k)=>{const q=((t*.45+k/3+i*.13)%1);m.visible=!dead;m.position.copy(T1[i]).setY(.95);m.scale.setScalar(.6+q*6.4);m.material.opacity=(1-q)*.85;});SH3[i](clamp((t-HA[i]+1.25)/1.25,0,1),.42,1.6);HT3[i](T1[i].clone().setY(.6),e,.72);});
+ t=>{FONDO();resM(t+440);off3();RAD.forEach((r,i)=>{const e=t-HA[i],dead=e>0;r.visible=e<.5;r.userData.H.rotation.y=dead?i:t*1.5+i;r.rotation.z=dead?clamp(e/.5,0,1)*.5:0;WV[i].forEach((m,k)=>{const q=((t*.45+k/3+i*.13)%1);m.visible=!dead;m.position.copy(T1[i]).setY(.95);m.scale.setScalar(.6+q*6.4);m.material.opacity=(1-q)*.85;});SH3[i](clamp((t-HA[i]+1.25)/1.25,0,1),.42,1.6);HT3[i](T1[i].clone().setY(.6),e,.72);});
   const u=ease(t/6.8);MW.at(mix(xy(14.5,128.5,19),xy(16.5,133.5,23),u),mix(xy(26.6,123.6,0),xy(29.2,128.4,0),u),lerp(44,46,u));return [[MW.s,MW.cam]];},
  // 3 · tercera: llegar hasta Guam, a tres mil kilómetros
- t=>{resM(t+480);off3();O.f0.value=100;O.f1.value=170;const p=ease(clamp((t-.55)/2.6,0,1));GA_(p<1?p:0,.3,3.2);GL_(0,p,.65);MW.glow(GU.clone().setY(.3),1.8,0x7fc8ff,.9);pulse(1,GU,t,5,0x7fe8ff,p<1?1:0);HG_(GU,t-3.18,1.25);
+ t=>{FONDO();resM(t+480);off3();O.f0.value=100;O.f1.value=170;const p=ease(clamp((t-.55)/2.6,0,1));GA_(p<1?p:0,.3,3.2);GL_(0,p,.65);MW.glow(GU.clone().setY(.3),1.8,0x7fc8ff,.9);pulse(1,GU,t,5,0x7fe8ff,p<1?1:0);HG_(GU,t-3.18,1.25);
   const u=ease(t/4.4);MW.at(mix(xy(11,121,24),xy(5.8,141.5,25),u),mix(xy(26,124.5,2),xy(17.5,139.5,1),u),lerp(48,46,u));return [[MW.s,MW.cam]];},
  // 4 · ojos, pistas, Guam y portaaviones: si falla una sola, la cerca sigue en pie
- t=>{resM(t+520);off3();O.f0.value=110;O.f1.value=185;usFleet(true,t+20);const u=ease(t/4.6);MW.at(mix(xy(-1,138,62),xy(-2,134,66),u),mix(xy(20.5,132,0),xy(20.8,131,0),u),44);return [[MW.s,MW.cam]];},
+ t=>{FONDO();resM(t+520);off3();O.f0.value=110;O.f1.value=185;usFleet(true,t+20);const u=ease(t/4.6);MW.at(mix(xy(-1,138,62),xy(-2,134,66),u),mix(xy(20.5,132,0),xy(20.8,131,0),u),44);return [[MW.s,MW.cam]];},
 ];
 const P4=()=>[[T1[0].clone().setY(1),'ojos'],[OKI,'pistas'],[GU,'guam'],[CV.position.clone().setY(1),'porta']];
 function labels(i,t){let o='';
  if(i==0){o+=num(3,t-.2);o+=big('NO ES DE VERDAD',960,985,t>4.3?(t<6.0?t-4.3:0):0,120);o+=big('TAMAÑO REAL, PARA PRACTICAR',960,985,t<9.7?t-6.1:0,92);if(t>9.6){const e=t-9.6;o+=target(960,520,345,e,'#fff').replace(/stroke-width="7"/,'stroke-width="9"');o+=big('LO VIERON LOS SATÉLITES',960,1010,e-.1,88);}}
  if(i==1){o+=paises(all,t-.2,{tw:1,num:1,k:.95,pos:{TAIWÁN:[21.6,119.6],FILIPINAS:[12.4,122.6],JAPÓN:[38.6,140.4],'COREA DEL SUR':[36.2,127.8],CHINA:[32.5,109]}});o+=num(3,9);const A=[4.3,5.2,6.0,6.8],N=['OJOS','PISTAS','GUAM','PORTAAVIONES'],off=[[-150,-70],[110,-60],[60,-110],[-20,115]];P4().forEach(([p,k],j)=>{const [x,y]=proj(p,MW.cam),e=t-A[j];if(e<=0)return;const X=x+off[j][0],Y=y+off[j][1];o+=`<path d="M${X},${Y}L${x},${y}" stroke="#fff" stroke-width="5" opacity="${fade(e)}"/>`+icon(k,X,Y,e,0,.82)+txt(N[j],j==3?X+75:X+(j==0?-75:75),Y+16,48,'#fff',fade(e-.1),j==0?'end':'start');});
   o+=big('¿QUÉ TENDRÍA QUE LOGRAR?',960,985,t<8.2?t-1.6:0,96)+big('CUATRO COSAS A LA VEZ',960,985,t-8.4,112);}
- if(i==2){o+=paises(['CHINA','JAPÓN','TAIWÁN','FILIPINAS','COREA DEL SUR'],t-.1,{tw:1,pos:{CHINA:[29.8,113.8],TAIWÁN:[22.9,118.3],JAPÓN:[36.8,136.0],FILIPINAS:[17.2,121.4],'COREA DEL SUR':[36.4,127.8]}});o+=icon('ojos',170,150,t-.1,t>4.9?1:0,1.15);o+=big('DEJARLO CIEGO',960,985,t<3.4?t-.4:0,112)+big('EN LOS PRIMEROS MINUTOS',960,985,t-3.5,96);}
+ if(i==2){o+=paises(['CHINA','JAPÓN','TAIWÁN','FILIPINAS','COREA DEL SUR'],t-.1,{tw:1,pos:{CHINA:[29.8,113.8],TAIWÁN:[23.0,124.0],JAPÓN:[36.8,136.0],FILIPINAS:[17.2,121.4],'COREA DEL SUR':[36.4,127.8]}});o+=icon('ojos',170,150,t-.1,t>4.9?1:0,1.15);o+=big('DEJARLO CIEGO',960,985,t<3.4?t-.4:0,112)+big('EN LOS PRIMEROS MINUTOS',960,985,t-3.5,96);}
  if(i==3){o+=paises(['CHINA','JAPÓN','TAIWÁN','FILIPINAS','VIETNAM'],t-.1,{tw:1,pos:{CHINA:[29.5,113.5],TAIWÁN:[22.6,123.6],FILIPINAS:[13.2,124.4],JAPÓN:[34.0,136]}});o+=icon('guam',170,150,t-.1,t>3.3?1:0,1.15);const p=ease(clamp((t-.55)/2.6,0,1));o+=name(GU,'GUAM',t-.2,64,'#fff',null,92);if(p>0)o+=big((Math.round(p*30)*100).toLocaleString('de-DE')+' KM',960,985,p<1?1:t-3.15+.01,124);}
  if(i==4){o+=paises(all,t+1,{tw:1,k:.9,pos:{TAIWÁN:[21.6,119.6],FILIPINAS:[11.8,122.6],JAPÓN:[38.6,140.4],'COREA DEL SUR':[36.2,127.8],CHINA:[33,108]}});P4().forEach(([p,k],j)=>{const [x,y]=proj(p,MW.cam),e=t-.15-j*.38;if(e<=0)return;const fl=j==3&&t>2.3;o+=icon(k,x+[-60,60,0,0][j],y-70,e,fl?((t*6|0)%2?2:0):1,1.0);});o+=big('SI FALLA UNA SOLA…',960,985,t-2.0,108);}
  return o;}

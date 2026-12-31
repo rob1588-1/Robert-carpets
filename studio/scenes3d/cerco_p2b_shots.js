@@ -25,7 +25,7 @@ const TM=(()=>{const s=new THREE.Scene();lights(s);const sky=mkSky();s.add(sky);
  // tuberías con gas en marcha y brazos de carga
  const PU={t:{value:0},on:{value:1}};const pm2=new THREE.ShaderMaterial({uniforms:PU,vertexShader:'varying vec3 p;varying vec3 n;void main(){p=position;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p,n;uniform float t,on;void main(){float l=.45+.55*max(n.y,0.);float b=smoothstep(.55,1.,fract(p.y*.012-t*.9));gl_FragColor=vec4(mix(vec3(.62,.66,.70)*l,vec3(.35,.85,1.),b*on),1.);}'});
  for(let k=0;k<3;k++){const c=cyl(2,2,1150,pm2,0,11+k*0,-146+k*7,14);c.rotation.z=Math.PI/2;s.add(c);}for(let i=0;i<36;i++)s.add(box(2,6,22,MAT.dark,-560+i*32,8,-139));for(let i=0;i<11;i++){const c=cyl(1.4,1.4,22,pm2,(i-5)*98,11,-157,12);c.rotation.x=Math.PI/2;s.add(c);}
- for(let i=0;i<4;i++){const x=300+i*16;s.add(cyl(1.4,1.8,30,rmp,x,21,-126,10));const a=box(1.8,1.8,30,rmp,x,34,-113);a.rotation.x=.3;s.add(a);}
+ for(let i=0;i<4;i++){const x=300+i*16;s.add(cyl(1.4,1.8,30,MAT.dark,x,21,-126,10));const a=box(1.8,1.8,30,MAT.dark,x,34,-113);a.rotation.x=.3;s.add(a);}
  const lng=mkLNG();s.add(lng);const cam=new THREE.PerspectiveCamera(40,W/H,1,90000);
  function lev(i,v){const {L,top,m,G}=TK[i];const h=Math.max(.02,v*(HT-5));L.scale.y=h;L.position.y=h/2+.6;top.position.y=h+.7;const on=v>.02;L.visible=top.visible=on;}
  return {s,cam,TK,lev,lng,HT,go(t){oc.material.uniforms.t.value=t;PU.t.value=t;PU.on.value=TK[10].L.visible?1:0;},at(p,q,f){look(cam,p,q,f);sky.position.copy(cam.position);}};})();
@@ -85,7 +85,7 @@ const SHOTS=[
 ];
 function labels(i,t){let o='';
  if(i==0)o+=big('COMPRA AFUERA CASI TODA SU ENERGÍA',960,985,t-.5,84);
- if(i==1){o+=big('COMPRA AFUERA CASI TODA SU ENERGÍA',960,985,RT<3.2?RT-.4:0,84);const L=TM.TK.map(k=>k.G.position.clone().add(V3(0,TM.HT+34,0)));L.forEach((p,k)=>{const e=t-3.15-k*.29;const [x,y,z]=proj(p,TM.cam);if(z<1&&t>2.9){const c=e>.3?'#ff4a34':'#fff';o+=txt(String(k+1),x,y,58,c,fade(t-2.9-k*.03));}});o+=big('GAS: CASI LA MITAD DE SU ELECTRICIDAD',960,985,RT<6.1?RT-3.3:0,80);const n=clamp(Math.floor((t-3.15)/.29)+1,0,11);if(t>3.1)o+=big(n<11?'DÍA '+Math.max(1,n):'ONCE DÍAS',960,985,n<11?1:t-6.05+.01,n<11?112:140);}
+ if(i==1){o+=big('DEPÓSITOS DE GAS DE TAIWÁN',960,150,RT-.2,76);o+=big('COMPRA AFUERA CASI TODA SU ENERGÍA',960,985,RT<3.2?RT-.4:0,84);const L=TM.TK.map(k=>k.G.position.clone().add(V3(0,TM.HT+34,0)));L.forEach((p,k)=>{const e=t-3.15-k*.29;const [x,y,z]=proj(p,TM.cam);if(z<1&&t>2.9){const c=e>.3?'#ff4a34':'#fff';o+=txt(String(k+1),x,y,58,c,fade(t-2.9-k*.03));}});o+=big('GAS: CASI LA MITAD DE SU ELECTRICIDAD',960,985,RT<6.1?RT-3.3:0,80);const n=clamp(Math.floor((t-3.15)/.29)+1,0,11);if(t>3.1)o+=big(n<11?'DÍA '+Math.max(1,n):'ONCE DÍAS',960,985,n<11?1:t-6.05+.01,n<11?112:140);}
  if(i==2){o+=big('UN BARCO CARGADO DE GAS',960,985,t<3.6?t-.6:0,92);if(t<3.4)o+=name(V3(SE.L.position.x+9000,900,-600),'TAIWÁN',t-.4,58,'#fff',SE.cam,-40);o+=flag('us',150,140,t-3.9,1.35)+big('ESCOLTADO POR ESTADOS UNIDOS',960,985,t-4.0,88);}
  if(i==3){o+=flag('us',150,140,t-.4,1.35);o+=big('ESCOLTADO POR ESTADOS UNIDOS',960,985,t-.6,88);}
  if(i==4){o+=flag('cn',150,140,t-.2,1.35);o+=big('EL DEDO EN EL BOTÓN',960,985,t-1.7,104);}
