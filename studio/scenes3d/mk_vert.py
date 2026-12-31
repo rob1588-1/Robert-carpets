@@ -25,7 +25,7 @@ num=function(){return '';};if(typeof flag!='undefined'){const _f=flag;flag=funct
     else:
         r('width:1920px;height:1080px','width:1080px;height:1920px');r('<svg id="ov" width="1920" height="1080">',f'<svg id="ov" width="1080" height="1920" viewBox="{ox} {oy} {Wc} {Hc}">')
         s=s.replace("btn('VOY',620,960","btn('VOY',620,1170").replace("btn('ME QUEDO',1240,960","btn('ME QUEDO',1240,1170")
-        r('R.setSize(W,H)','R.setSize(1080,1920)');r('ACC.width=W;ACC.height=H;','ACC.width=1080;ACC.height=1920;')
+        r('R.setSize(W,H)','R.setSize(1080,1920)');r('R.setPixelRatio(1)','R.setPixelRatio(window.SS||1)');r('AX.drawImage(R.domElement,0,0)','AX.imageSmoothingQuality="high",AX.drawImage(R.domElement,0,0,1080,1920)');r('ACC.width=W;ACC.height=H;','ACC.width=1080;ACC.height=1920;')
         r('R.render(p[0],p[1]);});AX',f'const V=p[1];if(V.isPerspectiveCamera)V.setViewOffset(1920,1080,vX,vY,vW,vH);R.render(p[0],V);if(V.isPerspectiveCamera)V.clearViewOffset();}});AX')
         r('q=Math.min(x-w-26,W-26-w-x,y-sz-18,(Math.abs(x-960)<620+w?(o.y1||885):1050)-y)/36',f'q=Math.min(x-w-vX-26,vX+vW-26-w-x,y-sz-(vY+vH*.2),(y>800&&y<1130?-9:vY+vH*.83-y))/36')
         r('const sz=z*(o.k||1)','const sz=z*(o.k||1)*vW/1400*.95')

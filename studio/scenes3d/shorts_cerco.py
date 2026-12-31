@@ -18,7 +18,12 @@ def plan(n):
         for f in F:
             i=int(f);u=f-i;p=P[i];t=p[2]
             if u and i+1<len(P) and P[i+1][1]==p[1] and abs(P[i+1][2]-t)<.2:t+=u*(P[i+1][2]-t)
-            R.append([len(R),p[1].replace('cerco_','vert_'),round(t,4),p[3],p[4]])
+            R.append([len(R),p[1].replace('cerco_','vert_'),t,p[3],p[4]])
+    if n in 'AD':# el frenado del final se reparte: sin tirón de cámara
+        i=next(j for j,p in enumerate(R) if p[1]=='vert_p3b.html' and p[2]>=28.1);v=np.array([p[2] for p in R[i:]]);g=np.exp(-.5*(np.arange(-60,61)/22)**2);g/=g.sum()
+        e=np.r_[2*v[0]-v[60:0:-1],v,2*v[-1]-v[-2:-62:-1]];v=np.maximum(np.convolve(e,g,'valid'),28.1)
+        for p,x in zip(R[i:],v):p[2]=min(float(x),34.39)
+    for p in R:p[2]=round(p[2],4)
     return R
 def mezcla(n):
     k,L,tail,_,_=S[n];R=plan(n);N=int(len(R)/30*SR);w=wave.open(f'voces/cerco/t{k}.wav');V=np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768
