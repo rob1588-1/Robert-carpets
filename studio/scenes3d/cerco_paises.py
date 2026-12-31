@@ -2,7 +2,8 @@
 import json,math,sys
 import numpy as np
 from PIL import Image,ImageDraw
-n_=sys.argv[1];L0,L1,A0,A1,W={'ancho':(96,156,50,-3,6000),'pacam':(104,262,60,-6,6400),'petro':(34,142,46,-12,6400),'pacg':(70,300,72,-40,8192),'petg':(10,165,62,-32,8192)}[n_]
+n_=sys.argv[1];A41=len(sys.argv)>2 and sys.argv[2]=='1941' # 1941: Corea y Taiwán eran territorio de Japón
+L0,L1,A0,A1,W={'ancho':(96,156,50,-3,6000),'pacam':(104,262,60,-6,6400),'petro':(34,142,46,-12,6400),'pacg':(70,300,72,-40,8192),'petg':(10,165,62,-32,8192)}[n_]
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(max(-85,min(85,a)))/2)));m0,m1=my(A0),my(A1);H=round(W*(m0-m1)/(L1-L0));px=lambda q:((q[0]-L0)/(L1-L0)*W,(m0-my(q[1]))/(m0-m1)*H)
 T=json.load(open('node_modules/world-atlas/countries-10m.json'));s,t=T['transform']['scale'],T['transform']['translate'];A=[]
 for a in T['arcs']:
@@ -19,6 +20,7 @@ deg=W/(L1-L0)
 def flag(n):  # lienzo completo con la bandera colocada sobre el país
     if n not in('Japan','South Korea','North Korea','Taiwan','Philippines','United States of America'):return None
     im=Image.new('RGB',(W,H),(245,245,245));d=ImageDraw.Draw(im);R=lambda a,b,c,e,f:d.rectangle([*px((a,b)),*px((c,e))],fill=f)
+    if A41 and n in('South Korea','North Korea','Taiwan'):return im
     if n=='Japan':
         for c,r in(((138.4,36.2),1.9),((143.0,43.4),1.0),((130.9,32.6),.75)):
             x,y=px(c);r*=deg;d.ellipse([x-r,y-r,x+r,y+r],fill=(200,10,40))
@@ -59,4 +61,4 @@ for g in T['objects']['countries']['geometries']:
 k=(W//2,H//2);l=np.asarray(ln.resize(k,Image.LANCZOS)).astype(np.float32)/255;c=np.asarray(col.resize(k,Image.LANCZOS)).astype(np.float32);a=np.asarray(al.resize(k,Image.LANCZOS)).astype(np.float32)
 c=c*(1-l[...,None])+255*l[...,None];a=np.maximum(a,l*255)
 # PNG sin alfa premultiplicado: color relleno también fuera del país para que no salga borde negro
-Image.fromarray(np.dstack([c,a*0+255]).clip(0,255).astype(np.uint8)[...,:3]).save(f'assets/crc_{n_}_pais.png');Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f'assets/crc_{n_}_paisa.png');print('ok',n_,k)
+Image.fromarray(np.dstack([c,a*0+255]).clip(0,255).astype(np.uint8)[...,:3]).save(f'assets/crc_{n_}{"41" if A41 else ""}_pais.png');Image.fromarray(a.clip(0,255).astype(np.uint8)).save(f'assets/crc_{n_}{"41" if A41 else ""}_paisa.png');print('ok',n_,k)

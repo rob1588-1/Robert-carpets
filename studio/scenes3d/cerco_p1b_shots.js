@@ -6,7 +6,7 @@ const SE=(()=>{const s=new THREE.Scene();lights(s);const sky=mkSky();s.add(sky);
  const cv=cnify(mkCV(),[30,-150,62]);s.add(cv);const w0=mkWake(2600,64);w0.position.x=-150;cv.add(w0);
  const POS=[[620,-300],[620,300],[260,-520],[260,520],[-160,-420],[-160,420],[-620,-260],[-620,260],[980,0],[-1000,0],[640,-760],[640,760]];
  const D=POS.map((p,i)=>{const d=cnify(mkDDG(String(101+i*7)),[17,-70,30]);s.add(d);const w=mkWake(1500,30);w.position.x=-75;d.add(w);return d;});
- const p3=new THREE.Group();[[0,0,0],[-17,1.5,-15]].forEach(q=>{const j=mkJP();j.position.set(...q);p3.add(j);});s.add(p3);const cam=new THREE.PerspectiveCamera(40,W/H,1,90000);
+ const p3=new THREE.Group();[[0,0,0]].forEach(q=>{const j=mkJP();j.position.set(...q);p3.add(j);});s.add(p3);const cam=new THREE.PerspectiveCamera(40,W/H,1,90000);
  function go(t,v){const x=t*(v||14);cv.position.set(x,Math.sin(t*.5)*.3,0);cv.rotation.x=Math.sin(t*.5)*.003;D.forEach((d,i)=>{d.visible=true;d.position.set(POS[i][0]+x,Math.sin(t*.7+i)*.4,POS[i][1]);d.rotation.set(Math.sin(t*.6+i)*.008,0,Math.sin(t*.8+i)*.004);});cv.visible=true;[cv,...D].forEach(o=>{waveBig(o,t);['flag','flag2'].forEach(k=>o.userData[k]&&waveFlag(o.userData[k],t));});oc.material.uniforms.t.value=t;p3.visible=false;}
  return {s,cam,cv,D,p3,go,at(p,q,f){look(cam,p,q,f);sky.position.copy(cam.position);}};})();
 // fotos reales con zoom lento
@@ -25,7 +25,7 @@ const SHOTS=[
 function labels(i,t){let o='';
  if(i==0){o+=num(1,t-.15);o+=big('SALIR POR LA FUERZA',1010,985,t-.6,124);}
  if(i==1){o+=big('LA MARINA CON MÁS BARCOS',960,890,t-.25,92);o+=big('DEL MUNDO',960,1000,t-.7,92);}
- if(i==2){const q=SE.p3.position.clone().add(V3(-1,5.0,0));o+=name(q,'CAZAS JAPONESES',t-.7,60,'#fff',SE.cam);}
+ if(i==2){const q=SE.p3.position.clone().add(V3(-1,5.0,0));o+=name(q,'AVIÓN JAPONÉS',t-.7,60,'#fff',SE.cam);}
  if(i==3){const a=Math.sin(t*1.3)*.4;let tk='';for(let k=-24;k<=24;k++)tk+=`<path d="M${k*20},${k%5?-9:-20}V${k%5?9:20}"/><path d="M${k%5?-9:-20},${k*20}H${k%5?9:20}"/>`;
   o+=`<defs><radialGradient id="pv" gradientUnits="userSpaceOnUse" cx="960" cy="540" r="530"><stop offset=".80" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".92"/></radialGradient></defs><rect width="1920" height="1080" fill="#0a3a2a" opacity=".22"/><path fill-rule="evenodd" fill="#020403" d="M0,0H1920V1080H0zM960,20a520,520 0 1,0 .1,0z"/><circle cx="960" cy="540" r="520" fill="url(#pv)" stroke="#1b2420" stroke-width="10"/><g transform="translate(960,540)" stroke="#0c0f0d" stroke-width="3" opacity=".9"><path d="M-510,0H-60M60,0H510M0,-510V-60M0,60V510"/>${tk}</g>`;
   if(t>2.6)o+=target(960,540,150,t-2.6);o+=big('CADA HUECO, UN CAZADOR',960,985,t-1.5,92);}
