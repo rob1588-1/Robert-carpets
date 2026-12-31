@@ -12,15 +12,15 @@ const flash=(t,a,d)=>{const e=(t-a)/d;if(e>=0&&e<1){g.fillStyle=`rgba(255,255,25
 const D=[
 t=>{const u=t/2.2,e=io(clamp((t-.85)/.45,0,1));g.fillStyle='#000';g.fillRect(0,0,W,H);const w=lerp(1920,957,e);
  const hz=lerp(.98,.93,u)*w/1920;ft('hiro',[lerp(.5,.52,e),.4,hz],[lerp(.5,.52,e),.4,hz],0,1,[0,0,w,1080]);
- if(e>0){const X=1920-957*e;ft('naga',[.33,.44,.69],[.33,.42,.65],u,1,[X,0,957,1080]);}base();flash(t,0,.4);
+ if(e>0){const X=1920-957*e;ft('naga',[.33,.44,.69],[.33,.42,.65],u,1,[X,0,957,1080]);}base();
  return num(3,9)+big('HIROSHIMA',lerp(960,480,e),985,t-.15,104)+big('NAGASAKI',1441,985,t-1.15,104);},
 t=>{ft('dis1',[.5,.4,1],[.52,.4,.96],t/3.2);ft('dis2',[.5,.4,1],[.52,.4,.96],t/3.2,io(clamp((t-1.1)/.5,0,1)));base();return big('SI DISPARA',960,862,t-.05,84)+big('EMPEZÓ LA GUERRA',960,1000,t-.6,112);},
 t=>{ft('cra',[.5,.5,1],[.55,.58,.88],t/3.2);const e=io(clamp((t-1.2)/.5,0,1));if(e>0)ft('f22',[.5,.5,1],[.5,.44,.78],(t-1.2)/7.1,e);base();
- let o=icon('pistas',170,150,1,1,1.15);o+=t<1.2?big('CON UN CRÁTER…',960,985,t-.1,104):t<4.5?big('EL AVIÓN MÁS CARO… UN ADORNO',960,985,t-1.5,92):'';const n=clamp(Math.floor((t-4.9)/.22)+1,1,12);if(t>=4.6)o+=big('SIN VOLAR: '+n+(n>1?' DÍAS':' DÍA'),960,985,n<12?t-4.6:1,112);return o;},
+ let o=icon('pistas',170,150,1,1,1.15);o+=t<1.2?big('CON UN CRÁTER…',960,985,t-.1,104):t<4.5?big('UN AVIÓN CARÍSIMO… UN ADORNO',960,985,t-1.5,92):'';const n=clamp(Math.floor((t-4.9)/.22)+1,1,12);if(t>=4.6)o+=big('SIN VOLAR: '+n+(n>1?' DÍAS':' DÍA'),960,985,n<12?t-4.6:1,112);return o;},
 t=>{ft('flota',[.52,.5,1],[.56,.5,.9],t/2.8);const e=io(clamp((t-2.1)/.6,0,1));if(e>0)ft('sea2',[.48,.48,1],[.56,.46,.88],(t-2.1)/3.2,e);base();
  let o=icon('porta',170,150,t-.1,0,1.15);const k=clamp(1-(t-1.2)/3.3,0,1),w=760;if(t>.3)o+=`<g opacity="${fade(t-.3)}" filter="url(#sh)"><rect x="${960-w/2-8}" y="950" width="${w+16}" height="66" rx="12" fill="#0b1420" fill-opacity=".85" stroke="#fff" stroke-width="5"/><rect x="${960-w/2}" y="958" width="${w*k}" height="50" rx="6" fill="${k>.45?'#35c06b':k>.2?'#f0b020':'#e02a20'}"/></g>`+txt(k>0?'MISILES PARA DEFENDERSE':'SIN CON QUÉ DEFENDERSE',960,916,66,'#fff',fade(t-.3));return o;},
 t=>{ft('pen1',[.5,.5,1],[.48,.6,.72],io(t/5));base();return num(4,9)+(t<3.4?big('EL PENTÁGONO LO SOSPECHA',960,985,t-.3,104):big('¿Y SI USA UNA SOLA?',960,985,t-3.5,116));},
-t=>{ft('bik2',[.5,.5,.94],[.5,.55,.8],t/4.4);const e=io(clamp((t-2.3)/.7,0,1));if(e>0)ft('bik',[.5,.5,1],[.5,.42,.88],(t-2.3)/6.3,e);base();flash(t,0,.9);
+t=>{ft('bik2',[.5,.5,.94],[.5,.55,.8],t/4.4);const e=io(clamp((t-2.3)/.7,0,1));if(e>0)ft('bik',[.5,.5,1],[.5,.42,.88],(t-2.3)/6.3,e);base();
  return num(4,9)+(t<2.5?big('LEJOS DE LAS CIUDADES',960,985,t-.4,104):t<5.4?big('PARA QUE SE ASUSTE Y SE VAYA',960,985,t-2.6,96):big('SUENA RAZONABLE… ESE ES EL PELIGRO',960,985,t-5.6,80));}];
 function render(t){let i=0;while(i<D.length-1&&t>=CUTS[i+1]-1e-4)i++;g.setTransform(1,0,0,1,0,0);ov.innerHTML=SH+D[i](t-CUTS[i]);}
 (async()=>{await document.fonts.load('700 80px Oswald','Ñ');await document.fonts.ready;while(pend)await new Promise(r=>setTimeout(r,50));render(0);window.READY=1;})();

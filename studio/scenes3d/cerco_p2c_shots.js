@@ -102,7 +102,7 @@ const BD2=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x241a14)
 const pc=(G,p,a,h,tilt)=>{G.visible=true;G.position.copy(p).add(V3(0,h||0,0));G.rotation.set(tilt||0,a,0);};
 const SHOTS=[
  // 0 · ciudades a oscuras
- t=>{CT.go(t+3,lerp(-.05,1.1,clamp((t-.55)/2.0,0,1)));const u=ease(t/3.6);CT.at(V3(lerp(-560,-470,u),lerp(250,300,u),lerp(560,430,u)),V3(lerp(40,60,u),lerp(170,165,u),-620),46);return [[CT.s,CT.cam]];},
+ t=>{CT.go(t+3,lerp(-.05,1.1,clamp((t-.75)/4.2,0,1)));const u=ease(t/3.6);CT.at(V3(lerp(-560,-470,u),lerp(250,300,u),lerp(560,430,u)),V3(lerp(40,60,u),lerp(170,165,u),-620),46);return [[CT.s,CT.cam]];},
  // 1 · y pasa a ser tuyo: tu teléfono se apaga
  t=>{const {PH,LP,CR,CH}=ST;LP.visible=CR.visible=false;PH.visible=true;const u=ease(t/2.6);PH.position.set(0,1.75,0);PH.rotation.set(-.10,lerp(-.42,.08,u),0);const f=t>1.55&&t<1.85?(Math.floor(t*22)%2?.85:.1):t>=1.85?1:0;PH.userData.dk.opacity=f;CH.forEach((c,i)=>{c.visible=i==0&&t>1.6;if(c.visible){const e=(t-1.6)/.9;c.position.set(lerp(.0,1.35,eo(e)),1.8+eo(e)*.55,lerp(.2,.85,eo(e)));c.rotation.set(.9,t*1.5,.2);c.scale.setScalar(.9*eo(clamp(e*2,0,1))+.001);}});ST.at(V3(lerp(-.7,.5,u),2.05,lerp(6.6,5.4,u)),V3(.25,1.72,0),38);return [[ST.s,ST.cam]];},
  // 2 · la zona real de las fábricas, desde el espacio
