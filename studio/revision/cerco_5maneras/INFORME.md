@@ -1,4 +1,71 @@
-# Revisión: «5 maneras de romper el cerco» (largo de prueba sin voz, 8:10) · 31-dic-2026
+# Revisión final: «5 maneras de romper el cerco», con voz (7:57,7) · 31-dic-2026
+
+Miradas las 10 hojas y ampliados 12 cuadros. Los segundos de la voz se calcularon con sus tiempos de palabras (`voces/cerco/t*.json`). «Chaina» es a propósito y no se cuenta como error. **Límites:** un cuadro cada 3 s no enseña la fluidez ni la vibración; no oí el audio, solo leí sus medidas; las noticias se vieron en extractos del buscador, no en las páginas abiertas.
+
+**Veredicto:** es la mejor versión. Las fotos reales quitan casi todo el aspecto de juguete y los rótulos coinciden con la voz. **Antes de publicar, arreglaría los cinco primeros puntos; ninguno exige regrabar la voz.**
+
+## Arreglar antes de publicar
+| Segundo | Qué falla | Gravedad | Arreglo |
+|---|---|---|---|
+| 6:12 | **Pantalla azul vacía** cuando la voz ya dice «Una la frena la cerca» (6:12,2) y termina «cuatro maneras de romper la jaula». El primer cuadro no se ve en esa muestra | Alta | Enseñar los cuatro cuadros apagados desde 6:10 e iluminarlos uno a uno |
+| 0:12 | **Pantalla casi blanca** al empezar Hiroshima. En el código es un destello de 0,4 s; hay otro de 0,9 s a 5:31. Al usuario no le gustan los destellos | Alta | Quitar los dos `flash()` y entrar con fundido corto |
+| 0:45 | Las flechas rojas apuntan **a los barrotes, no a los huecos**, justo con «por ahí tiene que pasar todo». El nombre de la derecha sale cortado («BA…», Bashi) | Media | Bajar las flechas hasta el hueco y meter el nombre en cuadro |
+| 5:00–5:03 | **Irán, el país más grande de la toma, no tiene nombre;** antes sí lo tenía | Media | Volver a ponerlo, dentro del encuadre |
+| 0:09 | «CARROS» y «COMPUTADORAS» se tocan y se leen como una palabra | Media | Separarlas o bajar el tamaño de la tercera |
+
+## Rótulos frente a la voz
+- **Coinciden:** «Avión japonés», «Casi toda su flota de desembarco», «De cada 10 aviones perdidos», «26 partidas», «En esta ganó China», «Lo sospecha», «14.000 millones, sin firmar» y «Mayo de 2026».
+- **3:12 · «CUATRO COSAS A LA VEZ» dice más que la voz** («y **casi** todas a la vez»). Poner «CUATRO COSAS, CASI A LA VEZ».
+- **1:57 · «EMPIEZAN LOS APAGONES» con toda la ciudad ya a oscuras.** Dejar barrios encendidos.
+- **5:54 · «¿Cuándo DAN más ganas de usarla?»;** la voz dice «daban».
+- **7:51 · Los botones «VOY / ME QUEDO» no se ven aún en esa muestra** y la voz los nombra entonces; sí están a 7:54. Adelantarlos.
+- **3:30 · El contador va por 6 días** y en la muestra siguiente ya es otro mapa. Comprobar que «12 DÍAS» se quede al menos 1 s.
+
+## Nombres, banderas y fotos
+- **1941 (4:09–4:15):** corregido; ya no se ven las dos Coreas. La bandera de EE. UU. es la actual de 50 estrellas (entonces eran 48): detalle menor.
+- **6:09:** el papel del juramento queda cortado por la izquierda («CHINA, 1964» y «EN USAR» rozan el borde).
+- **2:46 · La foto es de un destructor de EE. UU.** y la voz habla de un capitán chino. Ya consta como ilustrativa en `FOTOS_CREDITOS.md`; esa nota tiene que ir en la descripción.
+- **3:27 · La foto es un F-22** y la voz dice «el avión más caro del mundo». Alguien puede corregirlo (el B-2 cuesta más). Bastaría «UN AVIÓN CARÍSIMO… UN ADORNO» en el rótulo.
+- **5:33–5:39 · Las pruebas de Bikini (1946) no eran bombas «pequeñas» de menos de 10 kilotones.** Aclararlo en la descripción como imagen de archivo.
+- **Sin nombre todavía:** Taiwán a 0:45 y 7:24; Coreas, México e Indonesia a 2:09.
+
+## Datos que han cambiado estos días
+| Tema | Novedad | ¿Afecta a la voz? |
+|---|---|---|
+| Pentágono y armas nucleares pequeñas | El informe **2026** salió el 30-dic: China trabaja en ojivas de menos de 10 kilotones ([Defense Post](https://thedefensepost.com/2026/12/30/china-nuclear-warhead-stockpile/), [Japan Times](https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/pentagon-china-military-power-2026/)) | No: la refuerza. Cambiar la fuente de 2025 en la hoja de datos |
+| Armas para Taiwán | Trump firmó una ley que **acelera** estas ventas, pero no aprueba el paquete de 14.000 millones, que sigue pendiente ([Focus Taiwan, 31-dic](https://focustaiwan.tw/politics/202612310005), [Defense Post](https://thedefensepost.com/2026/12/31/us-taiwan-arms-sales-law/)) | La frase sigue siendo cierta. Añadir la ley en la descripción y **mirarlo el mismo día de publicar** |
+| Trump y Taiwán | El 27-dic escribió «China (¡Taiwán!)» y Taipéi lo rechazó ([Infobae/NYT](https://www.infobae.com/america/the-new-york-times/2026/12/28/taiwan-rechaza-la-afirmacion-de-trump-de-que-la-isla-es-parte-de-china/)) | No está en la voz. Sin gastar créditos: usarlo en el comentario fijado |
+| EE. UU. y Taiwán | El mismo informe dice que China ensayó cómo mantener fuera a las fuerzas de EE. UU. ([CNBC, 31-dic](https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html)) | No. Buen dato para la descripción |
+
+**Faltan en la hoja de datos,** con fuente y fecha: juramento de 1964, «casi todos los chips más avanzados», «la marina con más barcos» y «casi toda su energía».
+
+## Títulos
+No encontré propuestas guardadas en el repositorio; estas son mías, en orden de preferencia:
+1. **China está encerrada: 5 maneras de romper el cerco de EE. UU.** (60 caracteres)
+2. **¿Puede China romper el cerco de Estados Unidos? 5 maneras** (57)
+3. **¿Iría EE. UU. a defender Taiwán? La duda que puede romper el cerco** (66)
+4. **China contra el cerco de EE. UU.: la quinta manera no dispara** (61)
+
+- La 1 repite la primera frase del video, así que cumple lo que promete, y usa «cerco», la palabra del Short «EE. UU. rodea a China… romper el cerco» (181 mil vistas).
+- La 3 es la más actual, pero solo describe la última parte. Mejor como título de un Short.
+- Portada: «CHINA ENCERRADA» con la reja. No repetir el título entero.
+- Ninguna garantiza vistas. Si a las 48 horas el porcentaje de clics queda por debajo del 5 % del largo de misiles, probar la 2.
+
+## Detalles menores
+- **Quietos ~1,5 s** según las medidas: 2:25, 4:49 y 6:08. El último va pegado a la pantalla vacía.
+- **Voz:** sin silencios largos (el mayor, 0,42 s) hasta los ~5 s finales, que son a propósito. Volumen −13,1 LUFS: correcto, un poco alto.
+- **0:21:** línea blanca discontinua sobre la reja, junto a «¿YA EMPEZÓ?»; parece un fallo de dibujo.
+- **1:09:** los micrófonos siguen siendo puntos diminutos sin rótulo.
+- **5:06:** «RESERVAS: UNOS MESES» con la barra llena en la muestra.
+- **0:24 y 2:51:** corte recto en el cielo del amanecer.
+- **Aún con aspecto de maqueta:** camión (1:00), teléfono, carro y portátil (2:06), lanzador (3:39), hongo de Guam (5:27) y palacio (6:36). Ya no dominan el video; mejorarlos si hay tiempo.
+- **`LEEME.md` y `voz.txt` están viejos:** describen la versión de 8:15 sin voz. Actualizarlos para la próxima revisión.
+
+---
+
+# Historial: primera revisión (versión 1, sin voz)
+
+## Revisión: «5 maneras de romper el cerco» (largo de prueba sin voz, 8:10) · 31-dic-2026
 
 Miradas las 11 hojas, `LEEME.md`, la narración prevista y la HOJA DE DATOS; algunos rótulos, también en el código. Los segundos de las hojas ya son los reales.
 
