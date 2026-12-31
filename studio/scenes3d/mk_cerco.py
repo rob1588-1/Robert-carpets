@@ -20,4 +20,13 @@ h=h.replace(OLD,""" float Hh(vec2 p,float w){float k0=1.-smoothstep(12.,40.,w);f
 A="float e=.35+d*.002;";B="float h0=Hh(p),hx=Hh(p+vec2(e,0.)),hz=Hh(p+vec2(0.,e));"
 assert h.count(A)==1 and h.count(B)==1
 h=h.replace(A,"float w=max(length(dFdx(p)),length(dFdy(p)));float e=.35+d*.002;").replace(B,"float h0=Hh(p,w),hx=Hh(p+vec2(e,0.),w),hz=Hh(p+vec2(0.,e),w);")
+# mar sin saltos: la posición de cada ola se calcula con el rayo de la cámara (interpolarla en un plano de 90 km daba errores que saltaban en cada cuadro)
+i0=h.index('function mkOcean()');i1=h.index('function mkSky()');o=h[i0:i1]
+for a,b in [("uniforms:{t:{value:0},","uniforms:{res:{value:new THREE.Vector2(1920,1080)},t:{value:0},"),
+ ("varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;","varying vec3 vK;varying vec2 vZ;void main(){vec4 w=modelMatrix*vec4(position,1.);vZ=vec2(projectionMatrix[2][2],projectionMatrix[3][2]);vK=vec3(projectionMatrix[0][0],projectionMatrix[1][1],modelMatrix[3][1]);"),
+ ("uniform float t;uniform vec3 sun;varying vec3 vW;","uniform float t;uniform vec2 res;uniform vec3 sun;varying vec3 vK;varying vec2 vZ;"),
+ (" void main(){vec3 V=cameraPosition-vW;"," void main(){vec2 nd=gl_FragCoord.xy/res*2.-1.;vec3 dr=vec3(nd.x/vK.x,nd.y/vK.y,-1.)*mat3(viewMatrix);vec3 vW=cameraPosition+dr*((vK.z-cameraPosition.y)/min(dr.y,-1e-6));/*orilla*/{float vz=(viewMatrix*vec4(vW,1.)).z;gl_FragDepth=clamp(.5*(vZ.x*vz+vZ.y)/(-vz)+.5,0.,1.);}vec3 V=cameraPosition-vW;"),
+ ("o.rotation.x=-Math.PI/2;return o;","o.rotation.x=-Math.PI/2;o.onBeforeRender=r=>{const q=r.getRenderTarget();if(q)m.uniforms.res.value.set(q.width,q.height);else r.getDrawingBufferSize(m.uniforms.res.value);m.uniformsNeedUpdate=true;};return o;")]:
+    assert o.count(a)==1,a;o=o.replace(a,b)
+h=h[:i0]+o+h[i1:]
 open(f'scenes3d/cerco_{n}.html','w').write(h);open(f'cerco_{n}.html','w').write(h.replace('../','./'));print('ok',n,cuts)
