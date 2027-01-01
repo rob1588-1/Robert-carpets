@@ -10,3 +10,6 @@ voces/cerco/*.wav
 voces/cerco/raw_*
 voces/cerco_en/*.wav
 voces/cerco_en/raw_*
+
+assets/campo/n[012]_*.jpg
+assets/campo/*.bin

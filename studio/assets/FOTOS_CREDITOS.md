@@ -14,3 +14,7 @@ Todas salen del Archivo Nacional de EE. UU. (catalog.archives.gov), fotos oficia
 | crc_ft_dis1, crc_ft_dis2 | Destructor USS Winston S. Churchill lanza un Tomahawk (imagen ilustrativa: en el video la voz habla de un barco chino) | 2003 | 6640341, 6640342 |
 
 Texto para la descripción: «Fotos: Archivo Nacional de EE. UU. / Departamento de Defensa. Algunas son ilustrativas.»
+
+## Campo de batalla (video de Corea del Norte)
+- Barro, tierra, tablas y cielo: Poly Haven (polyhaven.com), licencia CC0, no obliga a citar. Materiales: brown_mud_03, brown_mud_dry, rocks_ground_08, wood_planks_dirt, belfast_sunset_puresky.
+- Los mapas grandes `assets/campo/n*_*.jpg` y `*.bin` no se guardan: se rehacen con `python3 scenes3d/campo_prep.py` (menos de 2 minutos; necesita opencv-python-headless y scipy).
