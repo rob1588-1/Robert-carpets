@@ -68,7 +68,7 @@ const SHOTS=[
 ];
 function labels(i,t){let o=DEFK;
  if(i==0)o+=big('UN TRATADO PARA DEFENDERSE',960,985,t<2.6?t-.3:0,92)+big('EL ÚNICO QUE CHINA TIENE EN EL MUNDO',960,985,t-2.8,88,'#ffd21a');
- if(i==1){o+=name(V3(-118,70,-50),'CHINA',t<3.4?t-.3:0,58,'#fff',RY.cam)+name(V3(118,70,-50),'COREA DEL NORTE',t<3.4?t-.3:0,58,'#fff',RY.cam);o+=big('LA MAYOR PARTE DE SU PETRÓLEO',960,985,t<4.4?t-.8:0,92)+big('CASI TODO SU COMERCIO REGISTRADO',960,985,t-4.6,92);}
+ if(i==1){o+=name(V3(-104,70,-50),'CHINA',t<3.0?t-.2:0,58,'#fff',RY.cam)+name(V3(98,70,-50),'COREA DEL NORTE',t<3.0?t-.2:0,58,'#fff',RY.cam);o+=big('LA MAYOR PARTE DE SU PETRÓLEO',960,985,t<4.4?t-.8:0,92)+big('CASI TODO SU COMERCIO REGISTRADO',960,985,t-4.6,92);}
  if(i==2)o+=big('SI CHINA CIERRA ESTA LLAVE…',960,985,t-.3,96);
  if(i==3){o+=paises(['CHINA','RUSIA','COREA DEL SUR','JAPÓN'],t-.1,{xy:KM.xy,cam:KM.cam,pos:{CHINA:[42.0,122.6],RUSIA:[44.0,132.6],'COREA DEL SUR':[36.3,128.1],JAPÓN:[35.3,133.4]},k:.95,y1:870});o+=big('…EL PAÍS SE APAGA',960,985,t-.5,108,'#ffd21a');}
  if(i==4){const p=k=>{const v=BA.PN[k].position;return proj(V3(v.x,v.y-11.2,4.6),BA.cam);};o+=big('¿POR QUÉ NO LA CIERRA?',960,150,t<2.5?t-.2:0,100)+big('CHINA LE TEME MÁS A ESTO',960,150,t-4.6,92,'#ffd21a');const a=p(0),b=p(1);if(t>2.7)o+=txt('VECINO DERRUMBADO',a[0],a[1]+34,54,'#fff',fade(t-2.7));if(t>3.2)o+=txt('VECINO CON BOMBAS',b[0],b[1]+34,54,'#fff',fade(t-3.2));}
