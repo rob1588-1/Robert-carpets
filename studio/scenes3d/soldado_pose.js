@@ -1,0 +1,23 @@
+// Soldado detallado (Soldier.glb de three.js, modelo de Mixamo) en una pose, con fondo transparente.
+// uso: node scenes3d/soldado_pose.js salida.png pose.json ancho alto     pose={cam:[x,y,z],look:[x,y,z],fov,rotY,huesos:{nombre:[x,y,z]}}
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const [,,out,pj,W='1200',H='1200']=process.argv;const P=JSON.parse(fs.readFileSync(pj));
+const html=`<body style="margin:0;background:transparent"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const P=${JSON.stringify(P)};const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(${W},${H});r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=P.exp||1.1;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r),.04).texture;
+const k=new THREE.DirectionalLight(0xfff0d8,3.2);k.position.set(2.5,3.5,4);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.bias=-.0006;k.shadow.normalBias=.01;Object.assign(k.shadow.camera,{left:-1.5,right:1.5,top:2.2,bottom:-.5});s.add(k);
+const b=new THREE.DirectionalLight(0x7fc4ff,4.5);b.position.set(-3,2.5,-3);s.add(b);const c2=new THREE.DirectionalLight(0xffd070,2.2);c2.position.set(3,2,-3);s.add(c2);
+const g=await new GLTFLoader().loadAsync('/assets/modelos/soldado.glb');const m=g.scene;m.rotation.y=P.rotY||0;s.add(m);const B={};m.traverse(o=>{if(o.isBone)B[o.name.replace('mixamorig','')]=o;if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;if(o.material.map)o.material.map.anisotropy=8;}});
+if(P.verde)m.traverse(o=>{if(!o.isMesh||!o.material.map||o.material.ok)return;o.material.ok=1;const im=o.material.map.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;
+ for(let i=0;i<a.length;i+=4){const R=a[i],G=a[i+1],Z=a[i+2],mx=Math.max(R,G,Z),mn=Math.min(R,G,Z),st=(mx-mn)/(mx+1);if(st>.55&&R>110)continue;const l=(R*.3+G*.59+Z*.11)/255,k=Math.min(1,Math.max(0,(l-.3)/.25));const q=l*255;a[i]=R*(1-k)+q*.36*k;a[i+1]=G*(1-k)+q*.385*k;a[i+2]=Z*(1-k)+q*.235*k;}
+ g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.flipY=o.material.map.flipY;t.colorSpace=o.material.map.colorSpace;t.wrapS=o.material.map.wrapS;t.wrapT=o.material.map.wrapT;t.anisotropy=8;o.material.map=t;});
+const mx=new THREE.AnimationMixer(m);const cl=g.animations.find(a=>a.name=='Idle');if(!P.T){mx.clipAction(cl).play();mx.update(.2);}
+m.updateMatrixWorld(true);
+// apuntar: gira cada hueso para que su hijo mire a una dirección del mundo
+const aim=(b,ch,d)=>{const A=new THREE.Vector3(),C=new THREE.Vector3();B[b].getWorldPosition(A);B[ch].getWorldPosition(C);C.sub(A).normalize();const q=new THREE.Quaternion().setFromUnitVectors(C,new THREE.Vector3(...d).normalize());const pw=B[b].parent.getWorldQuaternion(new THREE.Quaternion()),w=B[b].getWorldQuaternion(new THREE.Quaternion());B[b].quaternion.copy(pw.invert().multiply(q.multiply(w)));m.updateMatrixWorld(true);};
+for(const [b,v] of (P.orden||[])){if(typeof v[0]=='string')aim(b,v[0],v[1]);else{B[b].rotation.x+=v[0];B[b].rotation.y+=v[1];B[b].rotation.z+=v[2];m.updateMatrixWorld(true);}}
+const cam=new THREE.PerspectiveCamera(P.fov||25,${W}/${H},.1,50);cam.position.set(...P.cam);cam.lookAt(...P.look);r.render(s,cam);
+window.info={bones:Object.keys(B),anims:g.animations.map(a=>a.name)};window.ok=1;</script>`;
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:+W,height:+H}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
+await p.route('http://studio.local/**',r=>{const u=new URL(r.request().url()).pathname;if(u=='/')return r.fulfill({contentType:'text/html',body:html});const f=path.join(process.cwd(),u);if(!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({contentType:f.endsWith('.js')?'text/javascript':'application/octet-stream',body:fs.readFileSync(f)});});
+await p.goto('http://studio.local/');await p.waitForFunction('window.ok',null,{timeout:60000});if(process.env.INFO)console.log(JSON.stringify(await p.evaluate('info')));await p.screenshot({path:out,omitBackground:true});await b.close();})();
