@@ -71,3 +71,15 @@ Descartados: Punto en el Mapa, Mar de Guerra, GeoNivel 3D e Historia Militar Glo
 - **Academia Play.** Más vistos (largos): Segunda Guerra Mundial en 17 minutos, 33 M · cristianismo, 26 M · Revolución francesa, 13 M · Guerra Fría en 7 minutos, 12 M · siglo XX, 10 M. Hace y nosotros no: un tema enorme con el tiempo prometido en el título, que se sigue viendo años después.
 - **Archivo Militar.** Más vistos: misterios de la Segunda Guerra Mundial, 36 mil · la guerra en 20 minutos, 10 mil. El resto baja de 1.300 y no publica largos desde hace ~10 meses. Enseña que con pocos suscriptores un largo puede despegar por el tema.
 - **Corrección a la comparación de ayer:** nuestro Short de Cuba ya va por 5.100 (ayer 935), por encima del de La Pizarra (1.200).
+
+## Añadidos el 1-ene-2027
+| Canal | Suscriptores | Largos: mediana (n) | Duración mediana | Shorts: mediana (n) |
+|---|---|---|---|---|
+| [Covert Cabal](https://www.youtube.com/@CovertCabal) (en) | 536 mil | 169.500 (30) | 9:04 | casi no hace |
+| [Found And Explained](https://www.youtube.com/@FoundAndExplained) (en, 3D) | 894 mil | 409.000 (30) | 17:06 | 20.000 (30) |
+| [Un Mundo Inmenso](https://www.youtube.com/@UnMundoInmenso) (es, mapas) | 1,8 M | 369.000 (30) | 10:41 | 174.500 (30) |
+
+- **Covert Cabal.** Más vistos: F-35 contra S-400, 5,4 M · defensas de Irán, 4,5 M · Ormuz, 3,5 M · ¿puede Corea del Norte hundir un portaaviones?, 2,4 M · X-37B, 2,3 M. Hace y nosotros no: seguir las bases rusas de tanques como una serie (645 mil la última entrega destacada).
+- **Found And Explained.** Más vistos: Jarkovchanka, 9,8 M · TR-3B, 8,1 M · tren gigante nazi, 6 M · avión Aurora, 5,7 M · bombardero contra Nueva York, 5,6 M. Hace y nosotros no: «¿Qué pasó con…?» sobre máquinas olvidadas. Ojo: varios de sus éxitos son aparatos dudosos o nunca construidos.
+- **Un Mundo Inmenso.** Más vistos: Turkmenistán, 7,4 M · 195 países en 22 minutos, 5,1 M · Pitcairn, 5,1 M · Oymyakon, 4,6 M · Quemada Grande, 4,3 M. Hace y nosotros no: un lugar raro por video, «el más… del mundo».
+- **Nosotros hoy:** 1.260 suscriptores; Shorts, mediana 5.350 (30); largos, mediana 62 (6).
