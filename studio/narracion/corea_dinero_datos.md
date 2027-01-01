@@ -14,3 +14,13 @@ Leído en extractos del buscador; las páginas que se probaron no abren desde es
 | La mitad de los misiles pagada con ataques informáticos | Anne Neuberger, Casa Blanca, mayo de 2023 | Estimación de 2023 |
 | Veinte años de sanciones | ONU, desde octubre de 2006 | |
 | Kim promete ampliar el arsenal nuclear | Discurso del 29-dic-2026, Washington Times, US News | |
+| El hijo mayor de Mao murió en un bombardeo de EE. UU. (25-nov-1950) y está enterrado en Corea del Norte | Wikipedia (Mao Anying) | |
+| Unos 28.500 soldados de EE. UU. en Corea del Sur | CFR | |
+| Único tratado de defensa de China (11-jul-1961, renovado en 2021) | CFR, Lowy, RUSI | |
+| La mayor parte del petróleo llega por el oleoducto de Dandong | SCMP (90 %), 38 North | Dato de 2017–2019; la proporción exacta no se conoce |
+| La mitad de la munición rusa | Budanov, Ucrania (luego dijo «hasta el 40 %», jul-2025) | Otro estudio calcula menos proyectiles (4,2–5,8 millones) |
+| Unos 14.000 soldados; cerca de 2.000 muertos | Reuters; cálculo de Corea del Sur | Ni Rusia ni Corea del Norte dan cifras |
+| Tratado Rusia–Corea del Norte (19-jun-2024), artículo 4 | Arms Control Association | |
+| China a 15 km del mar por el río Tumen | SCMP | Otra fuente dice 17 km |
+| Freno de envíos y cierre del cielo (26-nov-2026) | Inteligencia militar de Ucrania: Euronews, Meduza | Sin confirmar por Moscú ni Pyongyang; RECOMPROBAR antes de la voz |
+| Primera visita de Estado desde 1982 (1-dic-2026); sin «desnuclearización» | Al Jazeera, The Diplomat | |
