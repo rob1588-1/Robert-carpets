@@ -1,0 +1,21 @@
+// ===== piezas comunes del video «¿Quién le paga los misiles a Corea del Norte?» =====
+// KM = mapa cercano de Corea (kmGo(t,{noche})) · RMp = mapa ancho de Ucrania a Corea (rmGo(t)) · SLB = el país en relieve partido en cuatro · banderas fkp y fru
+const ldMap=(k,n)=>['day','night','land','h','mask','pais','paisa'].forEach(q=>ld(k+q,`crc_${n}_${q}.${q=='day'||q=='night'?'jpg':'png'}`,1));
+ldMap('K','corea');ld('KpaisS','crc_corea_pais.png');
+const KM=mkMap('K',46.5,32,115,137,6,3.4,760);
+// mapa ancho DEBAJO del cercano: la tierra sigue hasta los bordes de la pantalla
+ldMap('N','rus');
+const KF=(()=>{const a=KM.xy(74,18),b=KM.xy(4,180),f=v=>({value:v});const u=Object.assign({},KM.u,{d:f(null),n:f(null),l:f(null),h:f(null),mk:f(null),st:f(null),cp:f(null),ca:f(null),hk:f(2.6),isT:f(0),bx:f(new THREE.Vector4(a.x,b.x,a.z,b.z))});
+ const g=new THREE.PlaneGeometry(b.x-a.x,b.z-a.z,900,700);g.translate((a.x+b.x)/2,-(a.z+b.z)/2,0);const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:u,vertexShader:MW.VS,fragmentShader:MW.FS}));m.rotation.x=-Math.PI/2;m.position.y=-.5;m.renderOrder=-3;KM.s.add(m);
+ const K=KM.s.children.find(o=>o.isMesh&&o.material.uniforms&&o.material.uniforms.bx===KM.u.bx);K.renderOrder=-2;K.material.transparent=true;KM.u.isT.value=1;K.material.fragmentShader=MW.FS.replace('smoothstep(0.,.10,','smoothstep(0.,.05,');K.material.needsUpdate=true;
+ return ()=>{if(!u.d.value){for(const [x,y] of [['d','day'],['n','night'],['l','land'],['h','h'],['mk','mask'],['cp','pais'],['ca','paisa']])u[x].value=TX['N'+y];}};})();
+KM.out.position.y=-1.4;
+const kmGo=(t,o)=>{o=o||{};KM.go(t);KF();const u=KM.u;u.n.value=TX.Knight;u.pa.value=o.pa==null?1:o.pa;u.cn.value=0;u.bd.value=0;u.night.value=o.noche||0;u.lite.value=1.1;u.off.value=900;u.f0.value=130;u.f1.value=300;const q=o.noche||0;KM.s.fog.color.setRGB(lerp(.70,.06,q),lerp(.80,.09,q),lerp(.90,.17,q));KM.out.material.color.setRGB(lerp(.012,.004,q),lerp(.06,.014,q),lerp(.16,.045,q));KM.sl.intensity=lerp(3.2,1.5,q);};
+const kpFlagT=tex(760,380,(g,w,h)=>drawFlagKP(g,0,0,w,h));
+const ruFlagT=tex(300,200,(g,w,h)=>{['#fff','#0039a6','#d52b1e'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*h/3,w,h/3+1);});});
+const DEFK='<defs>'+fcirc('kp',`<rect x="-60" y="-60" width="120" height="120" fill="#024fa2"/><rect x="-60" y="-33" width="120" height="66" fill="#fff"/><rect x="-60" y="-28" width="120" height="56" fill="#ed1c27"/><circle cx="-10" r="21" fill="#fff"/><path transform="translate(-10,0)" d="${starP(20)}" fill="#ed1c27"/>`)+fcirc('ru','<rect x="-60" y="-60" width="120" height="43" fill="#fff"/><rect x="-60" y="-17" width="120" height="34" fill="#0039a6"/><rect x="-60" y="17" width="120" height="43" fill="#d52b1e"/>')+'</defs>';
+// el país como placa maciza, en cuatro cuartos de igual superficie
+function mkSlab(M,la0,la1,lo0,lo1,key,dep){const a=M.xy(la0,lo0),b=M.xy(la1,lo1),G=new THREE.Group();M.s.add(G);const side=new THREE.MeshStandardMaterial({color:0x6d7883,map:grayT,roughness:.45,metalness:.55,envMap:ENV,envMapIntensity:.8});
+ const P=KPQ.map(q=>{const pts=q.map(p=>{const v=M.xy(p[1],p[0]);return new THREE.Vector2(v.x,-v.z);});let cx=0,cz=0;pts.forEach(p=>{cx+=p.x/pts.length;cz-=p.y/pts.length;});const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:dep,bevelEnabled:false});g.rotateX(-Math.PI/2);const p=g.attributes.position,uv=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<p.count;i++)if(Math.abs(n.getY(i))>.5)uv.setXY(i,(p.getX(i)-a.x)/(b.x-a.x),1-(p.getZ(i)-a.z)/(b.z-a.z));else uv.setXY(i,(p.getX(i)+p.getZ(i))*.05,p.getY(i)*.05);
+  const top=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6}),sd=side.clone();const m=new THREE.Mesh(g,[top,sd]);m.userData={top,sd,c:V3(cx,0,cz)};G.add(m);return m;});
+ return {G,P,go(){P.forEach(m=>{if(!m.userData.top.map){m.userData.top.map=TX[key];m.userData.top.needsUpdate=true;}});},gold(i,k){const {top,sd}=P[i].userData;top.color.setRGB(lerp(1,.46,k),lerp(1,.215,k),lerp(1,.006,k));top.metalness=.15*k;top.roughness=lerp(.6,.34,k);top.envMap=k>.01?ENV:null;top.envMapIntensity=k*.2;top.emissive.setRGB(.05*k,.022*k,0);if(k>.5&&top.map){top.map=null;top.needsUpdate=true;}else if(k<=.5&&!top.map&&TX[key]){top.map=TX[key];top.needsUpdate=true;}sd.color.setRGB(lerp(.15,.80,k),lerp(.19,.44,k),lerp(.23,.05,k));sd.emissive.setRGB(.12*k,.06*k,0);}};}

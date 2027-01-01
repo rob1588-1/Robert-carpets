@@ -3,7 +3,7 @@ import json,math,sys
 import numpy as np
 from PIL import Image,ImageDraw
 n_=sys.argv[1] if len(sys.argv)>1 else 'ancho'
-L0,L1,A0,A1,W,H=(96,156,50,-3,6000,6091) if n_=='ancho' else (104,262,60,-6,6400,0) if n_=='pacam' else (34,142,46,-12,6400,0) if n_=='petro' else (70,300,72,-40,8192,0) if n_=='pacg' else (10,165,62,-32,8192,0) if n_=='petg' else (104,246,60,-6,6000,0)
+L0,L1,A0,A1,W,H=(96,156,50,-3,6000,6091) if n_=='ancho' else (18,180,74,4,8192,0) if n_=='rus' else (115,137,46.5,32,5000,0) if n_=='corea' else (104,262,60,-6,6400,0) if n_=='pacam' else (34,142,46,-12,6400,0) if n_=='petro' else (70,300,72,-40,8192,0) if n_=='pacg' else (10,165,62,-32,8192,0) if n_=='petg' else (104,246,60,-6,6000,0)
 my=lambda a:math.degrees(math.log(math.tan(math.pi/4+math.radians(max(-85,min(85,a)))/2)))
 m0,m1=my(A0),my(A1);H=H or round(W*(m0-m1)/(L1-L0));px=lambda q:((q[0]-L0)/(L1-L0)*W,(m0-my(q[1]))/(m0-m1)*H)
 T=json.load(open('node_modules/world-atlas/countries-10m.json'));s,t=T['transform']['scale'],T['transform']['translate'];A=[]
@@ -24,7 +24,7 @@ for g in T['objects']['countries']['geometries']:
     for p in P:
         for j,r in enumerate(p):
             c=ring(r)
-            if L1>180 and max(q[0] for q in c)-min(q[0] for q in c)>300:c=[(q[0]+360 if q[0]<0 else q[0],q[1]) for q in c]
+            if (L1>180 or n_=='rus') and max(q[0] for q in c)-min(q[0] for q in c)>300:c=[(q[0]+360 if q[0]<0 else q[0],q[1]) for q in c]
             elif L1>180 and sum(q[0] for q in c)/len(c)<L0-20:c=[(q[0]+360,q[1]) for q in c]
             xs=[q[0] for q in c];ys=[q[1] for q in c]
             if max(xs)<L0-1 or min(xs)>L1+1 or max(ys)<A1-1 or min(ys)>A0+1:continue
