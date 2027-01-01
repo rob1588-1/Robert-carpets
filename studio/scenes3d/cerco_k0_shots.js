@@ -88,11 +88,12 @@ const HG=(()=>{const s=NM.s;const edge=t=>tex(600,380,(g,w,h)=>{g.fillStyle='#ff
    [RU,CN].forEach((G,i)=>{const b=G.userData.f.geometry.attributes.position,q=G.userData.f.userData.base;for(let j=0;j<b.count;j++){const x=q[j*3];b.array[j*3+2]=Math.sin(x*.9+t*3.4+i)*-x*.075;}b.needsUpdate=true;
     const A=G.userData.top,B=KP.localToWorld(i?V3(-5.2,1.1,1.4):V3(1.2,1.1,-4.6));const L=clamp((t-.05)/.5,0,1),sg=lerp(7.5,1.4,ease(clamp((t-.35)/1.9,0,1)))-clamp((t-6.0)/.5,0,1)*1.1;const C=A.clone().lerp(B,.5);C.y-=sg*2;const cv=new THREE.QuadraticBezierCurve3(A,C,B);cb[i].geometry.dispose();cb[i].geometry=new THREE.TubeGeometry(cv,70,.27,12);eye[i].position.copy(B);eye[i].rotation.y=i?0:Math.PI/2;
     for(let j=0;j<14;j++){const m=PU[i*14+j],back=j>=7,st=back?4.0:1.5,e=t-st-(j%7)*.26;const k=(e*.42)%1;m.visible=e>0;if(!m.visible)continue;m.position.copy(cv.getPoint(back?1-k:k)).add(V3(0,back?.45:-.1,0));m.scale.setScalar(3.2);m.material.color.set(back?0xff5a2a:0x6ec8ff);m.material.opacity=Math.sin(k*3.14)*.95;}});}};})();
+window.FASTS={3:1};
 const SHOTS=[
  t=>{CR.go(t);const u=ease(clamp(t/4.6,0,1)),v=ease(clamp((t-4.5)/2.5,0,1));look(CR.cam,mix(mix(V3(-7.6,6.3,13.2),V3(.9,3.9,6.9),u),V3(0,3.6,5.1),v),mix(mix(V3(.4,2.7,-2),V3(.5,3.45,-2),u),V3(0,3.55,-2),v),40);return [[CR.s,CR.cam]];},
  t=>kShot(t),
  t=>kShot(t+6.9),
- t=>{const a=ease(clamp((t-.7)/3.0,0,1))*Math.PI/2*.985;LZ.go(t,a);const u=ease(clamp(t/4.2,0,1)),v=clamp((t-2)/4.4,0,1);const an=lerp(.62,2.42,u)+v*.10,D=lerp(36,33,u)-v*2.5;LZ.at(V3(lerp(0,-10,u)+Math.cos(an)*D,lerp(3.0,1.9,u),Math.sin(an)*D),mix(V3(2,5.5,0),V3(-15.5,13.6,0),u),lerp(44,55,u));return [[LZ.s,LZ.cam]];},
+ t=>{const a=ease(clamp((t-.7)/3.0,0,1))*Math.PI/2*.985;LZ.go(t,a);const w=clamp((t+.5)/7.4,0,1),u=w*w*(3-2*w),g=clamp((t-.3)/3.1,0,1),f=g*g*(3-2*g);const an=lerp(1.28,2.38,u),D=lerp(36,31,u);LZ.at(V3(lerp(0,-10,u)+Math.cos(an)*D,lerp(3.0,1.9,u),Math.sin(an)*D),mix(V3(1,5.5,0),V3(-13.5,13.4,0),f),lerp(46,58,f));return [[LZ.s,LZ.cam]];},
  t=>{NM.go(t);const u=NM.u;u.pa.value=1;u.bd.value=0;u.f0.value=150;u.f1.value=330;HG.go(t);const q=ease(clamp(t/8.6,0,1));NM.at(mix(V3(13,76,57),V3(17,66,55),q),mix(V3(13,0,5),V3(17,1,6),q),44);return [[NM.s,NM.cam]];},
 ];
 const K1={CHINA:[41.9,121.6],RUSIA:[44.0,132.6],'COREA DEL SUR':[36.1,128.1],JAPÓN:[35.0,133.4],'COREA DEL NORTE':[40.75,127.3]};
