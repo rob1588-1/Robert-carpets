@@ -11,7 +11,7 @@
 | [VeritasX / AetherisX](https://www.youtube.com/@VeritasX) (en) | 47.200 | 5.800 (11) | 10:00 | 11 en ~9 meses | 13.000 (30) |
 | [El Mapa de Sebas](https://www.youtube.com/@ElMapadeSebas) (es) | 1,27 M | 16.000 (25) | 15:54 | 25 en 1–2 meses | 25.000 (30) |
 | [Memorias de Pez](https://www.youtube.com/@MemoriasDePez) (es) | 2,97 M | 164.500 (30) | 18:48 | 30 en 1–2 meses | 94.500 (30) |
-| [Not What You Think](https://www.youtube.com/@NotWhatYouThink) (en) | 3,49 M | 305.000 (30) | 17:14 | 30 en ~10 meses | 280.500 (30) |
+| [Not What You Think](https://www.youtube.com/@NotWhatYouThink) (en) | 3,49 M | 305.000 (30) | 17:14 | 30 en ~10 meses | 480.500 (30) |
 | [Mustard](https://www.youtube.com/@MustardChannel) (en, 3D) | 2,4 M | 6.950.000 (30) | 13:29 | 30 en ~6 años | solo 2 recientes |
 
 Los videos de Mustard llevan años sumando: su mediana no es comparable. Los tres primeros competidores son los más útiles por tamaño.
@@ -83,3 +83,11 @@ Descartados: Punto en el Mapa, Mar de Guerra, GeoNivel 3D e Historia Militar Glo
 - **Found And Explained.** Más vistos: Jarkovchanka, 9,8 M · TR-3B, 8,1 M · tren gigante nazi, 6 M · avión Aurora, 5,7 M · bombardero contra Nueva York, 5,6 M. Hace y nosotros no: «¿Qué pasó con…?» sobre máquinas olvidadas. Ojo: varios de sus éxitos son aparatos dudosos o nunca construidos.
 - **Un Mundo Inmenso.** Más vistos: Turkmenistán, 7,4 M · 195 países en 22 minutos, 5,1 M · Pitcairn, 5,1 M · Oymyakon, 4,6 M · Quemada Grande, 4,3 M. Hace y nosotros no: un lugar raro por video, «el más… del mundo».
 - **Nosotros hoy:** 1.260 suscriptores; Shorts, mediana 5.350 (30); largos, mediana 62 (6).
+
+### Chris Torres, [@GEOchristorres](https://www.youtube.com/@GEOchristorres) (es, mapas) · referencia que mandó el usuario
+- 1,21 M de suscriptores, 356 videos. Shorts: mediana ~983.000 (30), 14 de 30 pasan del millón. Largos: mediana 69.000 (16), 9:07, ninguno desde hace ~3 años.
+- **Más vistos (Shorts):** dos Californias, 19 M · quién va ganando en Ucrania, 16 M · línea recta más larga navegando, 14 M · por qué España jamás conquistó Portugal, 14 M · cómo te mienten los mapas, 11 M · la OTAN si España y Marruecos entran en conflicto, 11 M.
+- **Cerca de nuestros temas:** EE. UU. contra Rusia, ¿quién ganaría?, 9,7 M · países difíciles de invadir, 8,7 M · escapar de Corea del Norte, 6,4 M · el único país que atacó a EE. UU. y se salió con la suya, 4,1 M · por qué Irán es imposible de invadir, 3,8 M · plan de China contra el Canal de Panamá, 3,4 M (captura del usuario).
+- **Cómo se ve** (dos capturas): satélite oscuro, un país en un solo color con borde que brilla, un nombre, una acción. Título: pregunta con misterio.
+- **Hace y nosotros no:** temas de México y Sudamérica con rival. Ojo: nuestros Shorts locales (Paraguay, México) rindieron poco; su público ya es de allí.
+- **Corrección de medición (1-ene):** el programa no contaba los Shorts de más de un millón. Revisados todos los guardados: solo cambia de verdad Not What You Think (280.500 → 480.500).
