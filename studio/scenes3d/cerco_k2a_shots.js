@@ -45,9 +45,9 @@ const SB=(()=>{const s=new THREE.Scene();s.fog=new THREE.Fog(0xb7c2d2,90,620);s.
  const cam=new THREE.PerspectiveCamera(42,W/H,.1,9000);return {s,cam,P,go(t,t0){waveF(FG,t);const gone=new Set();DEAD.forEach((i,k)=>{const p=P[i],e=t-t0-p.d*1.3,on=e>0;if(on)gone.add(i);const q=on?1:.0001;M.makeScale(q*1.25,q*1.25,q*1.25);const y=p.y+Math.max(.12,1.55-Math.pow(Math.max(0,e)*2.1,2));M.setPosition(p.x,y,p.z);HE.setMatrixAt(k,M);const c=CA[k],a=clamp((e-.9)/.6,0,1);c.visible=a>0;c.position.set(p.x+.3,p.y+.28,p.z+.2);c.scale.setScalar(.55);c.material.color.set(0xff8a30);c.material.opacity=a*(.85+.10*Math.sin(t*6+k*2));});HE.instanceMatrix.needsUpdate=true;CR(0,i=>gone.has(i)?null:P[i]);},at(p,q,f){look(cam,p,q,f);sky.position.copy(cam.position);pin(cam.position);}};})();
 const SHOTS=[
  t=>{AY.go(t);const q=sm(t/8.8);AY.at(mix(V3(-10.5,3.9,13.2),V3(-8.6,3.1,11.6),q),mix(V3(2.5,1.1,0),V3(-.2,1.0,1.5),q),42);return [[AY.s,AY.cam]];},
- t=>{AL.go(t);const q=sm((t+.4)/8.9);look(AL.cam,mix(V3(0,3.0,7),V3(0,3.7,-52),q),mix(V3(0,3.3,-20),V3(0,3.9,-90),q),50);return [[AL.s,AL.cam]];},
- t=>{NM.go(t);const u=NM.u;u.pa.value=1;u.bd.value=0;u.f0.value=170;u.f1.value=360;const hd=8+t*15.5;RB(0,sm(t/5.6),1);TRN(t,hd);FR(t);const q=sm((t-.2)/7.2);NM.at(mix(V3(36,42,30),V3(-21,103,30),q),mix(V3(36,0,1),V3(-21,0,-3),q),40);return [[NM.s,NM.cam]];},
- t=>{SB.go(t,4.4);const q=sm(t/4.6),v=sm((t-3.9)/3.6);SB.at(mix(mix(V3(-20,5.5,35),V3(4,30,56),q),V3(8.5,10,31),v),mix(mix(V3(-8,1.5,0),V3(0,0,-3),q),V3(6.4,.5,7),v),42);return [[SB.s,SB.cam]];},
+ t=>{AL.go(t);const q=sm((t+1)/10);look(AL.cam,mix(V3(0,3.0,8),V3(0,3.5,1.5),q),mix(V3(0,3.4,-20),V3(0,3.7,-26),q),48);return [[AL.s,AL.cam]];},
+ t=>{NM.go(t);const u=NM.u;u.pa.value=1;u.bd.value=0;u.f0.value=170;u.f1.value=360;const hd=8+t*15.5;RB(0,sm(t/5.6),1);TRN(t,hd);FR(t);const q=sm((t+.3)/9.4);NM.at(mix(V3(-3,88,32),V3(-21,103,30),q),mix(V3(-3,0,-1),V3(-21,0,-3),q),40);return [[NM.s,NM.cam]];},
+ t=>{SB.go(t,4.4);const q=sm((t+.6)/10.4);SB.at(mix(V3(-7,17,48),V3(6.5,13.5,37),q),mix(V3(-2.5,1,-1),V3(5.5,.5,3),q),42);return [[SB.s,SB.cam]];},
 ];
 function labels(i,t){let o=DEFK;
  if(i==0)o+=big('RUSIA, ATASCADA EN UCRANIA',960,160,t<2.6?t-.3:0,96)+big('DISPARA MÁS DE LO QUE FABRICA',960,160,t>=2.8&&t<6.0?t-2.8:0,96)+big('¿QUIÉN TENÍA PARA DARLE?',960,160,t-6.2,104,'#ffd21a');
