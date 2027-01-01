@@ -1,0 +1,2 @@
+// bandera de China grande
+const cnFlagT3=tex(1140,760,(g,w,h)=>{g.fillStyle='#de2910';g.fillRect(0,0,w,h);g.fillStyle='#ffde00';const u=h/20,st=(x,y,q,ro)=>{g.beginPath();for(let k=0;k<10;k++){const a=ro-Math.PI/2+k*Math.PI/5,e=k%2?q*.382:q;g.lineTo(x*u+Math.cos(a)*e*u,y*u+Math.sin(a)*e*u);}g.closePath();g.fill();};st(5,5,3,0);[[10,2],[12,4],[12,7],[10,9]].forEach(([a,b])=>st(a,b,1,Math.atan2(5-b,5-a)+Math.PI/2));});
