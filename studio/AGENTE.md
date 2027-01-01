@@ -23,6 +23,12 @@ Separar lo COMPROBADO (se ve en la hoja o en las medidas) de lo que es opinión.
 ## 3. Mejoras (`studio/competencia/mejoras.md`)
 Lista corta y viva: para el usuario y para Claude. Cada mejora con la prueba que la apoya (nuestro dato o el de un competidor) y cómo saber si funcionó. Quitar las que ya se aplicaron o no sirvieron. Son recomendaciones: el usuario decide; nunca presentarlas como reglas.
 
+## 4. Facebook del usuario (pedido por él el 1-ene-2027)
+- Analizar también sus videos de Facebook, no solo YouTube. Facebook no permite la lectura automática: se trabaja con lo que mande el usuario (capturas de estadísticas y, para revisar la imagen y la voz, el archivo del video).
+- Por video: reproducciones, tiempo promedio, retención, comentarios, compartidos y seguidores ganados. Comparar con sus otros videos y con el mismo tema en YouTube. Decir qué funcionó, qué falló y qué cambiar en el siguiente.
+- Guardar las cifras en `studio/competencia/facebook.md` con la fecha de la captura, sin datos privados. Punto de partida: las estadísticas del 26-dic-2026 en `CLAUDE.md`.
+- En el resumen diario, incluir Facebook solo si hay datos nuevos; no inventar ni repetir cifras viejas como si fueran de hoy.
+
 ## Límites
 - Solo leer páginas públicas. No fingir ser un navegador, no esquivar controles anti-robots ni rutas que el robots.txt prohíbe. Las páginas de cada video pueden estar bloqueadas; las pestañas de los canales responden.
 - Nunca mandar el correo ni datos privados del usuario. No generar voz ni gastar créditos.
