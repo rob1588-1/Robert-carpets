@@ -42,13 +42,13 @@ const sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const SHOTS=[
  t=>{clr();kmGo(t,{noche:.12});yaB(0,sm((t-3.4)/1.6),1);const u=t=>sm((t-.5)/5.2);AR.forEach((a,i)=>a.go(u(t-i*.12)*.97,1));US(t,i=>{const k=i%3,j=Math.floor(i/3),q=u(t-k*.12)*.97-.17-(j>>2)*.055;if(q<.02)return null;const p=AR[k].cv.getPoint(q),d=AR[k].cv.getTangent(q),n=V3(-d.z,0,d.x).normalize(),o=((j&3)-1.5)*.52;return {x:p.x+n.x*o,y:2.45,z:p.z+n.z*o,a:Math.atan2(-d.x,-d.z),ph:(i*.37)%1};},.9);
   const q=sm(t/7.4);KM.at(mix(V3(12,62,62),V3(7,45,40),q),mix(V3(7,0,6),V3(5,0,-4.5),q),42);return [[KM.s,KM.cam]];},
- t=>{SN.go(t);const q=sm(t/7.9);SN.at(mix(V3(60,3.2,14),V3(50,11,30),q),mix(V3(20,3.0,-12),V3(26,16,-60),q),lerp(40,46,q),t);return [[SN.s,SN.cam]];},
- t=>{const q=sm((t+.3)/6);TB.at(mix(V3(-4.6,2.3,10.5),V3(-1.5,3.0,8.6),q),mix(V3(.2,3.5,0),V3(0,3.5,0),q),40,t);return [[TB.s,TB.cam]];},
+ t=>{SN.go(t);const q=sm(t/7.9);SN.at(mix(V3(57,5.5,19),V3(51,10,28),q),mix(V3(22,7.0,-34),V3(26,14,-60),q),lerp(43,46,q),t);return [[SN.s,SN.cam]];},
+ t=>{const q=sm((t+.3)/6);TB.at(mix(V3(-3.6,2.4,10.4),V3(-2.1,2.9,8.9),q),mix(V3(.1,3.5,0),V3(0,3.5,0),q),40,t);return [[TB.s,TB.cam]];},
  t=>{clr();kmGo(t,{noche:.12});wv(UF,t);UF.visible=true;UF.scale.setScalar(.01+.99*sm((t-.2)/.7)*(1-sm((t-8.0)/.7)));const ad=sm((t-4.6)/2.6)*(1-sm((t-8.5)/1.1));
   SLB.go();SLB.G.visible=true;const fall=i=>sm((t-3.9-i*.16)/1.3)*(1-sm((t-8.6-i*.05)/.9)),sh=sm((t-8.7)/.9);SLB.P.forEach((m,i)=>{const f=fall(i),s=(i-1.5)*f*.9;m.position.set(.62*s,2.0-f*4.6+sh*2.6,-.78*s);m.rotation.set(f*.10*(i%2?1:-1),0,f*.12*(i<2?1:-1));m.userData.sd.emissive.setRGB(0,.10*sh,.28*sh);});
   DST.forEach((m,i)=>{const [a,b,c,d]=DD[i],k=i%4,e=(t-4.2-k*.16-d*.5)/1.9;m.visible=e>0&&e<1;if(!m.visible)return;const P=SLB.P[k].userData.c;m.position.set(P.x+(a-.5)*13,2+e*4*b,P.z+(c-.5)*9);const z=3+e*6;m.scale.set(z,z,1);m.material.color.setRGB(.55,.50,.45);m.material.opacity=.55*Math.sin(e*3.14);});
   AR[1].go(ad*.93,1);US(t,i=>{const r=Math.floor(i/12),c=i%12,hx=X(36.0,128).x-5.5+c*1.0,hz=X(36.0,128).z-2.2+r*1.05,on=t>.5+(i%17)*.05;const q=ad*.93-.16-(i>>3)*.026;if(i<72&&ad>.02&&q>.0){const p=AR[1].cv.getPoint(Math.max(.01,q)),d=AR[1].cv.getTangent(Math.max(.01,q)),n=V3(-d.z,0,d.x).normalize(),o=((i&7)-3.5)*.30;return {x:p.x+n.x*o,y:2.45,z:p.z+n.z*o,a:Math.atan2(-d.x,-d.z),ph:(i*.37)%1};}return on?{x:hx,y:1.1,z:hz,a:0,ph:.25}:null;},ad>.02?.9:0);
-  const q=sm(t/4.2),q2=sm((t-4)/5);KM.at(mix(mix(V3(6,32,44),V3(4,40,44),q),V3(1,40,38),q2),mix(mix(V3(9,0,11),V3(7,0,2),q),V3(4,0,-4),q2),42);return [[KM.s,KM.cam]];},
+  const q=sm(t/4.2),q2=sm((t-4)/8.6);KM.at(mix(mix(V3(6,32,44),V3(4,40,44),q),V3(1,40,38),q2),mix(mix(V3(9,0,11),V3(7,0,2),q),V3(4,0,-4),q2),42);return [[KM.s,KM.cam]];},
 ];
 const K1={CHINA:[42.0,122.6],RUSIA:[44.0,132.6],'COREA DEL SUR':[35.2,128.1],JAPÓN:[35.0,133.4],'COREA DEL NORTE':[40.75,127.3]};
 function labels(i,t){let o=DEFK;
