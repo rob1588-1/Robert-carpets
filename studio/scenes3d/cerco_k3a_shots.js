@@ -69,16 +69,17 @@ const GT=(()=>{const s=new THREE.Scene(),SD=V3(.55,.20,-.80);s.fog=new THREE.Fog
  return {s,cam,KY,L1,L2,go(t){if(!LM.material.map&&TX.roc){const m=TX.roc.clone();m.wrapS=m.wrapT=THREE.RepeatWrapping;m.repeat.set(90,90);m.needsUpdate=true;LM.material.map=m;LM.material.needsUpdate=true;}oc.material.uniforms.t.value=t;PN(cam.position);SH.position.set(0,0,-lerp(300,168,1-Math.pow(1-clamp(t/5,0,1),2)));FG.position.set(0,26,SH.position.z+118);FR.forEach((G,i)=>waveF(G,t,i));waveF(FG,t,2);
    const e=sm((t-3.3)/1.7);KY.position.set(-11.5+lerp(14,0,e),lerp(13,6.42,e),lerp(25,11.6,e));KY.rotation.set(lerp(.5,0,e),lerp(1.15,0,e),Math.sin(t*1.5)*.05*(1-e));KY.visible=t>3.0;},at(p,q,fo){look(cam,p,q,fo);sky.position.copy(cam.position);}};})();
 // ---- tomas
+const tz=(x,r)=>{r=r||.28;x=clamp(x,0,1);const v=1/(1-r);return x<r?v*x*x/(2*r):x>1-r?1-v*(1-x)*(1-x)/(2*r):v*(x-r/2);}; // avance parejo: arranca y frena suave, sin acelerón en medio
 const SHOTS=[
  t=>{TU.go(t);const k=sm(t/12.2),z=sm((t-3)/4);TU.at(V3(lerp(-4,20,k),lerp(318,284,z),lerp(322,262,z)),V3(lerp(-24,0,z),0,lerp(8,0,z)),34);return [[TU.s,TU.cam]];},
- t=>{GT.go(t);const k=sm(t/6.4);GT.at(V3(lerp(44,7,k),lerp(50,16,k),lerp(122,50,k)),V3(lerp(0,-4,k),lerp(15,9.6,k),lerp(-30,0,k)),38);return [[GT.s,GT.cam]];}];
+ t=>{GT.go(t);const k=tz(t/6.8);GT.at(V3(lerp(36,7,k),lerp(42,17,k),lerp(108,54,k)),V3(lerp(0,-4,k),lerp(15,9.6,k),lerp(-30,0,k)),38);return [[GT.s,GT.cam]];}];
 function labels(i,t){let o=DEFK;const P=(v,c)=>proj(v,c);
  if(i==0){const c=TU.cam,a=P(TU.p3.clone().add(V3(0,28,0)),c);
   o+=big('RÍO TUMEN',960,985,t<3.2?t-.9:0,112);
   const cf=P(TU.xy(42.548,130.60,8),c);o+=flag('cn',cf[0],cf[1],t-3.5,1.15);
   o+=big('CHINA LLEGA HASTA AQUÍ',960,985,t>=3.5&&t<5.2?t-3.5:0,96);
   const m=P(TU.A.clone().lerp(TU.Bq,.5),c);o+=big('15 KM',m[0]+210,m[1]-10,t-5.6,100,'#ffd21a');
-  const mr=P(TU.xy(42.315,130.90,0),c);o+=big('EL MAR',mr[0],mr[1],t-2.2,64,'#dff1ff');
+  const mr=P(TU.xy(42.335,130.845,0),c);o+=big('EL MAR',mr[0],mr[1],t-2.2,64,'#dff1ff');
   o+=big('SUS BARCOS GRANDES NO PUEDEN SALIR',960,985,t>=7.1&&t<9.0?t-7.1:0,88);
   const rf=P(TU.xy(42.47,130.765,6),c),kf=P(TU.xy(42.395,130.49,14),c);o+=flag('ru',rf[0],rf[1],t-9.1,1.15)+flag('kp',kf[0],kf[1],t-9.7,1.15);
   o+=big('EL ÚLTIMO TRAMO ES DE RUSIA Y COREA DEL NORTE',960,985,t-9.2,78);}
