@@ -1,6 +1,6 @@
 # Mejoras propuestas · 30-dic-2026
 
-Actualizado el 31-dic. Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice cómo comprobarla. Quitar las aplicadas o las que no sirvan.
+Actualizado el 1-ene-2027. Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice cómo comprobarla. Quitar las aplicadas o las que no sirvan.
 
 ## Para el usuario
 1. **Hacer el próximo largo sobre un Short que ya explotó.** Primera opción: el cerco de EE. UU. a China (179 mil).
@@ -38,3 +38,6 @@ Actualizado el 31-dic. Son recomendaciones: el usuario decide. Ninguna promete v
 6. **Contar batallas y ataques con mapas, no con objetos 3D** (añadida el 31-dic).
    - Prueba: The Operations Room llega a 14 M (Tormenta del Desierto) y 7,4 M (Midway) con mapas animados. En nuestro largo del cerco, unas diez escenas en 3D parecen de juguete y al usuario le pareció que tenía demasiados errores.
    - Funcionó si: la próxima revisión no encuentra objetos de gravedad alta.
+7. **Enseñar la prueba real desde el satélite, antes y después** (añadida el 1-ene-2027).
+   - Prueba: Covert Cabal, 645 mil con una base de tanques que se vuelve a llenar, frente a 169.500 de mediana. Un solo caso: el tema también influye. Nosotros ya lo hicimos con la fábrica de Arizona en el largo del cerco.
+   - Funcionó si: el Short que lo use supera nuestra mediana de 5.350 en una semana.
