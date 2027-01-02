@@ -1,0 +1,18 @@
+video: corea_dinero  1920x1080
+Duration: 00:04:23.27, start: 0.000000, bitrate: 6959 kb/s
+silence_end: 5.11148 | silence_duration: 0.367312
+silence_end: 32.7795 | silence_duration: 0.369604
+silence_end: 34.5307 | silence_duration: 0.369812
+silence_end: 78.4992 | silence_duration: 0.321333
+silence_end: 81.9892 | silence_duration: 0.386479
+silence_end: 86.2726 | silence_duration: 0.347729
+silence_end: 88.7821 | silence_duration: 0.3085
+silence_end: 124.429 | silence_duration: 0.320562
+silence_end: 136.286 | silence_duration: 0.31475
+silence_end: 138.359 | silence_duration: 0.407062
+silence_end: 183.85 | silence_duration: 0.301417
+silence_end: 194.903 | silence_duration: 0.387479
+silence_end: 225.379 | silence_duration: 0.426437
+silence_end: 263.275 | silence_duration: 5.34623
+I:         -12.6 LUFS
+LRA:         1.2 LU
