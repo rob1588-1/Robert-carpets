@@ -16,14 +16,14 @@ const FLY=(L,t,d)=>L.forEach(([f,t0,B,g])=>{const p=(t-t0)/d;f(clamp(p,0,1.01),.
 // cierre: bomba y misil frente a frente, encima del mapa
 const CL=(()=>{const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xdfeaff,0x3a2a1c,1.5));const k=new THREE.DirectionalLight(0xffe6c4,3.6);k.position.set(-6,8,10);s.add(k);const k2=new THREE.DirectionalLight(0xff7a3a,2.2);k2.position.set(8,-9,3);s.add(k2);const A=new THREE.Group(),B=new THREE.Group();const b=mkMOAB();b.rotation.z=-Math.PI/2;A.add(b);const m=mkMisil();m.rotation.z=Math.PI/2;B.add(m);s.add(A,B);
  const F=puffs(s,26,1),S=puffs(s,40);const cam=new THREE.PerspectiveCamera(20,W/H,.1,900);
- return {s,cam,go(t){const a=eo(clamp((t-1.7)/1.2,0,1)),c=eo(clamp((t-3.5)/1.2,0,1));A.position.set(-2.55,lerp(15,3.3,a)+Math.sin(t*.9)*.08,0);A.rotation.y=t*.28+.5;A.scale.setScalar(1.2);B.visible=t>3.5;B.position.set(2.55,lerp(-17,2.5,c)+Math.sin(t*1.1+1)*.08,0);B.rotation.y=-t*.25+.3;B.scale.setScalar(.66);
+ return {s,cam,go(t){const a=eo(clamp((t-.5)/2.0,0,1)),c=eo(clamp((t-3.5)/1.2,0,1));A.position.set(-2.55,lerp(15,3.3,a)+Math.sin(t*.9)*.08,0);A.rotation.y=t*.28+.5;A.scale.setScalar(1.2);B.visible=t>3.5;B.position.set(2.55,lerp(-17,2.5,c)+Math.sin(t*1.1+1)*.08,0);B.rotation.y=-t*.25+.3;B.scale.setScalar(.66);
   const y0=B.position.y-5.7;F.forEach((p,i)=>{const q=((t*1.9+i/26)%1);p.visible=B.visible;p.position.set(2.55+Math.sin(i*7.1)*.10*q,y0-q*3.6,0);p.scale.setScalar(lerp(.95,1.5,q));p.material.color.setRGB(1.,lerp(.85,.32,q),lerp(.55,.06,q));p.material.opacity=(1-q)*.75;});S.forEach((p,i)=>{const q=((t*.55+i/40)%1);p.visible=B.visible;p.position.set(2.55+Math.sin(i*3.7)*1.1*q,y0-2.4-q*9,-1);p.scale.setScalar(1.2+q*3.8);p.material.color.setRGB(lerp(.95,.45,q),lerp(.72,.43,q),lerp(.52,.44,q));p.material.opacity=.42*(1-q)*clamp(q*5,0,1);});
   look(cam,V3(0,.4,42),V3(0,.4,0),20);}};})();
 const off=()=>{HI.forEach(h=>h[2](h[0],-1,1));[MI,MK,MS5].forEach(L=>FLY(L,-9,1));};
 const SHOTS=[
  t=>{off();gmGo(t,.52);const k=tz(t/7.2,.2);GM.at(V3(gx(24,49.5).x,lerp(136,122,k),gx(24,49.5).z+lerp(44,38,k)),gx(29.6,48.4),24);HI.forEach(([p,t0,f])=>f(p,t-t0+.25,1.9));return [[GM.s,GM.cam]];},
  t=>{off();gmGo(t,.28);const k=tz(t/7.2,.2);GM.at(V3(gx(24,45).x,lerp(108,100,k),gx(24,45).z+lerp(40,36,k)),gx(28.6,44.8),24);FLY(MI,t,1.7);FLY(MK,t,1.0);FLY(MS5,t,1.3);return [[GM.s,GM.cam]];},
- t=>{off();gmGo(t,.82);GM.at(V3(gx(24,49).x,130,gx(24,49).z+42),gx(29.6,49),24);CL.go(t);return [[GM.s,GM.cam],[CL.s,CL.cam]];},
+ t=>{off();gmGo(t,.82);const k=t/12;GM.at(V3(gx(24,49).x,lerp(130,121,k),gx(24,49).z+lerp(42,39,k)),gx(29.6,49),24);CL.go(t);return [[GM.s,GM.cam],[CL.s,CL.cam]];},
  t=>{off();gmGo(t,.30);const k=tz(t/6,.2);GM.at(V3(gx(25,53.6).x,lerp(50,46,k),gx(25,53.6).z+lerp(18,16.5,k)),gx(27.7,53.6),24);return [[GM.s,GM.cam]];}];
 function labels(i,t){let o=DEFI;const c=GM.cam;
  if(i==0){o+=nom(t+1,{y1:1020});for(const [k,n,a,dx,dy] of [['TEH','TEHERÁN',.1,0,-74],['ISF','ISFAHÁN',.7,0,86],['QOM','QOM',1.2,-120,20],['MAS','MASHHAD',1.8,0,-74]])o+=T3(n,gx(...CIU[k]),c,t-a,31,'#ffd9b0',dx,dy);

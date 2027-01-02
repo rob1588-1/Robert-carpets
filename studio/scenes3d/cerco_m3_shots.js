@@ -20,5 +20,5 @@ const vis=(c,f,p)=>{AP.C.forEach(q=>q.visible=q.visible&&!!c);AP.F.visible=AP.R.
 const SHOTS=[
  t=>{AP.go(t-.55);vis(1,1,0);const k=tz(t/6,.2);AP.at(V3(lerp(1.5,.5,k),lerp(8.2,8.6,k),lerp(28,27.2,k)),V3(0,2.5,-1),35);return [[AP.s,AP.cam]];},
  /*t=>{AP.go(-9);vis(0,1,0);const k=tz(t/3,.2);AP.at(V3(lerp(-5,-4,k),lerp(6.6,6.9,k),lerp(21.5,20.8,k)),V3(0,1.9,-7),31);return [[AP.s,AP.cam]];},*/
- t=>{AP.go(-9);vis(0,0,1);const k=tz(t/3.2,.2);AP.at(V3(lerp(-3.4,-2.6,k),lerp(8.6,8.9,k),lerp(25,24.2,k)),V3(-.1,3.4,-16),32);return [[AP.s,AP.cam]];}];
+ t=>{AP.go(-9);vis(0,0,1);const k=tz(t/5,.2);AP.at(V3(lerp(-3.4,-2.6,k),lerp(8.6,8.9,k),lerp(25,24.2,k)),V3(-.1,3.4,-16),32);return [[AP.s,AP.cam]];}];
 function labels(i,t){let o=DEFI;const c=AP.cam;if(i==0)o+=T1('CASI 10.000 KILOS',330,t+.1,104,'#fff',1.9)+T1('COMO SEIS CARROS',330,t-1.95,104,'#fff',1.7)+T1('EN UN AVIÓN DE COMBATE|NO CABE',300,t-3.9,92);if(i==1)o+=T1('LA SUELTA UN|AVIÓN DE CARGA',300,t+.05,100);return o;}

@@ -49,5 +49,7 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 
 - LARGO «China está encerrada: 5 maneras de romper el cerco de EE. UU.» (31-dic-2026): español horizontal para YouTube (7:57), español vertical con título fijo para Facebook, e inglés (8:20) para el canal nuevo. Narración `narracion/china_5maneras.txt` y `china_5ways_EN.txt`. Entregado; el usuario ya programó el español. 3 Shorts para llevar gente al largo: «¿Y si China golpea primero?» (33 s), «Taiwán rodeada: ¿cuánto aguanta?» (44 s) y «La vez que China ganó» (49 s).
 
+- VERTICAL «La madre de todas las bombas cayó sobre una isla de Irán» (1:40, ene-2027): qué es la GBU-43, su daño y cómo respondió Irán. Narración `narracion/iran_moab.txt`
+
 ## EN ESPERA (ideas del usuario, 21-dic-2026; hacer cuando él diga)
 - Cómo Corea del Norte se salta las sanciones

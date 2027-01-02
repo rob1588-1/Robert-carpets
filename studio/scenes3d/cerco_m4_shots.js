@@ -48,7 +48,7 @@ const EX=(()=>{const s=new THREE.Scene();const SD=V3(-.62,.40,.46).normalize();s
   at(p,q,f){look(cam,p,q,f);sky.position.copy(cam.position).setY(0);}};})();
 const T0=5.5;
 const SHOTS=[
- t=>{const e=t-T0,fall=clamp(t/1.9,0,1),y=2+4.6+ (1-fall)*(1-fall)*70+(1-fall)*26;const R_=e>0?150*(1-Math.exp(-e*.72)):0;EX.u.r1.value=EX.u.r2.value=EX.u.r0.value=0;EX.go(t,e,R_,{arr:d=>-Math.log(Math.max(.02,1-Math.min(d,147)/150))/.72,cal:.85,H:100,dm:128,df:.07});EX.B.position.set(0,y,0);EX.B.rotation.y=t*.3;
+ t=>{const e=t-T0,fall=clamp(t/3.5,0,1),y=2+4.6+ (1-fall)*(1-fall)*40+(1-fall)*13;const R_=e>0?150*(1-Math.exp(-e*.72)):0;EX.u.r1.value=EX.u.r2.value=EX.u.r0.value=0;EX.go(t,e,R_,{arr:d=>-Math.log(Math.max(.02,1-Math.min(d,147)/150))/.72,cal:.85,H:100,dm:128,df:.07});EX.B.position.set(0,y,0);EX.B.rotation.y=t*.3;
   const j=tz(t/5.5,.25),k=clamp(e/6.3,0,1);if(e<0)EX.at(V3(lerp(12.2,11.4,j),lerp(2.5,2.4,j),lerp(23,21.6,j)),V3(0,6.2,0),40);else EX.at(V3(lerp(97,101,k),lerp(75,79,k),lerp(252,260,k)),V3(0,28,0),38);return [[EX.s,EX.cam]];},
  t=>{const u=EX.u,e=t-.2;const R_=e<=0?0:t<4.1?140*Math.pow(clamp(e/3.9,0,1),.8):140+(t-4.1)*130;u.r0.value=e>0?Math.min(R_,45):0;u.r1.value=t>3.7?140*eo((t-3.7)/.9):0;u.r2.value=0;const ar=d=>Math.pow(Math.min(d,139)/140,1.25)*3.9;EX.go(t,e,R_,{arr:ar,cal:.8,H:70,dm:112,df:.13,fo:clamp(1.5-e*.15,0,1)});
   const k=tz(t/7.7,.2);EX.at(V3(lerp(44,58,k),lerp(415,428,k),lerp(322,330,k)),V3(0,0,lerp(-4,-6,k)),34);return [[EX.s,EX.cam]];},
