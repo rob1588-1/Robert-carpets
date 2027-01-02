@@ -27,4 +27,4 @@ Texto para la descripción: «Fotos: Archivo Nacional de EE. UU. / Departamento 
 - `irn_bush91.jpg`: hoja de negativos de la Casa Blanca, 15 de febrero de 1991, discurso de Bush en la fábrica de misiles Patriot (Andover, Massachusetts). Foto: Susan Biddle, Biblioteca Presidencial George H. W. Bush, número 502928325 (P19490).
 - `irn_b_udeid*.jpg`, `irn_b_salem.jpg`, `irn_b_bahrein.jpg`: bases de Al Udeid (Catar), Ali Al Salem (Kuwait) y Manama (Baréin). Copernicus Sentinel-2, septiembre de 2026. NO son las fotos que publicó Irán ni muestran los daños: decirlo en la descripción.
 - `scenes3d/iran_banderas.js`: banderas de flag-icons, licencia MIT.
-- `irn_mojtaba.jpg`: foto de Mojtaba Jamenei enviada por el usuario (2-ene-2027), identificada por él. Autor y licencia sin comprobar: preguntarle de dónde salió.
+- `irn_mojtaba.jpg`: foto de Mojtaba Jamenei enviada por el usuario. El usuario pidió (2-ene-2027) NO poner crédito de esta foto ni de `irn_vahidi.jpg`.
