@@ -24,3 +24,12 @@ Leído en extractos del buscador; las páginas que se probaron no abren desde es
 | China a 15 km del mar por el río Tumen | SCMP | Otra fuente dice 17 km |
 | Freno de envíos y cierre del cielo (26-nov-2026) | Inteligencia militar de Ucrania: Euronews, Meduza | Sin confirmar por Moscú ni Pyongyang; RECOMPROBAR antes de la voz |
 | Primera visita de Estado desde 1982 (1-dic-2026); sin «desnuclearización» | Al Jazeera, The Diplomat | |
+
+## Recomprobado el 2-ene-2027 (retoques propuestos en `corea_dinero_v2.txt`, falta que el usuario los apruebe)
+| Afirmación | Fuente | Matiz |
+|---|---|---|
+| Más de 2.700 de los más de 6.000 millones ya están congelados (EE. UU. pidió quedarse con 1.200) | Departamento de Justicia de EE. UU., 12-nov-2026 (The Record, CyberScoop, Korea Times) | Congelado no es devuelto: Binance recuperó unos 28 millones |
+| En 2026 casi pararon los barcos con armas a Rusia: 5 viajes frente a 111 hasta fines de 2025 | Bloomberg / Open Source Centre, 24-dic-2026 (Kyiv Post, Asia Business Daily) | Solo cuenta barcos en el puerto de Rajin; podría haber otras rutas |
+| Motivo: drones y más producción rusa | Analistas citados por Bloomberg | Es una interpretación |
+| El freno de noviembre sigue siendo solo la versión de Ucrania | Reuters no pudo comprobarlo | Ya va dicho en la voz y en pantalla |
+| Kim pone la relación con China como prioridad de 2027 y promete más armas nucleares | The Standard (HK), La Nación, 30-dic-2026 | |
