@@ -23,3 +23,7 @@ Texto para la descripción: «Fotos: Archivo Nacional de EE. UU. / Departamento 
 
 ## Irán, «¿Quién miente?»
 - `irn_vahidi.jpg`: foto de Ahmad Vahidi enviada por el usuario (la placa del uniforme lleva su nombre en persa). Autor y licencia sin comprobar: preguntar al usuario de dónde salió para citarla.
+- `irn_linc1.jpg`, `irn_linc2.jpg`: portaaviones USS Abraham Lincoln, maniobras WestPac de 1993. Archivo Nacional de EE. UU., números 6491797 y 6491796 (fotos oficiales de la Marina).
+- `irn_bush91.jpg`: hoja de negativos de la Casa Blanca, 15 de febrero de 1991, discurso de Bush en la fábrica de misiles Patriot (Andover, Massachusetts). Foto: Susan Biddle, Biblioteca Presidencial George H. W. Bush, número 502928325 (P19490).
+- `irn_b_udeid*.jpg`, `irn_b_salem.jpg`, `irn_b_bahrein.jpg`: bases de Al Udeid (Catar), Ali Al Salem (Kuwait) y Manama (Baréin). Copernicus Sentinel-2, septiembre de 2026. NO son las fotos que publicó Irán ni muestran los daños: decirlo en la descripción.
+- `scenes3d/iran_banderas.js`: banderas de flag-icons, licencia MIT.

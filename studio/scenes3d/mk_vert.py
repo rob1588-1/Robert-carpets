@@ -32,5 +32,5 @@ num=function(){return '';};if(typeof flag!='undefined'){const _f=flag;flag=funct
         r('const ov=document.getElementById',TW+BIG+'const ov=document.getElementById')
         r('function render(t){const [i,lt]=shotAt(t);','function render(t){const [i,lt]=shotAt(t);vset(i);')
         r('radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.5) 100%)','linear-gradient(180deg,rgba(4,12,28,.86) 0%,rgba(4,12,28,.72) 17%,rgba(4,12,28,0) 33%,rgba(0,0,0,0) 74%,rgba(2,8,20,.6) 100%)')
-    if re.fullmatch(r'm\d',n):s=s.replace('</style>','#ov{z-index:3}/*MOABZ*/</style>',1).replace('(y>800&&y<1130?-9:vY+vH*.83-y)','(vY+vH*.83-y)')
+    if re.fullmatch(r'm\d+',n):s=s.replace('</style>','#ov{z-index:3}/*MOABZ*/</style>',1).replace('(y>800&&y<1130?-9:vY+vH*.83-y)','(vY+vH*.83-y)')
     open(f'vert_{n}.html','w').write(s);print('ok',n,Wc,Hc)
