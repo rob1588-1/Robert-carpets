@@ -1,7 +1,10 @@
 # une cuadros + voz + efecto de línea: python3 scenes3d/cerco_final.py es voces/cerco out/plan_es.json out/fr_ES out/CERCO_ES   -> .mp4 (maestro 1080p) y _ver.mp4 (ligero)
 import json,sys,os,subprocess,wave,numpy as np
-sys.path.insert(0,'sync');from cerco_lineas import T
-L,D,PL,FR,OUT=sys.argv[1:6];J=json.load(open(PL));P=J['plan'];SR=48000;N=int(len(P)/30*SR)
+sys.path.insert(0,'sync')
+L,D,PL,FR,OUT=sys.argv[1:6]
+if L=='corea':from corea import T
+else:from cerco_lineas import T
+J=json.load(open(PL));P=J['plan'];SR=48000;N=int(len(P)/30*SR)
 v=np.zeros((N,2));
 for k,t in J['partes'].items():
     o=wave.open(f'{D}/t{k}.wav');b=np.frombuffer(o.readframes(o.getnframes()),'<i2').reshape(-1,2)/32768;i=int(t*SR);v[i:i+len(b)]+=b[:N-i]
