@@ -91,3 +91,14 @@ Descartados: Punto en el Mapa, Mar de Guerra, GeoNivel 3D e Historia Militar Glo
 - **Cómo se ve** (dos capturas): satélite oscuro, un país en un solo color con borde que brilla, un nombre, una acción. Título: pregunta con misterio.
 - **Hace y nosotros no:** temas de México y Sudamérica con rival. Ojo: nuestros Shorts locales (Paraguay, México) rindieron poco; su público ya es de allí.
 - **Corrección de medición (1-ene):** el programa no contaba los Shorts de más de un millón. Revisados todos los guardados: solo cambia de verdad Not What You Think (280.500 → 480.500).
+
+## Añadidos el 2-ene-2027
+| Canal | Suscriptores | Largos: mediana (n) | Duración mediana | Shorts: mediana (n) |
+|---|---|---|---|---|
+| [WarFronts](https://www.youtube.com/@Warographics643) (en) | 1,49 M | 556.500 (30) | 18:44 | 29.500 (30) |
+| [neo](https://www.youtube.com/@neoexplains) (en, mapas y 3D) | 3,05 M | 5.900.000 (30) | 18:18 | 3.700.000 (15) |
+| [Wendover Productions](https://www.youtube.com/@Wendoverproductions) (en) | 4,92 M | 1.100.000 (30) | 19:17 | no tiene |
+
+- **WarFronts.** Publica 30 largos en un mes. Recientes más vistos: ¿ya comenzó la Tercera Guerra Mundial?, 1,8 M en 11 días · soldados rusos con hambre, 1,5 M · Trump bombardeó Cuba, 1,4 M en 4 días. Los dos peores de los últimos 30 llevan «explicada en 20 minutos» (301 y 302 mil). Hace y nosotros no: contar qué viene después de la noticia.
+- **neo.** 30 largos en ~4 años; sus vistas llevan años sumando. Más vistos: islas vacías de Dubái, 34 M · Bin Laden, 16 M · Sadam, 16 M · Air Force One el 11-S, 15 M. Es el estilo más cercano al nuestro: mapas y cortes en 3D para contar una sola historia.
+- **Wendover.** Más vistos: cómo funcionan los portaaviones, 14 M · el problema geográfico de China, 12 M · submarinos, 11 M · el fracaso logístico ruso, 10 M. Hace y nosotros no: explicar la logística, lo que nadie ve.

@@ -1,6 +1,6 @@
 # Mejoras propuestas · 30-dic-2026
 
-Actualizado el 1-ene-2027. Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice cómo comprobarla. Quitar las aplicadas o las que no sirvan.
+Actualizado el 2-ene-2027. Son recomendaciones: el usuario decide. Ninguna promete vistas; cada una dice cómo comprobarla. Quitar las aplicadas o las que no sirvan.
 
 ## Para el usuario
 1. **Hacer el próximo largo sobre un Short que ya explotó.** Primera opción: el cerco de EE. UU. a China (179 mil).
@@ -18,6 +18,10 @@ Actualizado el 1-ene-2027. Son recomendaciones: el usuario decide. Ninguna prome
 5. **Corregir el Sarmat en el largo publicado:** una línea en la descripción y un comentario fijado con la pregunta «¿Qué país tiene el misil más peligroso?».
    - Prueba: el dato de Plesetsk y «el más pesado jamás construido» no se sostiene (ver informe).
    - Funcionó si: llegan respuestas al comentario; la corrección vale por sí sola.
+
+6. **Titular con la consecuencia, no con «explicado»** (añadida el 2-ene-2027).
+   - Prueba: en WarFronts, «Trump bombardeó Cuba. Esto es lo que sigue» suma 1,4 M en 4 días; los dos «explicada en 20 minutos» son los peores de sus últimos 30 (301 y 302 mil). Los temas también eran distintos, y en Academia Play «en 17 minutos» sí funciona (33 M): es una pista, no una ley.
+   - Funcionó si: los clics del próximo largo pasan del 3,0 % que tenía el del cerco a las 22 horas.
 
 ## Para Claude
 1. **Entrada de los largos:** pregunta grande antes de 0:10 y nada de mapa de cifras en los primeros 25 s.
