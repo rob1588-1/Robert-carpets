@@ -1,7 +1,8 @@
 # recorta las pausas de la voz (>0,22 s -> 0,20 s): python3 scenes3d/cerco_voz.py voces/cerco  -> tX.wav (48k estéreo) + tX.json
 import json,subprocess,sys,numpy as np,wave
-D=sys.argv[1];SR=48000;MAX=.22;KEEP=.20;tot=0
-for k in 'e12345':
+import os
+KS=os.environ.get('KS','e12345');D=sys.argv[1];SR=48000;MAX=.22;KEEP=.20;tot=0
+for k in KS:
     W=json.load(open(f'{D}/v{k}.json'))
     raw=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{D}/v{k}.mp3','-ar',str(SR),'-ac','1','-f','s16le','-'],capture_output=True,check=True).stdout,'<i2').astype(float)
     raw=np.pad(raw,(0,SR//2))
