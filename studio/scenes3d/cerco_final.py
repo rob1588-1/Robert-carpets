@@ -4,6 +4,7 @@ sys.path.insert(0,'sync')
 L,D,PL,FR,OUT=sys.argv[1:6]
 if L=='corea':from corea import T
 elif L=='moab':from moab import T
+elif L=='iranq':from iranq import T
 else:from cerco_lineas import T
 J=json.load(open(PL));P=J['plan'];SR=48000;N=int(len(P)/30*SR)
 v=np.zeros((N,2));

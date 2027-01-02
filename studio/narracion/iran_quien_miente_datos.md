@@ -44,3 +44,8 @@ Enlaces completos: `studio/resumenes/2027-01-02-b.md`.
 | Alí Jamenei | líder anterior, padre de Mojtaba | MUERTO el 28-feb-2026 | Wikipedia |
 
 OJO: el que habló por teléfono fue Vahidi, NO el líder. El titular de Versión Final («líder supremo niega su muerte») confunde.
+
+## Comprobación justo antes de grabar la voz (2-ene-2027)
+- Sin video, foto ni audio NUEVO de Mojtaba Jamenei después del ataque. OJO: la televisión iraní sí enseñó una foto suya SIN FECHA el 30-dic, antes del ataque (el-balad). Por eso la voz dice «desde el ataque no ha enseñado…».
+- Embajada de EE. UU. en Doha: daños por un dron, sin heridos (Interior de Catar; ITV, Times of Israel). Catar no dijo quién lo lanzó: el video tampoco lo dice.
+- Kuwait: tres egipcios muertos por restos de misiles y drones interceptados (Defensa de Kuwait; Gulf News, Ahram).
