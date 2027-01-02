@@ -35,11 +35,12 @@ A=[
 ('k4a',1,'4',[(0,'Once países'),(3.4,'encontraron')]),
 ('k4b',0,'4',[(0,'Ahora sí'),(2.1,'Los piratas'),(3.5,'Las redes'),(5.1,'China mantiene|Chaina mantiene'),(6.8,'Rusia le pagó'),(9.3,'Y qué sale'),(10.45,'Misiles')]),
 ('k4b',1,'4',[(0,'La Casa Blanca'),(2.55,'pagaban la mitad')]),
-('k5a',0,'5',[(0,0),(2.85,'Si cortas la de los'),(4.0,'pierde el dinero'),(5.6,'pero le quedan')]),
-('k5a',1,'5',[(0,'Si cortas la de Rusia'),(1.3,'pierde a quien'),(2.8,'y Kim vuelve')]),
-('k5a',2,'5',[(0,'Y si cortas'),(1.1,'el país entero'),(3.1,'y nadie sabe')]),
-('k5b',0,'5',[(0,'Por eso después'),(2.2,'nadie ha podido'),(4.3,'Kim prometió')]),
-('k5b',1,'5',[(0,'Entonces te toca'),(1.5,'Si solo'),(2.8,'cuál cortarías'),(4.0,'la de los piratas'),(5.1,'la de China|la de Chaina'),(5.8,'o la de')]),
+('k6',0,'6',[(0,0),(3.3,'Un castigo'),(4.75,'todos cierran'),(5.6,'la puerta')]),
+('k6',1,'6',[(0,'Y mira el'),(1.0,'este país'),(2.9,'El del sur'),(5.7,'Chaina y Rusia'),(8.0,'y por ahí')]),
+('k7',0,'6',[(0,'Y sabes lo'),(1.0,'China y Rusia'),(2.2,'votaron a favor')]),
+('k7',1,'6',[(0,'Hasta que'),(.9,'veintidós Estados'),(3.2,'menos petróleo'),(5.0,'sus piratas'),(7.3,'los dos dijeron')]),
+('k5b',0,'7',[(0,0),(2.2,'nadie ha podido'),(4.3,'Kim prometió')]),
+('k6',2,'8',[(0,0),(1.2,'los castigos'),(4.2,'o ya les')]),
 ]
 # ventanas (segundos dentro de la toma) donde se dibuja una línea: solo ahí suena el efecto digital
 T={'k1a0':[(3.4,5.0)],'k2a2':[(.1,5.4)],'k3a0':[(.6,3.4),(5.0,5.9)],'k3b0':[(1.0,3.2)],'k3d0':[(.1,1.2)],'k3c1':[(.35,1.2),(2.9,4.2)],'k4a1':[(.9,4.2)]}

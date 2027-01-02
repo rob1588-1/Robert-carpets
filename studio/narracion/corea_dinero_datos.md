@@ -33,3 +33,10 @@ Leído en extractos del buscador; las páginas que se probaron no abren desde es
 | Motivo: drones y más producción rusa | Analistas citados por Bloomberg | Es una interpretación |
 | El freno de noviembre sigue siendo solo la versión de Ucrania | Reuters no pudo comprobarlo | Ya va dicho en la voz y en pantalla |
 | Kim pone la relación con China como prioridad de 2027 y promete más armas nucleares | The Standard (HK), La Nación, 30-dic-2026 | |
+
+## Final nuevo (2-ene-2027, pedido por el usuario: las tres cuerdas eran «irrelevantes»)
+| Afirmación | Fuente |
+|---|---|
+| China y Rusia votaron a favor de los castigos en la ONU | Votaciones unánimes desde 2006; tres veces en 2017 (la última en diciembre, 15 a 0) |
+| En 2022 EE. UU. pidió más castigo (menos petróleo y congelar bienes del grupo de piratas Lazarus) y China y Rusia vetaron | 26-may-2022, 13 a favor y 2 en contra: upi.com/Top_News/World-News/2022/05/27, fox9.com, aljazeera.com/news/2022/5/27 |
+

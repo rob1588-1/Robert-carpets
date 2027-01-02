@@ -5,7 +5,7 @@ src=open('scenes3d/cerco_plan.py').read();exec(src[src.index('def curva'):src.in
 D,OUT=sys.argv[1:3];COLA=float(sys.argv[3]) if len(sys.argv)>3 else 5
 n=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode())
 TL={};t0=0;V={};FIN=0
-for k in 'e12345':
+for k in 'e1234678':
     W=json.load(open(f'{D}/t{k}.json'));V[k]=[(n(w),a) for w,a,b in W];o=wave.open(f'{D}/t{k}.wav');TL[k]=t0;t0+=o.getnframes()/o.getframerate()
 FIN=t0+COLA;p={k:0 for k in V};S=[]
 for pg,sh,k,ev in A:
@@ -20,7 +20,7 @@ for pg,sh,k,ev in A:
     S.append([pg,sh,E])
 plan=[];mal=0
 for j,(pg,sh,E) in enumerate(S):
-    C=eval(re.search(r'//CUTS=(\[.*?\])',open(f'scenes3d/cerco_{pg}_shots.js').read()).group(1));L=(C[sh+1]-C[sh]-1/30) if sh+1<len(C) else LAST[pg] if (LAST:={'k0':9.2,'k1a':11.4,'k1b':7.4,'k2a':9,'k2b':8.2,'k3a':6.8,'k3b':5.0,'k3c':8.2,'k3d':6.8,'k4a':6.2,'k4b':7.2,'k5a':5.9,'k5b':14}).get(pg) else 0
+    C=eval(re.search(r'//CUTS=(\[.*?\])',open(f'scenes3d/cerco_{pg}_shots.js').read()).group(1));L=(C[sh+1]-C[sh]-1/30) if sh+1<len(C) else LAST[pg] if (LAST:={'k0':9.2,'k1a':11.4,'k1b':7.4,'k2a':9,'k2b':8.2,'k3a':6.8,'k3b':5.0,'k3c':8.2,'k3d':6.8,'k4a':6.2,'k4b':7.2,'k5a':5.9,'k5b':7.6,'k6':13.5,'k7':9.4}).get(pg) else 0
     ve=S[j+1][2][0][0] if j+1<len(S) else FIN;r=ve-E[-1][0];E=E+[(ve,min(L,E[-1][1]+max(r,min(1.35*r,L-E[-1][1]))))]
     R=[(b[1]-a[1])/max(1e-3,b[0]-a[0]) for a,b in zip(E,E[1:])];print(f'{pg}{sh} {E[0][0]:6.1f} dura {ve-E[0][0]:4.1f} ',' '.join(('!!' if (x<.55 or x>1.75) else '')+f'{x:.2f}' for x in R))
     F=curva(E)
