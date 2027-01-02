@@ -19,3 +19,4 @@ Texto para la descripción: «Fotos: Archivo Nacional de EE. UU. / Departamento 
 - Barro, tierra, tablas y cielo: Poly Haven (polyhaven.com), licencia CC0, no obliga a citar. Materiales: brown_mud_03, brown_mud_dry, rocks_ground_08, wood_planks_dirt, belfast_sunset_puresky.
 - Los mapas grandes `assets/campo/n*_*.jpg` y `*.bin` no se guardan: se rehacen con `python3 scenes3d/campo_prep.py` (menos de 2 minutos; necesita opencv-python-headless y scipy).
 - Boca del río Tumen (`tum_day.jpg`, `tum_h.png`, `tum_m.png`, `tum_r.png`): Copernicus Sentinel-2 (12-sep-2026), relieve Terrarium (AWS Terrain Tiles), fronteras geoBoundaries (CC BY 4.0).
+- `banderas11.jpg`: banderas de flag-icons (Panayiotis Lipiridis), licencia MIT.
