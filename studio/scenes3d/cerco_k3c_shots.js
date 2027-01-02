@@ -40,10 +40,10 @@ const DC=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0b0d12);
 const tz=(x,r)=>{r=r||.28;x=clamp(x,0,1);const v=1/(1-r);return x<r?v*x*x/(2*r):x>1-r?1-v*(1-x)*(1-x)/(2*r):v*(x-r/2);}; // avance parejo: arranca y frena suave, sin acelerón en medio
 const SHOTS=[
  t=>{PK.go(t);const k=sm(t/7.6);PK.at(V3(lerp(-1.6,.0,k),lerp(2.0,3.4,k),lerp(38,27,k)),V3(lerp(2.0,0,k),lerp(5.2,8.2,k),-50),38);return [[PK.s,PK.cam]];},
- t=>{nmGo(t);const u=sm((t-.3)/.9)*(1-sm((t-1.7)/1.2));A1.go(Math.max(0,u),1);A2.go(sm((t-2.9)/1.3),1);const z=tz((t-1.2)/4.0),c=nx(48.5,119.5),e=nx(41.5,122.5);look(NM.cam,V3(lerp(c.x,e.x,z),lerp(50,39,z),lerp(c.z+29,e.z+25,z)),V3(lerp(c.x,e.x,z),0,lerp(c.z+2,e.z+1.5,z)),40);return [[NM.s,NM.cam]];},
- t=>{DC.go(t);const k=tz((t-2.0)/3.1),q=sm(t/2.6),z=tz((t-5.6)/2.6);look(DC.cam,V3(lerp(-4.0,4.0,k)+lerp(.5,0,q),lerp(8.6,7.6,q)+z*3.4,lerp(6.2,4.9,q)+z*1.6),V3(lerp(-4.0,4.0,k)-z*.0,0,DC.WZ+lerp(.9,.7,q)+z*.6),36);return [[DC.s,DC.cam]];}];
+ t=>{nmGo(t);const u=sm((t-.3)/.9)*(1-sm((t-1.7)/1.2));A1.go(Math.max(0,u),1);A2.go(sm((t-2.9)/1.3),1);const z=sm(t/5.2),c=nx(46.6,119.6),e=nx(46,120.4);look(NM.cam,V3(lerp(c.x,e.x,z),lerp(47,44.5,z),lerp(c.z+27.5,e.z+26,z)),V3(lerp(c.x,e.x,z),0,lerp(c.z+2,e.z+1.5,z)),40);return [[NM.s,NM.cam]];},
+ t=>{DC.go(t);const k=sm(t/8.2);look(DC.cam,V3(lerp(-.35,.45,k),lerp(12.6,11.9,k),lerp(6.6,6.2,k)),V3(lerp(-.2,.25,k),0,DC.WZ+1.15),36);return [[DC.s,DC.cam]];}];
 function labels(i,t){let o=DEFK;
  if(i==0)o+=big('DÍAS DESPUÉS, EN PEKÍN',960,985,t<2.6?t-.3:0,96)+big('HONORES QUE NO RECIBÍA NINGÚN LÍDER NORCOREANO',960,965,t-2.8,74)+big('DESDE 1982',960,1046,t-4.6,72,'#ffd21a');
- if(i==1){o+=paises(['MONGOLIA','JAPÓN'],t-.2,{xy:NM.xy,cam:NM.cam,pos:{JAPÓN:[38.6,143.2]}});const P=(a,b)=>proj(NM.xy(a,b,.5),NM.cam);const a=P(40.5,127.4),b=P(55.6,111.5),c=P(36.6,113.5);o+=flag('kp',a[0],a[1],t-.1,.85)+flag('ru',b[0],b[1],t<3.4?t-.2:0,1.1)+flag('cn',c[0],c[1],t-2.9,1.25);o+=big('CUANDO UNO LE FALLA…',960,985,t<2.8?t-.4:0,104)+big('…SE ARRIMA AL OTRO',960,985,t-3.0,110,'#ffd21a');}
+ if(i==1){o+=paises(['MONGOLIA','JAPÓN'],t-.2,{xy:NM.xy,cam:NM.cam,pos:{JAPÓN:[38.6,143.2]}});const P=(a,b)=>proj(NM.xy(a,b,.5),NM.cam);const a=P(40.5,127.4),b=P(55.6,111.5),c=P(40.4,110.3);o+=flag('kp',a[0],a[1],t-.1,.85)+flag('ru',b[0],b[1],t<3.4?t-.2:0,1.1)+flag('cn',c[0],c[1],t-2.9,1.25);o+=big('CUANDO UNO LE FALLA…',960,985,t<2.8?t-.4:0,104)+big('…SE ARRIMA AL OTRO',960,985,t-3.0,110,'#ffd21a');}
  if(i==2)o+=big('UNA PALABRA QUE CHINA ANTES REPETÍA',960,985,t<2.6?t-.5:0,84)+big('AHORA FALTA',960,985,t>=4.8&&t<6.4?t-4.8:0,112)+big('DE LAS BOMBAS, NI UNA LÍNEA',960,985,t-6.5,104,'#ffd21a');
  return o;}

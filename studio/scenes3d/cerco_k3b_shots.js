@@ -42,12 +42,12 @@ const DO=(()=>{const P=KPR.map(p=>KM.xy(p[1],p[0]));const n=P.length,Hh=8,g=new 
 const PTH=[[[45.2,136.0],[43.6,132.6],[42.95,130.75],[43.7,130.2],[45.4,131.6]],[[43.4,137.0],[42.2,133.6],[41.55,130.75],[42.35,131.15],[43.9,133.6]],[[42.0,137.6],[41.1,133.6],[40.55,130.0],[40.55,131.5],[41.5,136.2]]].map(a=>new THREE.CatmullRomCurve3(a.map(([la,lo],i)=>KM.xy(la,lo,6.2+(i==2?.5:0)))));
 const tz=(x,r)=>{r=r||.28;x=clamp(x,0,1);const v=1/(1-r);return x<r?v*x*x/(2*r):x>1-r?1-v*(1-x)*(1-x)/(2*r):v*(x-r/2);}; // avance parejo: arranca y frena suave, sin acelerón en medio
 const SHOTS=[
- t=>{nmGo(t);const k=sm(t/7.0);B1(0,sm((t-1.0)/2.2),1);pulG(0,t,.5,5);pulG(1,t,3.1,4);pulG(2,t,4.5,6);const z=tz((t-1.9)/5.1);const c=NM.xy(51,82),e=NM.xy(40.5,124);look(NM.cam,V3(lerp(c.x,e.x-3,z),lerp(86,42,z),lerp(c.z+48,e.z+28,z)),V3(lerp(c.x,e.x-1,z),0,lerp(c.z+6,e.z+1,z)),40);return [[NM.s,NM.cam]];},
+ t=>{nmGo(t);const k=sm(t/7.0);B1(0,sm((t-1.0)/2.2),1);pulG(0,t,.5,5);pulG(1,t,3.1,4);pulG(2,t,4.5,9);const z=sm(t/7)*.999;const c=NM.xy(50,87.5),e=NM.xy(49.2,88.5);look(NM.cam,V3(lerp(c.x,e.x,z),lerp(98,93,z),lerp(c.z+54,c.z+51.5,z)),V3(lerp(c.x,e.x,z),0,lerp(c.z+5,e.z+3,z)),40);return [[NM.s,NM.cam]];},
  t=>{TN.go(t);const k=sm(t/4.4);TN.at(V3(lerp(-33,-27,k),lerp(7.6,6.8,k),lerp(16.5,14.5,k)),V3(lerp(-8,-3,k),lerp(2.6,3.2,k),lerp(-1,-.6,k)),44);return [[TN.s,TN.cam]];},
  t=>{kmGo(t,{pa:.55});DO.U.t.value=t;DO.U.k.value=Math.max(.001,sm((t-.1)/.8));AC.A.forEach((a,i)=>{const u=clamp(.18+(t-i*.4)/5.6,0,1),q=PTH[i],p=q.getPointAt(u),d=q.getTangentAt(u),d2=q.getTangentAt(Math.min(1,u+.04));a.position.copy(p);const ya=Math.atan2(-d.z,d.x),tr=Math.atan2(d.x*d2.z-d.z*d2.x,d.x*d2.x+d.z*d2.z);a.rotation.set(clamp(tr*3.2,-.75,.75),ya,0,'YXZ');a.scale.setScalar(.165);const h=q.getPointAt(.5);const s2=clamp(1-Math.abs(u-.5)/.16,0,1);DO.U.hit.value[i].set(h.x,h.y*.6,h.z,s2);});const c=KM.xy(41.15,130.6),k=sm(t/5.0);look(KM.cam,V3(c.x+lerp(13,9,k),lerp(25,23,k),c.z+lerp(23,20,k)),V3(c.x+.6,3.2,c.z+.2),40);return [[KM.s,KM.cam]];}];
 function labels(i,t){let o=DEFK;
  if(i==0){const P=(a,b)=>proj(NM.xy(a,b,.5),NM.cam);const m=P(55.75,37.6),q=P(37.55,127.0),y=P(39.03,125.75);
-  o+=flag('ru',m[0],m[1]-70,t<4.2?t-.3:0,.95)+flag('kr',q[0]+62,q[1]+52,t-2.6,.95)+flag('kp',y[0]-96,y[1]-46,t-4.3,1.15);
+  o+=flag('ru',m[0],m[1]-70,t<4.2?t-.3:0,.95)+flag('kr',q[0]+62,q[1]+52,t-2.6,.95)+flag('kp',y[0]-96,y[1]-46,t-4.3,1.35);
   o+=big('OCTUBRE: MOSCÚ SE OFRECE A MEDIAR',960,985,t>.9&&t<4.2?t-.9:0,88)+big('A KIM NO LE GUSTÓ NADA',960,985,t-4.4,100,'#ffd21a');}
  if(i==0)o+=paises(['CHINA','MONGOLIA','KAZAJISTÁN','JAPÓN'],t-.3,{xy:NM.xy,cam:NM.cam,pos:{CHINA:[30.5,112],JAPÓN:[38.6,143.6]}});
  if(i==1)o+=big('FRENÓ LOS ENVÍOS DE MISILES',960,965,t-.7,96)+big('SEGÚN LA INTELIGENCIA DE UCRANIA',960,1032,t-1.1,48,'#ffd21a');
