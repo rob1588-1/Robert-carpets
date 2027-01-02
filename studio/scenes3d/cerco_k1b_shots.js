@@ -59,8 +59,9 @@ const BA=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x1a0a0c);
  for(const [x,z,k] of [[-1.5,.2,.9],[0,-.3,1.1],[1.5,.2,.9]]){const M=mkHwasong(ENV,.5),O=M.isObject3D?M:M.G||M.g,w=new THREE.Group();w.add(O);const b=new THREE.Box3().setFromObject(w),z0=b.getSize(V3()),L=Math.max(z0.x,z0.y,z0.z);if(z0.y<L*.9)O.rotation.z=Math.PI/2;const b2=new THREE.Box3().setFromObject(w),c=b2.getCenter(V3()),kk=6.4*k/L;O.position.sub(V3(c.x,b2.min.y,c.z));w.scale.setScalar(kk);w.position.set(x,-8.35,z);PN[1].add(w);}
  const SM=puffs(s,16),rs=rng(4),D=SM.map(()=>[rs(),rs(),rs(),rs()]);const cam=new THREE.PerspectiveCamera(36,W/H,.1,300);
  return {s,cam,PN,go(t,a){SL.go();BM.rotation.z=a;PN.forEach((G,i)=>{const q=i?1:-1;G.position.set(q*8.9*Math.cos(a),13.8+q*8.9*Math.sin(a)-.15,0);G.scale.setScalar(1.28);});SM.forEach((m,i)=>{const [b,c,d,e]=D[i],u=(t*.16+b)%1;m.visible=true;m.position.set(PN[0].position.x+(c-.5)*3.6,PN[0].position.y-9+u*4.5,(d-.5)*2.4);const z=1.0+u*2.2;m.scale.set(z,z,1);m.material.rotation=0;m.material.color.setRGB(.42,.36,.33);m.material.opacity=.26*Math.sin(u*3.14);});}};})();
+const tzQ=(x,a=.2)=>{x=clamp(x,0,1);const v=1/(1-a);return x<a?v*x*x/(2*a):x>1-a?1-v*(1-x)*(1-x)/(2*a):v*(x-a/2);};
 const SHOTS=[
- t=>{const q=sm((t-.9)/5.1);look(TR.cam,mix(V3(.5,7.0,5.4),V3(2,36,27),q),mix(V3(0,-.2,.75),V3(0,0,.6),q),38);TR.sp.intensity=1050+500*q;return [[TR.s,TR.cam]];},
+ t=>{const q=tzQ((t-.2)/5.9);look(TR.cam,mix(V3(.6,8.6,6.6),V3(1.7,28,21),q),mix(V3(0,-.2,.75),V3(0,0,.6),q),38);TR.sp.intensity=1050+500*q;return [[TR.s,TR.cam]];},
  t=>{RY.go(t,0);const q=sm(t/9.4);RY.at(mix(V3(0,44,186),V3(-34,20,92),q),mix(V3(0,20,-20),V3(-28,12,-6),q),lerp(46,40,q));return [[RY.s,RY.cam]];},
  t=>{RY.go(9+t,sm((t-.5)/3.1));const q=sm(t/4.8);RY.at(mix(V3(-71,19.5,47),V3(-68,17.5,43),q),mix(V3(-77.5,11.6,12),V3(-77.0,11.0,12),q),38);return [[RY.s,RY.cam]];},
  t=>{const c=sm((t-.7)/3.0);kmGo(t,{noche:.72});LU(t,c);VE2(t);TBb(0,1,(1-sm((t-.3)/.9)));const q=sm(t/5.6);KM.at(mix(V3(7,54,46),V3(6,50,42),q),mix(V3(4,0,4.5),V3(4,0,3.5),q),42);return [[KM.s,KM.cam]];},
