@@ -20,3 +20,15 @@ Enlaces completos: `studio/resumenes/2027-01-02-b.md`.
 
 ## Imágenes sugeridas (mapas primero)
 1. Teléfono rojo en una mesa y onda de voz; mapa de Irán con Teherán. 2. Portaaviones en mar en calma y pantallas falsas que se rompen. 3. Mapa del Golfo con las bases que se encienden una a una; el mapa se tapa con un velo negro. 4. Mapa de Israel con impactos borrosos. 5. Montaña cortada con el túnel: se cierra y se vuelve a abrir. 6. Mapa con Catar, Kuwait e Irak nombrados. 7. Tres banderas y la pregunta.
+
+## Versión de Claude (`iran_quien_miente_v2.txt`, 2-ene-2027, falta aprobación del usuario; voz NO autorizada)
+| Afirmación | Fuente | Matiz |
+|---|---|---|
+| Las fotos de las bases dañadas las publicó Irán; el Washington Post comprobó 109 con Copernicus (satélite europeo) y Planet | oneindia.com, thedailybeast.com, newarab.com | El Post leído solo en fuentes secundarias |
+| Videos del portaaviones: videojuego (Arma 3) y el incendio del USS Bonhomme Richard, 2020 | Lead Stories, Thai PBS Verify, PolitiFact | Otros verificadores dicen que un clip es de IA. No decir que los hizo el gobierno iraní |
+| Bush, 15-feb-1991: «42 Scuds engaged, 41 intercepted» | presidency.ucsb.edu, govinfo.gov | |
+| Auditores del Congreso (GAO), 1992: pruebas firmes en el 9 % de los casos | GAO NSIAD-92-340, csmonitor.com 8-oct-1992 | No significa que solo cayera el 9 %, sino que solo ahí había prueba firme |
+| (R) Daños leves en la embajada de EE. UU. en Doha | Gobierno de Qatar, vía The Hill, 2-ene-2027 | Sin heridos |
+| (R) Tres egipcios muertos en Kuwait | ABC (Australia), 2-ene-2027; Gulf News | |
+| Embajada de EE. UU. en Riad, dos drones | NO USAR: puede ser noticia vieja de marzo de 2026 | |
+
