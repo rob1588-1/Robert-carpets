@@ -13,3 +13,6 @@ function mkGun(){const G=new THREE.Group(),m=new THREE.MeshStandardMaterial({col
 const ruFlagB=tex(900,600,(g,w,h)=>{['#ffffff','#0039a6','#d52b1e'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*h/3,w,h/3+1);});});
 const waveF=(G,t,q)=>{const f=G.userData.big,a=f.geometry.attributes.position,b=f.userData.base,w=f.userData.w;for(let i=0;i<a.count;i++){const x=b[i*3];a.array[i*3+2]=Math.sin(x*7/w+t*3.6+(q||0))*-x*.07;}a.needsUpdate=true;};
 const sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+
+// dron de cuatro hélices con carga (FPV)
+function mkQuad(){const DR=new THREE.Group();{const dk=new THREE.MeshStandardMaterial({color:0x23272c,roughness:.5,metalness:.4,envMap:ENV,envMapIntensity:.6});DR.add(box(.8,.18,.42,dk,0,0,0),box(.5,.22,.3,MAT.dark,0,-.18,0));const PR=[];for(const a of [1,-1])for(const b of [1,-1]){const ar=box(1.1,.07,.09,dk,a*.5,.02,b*.38);ar.rotation.y=-a*b*.72;DR.add(ar);DR.add(cyl(.09,.09,.18,MAT.dark,a*.9,.10,b*.72,12));const d=new THREE.Mesh(new THREE.CircleGeometry(.50,26),new THREE.MeshBasicMaterial({color:0x9fb2c8,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));d.rotation.x=-Math.PI/2;d.position.set(a*.9,.21,b*.72);DR.add(d);}const wr=new THREE.Mesh(SHG,SHM);wr.scale.setScalar(.62);wr.rotation.z=Math.PI/2;wr.position.set(.35,-.34,0);DR.add(wr);}return DR;}

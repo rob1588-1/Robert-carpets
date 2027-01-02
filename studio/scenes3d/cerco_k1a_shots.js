@@ -52,8 +52,8 @@ const SHOTS=[
 ];
 const K1={CHINA:[42.0,122.6],RUSIA:[44.0,132.6],'COREA DEL SUR':[35.2,128.1],JAPÓN:[35.0,133.4],'COREA DEL NORTE':[40.75,127.3]};
 function labels(i,t){let o=DEFK;
- if(i==0){o+=paises(['CHINA','COREA DEL SUR','JAPÓN'],t-.2,{xy:KM.xy,cam:KM.cam,pos:K1,k:.95,y1:870});o+=big('1950',960,170,t-.1,150,'#ffd21a')+big('EE. UU. SE ACERCA A CHINA',960,985,t>.9?t-.9:0,92);if(t>3.6)o+=name(KM.xy(41.55,125.6,1),'RÍO YALU',t-3.6,54,'#bfeaff',KM.cam,-14);AR.forEach((a,k)=>{const [x,y]=proj(a.cv.getPoint(Math.max(.001,sm((t-k*.12-.5)/5.2)*.97)).setY(3.2),KM.cam);o+=flag('us',x,y-62,t-.9-k*.1,.62);});}
+ if(i==0){o+=paises(['CHINA','COREA DEL SUR','JAPÓN'],t-.2,{xy:KM.xy,cam:KM.cam,pos:K1,k:.95,y1:870});o+=big('1950',960,170,t-.1,150,'#ffd21a')+big('EE. UU. SE ACERCA A CHINA',960,985,t>1.7?t-1.7:0,92);if(t>4.4)o+=name(KM.xy(41.55,125.6,1),'RÍO YALU',t-4.4,54,'#bfeaff',KM.cam,-14);AR.forEach((a,k)=>{const [x,y]=proj(a.cv.getPoint(Math.max(.001,sm((t-k*.12-.5)/5.2)*.97)).setY(3.2),KM.cam);o+=flag('us',x,y-62,t-.9-k*.1,.62);});}
  if(i==1)o+=big('MAO MANDA CIENTOS DE MILES DE SOLDADOS',960,985,t<2.9?t-.3:0,78)+big('ENTRE ELLOS VA SU HIJO MAYOR',960,985,t>=3.0&&t<5.2?t-3.0:0,92)+big('UN BOMBARDEO LO MATA',960,985,t>=5.3?t-5.3:0,100);
  if(i==2)o+=big('SIGUE ENTERRADO EN COREA DEL NORTE',960,985,t<2.6?t-.2:0,84)+big('¿POR QUÉ PAGAR ESE PRECIO?',960,985,t-2.7,100);
- if(i==3){o+=paises(['CHINA','RUSIA','JAPÓN'],t-.2,{xy:KM.xy,cam:KM.cam,pos:K1,k:.95,y1:870});o+=big('28.000 SOLDADOS DE EE. UU.',960,985,t<3.9?t-.5:0,100)+big('¿Y SI EL NORTE SE DERRUMBA?',960,985,t>=4.0&&t<6.3?t-4.0:0,96)+big('LLEGAN A LA PUERTA DE CHINA',960,985,t>=6.4&&t<8.6?t-6.4:0,96)+big('COREA DEL NORTE ES SU ESCUDO',960,985,t-8.8,100,'#ffd21a');}
+ if(i==3){o+=paises(['CHINA','RUSIA','JAPÓN'],t-.2,{xy:KM.xy,cam:KM.cam,pos:K1,k:.95,y1:870});o+=big('28.000 SOLDADOS DE EE. UU.',960,985,t<3.9?t-.8:0,100)+big('¿Y SI EL NORTE SE DERRUMBA?',960,985,t>=4.0&&t<6.3?t-4.0:0,96)+big('LLEGAN A LA PUERTA DE CHINA',960,985,t>=6.4&&t<8.6?t-6.4:0,96)+big('COREA DEL NORTE ES SU ESCUDO',960,985,t-8.8,100,'#ffd21a');}
  return o;}

@@ -1,8 +1,9 @@
-//CUTS=[0,5.9]
+//CUTS=[0,9.3]
 //PARTS=cerco_comun,corea_cuarto
 // ===== LA MÁQUINA COMPLETA (1) · 0 el dinero robado son solo cifras hasta que se vuelve billetes · 1 once países siguen el rastro =====
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 ld('fl','banderas11.jpg');
+function sm(x){x=clamp(x,0,1);return x*x*(3-2*x);}
 function texF(w,h,fn){let c;const t=tex(w,h,(g)=>{c=g;fn(g,w,h);});document.fonts.load('700 64px Oswald').then(()=>{c.clearRect(0,0,w,h);fn(c,w,h);t.needsUpdate=true;});return t;}
 CR.KB.visible=CR.mo.visible=false;
 // ---- fajos de billetes
@@ -12,16 +13,20 @@ const billT=tex(1024,436,(g,w,h)=>{g.fillStyle='#a9bd98';g.fillRect(0,0,w,h);con
 const edgT=tex(512,128,(g,w,h)=>{const r=rng(2);for(let y=0;y<h;y+=2){const c=168+r()*56;g.fillStyle=`rgb(${c*.93|0},${c|0},${c*.86|0})`;g.fillRect(0,y,w,2);}});
 const fajoM=[edgT,edgT,billT,billT,edgT,edgT].map(t=>new THREE.MeshStandardMaterial({map:t,roughness:.82})),bandM=new THREE.MeshStandardMaterial({color:0xe9dfc8,roughness:.8});
 function fajo(w){const G=new THREE.Group(),h=w*.19,d=w*.426;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),fajoM),f=new THREE.Mesh(new THREE.BoxGeometry(w*.13,h*1.03,d*1.01),bandM);b.position.y=f.position.y=h/2;f.position.x=-w*.27;G.add(b,f);G.userData.h=h;return G;}
-const FJ=[];[[-3.4,0],[-1.15,0],[1.15,0],[3.4,0],[-3.4,1],[-1.15,1],[1.15,1],[3.4,1],[-2.25,2],[0,2],[2.25,2]].forEach(([x,k],i)=>{const f=fajo(2.0),r=rng(i*31+7);r();f.rotation.y=(r()-.5)*.14;f.userData.p=V3(x+(r()-.5)*.1,k*.385,1.9);CR.s.add(f);FJ.push(f);});
+const FJ=[];[[-3.4,0],[-1.15,0],[1.15,0],[3.4,0],[-3.4,1],[-1.15,1],[1.15,1],[3.4,1],[-2.25,2],[1.2,2],[3.35,2]].forEach(([x,k],i)=>{const f=fajo(2.0),r=rng(i*31+7);r();f.rotation.y=(r()-.5)*.14;f.userData.p=V3(x+(r()-.5)*.1,k*.385,1.9);CR.s.add(f);FJ.push(f);});
 const FL0=new THREE.PointLight(0xffe3b0,0,14,1.5);FL0.position.set(0,4.4,5.4);CR.s.add(FL0);
 const DZ=['0','1','$','7','4','9','3','8'].map(c=>tex(64,64,(g,w,h)=>{g.font=`bold 54px ${mono}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(c,32,34);}));
+// los cinco fajos de la izquierda (5 de 11, como 2.700 de 6.300 millones) quedan dentro de un bloque de hielo
+const ICE=(()=>{const fr=tex(512,256,(g,w,h)=>{g.clearRect(0,0,w,h);const r=rng(5);for(let i=0;i<260;i++){const x=r()*w,y=r()*h,d=Math.min(x,w-x,y,h-y)/(h/2),n=3+r()*5|0;g.strokeStyle=`rgba(235,248,255,${(.55-.42*Math.min(1,d*1.5))*(.4+r()*.6)})`;g.lineWidth=1+r()*2.4;let a=r()*7,px=x,py=y;g.beginPath();g.moveTo(px,py);for(let k=0;k<n;k++){a+=(r()-.5)*1.2;px+=Math.cos(a)*16;py+=Math.sin(a)*16;g.lineTo(px,py);}g.stroke();}const e=g.createLinearGradient(0,0,0,h);e.addColorStop(0,'rgba(240,250,255,.55)');e.addColorStop(.2,'rgba(200,232,255,.06)');e.addColorStop(1,'rgba(190,226,255,.18)');g.fillStyle=e;g.fillRect(0,0,w,h);});
+ const G=new THREE.Group(),b=new THREE.BoxGeometry(4.62,1.46,1.34);b.translate(0,.73,0);G.add(new THREE.Mesh(b,new THREE.MeshPhysicalMaterial({color:0x7fc8f2,transparent:true,opacity:.34,roughness:.08,metalness:.1,clearcoat:1,clearcoatRoughness:.1,envMap:ENV,envMapIntensity:1.3,depthWrite:false})),new THREE.Mesh(b,new THREE.MeshBasicMaterial({map:fr,transparent:true,depthWrite:false,toneMapped:false,opacity:.85})));G.children.forEach((m,i)=>m.renderOrder=5+i);G.add(new THREE.LineSegments(new THREE.EdgesGeometry(b),new THREE.LineBasicMaterial({color:0xe6f6ff,transparent:true,opacity:.8})));G.position.set(-2.26,0,1.9);CR.s.add(G);const l=new THREE.PointLight(0x7cc4ff,0,9,1.6);l.position.set(-2.3,2.6,4.2);CR.s.add(l);G.userData.l=l;return G;})();
+const HIE=[0,1,4,5,8],T1=5.35,T2=8.1;
 const NB=Array.from({length:132},(_,i)=>{const r=rng(i*53+11);r();const m=new THREE.Sprite(new THREE.SpriteMaterial({map:DZ[i%8],transparent:true,blending:add,depthWrite:false,toneMapped:false}));m.userData=[r(),r(),r(),i%11];CR.s.add(m);return m;});
 function pantalla(t){const g=CR.g,T=Math.ceil(t*30-.02)/30;g.fillStyle='#0a1420';g.fillRect(0,0,1600,900);for(let i=0;i<40;i++){const k=rng(i*71+9),v=40+k()*60;for(let j=0;j<16;j++){const y=((j*62+T*v+k()*900)%992)-40;CR.tx(String(k()*10|0),20+i*40.5,y,30,`rgba(255,196,80,${.07+.16*k()})`,mono);}}
  CR.rr(190,240,1220,400,26,'rgba(6,12,20,.92)');g.strokeStyle='#ffc24a';g.lineWidth=7;g.stroke();CR.tx('SALDO ROBADO',800,345,58,'#ffe2a8',sans,'center');g.font=`bold 122px ${mono}`;g.fillStyle='#fff';g.textAlign='center';g.fillText('$6.300.000.000',800,500);CR.tx('solo son cifras en una pantalla',800,590,42,'#9fb4cc',sans,'center');CR.st.needsUpdate=true;return 0;}
 function cuarto(t){CR.go(0,()=>pantalla(t));CR.go(0,()=>0);const T0=2.3;
- FJ.forEach((f,i)=>{const e=t-T0-.35-i*.17,a=clamp(e/.42,0,1);f.visible=e>0;const p=f.userData.p;f.position.set(p.x,p.y+(1-a*a)*2.6,p.z);});
+ FJ.forEach((f,i)=>{const e=t-T0-.35-i*.17,a=clamp(e/.42,0,1);f.visible=e>0;const p=f.userData.p;f.position.set(p.x,p.y+(1-a*a)*2.6,p.z);const c=HIE.includes(i)?0:clamp((t-T2-.05*i)/.45,0,1);f.scale.setScalar(Math.max(.001,1-c*c));});const ic=sm((t-T1)/.9);ICE.visible=ic>0;ICE.scale.set(1,Math.max(.01,ic),1);ICE.userData.l.intensity=16*ic;
  FL0.intensity=20*ease(clamp((t-T0)/1.2,0,1));
- NB.forEach(m=>{const [a,b,c,k]=m.userData,e=t-T0+.55-k*.17-a*.55,u=clamp(e/1.0,0,1);m.visible=e>0&&u<1;if(!m.visible)return;const q=FJ[k].userData.p,x0=(b-.5)*6.6,y0=3.5+(c-.5)*1.6;m.position.set(lerp(x0,q.x+(b-.5)*1.5,u),lerp(y0,q.y+.35,u*u)+Math.sin(u*3.14)*1.0,lerp(-1.7,q.z,u));const z=.24+.12*c;m.scale.set(z,z,1);m.material.color.set(0xffc24a);m.material.opacity=Math.sin(u*3.14)*.95;});}
+ NB.forEach(m=>{const [a,b,c,k]=m.userData;if(t>T2-.1){const e=(t-T2-.05*k-a*.3)/.95;m.visible=e>0&&e<1&&!HIE.includes(k);if(!m.visible)return;const q=FJ[k].userData.p;m.position.set(q.x+(b-.5)*1.6+e*e*(5+3*c),q.y+.35+e*(1.6+2.6*b),q.z+(c-.5)*.6);const z=.26+.14*c;m.scale.set(z,z,1);m.material.color.set(0xffc24a);m.material.opacity=Math.sin(e*3.14)*.95;return;}const e=t-T0+.55-k*.17-a*.55,u=clamp(e/1.0,0,1);m.visible=e>0&&u<1;if(!m.visible)return;const q=FJ[k].userData.p,x0=(b-.5)*6.6,y0=3.5+(c-.5)*1.6;m.position.set(lerp(x0,q.x+(b-.5)*1.5,u),lerp(y0,q.y+.35,u*u)+Math.sin(u*3.14)*1.0,lerp(-1.7,q.z,u));const z=.24+.12*c;m.scale.set(z,z,1);m.material.color.set(0xffc24a);m.material.opacity=Math.sin(u*3.14)*.95;});}
 // ---- el corcho de la investigación
 const CB=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0a0705);s.add(new THREE.HemisphereLight(0xfff0dc,0x4a3626,.85));
  const k=new THREE.SpotLight(0xffe2b8,2600,90,.66,.75,1.7);k.position.set(-7,15,24);k.target.position.set(0,-.5,0);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.camera.near=8;k.shadow.camera.far=50;k.shadow.radius=5;k.shadow.bias=-.0006;s.add(k,k.target);
@@ -60,10 +65,10 @@ const CB=(()=>{const s=new THREE.Scene();s.background=new THREE.Color(0x0a0705);
 const tz=(x,r)=>{r=r||.28;x=clamp(x,0,1);const v=1/(1-r);return x<r?v*x*x/(2*r):x>1-r?1-v*(1-x)*(1-x)/(2*r):v*(x-r/2);};
 function look(c,a,b,f){c.position.copy(a);c.lookAt(b);c.fov=f||40;c.updateProjectionMatrix();c.updateMatrixWorld();}
 const SHOTS=[
- t=>{cuarto(t);const u=tz(t/5.9);look(CR.cam,V3(lerp(-.25,.15,u),lerp(4.85,4.8,u),lerp(10.5,10.15,u)),V3(0,1.75,0),40);return [[CR.s,CR.cam]];},
+ t=>{cuarto(t);const u=tz(t/9.3);look(CR.cam,V3(lerp(-.25,.15,u),lerp(4.85,4.8,u),lerp(10.5,10.15,u)),V3(0,1.75,0),40);return [[CR.s,CR.cam]];},
  t=>{CB.go(t);const u=tz(t/6.2);look(CB.cam,V3(lerp(-.5,.5,u),lerp(-.1,-.3,u),lerp(27.2,26.0,u)),V3(0,lerp(-.1,-.3,u),0),40);return [[CB.s,CB.cam]];},
 ];
 function labels(i,t){let o='';
- if(i==0)o+=big('EL DINERO ROBADO NO SIRVE DE NADA',960,985,t<2.9?t-.3:0,88)+big('HASTA QUE SE CONVIERTE EN BILLETES',960,985,t-3.0,88,'#ffd21a');
+ if(i==0)o+=big('EL DINERO ROBADO NO SIRVE DE NADA',960,985,t<2.9?t-.3:0,88)+big('HASTA QUE SE CONVIERTE EN BILLETES',960,985,t>=3.0&&t<5.0?t-3.0:0,88,'#ffd21a')+big('YA CONGELARON MÁS DE LA TERCERA PARTE',960,985,t>=5.4&&t<7.9?t-5.4:0,84,'#bfe8ff')+big('¿Y EL RESTO?',960,985,t-8.05,120,'#ffd21a');
  if(i==1)o+=big('11 PAÍSES SIGUIERON EL RASTRO',960,985,t<3.3?t-.3:0,96)+(t>3.4?big('INTERMEDIARIOS CHINOS LO CAMBIABAN',960,965,t-3.4,88,'#ffd21a')+txt('EN ROBOS ANTERIORES · INFORME DE LOS ONCE PAÍSES',960,1032,38,'#fff',fade(t-4.0)):'');
  return o;}

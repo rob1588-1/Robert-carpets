@@ -72,9 +72,9 @@ const SHOTS=[
  t=>{SB.go(t,4.4);const q=sm((t+.6)/10.4);SB.at(mix(V3(-7,17,48),V3(6.5,13.5,37),q),mix(V3(-2.5,1,-1),V3(5.5,.5,3),q),42);return [[SB.s,SB.cam]];},
 ];
 function labels(i,t){let o=DEFK;
- if(i==0)o+=big('RUSIA, ATASCADA EN UCRANIA',960,160,t<2.6?t-.3:0,96)+big('DISPARA MÁS DE LO QUE FABRICA',960,160,t>=2.8&&t<6.0?t-2.8:0,96)+big('¿QUIÉN TENÍA PARA DARLE?',960,160,t-6.2,104,'#ffd21a');
- if(i==1)o+=big('COREA DEL NORTE',960,985,t>=2.2&&t<4.4?t-2.2:0,118)+big('70 AÑOS PREPARÁNDOSE PARA UNA GUERRA',960,985,t-4.6,80);
+ if(i==0)o+=big('KIM ENCONTRÓ OTRO AMIGO',960,160,t<2.6?t-.2:0,96)+big('RUSIA, ATASCADA EN UCRANIA',960,160,t>=2.8&&t<5.0?t-2.8:0,96)+big('DISPARA MÁS DE LO QUE FABRICA',960,160,t-5.2,96,'#ffd21a');
+ if(i==1)o+=big('¿QUIÉN TENÍA LOS ALMACENES LLENOS?',960,985,t<1.85?t-.1:0,88,'#ffd21a')+big('COREA DEL NORTE',960,985,t>=2.0&&t<3.1?t-2.0:0,118)+big('70 AÑOS PREPARÁNDOSE PARA UNA GUERRA',960,985,t-3.25,80);
  if(i==2){o+=paises(['CHINA','RUSIA','MONGOLIA','KAZAJISTÁN','INDIA','JAPÓN','COREA DEL SUR','UCRANIA','VIETNAM','FILIPINAS','MYANMAR','IRÁN','TURQUÍA'].filter(n=>PAISES[n]),t-.2,{xy:NM.xy,cam:NM.cam,pos:{CHINA:[42.3,88],JAPÓN:[37.2,143.5],RUSIA:[63,98],MONGOLIA:[46.3,103],'COREA DEL SUR':[34.6,127.9],UCRANIA:[46.6,33.5]},k:1,y1:870});const a=proj(NM.xy(41.4,125.6,1),NM.cam);o+=txt('COREA DEL NORTE',Math.min(a[0]-40,1740),a[1]-46,40,'#fff',fade(t-.4));const b=proj(NM.xy(48.6,30.6,1),NM.cam);if(b[0]>10)o+=txt('UCRANIA',Math.max(b[0],128),b[1]+6,46,'#fff',clamp((b[0]-10)/50,0,1));
-  o+=big('LE MANDÓ MILLONES DE PROYECTILES',960,985,t<4.2?t-.5:0,92)+big('UCRANIA: «LA MITAD DE LA MUNICIÓN RUSA»',960,985,t-4.5,80,'#ffd21a');}
- if(i==3)o+=big('14.000 SOLDADOS',960,t<4.0?985:985,t<4.0?t-.5:0,124)+big('CERCA DE 2.000 MURIERON',960,965,t-4.6,108)+big('CÁLCULO DE COREA DEL SUR',960,1046,t-5.0,50);
+  o+=big('LE MANDÓ MILLONES DE PROYECTILES',960,985,t<1.7?t-.05:0,92)+big('UCRANIA: «LA MITAD DE LA MUNICIÓN RUSA»',960,985,t-1.85,80,'#ffd21a');}
+ if(i==3)o+=big('LO QUE NADIE ESPERABA',960,985,t<1.6?t-.15:0,92)+big('UNOS 14.000 SOLDADOS',960,985,t>=1.8&&t<3.5?t-1.8:0,112)+big('CERCA DE 2.000 MURIERON',960,965,t-3.65,108)+big('CÁLCULO DE COREA DEL SUR',960,1046,t-3.65,50);
  return o;}

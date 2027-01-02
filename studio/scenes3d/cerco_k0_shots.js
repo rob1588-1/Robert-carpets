@@ -59,8 +59,8 @@ function labels(i,t){let o=DEFK;
  if(i==1||i==2){const T=i==1?t:t+6.9;const L=['CHINA','RUSIA','COREA DEL SUR','JAPÓN'];if(T<6.5)L.push('COREA DEL NORTE');o+=paises(L,T-.2,{xy:KM.xy,cam:KM.cam,pos:K1,k:.95,y1:870,y0:(T<6.4||T>9.8)?190:18});
   if(T<6.4){const v=Math.round(eo(clamp((T-.1)/1.5,0,1))*6000);o+=big('+'+v.toString().replace(/\B(?=(\d{3})+$)/g,'.')+' MILLONES DE DÓLARES',960,150,T<6.3?T-.05:0,112);}
   o+=big('ASÍ LO CUENTA LA EMPRESA ROBADA',960,985,T>=2.5&&T<4.5?T-2.5:0,84);if(T>4.5&&T<6.5){const [x,y]=proj(PY,KM.cam);o+=target(x,y,78,T-4.5)+big('EL FBI SEÑALÓ A COREA DEL NORTE',960,985,T-4.6,88);}
-  const e=T-6.9;if(e>0){o+=big('TODO LO QUE PRODUCE EN UN AÑO',960,985,e<1.8?e-.1:0,88)+big('CASI LA CUARTA PARTE',960,985,e-1.9,112,'#ffd21a')+big('EN UN SOLO GOLPE',960,150,e-3.0,84);}}
- if(i==3){o+=big('¿EN QUÉ TERMINA ESE DINERO?',960,985,t<2.0?t-.1:0,92)+big('EN ESTO',960,985,t>=2.1&&t<3.9?t-2.1:0,140,'#ffd21a')+big('20 AÑOS DE CASTIGOS… Y SIGUE EN PIE',960,985,t-4.0,80);}
+  const e=T-6.9;if(e>0){o+=big('EN UN SOLO GOLPE',960,985,e<1.15?e-.05:0,100)+big('CASI LA CUARTA PARTE',960,985,e-1.25,112,'#ffd21a')+big('DE LO QUE PRODUCE EN UN AÑO ENTERO',960,150,e-2.3,84);}}
+ if(i==3){o+=big('¿EN QUÉ TERMINA ESE DINERO?',960,985,t<2.0?t-.1:0,92)+big('EN ESTO',960,985,t>=2.1&&t<3.1?t-2.1:0,140,'#ffd21a')+big('20 AÑOS DE CASTIGOS… Y SIGUE EN PIE',960,985,t-3.2,80);}
  if(i==4){o+=paises(['CHINA','RUSIA','MONGOLIA','KAZAJISTÁN','INDIA','JAPÓN','COREA DEL SUR','VIETNAM','FILIPINAS','MYANMAR'],t-.2,{xy:NM.xy,cam:NM.cam,pos:{CHINA:[44.6,86.5],JAPÓN:[39.2,149],RUSIA:[61,98],MONGOLIA:[46.3,103],'COREA DEL SUR':[33.4,127.5]},k:.8,y1:870});const [x,y]=proj(HG.KP.position.clone().add(V3(0,1.2,6.6)),NM.cam);o+=txt('COREA DEL NORTE',x,y+34,44,'#fff',fade(t-1.2));
   o+=big('DOS GIGANTES LA SOSTIENEN',960,985,t<3.5?t-.4:0,96)+big('PERO ELLOS TAMBIÉN LA NECESITAN',960,985,t>=3.6&&t<6.2?t-3.6:0,88)+big('¿QUIÉN TIENE AGARRADO A QUIÉN?',960,985,t-6.3,104,'#ffd21a');}
  return o;}

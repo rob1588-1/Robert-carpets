@@ -48,9 +48,9 @@ const SHOTS=[
 function labels(i,t){let o=DEFK;
  if(i==0){const P=(a,b)=>proj(NM.xy(a,b,.5),NM.cam);const m=P(55.75,37.6),q=P(37.55,127.0),y=P(39.03,125.75);
   o+=flag('ru',m[0],m[1]-70,t<4.2?t-.3:0,.95)+flag('kr',q[0]+62,q[1]+52,t-2.6,.95)+flag('kp',y[0]-96,y[1]-46,t-4.3,1.35);
-  o+=big('OCTUBRE: MOSCÚ SE OFRECE A MEDIAR',960,985,t>.9&&t<4.2?t-.9:0,88)+big('A KIM NO LE GUSTÓ NADA',960,985,t-4.4,100,'#ffd21a');}
+  o+=big('OCTUBRE: MOSCÚ SE OFRECE A MEDIAR',960,985,t>1.35&&t<4.2?t-1.35:0,88)+big('CON RUSIA TAMBIÉN SABE APRETAR',960,985,t<1.2?t-.1:0,92)+big('A KIM NO LE GUSTÓ NADA',960,985,t-4.4,100,'#ffd21a');}
  if(i==0)o+=paises(['CHINA','MONGOLIA','KAZAJISTÁN','JAPÓN'],t-.3,{xy:NM.xy,cam:NM.cam,pos:{CHINA:[30.5,112],JAPÓN:[38.6,143.6]}});
- if(i==1)o+=big('FRENÓ LOS ENVÍOS DE MISILES',960,965,t-.7,96)+big('SEGÚN LA INTELIGENCIA DE UCRANIA',960,1032,t-1.1,48,'#ffd21a');
+ if(i==1)o+=big('FRENÓ LOS ENVÍOS DE MISILES',960,965,t-1.4,96)+big('SEGÚN LA INTELIGENCIA DE UCRANIA',960,1032,t-.15,48,'#ffd21a');
  if(i==2){const P=(a,b)=>proj(KM.xy(a,b,.5),KM.cam);const a=P(40.55,128.35);o+=flag('kp',a[0],a[1],t-.4,1.2);
-  o+=big('CERRÓ SU CIELO A LOS AVIONES MILITARES RUSOS',960,965,t-1.0,80)+big('SEGÚN LA INTELIGENCIA DE UCRANIA',960,1032,t-1.4,48,'#ffd21a');o+=paises(['RUSIA','CHINA','COREA DEL SUR','JAPÓN'],t-.2,{xy:KM.xy,cam:KM.cam,pos:{RUSIA:[44.3,132.6],CHINA:[43.2,128.6]}});}
+  o+=big('CERRÓ SU CIELO A LOS AVIONES MILITARES RUSOS',960,965,t<3.2?t-.25:0,80)+big('SEGÚN LA INTELIGENCIA DE UCRANIA',960,1032,t<3.2?t-.4:0,48,'#ffd21a')+big('PERO RUSIA TAMBIÉN LO NECESITA MENOS',960,985,t-3.35,88);o+=paises(['RUSIA','CHINA','COREA DEL SUR','JAPÓN'],t-.2,{xy:KM.xy,cam:KM.cam,pos:{RUSIA:[44.3,132.6],CHINA:[43.2,128.6]}});}
  return o;}

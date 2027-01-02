@@ -12,6 +12,6 @@ const SHOTS=[
 function sm(x){x=clamp(x,0,1);return x*x*(3-2*x);}
 function labels(i,t){let o=DEFK;const Y=985;
  if(i==0)o+=rpNom(t,.9,t>2.8?0:null)+big('UN MISIL COLGADO DE TRES CUERDAS',960,Y,t<2.75?t-.2:0,88)+big('SIN LOS PIRATAS: PIERDE EL DINERO RÁPIDO',960,Y,t>=2.85&&t<5.5?t-2.85:0,80)+big('PERO LE QUEDAN DOS',960,Y,t-5.6,100,'#ffd21a');
- if(i==1)o+=rpNom(9,0,t>2.8?1:2)+big('SIN RUSIA: PIERDE A SU MEJOR CLIENTE',960,Y,t<2.7?t-.15:0,84)+big('Y KIM VUELVE CORRIENDO A PEKÍN',960,Y,t-2.8,92,'#ffd21a');
+ if(i==1)o+=rpNom(9,0,t>2.8?1:2)+big('SIN RUSIA: PIERDE A QUIEN LO PROTEGE',960,Y,t<2.7?t-.15:0,84)+big('Y KIM VUELVE CORRIENDO A PEKÍN',960,Y,t-2.8,92,'#ffd21a');
  if(i==2)o+=rpNom(9,0,t<3?1:null)+big('SIN CHINA: EL PAÍS ENTERO SE APAGA',960,Y,t<3.0?t-.15:0,88)+big('¿EN QUÉ MANOS TERMINARÍAN LAS BOMBAS?',960,Y,t-3.1,84,'#ffd21a');
  return o;}

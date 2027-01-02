@@ -75,7 +75,7 @@ const SHOTS=[
  t=>{GT.go(t);const k=tz(t/6.8);GT.at(V3(lerp(36,7,k),lerp(42,17,k),lerp(108,54,k)),V3(lerp(0,-4,k),lerp(15,9.6,k),lerp(-30,0,k)),38);return [[GT.s,GT.cam]];}];
 function labels(i,t){let o=DEFK;const P=(v,c)=>proj(v,c);
  if(i==0){const c=TU.cam,a=P(TU.p3.clone().add(V3(0,28,0)),c);
-  o+=big('RÍO TUMEN',960,985,t<3.2?t-.9:0,112);
+  o+=big('¿UNA AMISTAD PERFECTA?',960,985,t<1.6?t-.15:0,100)+big('RÍO TUMEN',960,985,t>=1.9&&t<3.3?t-1.9:0,112);
   const cf=P(TU.xy(42.548,130.60,8),c);o+=flag('cn',cf[0],cf[1],t-3.5,1.15);
   o+=big('CHINA LLEGA HASTA AQUÍ',960,985,t>=3.5&&t<5.2?t-3.5:0,96);
   const m=P(TU.A.clone().lerp(TU.Bq,.5),c);o+=big('15 KM',m[0]+210,m[1]-10,t-5.6,100,'#ffd21a');

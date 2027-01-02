@@ -18,12 +18,12 @@ const LC=(()=>{const s=new THREE.Scene();s.fog=new THREE.Fog(0xcdb6b4,120,900);s
   const v=5.2;T.forEach((m,i)=>{const x=22-i*47+t*v;m.truck.position.set(x,.58+Math.sin(t*5+i*2)*.02,-2);m.WL.forEach(w=>w.rotation.z=-(t*v)/1.0);});
   du.forEach((m,i)=>{const r=rng(i*41+3);r();const a=r(),b=r(),c=r(),e=(t*.45+a)%1,k1=i%5;m.visible=true;m.position.set(22-k1*47+t*v-17+b*22-e*7,1+e*2.6,-2+(c<.5?-2.6:2.6)+(c-.5)*3*e);m.scale.setScalar(2.4+e*6);m.material.color.set(0xf2e6e2);m.material.opacity=.20*Math.sin(e*3.14);});
   const u=sm(t/7.7);look(cam,V3(lerp(47,51,u),lerp(6.6,7.6,u),lerp(25,27,u)),V3(lerp(6,10,u),lerp(8.0,8.4,u),-10),40);pin(cam.position);}};})();
-const T1=1.35,IT=[2.9,3.75,4.5]; // cuándo nombra cada cuerda
+const T1=1.35,IT=[4.0,5.1,5.8]; // cuándo nombra cada cuerda
 const SHOTS=[
  t=>{LC.go(t);return [[LC.s,LC.cam]];},
- t=>{const u=sm(t/11.5);rpMapa(t+4,0,u);const B=IT.map((a,i)=>{const e=t-a;return 1+(e>0?(e<.85?clamp(e/.2,0,1):t<5.4?lerp(1,.0,clamp((e-.85)/.25,0,1)):.55+.35*Math.sin((t-5.4)*2.2-i*2.09)):0);});RP.go(t+20,{brillo:B});look(RP.cam,V3(lerp(-.9,.9,u),lerp(2.8,2.4,u),lerp(38.2,37.2,u)),V3(0,.9,0),36);return [[KM.s,KM.cam],[RP.s,RP.cam]];},
+ t=>{const u=sm(t/11.5);rpMapa(t+4,0,u);const B=IT.map((a,i)=>{const e=t-a;return 1+(e>0?(e<.85?clamp(e/.2,0,1):t<6.7?lerp(1,.0,clamp((e-.85)/.25,0,1)):.55+.35*Math.sin((t-6.7)*2.2-i*2.09)):0);});RP.go(t+20,{brillo:B});look(RP.cam,V3(lerp(-.9,.9,u),lerp(2.8,2.4,u),lerp(38.2,37.2,u)),V3(0,.9,0),36);return [[KM.s,KM.cam],[RP.s,RP.cam]];},
 ];
 function labels(i,t){let o=DEFK;const Y=985;
  if(i==0)o+=big('20 AÑOS DE CASTIGOS',960,Y,t<2.1?t-.3:0,100)+big('NADIE HA PODIDO FRENARLO',960,Y,t>=2.2&&t<4.1?t-2.2:0,96)+big('KIM PROMETE MÁS ARMAS NUCLEARES',960,Y,t-4.3,92,'#ffd21a');
- if(i==1){const a=IT.findIndex((q,j)=>t>=q&&t<(IT[j+1]||5.4));o+=rpNom(9,0,a<0?null:a)+big('SI SOLO PUDIERAS CORTAR UNA…',960,Y,t>.2&&t<2.7?t-.2:0,92)+big('¿CUÁL CORTARÍAS?',960,Y,t-2.8,128,'#ffd21a');}
+ if(i==1){const a=IT.findIndex((q,j)=>t>=q&&t<(IT[j+1]||6.7));o+=rpNom(9,0,a<0?null:a)+big('ENTONCES TE TOCA A TI',960,Y,t<1.35?t-.1:0,100)+big('SI SOLO PUDIERAS CORTAR UNA…',960,Y,t>1.5&&t<2.7?t-1.5:0,92)+big('¿CUÁL CORTARÍAS?',960,Y,t-2.8,128,'#ffd21a');}
  return o;}
