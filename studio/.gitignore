@@ -15,3 +15,5 @@ assets/campo/n[012]_*.jpg
 assets/campo/*.bin
 voces/coreadin/*.wav
 voces/coreadin/raw_*
+voces/iranq/*.wav
+voces/iranq/raw_*
