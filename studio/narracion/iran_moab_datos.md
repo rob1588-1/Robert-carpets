@@ -15,3 +15,4 @@ Todo leído en resúmenes del buscador; las páginas no se abren desde aquí.
 | Kuwait: explosiones = misiles interceptados | Medios estatales kuwaitíes, NBC | No se dice qué base |
 | Irán dice que atacó bases de EE. UU. en la región | Guardia Revolucionaria, MEE | Sin lista de bases ni daños confirmados |
 | 27-mar-2026, base Príncipe Sultán: E-3 partido en dos (~300 M$), KC-135 dañados, 10 a 15 heridos | Ynet, Aviation Geek Club, Türkiye Today | Las cifras de heridos varían |
+| Hora del ataque: tarde-noche del viernes 1-ene en EE. UU. (Este) = madrugada del sábado 2-ene en Irán | NPR, AP, Times of Israel | Sin minuto exacto. No decir «anoche» ni «hoy»: caduca al día siguiente |
