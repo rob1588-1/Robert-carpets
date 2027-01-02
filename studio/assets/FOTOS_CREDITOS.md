@@ -20,3 +20,6 @@ Texto para la descripción: «Fotos: Archivo Nacional de EE. UU. / Departamento 
 - Los mapas grandes `assets/campo/n*_*.jpg` y `*.bin` no se guardan: se rehacen con `python3 scenes3d/campo_prep.py` (menos de 2 minutos; necesita opencv-python-headless y scipy).
 - Boca del río Tumen (`tum_day.jpg`, `tum_h.png`, `tum_m.png`, `tum_r.png`): Copernicus Sentinel-2 (12-sep-2026), relieve Terrarium (AWS Terrain Tiles), fronteras geoBoundaries (CC BY 4.0).
 - `banderas11.jpg`: banderas de flag-icons (Panayiotis Lipiridis), licencia MIT.
+
+## Irán, «¿Quién miente?»
+- `irn_vahidi.jpg`: foto de Ahmad Vahidi enviada por el usuario (la placa del uniforme lleva su nombre en persa). Autor y licencia sin comprobar: preguntar al usuario de dónde salió para citarla.

@@ -1,6 +1,7 @@
 //CUTS=[0,10.2,17.6,26.4]
 //PARTS=cerco_comun,cerco_comun3,iran_modelos,iran_comun,iran_telefono
 // ===== Irán, quién miente · entrada: 0 el teléfono con las noticias sobre el mapa de noche · 1 la voz sin cara · 2 tres teléfonos: los tres esconden algo =====
+ld('vah','irn_vahidi.jpg');
 const GM=mkMap('G',56,-5,18,80,2.5,3.4,620);
 const gmGo=(t,n)=>{GM.go(t);const u=GM.u;u.n.value=TX.Gnight;u.pa.value=.62;u.night.value=n;u.lite.value=1.9;u.off.value=0;u.f0.value=36;u.f1.value=104;GM.out.visible=false;GM.sky.visible=false;if(!GM.s.background)GM.s.background=new THREE.Color().setRGB(.046,.076,.15);};
 const gx=(a,b,h)=>GM.xy(a,b,h||0);
@@ -13,8 +14,8 @@ function feed(t,sc){const {g,T}=TF.P;g.fillStyle='#0c0f14';g.fillRect(0,0,900,19
  let y=190; // noticia A
  rr(g,44,y,812,1290,44,'#171c24');rr(g,84,y+44,330,62,31,'#d3121c');ui(g,'ÚLTIMA HORA',249,y+88,36,'#fff',800,'center');
  uiW(g,'Dan por muerto al jefe de la Guardia Revolucionaria de Irán',84,y+190,62,'#fff',800,740,76);
- g.save();g.beginPath();g.roundRect(84,y+400,732,700,30);g.clip();let q=g.createLinearGradient(0,y+400,0,y+1100);q.addColorStop(0,'#3a2420');q.addColorStop(.6,'#a4532a');q.addColorStop(1,'#3a1a12');g.fillStyle=q;g.fillRect(84,y+400,732,700);g.globalAlpha=.34;g.filter='blur(10px)';banIR(g,60,y+380,780,740);g.filter='none';g.globalAlpha=1;silueta(g,450,y+760,1.03);
- q=g.createLinearGradient(0,y+860,0,y+1100);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.85)');g.fillStyle=q;g.fillRect(84,y+860,732,240);ui(g,'Jefe de la Guardia Revolucionaria',450,y+1062,38,'#fff',600,'center');g.restore();
+ g.save();g.beginPath();g.roundRect(84,y+400,732,700,30);g.clip();let q;if(TX.vah)g.drawImage(TX.vah.image,84,y+400,732,700);
+ q=g.createLinearGradient(0,y+860,0,y+1100);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.85)');g.fillStyle=q;g.fillRect(84,y+860,732,240);ui(g,'Ahmad Vahidi',450,y+1066,50,'#fff',700,'center');g.restore();
  ui(g,'Según fuentes israelíes',84,y+1176,40,'#c9d1dc',600);ui(g,'Irán no lo confirma',84,y+1232,36,'#8a94a3',400);
  y+=1340; // noticia B: titular real de TASS, traducido
  rr(g,44,y,812,1500,44,'#171c24');g.fillStyle='#1f5fbf';g.beginPath();g.arc(128,y+92,44,0,7);g.fill();ui(g,'T',128,y+110,50,'#fff',800,'center');ui(g,'TASS',192,y+88,42,'#fff',700);ui(g,'Traducido del inglés',192,y+130,32,'#5aa2ff',400);
