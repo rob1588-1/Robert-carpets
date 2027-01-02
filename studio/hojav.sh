@@ -1,3 +1,11 @@
-# hoja de prueba vertical: bash hojav.sh pagina.html hoja.jpg t1 t2 …
-p=$1;o=$2;shift 2;node -e "
-const {chromium}=require('playwright');(async()=>{const [p,...T]=process.argv.slice(1);const b=await chromium.launch({args:['--allow-file-access-from-files']});const g=await b.newPage({viewport:{width:1080,height:1920}});g.on('pageerror',e=>console.log('ERR',e.message));await g.goto('file://'+process.cwd()+'/'+p);await g.waitForFunction(()=>window.READY,null,{timeout:90000});let i=0;for(const t of T){await g.evaluate(t=>render(t),+t);await g.screenshot({path:'/tmp/hv_'+process.pid+'_'+String(i++).padStart(2,'0')+'.jpg',type:'jpeg',quality:88});}console.log(process.pid);await b.close();})()" $p $@ > /tmp/hv_$$.txt; cat /tmp/hv_$$.txt; P=$(tail -1 /tmp/hv_$$.txt); ffmpeg -v error -y -i /tmp/hv_${P}_%02d.jpg -vf scale=320:-1,tile=${COL:-6}x$(( ($#+${COL:-6}-1)/${COL:-6} )) -frames:v 1 $o; rm -f /tmp/hv_${P}_* /tmp/hv_$$.txt
+#!/bin/bash
+# uso: bash hojav.sh vert_m1.html out/hoja.jpg t1 t2 …  (hoja de cuadros VERTICALES, 2 procesos)
+pg=$1;o=$2;shift 2;T=("$@");d=$(mktemp -d);for k in 0 1;do A=();for((i=k;i<${#T[@]};i+=2));do A+=("${T[$i]}");done;[ ${#A[@]} -gt 0 ]&&node -e '
+const {chromium}=require("playwright");(async()=>{const [pg,d,...T]=process.argv.slice(1);const b=await chromium.launch({args:["--allow-file-access-from-files"]});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on("pageerror",e=>console.log("ERR",e.message));p.on("console",m=>{if(/ERR|rror/.test(m.text()))console.log(m.text().slice(0,300))});await p.goto("file://"+process.cwd()+"/"+pg);await p.waitForFunction(()=>window.READY,null,{timeout:100000});for(const t of T){await p.evaluate(t=>render(t),+t);await p.screenshot({path:d+"/"+t+".jpg",type:"jpeg",quality:90});}await b.close();})();' "$pg" "$d" "${A[@]}" & done;wait
+python3 - "$o" "$d" "$@" <<'P'
+import sys
+from PIL import Image
+o,d,*T=sys.argv[1:];n=len(T);c=min(n,5);r=(n+c-1)//c;I=Image.new('RGB',(450*c,800*r))
+for i,t in enumerate(T):I.paste(Image.open(f'{d}/{t}.jpg').resize((446,796)),(i%c*450,i//c*800))
+I.save(o,quality=86)
+P
