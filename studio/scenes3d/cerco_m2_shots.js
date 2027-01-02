@@ -30,7 +30,7 @@ const SHOTS=[
  t=>{limpia();AIR.go(t,0);const k=tz(t/7.4,.18),gy=-1500+hM(300,300);AIR.L.position.set(-300,-1500,-300);const g=(x,z)=>-1500+hM(x+300,z+300);RD.G.visible=true;SU.visible=true;SU.position.set(0,gy+1.1,0);RD.G.position.set(7,gy+1.0,-6);RD.G.rotation.y=-.5;RD.G.userData.H.rotation.y=.9;RD.g.position.set(-11,g(-11,-22)+.1,-22);RD.g.rotation.y=.35;const P=AIR.P;P.position.set(lerp(-70,46,k),gy+47,-78);P.rotation.y=.16;P.scale.setScalar(1.6);
    AIR.at(V3(lerp(-3,2,k),gy+3.2,34),V3(lerp(-3,2,k),gy+27,-40),38);return [[AIR.s,AIR.cam]];}];
 function labels(i,t){let o=DEFI;const c=AIR.cam;
- if(i==0){o+=T1('ATACÓ DE MADRUGADA',330,t-.1,98,'#fff',2.3)+T1('JUNTO A ISRAEL',330,t-2.5,104);o+=flag('us',VX(420),VY(1400),t-2.3,1.6)+flag('il',VX(660),VY(1400),t-2.6,1.6);}
+ if(i==0){o+=T1('DE MADRUGADA EN IRÁN',330,t-.1,98,'#fff',2.3)+T1('JUNTO A ISRAEL',330,t-2.5,104);o+=flag('us',VX(420),VY(1400),t-2.3,1.6)+flag('il',VX(660),VY(1400),t-2.6,1.6);}
  if(i==1)o+=T1('LA MADRE DE TODAS|LAS BOMBAS',300,t-1.2,112);
  if(i==2){o+=T1('SU PUNTO DÉBIL',320,t+.1,104,'#fff',1.6)+T1('CAE SIN MOTOR',320,t-1.8,104,'#fff',1.5)+T1('EL AVIÓN ES|GRANDE Y LENTO',300,t-3.4,100,'#fff',2.0)+T1('TIENE QUE PASAR|CASI POR ENCIMA',300,t-5.5,100);}
  if(i==3)o+=T1('¿QUÉ LE ESTÁ DICIENDO|A IRÁN?',300,t+.1,92,'#fff',2.8)+T1('PUEDO VOLAR DESPACIO|SOBRE TU CIELO',300,t-3.0,92,'#fff',2.4)+T1('Y NADIE ME DERRIBA',320,t-5.5,100);
