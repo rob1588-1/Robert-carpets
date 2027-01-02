@@ -29,6 +29,6 @@ const SHOTS=[
  t=>{HA.go(t);const u=tz(t/7.2);look(HA.cam,V3(lerp(-4,3,u),lerp(3.2,4.6,u),lerp(47,49,u)),V3(0,lerp(13.0,12.6,u),0),37);return [[HA.s,HA.cam]];},
 ];
 function labels(i,t){let o='';const B=(s,a,b,z,c)=>big(s,960,132,t<b?t-a:0,z||92,c);
- if(i==0)o+=B('LA MÁQUINA COMPLETA',.2,1.95)+B('LOS PIRATAS ROBAN',2.1,3.4)+B('LAS REDES CAMBIAN EL DINERO',3.5,5.0)+B('CHINA MANTIENE VIVO AL PAÍS',5.1,6.7)+B('RUSIA PAGÓ LAS ARMAS Y LO CUBRE',6.8,9.2)+B('¿Y QUÉ SALE AL FINAL?',9.3,10.4)+B('MISILES',10.45,99,128,'#ffd21a');
+ if(i==0)o+=B('LA MÁQUINA COMPLETA',.2,1.95)+B('LOS PIRATAS ROBAN',2.1,3.4)+B('LAS REDES CAMBIAN EL DINERO',3.5,5.0)+B('CHINA MANTIENE VIVO AL PAÍS',5.1,6.7)+B('RUSIA PAGA Y LO CUBRE',6.8,9.2)+B('¿Y QUÉ SALE AL FINAL?',9.3,10.4)+B('MISILES',10.45,99,128,'#ffd21a');
  if(i==1)o+=big('LA CASA BLANCA LLEGÓ A CALCULAR…',960,985,t<2.4?t-.15:0,88)+(t>2.55?big('LA MITAD DEL PROGRAMA',960,965,t-2.55,104,'#ffd21a')+txt('PAGADA CON ATAQUES INFORMÁTICOS · CÁLCULO DE 2023',960,1034,42,'#fff',fade(t-2.9)):'');
  return o;}

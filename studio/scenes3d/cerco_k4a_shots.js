@@ -69,6 +69,6 @@ const SHOTS=[
  t=>{CB.go(t);const u=tz(t/6.2);look(CB.cam,V3(lerp(-.5,.5,u),lerp(-.1,-.3,u),lerp(27.2,26.0,u)),V3(0,lerp(-.1,-.3,u),0),40);return [[CB.s,CB.cam]];},
 ];
 function labels(i,t){let o='';
- if(i==0)o+=big('EL DINERO ROBADO NO SIRVE DE NADA',960,985,t<2.9?t-.3:0,88)+big('HASTA QUE SE CONVIERTE EN BILLETES',960,985,t>=3.0&&t<5.0?t-3.0:0,88,'#ffd21a')+big('YA CONGELARON MÁS DE LA TERCERA PARTE',960,985,t>=5.4&&t<7.9?t-5.4:0,84,'#bfe8ff')+big('¿Y EL RESTO?',960,985,t-8.05,120,'#ffd21a');
+ if(i==0)o+=big('EL DINERO ROBADO NO SIRVE DE NADA…',960,985,t<2.9?t-.3:0,88)+big('…HASTA QUE SE CONVIERTE EN BILLETES',960,985,t>=3.0&&t<5.0?t-3.0:0,88,'#ffd21a')+big('YA CONGELARON MÁS DE LA TERCERA PARTE',960,985,t>=5.4&&t<7.9?t-5.4:0,84,'#bfe8ff')+big('¿Y EL RESTO?',960,985,t-8.05,120,'#ffd21a');
  if(i==1)o+=big('11 PAÍSES SIGUIERON EL RASTRO',960,985,t<3.3?t-.3:0,96)+(t>3.4?big('INTERMEDIARIOS CHINOS LO CAMBIABAN',960,965,t-3.4,88,'#ffd21a')+txt('EN ROBOS ANTERIORES · INFORME DE LOS ONCE PAÍSES',960,1032,38,'#fff',fade(t-4.0)):'');
  return o;}

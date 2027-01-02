@@ -54,7 +54,7 @@ const SHOTS=[
  t=>{UN.go(t);const q=sm(t/3.8),v=sm((t-4.2)/3.6);look(UN.cam,mix(mix(V3(6.5,8.0,27),V3(3.0,10.5,27),q),V3(1.2,10.2,25),v),mix(mix(V3(-3,6.2,0),V3(-1.2,4.6,0),q),V3(-1.8,4.6,0),v),42);return [[UN.s,UN.cam]];},
 ];
 function labels(i,t){let o=DEFK;
- if(i==0){const T=PG.T0;o+=big('¿QUÉ COBRA KIM?',960,150,t<3.9?t-.1:0,92);const v=Math.round(eo(clamp((t-2.0)/1.3,0,1))*14)*1000;o+=big('HASTA '+(v?String(v/1000)+'.000':'0')+' MILLONES DE DÓLARES',960,985,t<3.9?t-1.95:0,96,'#ffd21a')+big('CÁLCULO DE UN INSTITUTO SURCOREANO',960,1046,t<3.9?t-1.0:0,46);[['PETRÓLEO',1],['COMIDA',2],['DEFENSA AÉREA',3]].forEach(([s,a])=>{if(t>T[a]&&t<7.3){const [x,y]=proj(V3(17*a,-1.2,6),PG.cam);o+=big(s,x,y+30,t-T[a]-.02,64);}});o+=big('ALGO QUE NO SE VENDE EN NINGUNA TIENDA',960,985,t>=8.0&&t<9.7?t-8.0:0,80)+big('EXPERIENCIA EN UNA GUERRA DE VERDAD',960,985,t-9.85,86,'#ffd21a');}
+ if(i==0){const T=PG.T0;o+=big('¿QUÉ COBRA KIM?',960,150,t<3.9?t-.1:0,92);o+=big('HASTA 14.000 MILLONES DE DÓLARES',960,985,t<3.9?t-1.95:0,96,'#ffd21a')+big('CÁLCULO MÁXIMO DE UN INSTITUTO SURCOREANO',960,1046,t<3.9?t-1.0:0,46);[['PETRÓLEO',1],['COMIDA',2],['DEFENSA AÉREA',3]].forEach(([s,a])=>{if(t>T[a]&&t<7.3){const [x,y]=proj(V3(17*a,-1.2,6),PG.cam);o+=big(s,x,y+30,t-T[a]-.02,64);}});o+=big('ALGO QUE NO SE VENDE EN NINGUNA TIENDA',960,985,t>=8.0&&t<9.7?t-8.0:0,80)+big('EXPERIENCIA EN UNA GUERRA DE VERDAD',960,985,t-9.85,86,'#ffd21a');}
  if(i==1)o+=big('SI ATACAN A UNO…',960,985,t<2.95?t-1.05:0,108)+big('…EL OTRO TIENE QUE AYUDARLO',960,985,t-3.15,100,'#ffd21a');
  if(i==2)o+=big('LA ONU VIGILABA LOS CASTIGOS',960,1000,t<3.6?t-.4:0,92)+big('RUSIA USÓ SU VETO',960,150,t>=4.05&&t<6.3?t-4.05:0,112)+big('Y EL VIGILANTE DESAPARECIÓ',960,150,t-6.5,100,'#ffd21a');
  return o;}
