@@ -5,7 +5,7 @@ const {chromium}=require("playwright");(async()=>{const [pg,d,...T]=process.argv
 python3 - "$o" "$d" "$@" <<'P'
 import sys
 from PIL import Image
-o,d,*T=sys.argv[1:];n=len(T);c=min(n,5);r=(n+c-1)//c;I=Image.new('RGB',(450*c,800*r))
+o,d,*T=sys.argv[1:];n=len(T);c=min(n,int(__import__("os").environ.get("COL",5)));r=(n+c-1)//c;I=Image.new('RGB',(450*c,800*r))
 for i,t in enumerate(T):I.paste(Image.open(f'{d}/{t}.jpg').resize((446,796)),(i%c*450,i//c*800))
 I.save(o,quality=86)
 P
