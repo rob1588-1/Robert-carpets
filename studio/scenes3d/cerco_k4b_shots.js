@@ -1,5 +1,5 @@
 //CUTS=[0,11.6]
-//PARTS=cerco_comun,corea_misil,corea_maquina
+//PARTS=cerco_comun,corea_misil,corea_emblemas,corea_maquina
 // ===== LA MÁQUINA COMPLETA (2) · 0 cuatro piezas que encajan y el misil que sale · 1 la mitad del programa =====
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const TP=[2.1,3.5,5.1,6.8],TMS=9.3; // cuándo encaja cada pieza (se ajusta a la voz)
