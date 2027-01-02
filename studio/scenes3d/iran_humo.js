@@ -22,5 +22,5 @@ function mkHumo(s,tipo){const [k,C,RR,asp,piv]=HU[tipo],N=C*RR;const U={L:{value
 window.LUZH={}; // luz del humo en esta página: {sol,cielo,tinte}
 mkHit=function(s,seed,enc){ // enc=1: el humo nunca queda tapado (tomas desde arriba)
  const r=rng(seed*37+5),a=mkHumo(s,'est'),b=mkHumo(s,'col'),_=enc&&[a,b].forEach(x=>{x.m.material.depthTest=false;}),g=[glowQ(0xffe9c0,1),glowQ(0xff7a22,1)],d=r()*26,vz=.9+r()*.25,rt=(r()-.5)*.16;g.forEach(x=>{x.visible=false;s.add(x);});
- return (P,e,z0)=>{const on=e>0;a(P,on&&e<9?3+46*(1-Math.exp(-e*.62)):-1,z0*7.4,{...window.LUZH,a:clamp(1.25-e/6,0,1),rot:rt*2,ro:3});b(P,on?4+d*clamp(e/6,0,1)+e*5.6*vz:-1,z0*(window.LUZH.alto||5.6),{...window.LUZH,a:sm(e/1.2)});g.forEach(x=>x.visible=on);if(!on)return;
+ return (P,e,z0)=>{const on=e>0;a(P,on&&e<9?3+46*(1-Math.exp(-e*.62)):-1,z0*7.4,{...window.LUZH,a:clamp(1.25-e/6,0,1)*sm(e/.22),rot:rt*2,ro:3});b(P,on?4+d*clamp(e/6,0,1)+e*5.6*vz:-1,z0*(window.LUZH.alto||5.6),{...window.LUZH,a:sm(e/1.2)});g.forEach(x=>x.visible=on);if(!on)return;
   g[0].position.set(P.x,P.y+z0*.5,P.z);g[0].scale.setScalar(z0*8*Math.exp(-e*4.5)+.001);g[1].position.copy(g[0].position);g[1].scale.setScalar(z0*(2.6+.10*Math.sin(e*4.1+seed)));g[1].material.opacity=.42;};};

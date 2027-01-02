@@ -51,5 +51,6 @@ Revisar esta lista ANTES de proponer cualquier tema nuevo. Actualizarla al termi
 
 - VERTICAL «La madre de todas las bombas cayó sobre una isla de Irán» (1:40, ene-2027): qué es la GBU-43, su daño y cómo respondió Irán. Narración `narracion/iran_moab.txt`
 - LARGO «¿Quién le paga los misiles a Corea del Norte?» (4:33, ene-2027): piratas, redes, China, Rusia, río Tumen y veto en la ONU; responde cómo se salta las sanciones. Horizontal para YouTube y vertical con título fijo para Facebook. Narración `narracion/corea_dinero_v3.txt`, textos `narracion/corea_dinero_textos.md`, portadas `portadas/COREA_portada*.jpg`. Aprobado por el usuario sin cambios.
+- VERTICAL «¿Quién miente en la guerra con Irán?» (2:46, ene-2027): el líder que Israel da por muerto, el general que solo habló por teléfono, el portaaviones «golpeado» con imágenes de videojuego, las 228 estructuras que EE. UU. no reconoció, los 41 de 42 misiles de 1991, el censor militar de Israel y tres preguntas para no caer. Narración `narracion/iran_quien_miente_v3.txt`, portada `portadas/IRAN_quien_miente.jpg`.
 
 ## EN ESPERA (ideas del usuario, 21-dic-2026; hacer cuando él diga)

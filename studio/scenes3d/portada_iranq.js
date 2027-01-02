@@ -1,0 +1,11 @@
+// portada vertical de «¿Quién miente en la guerra con Irán?»: node scenes3d/portada_iranq.js salida.jpg
+const {chromium}=require("playwright"),fs=require("fs");(async()=>{const o=process.argv[2],J=f=>'data:image/jpeg;base64,'+fs.readFileSync(f).toString('base64');
+const ff=`@font-face{font-family:Oswald;font-weight:700;src:url(data:font/ttf;base64,${fs.readFileSync('assets/Oswald-700.ttf').toString('base64')})}`;
+const html=`<style>${ff}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#070d1a;font-family:Oswald;font-weight:700;color:#fff;text-align:center;overflow:hidden;position:relative}
+.p{position:absolute;top:0;height:1000px;width:600px;background-size:cover}.a{left:0;background-image:url(${J('assets/irn_mojtaba.jpg')});background-position:50% 20%;clip-path:polygon(0 0,100% 0,86% 100%,0 100%)}.b{right:0;background-image:url(${J('assets/irn_vahidi.jpg')});background-position:50% 20%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,22,.35),rgba(5,10,22,0) 22%,rgba(5,10,22,0) 32%,rgba(5,10,22,.95) 48%,#070d1a 52%)}
+.n{position:absolute;top:735px;width:500px;font-size:58px;line-height:1.15;text-shadow:0 3px 12px #000,0 0 5px #000}.n i{display:block;font-style:normal;font-size:44px;color:#ffd21a}
+.t{position:absolute;left:0;right:0;top:880px;text-shadow:0 8px 26px #000}</style><div class="p a"></div><div class="p b"></div><div class="g"></div>
+<div class="n" style="left:20px">MOJTABA JAMENEI<i>¿VIVO O MUERTO?</i></div><div class="n" style="right:20px">AHMAD VAHIDI<i>SOLO SE OYÓ SU VOZ</i></div>
+<div class="t"><div style="font-size:272px;line-height:1.10">¿QUIÉN</div><div style="font-size:272px;line-height:1.10;color:#ffd21a">MIENTE?</div><div style="font-size:92px;margin-top:22px;letter-spacing:1px">EN LA GUERRA CON IRÁN</div></div>`;
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);console.log(await p.evaluate(()=>document.fonts.check('700 50px Oswald')));await p.screenshot({path:o,type:'jpeg',quality:93});await b.close()})()
