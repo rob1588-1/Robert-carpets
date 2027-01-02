@@ -1,0 +1,30 @@
+# anclas de «¿Quién miente en la guerra con Irán?» (voces/iranq/t1..t7.json): (página, toma, parte, [(segundo de la toma, palabras de la voz)])
+A=[
+('m7',0,'1',[(0,0),(3.5,'Irán dice'),(5.0,'Pero desde'),(6.1,'video'),(7.1,'foto'),(7.9,'voz')]),
+('m7',1,'1',[(0,'El que habló'),(2.2,'el general'),(5.0,'Llamó'),(7.4,'todo era')]),
+('m7',2,'1',[(0,'Pero a él'),(3.6,'quién miente')]),
+('m7',3,'1',[(0,'Porque'),(2.3,'y otra'),(5.0,'los tres')]),
+('m8',0,'2',[(0,0),(.6,'En marzo'),(3.7,'Abraham')]),
+('m8',1,'2',[(0,'Y a los'),(2.6,'video')]),
+('m8',2,'2',[(0,'Sabes'),(1.8,'Unas'),(3.3,'Otras'),(5.9,'otro barco')]),
+('m8',3,'2',[(0,'Al portaaviones'),(3.7,'el que miente'),(5.5,'Seguro')]),
+('m9',0,'3',[(0,0),(3.0,'bases'),(6.3,'otra mentira')]),
+('m9',1,'3',[(0,'Pero un'),(2.4,'con las'),(4.6,'eran verdad')]),
+('m9',2,'3',[(0,'Doscientos'),(3.2,'Mucho más')]),
+('m9',3,'3',[(0,'Y por'),(2.9,'Porque')]),
+('m10',0,'4',[(0,0),(.9,'Mil'),]),
+('m10',1,'4',[(0,'guerra contra'),(1.2,'El presidente'),(2.3,'sale a')]),
+('m10',2,'4',[(0,'de cuarenta'),(4.2,'Casi')]),
+('m10',3,'4',[(0,'Al año'),(3.3,'Sabes'),(5.7,'En nueve')]),
+('m11',0,'5',[(0,0),(2.9,'tiene un'),(5.4,'golpea'),(7.2,'periodistas')]),
+('m11',1,'5',[(0,'Y su'),(1.6,'si lo dices'),(3.1,'al enemigo'),(4.9,'mejor')]),
+('m11',2,'5',[(0,'El misil'),(3.5,'El que')]),
+('m12',0,'6',[(0,0),(2.2,'Irán dice'),(5.3,'Es verdad'),(6.5,'Todavía')]),
+('m12',1,'6',[(0,'Y qué'),(3.4,'En Catar')]),
+('m12',2,'6',[(0,'Y en Kuwait'),(3.2,'en una guerra')]),
+('m13',0,'7',[(0,0),(2.4,'hazle'),(3.3,'Quién lo'),(4.4,'Qué gana'),(6.2,'Y lo confirma')]),
+('m13',1,'7',[(0,'Vamos'),(2.6,'La televisión'),(4.9,'Que su'),(7.9,'Hasta hoy')]),
+('m13',2,'7',[(0,'Así que'),(1.6,'a Irán'),(2.5,'a Estados'),(3.3,'a Israel')]),
+]
+T={'m73':[(.1,1.9)],'m91':[(.2,2.2)],'m111':[(3.2,4.3)],'m120':[(2.3,4.2)],'m122':[(2.7,4.1)]}
+LAST={}
