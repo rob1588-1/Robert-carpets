@@ -2,7 +2,7 @@
 //PARTS=cerco_comun,cerco_comun3,iran_modelos,iran_comun,iran_telefono
 // ===== Irán, quién miente · entrada: 0 el teléfono con las noticias sobre el mapa de noche · 1 la voz sin cara · 2 tres teléfonos: los tres esconden algo =====
 const GM=mkMap('G',56,-5,18,80,2.5,3.4,620);
-const gmGo=(t,n)=>{GM.go(t);const u=GM.u;u.n.value=TX.Gnight;u.pa.value=.62;u.night.value=n;u.lite.value=1.9;u.off.value=0;u.f0.value=36;u.f1.value=104;GM.out.visible=false;GM.sky.visible=false;if(!GM.s.background)GM.s.background=new THREE.Color().setRGB(.10,.14,.24);};
+const gmGo=(t,n)=>{GM.go(t);const u=GM.u;u.n.value=TX.Gnight;u.pa.value=.62;u.night.value=n;u.lite.value=1.9;u.off.value=0;u.f0.value=36;u.f1.value=104;GM.out.visible=false;GM.sky.visible=false;if(!GM.s.background)GM.s.background=new THREE.Color().setRGB(.046,.076,.15);};
 const gx=(a,b,h)=>GM.xy(a,b,h||0);
 // escena de los teléfonos (se dibuja encima del mapa)
 const TF=(()=>{const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xbfd2ff,0x3a1c10,1.1));const k=new THREE.DirectionalLight(0xffe0bd,3.2);k.position.set(-5,7,9);s.add(k);const k2=new THREE.DirectionalLight(0xff6a30,3.4);k2.position.set(7,-4,2);s.add(k2);const cam=new THREE.PerspectiveCamera(22,W/H,.1,400);
