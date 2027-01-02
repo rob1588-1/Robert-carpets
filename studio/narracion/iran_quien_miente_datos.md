@@ -32,3 +32,15 @@ Enlaces completos: `studio/resumenes/2027-01-02-b.md`.
 | (R) Tres egipcios muertos en Kuwait | ABC (Australia), 2-ene-2027; Gulf News | |
 | Embajada de EE. UU. en Riad, dos drones | NO USAR: puede ser noticia vieja de marzo de 2026 | |
 
+
+## Quién murió y quién no (comprobado el 2-ene-2027; volver a mirar antes de grabar)
+| Persona | Cargo | Estado | Fuente |
+|---|---|---|---|
+| Saeed Jalili | representante del líder en el Consejo Supremo de Seguridad Nacional | MUERTO, lo confirma Irán | La Nación, Outlook India (Press TV) |
+| Ali Bagheri Kani | subjefe del mismo Consejo | MUERTO, lo confirma Irán | La Nación, Modern Diplomacy |
+| Nueve miembros de la Guardia Revolucionaria | | MUERTOS, lo confirma Irán | Perfil |
+| Mojtaba Jamenei | líder supremo | SIN CONFIRMAR: Israel cree que murió, Irán lo niega sin enseñar video ni audio; en público no se le ve desde que lo eligieron (8-mar-2026) | Axios, HNGN |
+| Ahmad Vahidi | jefe de la Guardia Revolucionaria | habló POR TELÉFONO en la TV iraní; solo voz | Middle East Eye, elDiario |
+| Alí Jamenei | líder anterior, padre de Mojtaba | MUERTO el 28-feb-2026 | Wikipedia |
+
+OJO: el que habló por teléfono fue Vahidi, NO el líder. El titular de Versión Final («líder supremo niega su muerte») confunde.
