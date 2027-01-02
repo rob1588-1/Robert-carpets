@@ -13,3 +13,5 @@ voces/cerco_en/raw_*
 
 assets/campo/n[012]_*.jpg
 assets/campo/*.bin
+voces/coreadin/*.wav
+voces/coreadin/raw_*
